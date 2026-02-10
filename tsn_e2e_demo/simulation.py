@@ -481,27 +481,32 @@ def analyze_chain_instances(
     return results
 
 
-def print_chain_analysis(analysis: Dict[str, list]) -> None:
-    """Pretty-print job-level chain analysis for visualization.
-    
-    Shows complete job triplets with timing breakdown for each chain.
+def print_chain_analysis(analysis: Dict[str, list], jobs_by_task: Dict[str, List] | None = None, chains: List | None = None) -> None:
+    """Pretty-print job-level chain analysis.
+
+    If `jobs_by_task` and `chains` are provided, compute and print statistics
+    for both data age and reaction latency (as defined in analysis.py):
+      - data age = finish(t3) - start(current producer t1)
+      - reaction = finish(t3) - start(previous producer t1_prev)
+
+    Falls back to only printing triplets if context is not available.
     """
     for chain_name, triplets in analysis.items():
-        print(f"\n{'='*100}")
+        print("\n" + "="*100)
         print(f"Chain: {chain_name}")
-        print(f"{'='*100}")
-        
+        print("="*100)
+
         if not triplets:
             print("  (No complete job triplets found)")
             continue
-        
+
         print(f"  Total triplets in hyperperiod: {len(triplets)}")
         print()
-        
+
         # Header
         print("  T1_idx  T2_idx  T3_idx  |  T1_start  T1_finish  Hop1_arr  |  T2_start  T2_finish  Hop2_arr  |  T3_start  T3_finish  E2E_latency")
         print("  " + "-" * 115)
-        
+
         for triplet in triplets:
             print(
                 f"  {triplet['t1_idx']:>5}  {triplet['t2_idx']:>5}  {triplet['t3_idx']:>5}  |  "
@@ -509,12 +514,43 @@ def print_chain_analysis(analysis: Dict[str, list]) -> None:
                 f"{triplet['t2_start_ms']:>9.2f}  {triplet['t2_finish_ms']:>10.2f}  {triplet['hop2_arrival_ms']:>9.2f}  |  "
                 f"{triplet['t3_start_ms']:>9.2f}  {triplet['t3_finish_ms']:>10.2f}  {triplet['e2e_latency_ms']:>10.2f}"
             )
-        
-        # Summary stats
-        if triplets:
-            latencies = [t['e2e_latency_ms'] for t in triplets]
-            print()
-            print(f"  Statistics:")
-            print(f"    Min E2E latency:  {min(latencies):.2f} ms")
-            print(f"    Max E2E latency:  {max(latencies):.2f} ms")
-            print(f"    Avg E2E latency:  {sum(latencies) / len(latencies):.2f} ms")
+
+        # Compute and print statistics for data age and reaction if we have context
+        ages: List[float] = []
+        reactions: List[float] = []
+
+        # Try to locate chain spec to identify producer task
+        producer_task = None
+        if chains is not None:
+            for ch in chains:
+                if getattr(ch, 'name', None) == chain_name:
+                    prod_tasks = getattr(ch, 'tasks', None)
+                    if prod_tasks:
+                        producer_task = prod_tasks[0]
+                    break
+
+        for t in triplets:
+            t3_finish = float(t['t3_finish_ms'])
+            t1_start = float(t['t1_start_ms'])
+            ages.append(t3_finish - t1_start)
+
+            # reaction uses previous producer start time (t1_idx - 1)
+            t1_idx = int(t['t1_idx'])
+            prev_idx = t1_idx - 1
+            if jobs_by_task is not None and producer_task is not None and prev_idx >= 0:
+                prod_jobs = jobs_by_task.get(producer_task, [])
+                if prev_idx < len(prod_jobs):
+                    prev_start = float(prod_jobs[prev_idx].start_ms)
+                    reactions.append(t3_finish - prev_start)
+
+        print()
+        print("  Statistics:")
+        if ages:
+            print(f"    Data age - Min: {min(ages):.2f} ms  Max: {max(ages):.2f} ms  Avg: {sum(ages)/len(ages):.2f} ms")
+        else:
+            print("    Data age: (no data)")
+
+        if reactions:
+            print(f"    Reaction latency - Min: {min(reactions):.2f} ms  Max: {max(reactions):.2f} ms  Avg: {sum(reactions)/len(reactions):.2f} ms")
+        else:
+            print("    Reaction latency: (no previous-producer matches found)")
