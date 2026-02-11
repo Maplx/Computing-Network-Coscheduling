@@ -61,63 +61,76 @@ def tx_time_ms(size_bytes: int, bandwidth_mbps: float) -> float:
     return (size_bytes * 8.0) / (bandwidth_mbps * 1e6) * 1000.0
 
 
-def link_bandwidth_mbps(platform: Platform, src_es: str, dst_es: str) -> float:
-    """Get bandwidth for link from src_es to dst_es.
+def schedule_frame_with_gate_windows(
+    t_earliest_ms: float,
+    sched: GateSchedule,
+    queue: int,
+    tx_duration_ms: float,
+    max_cycles: int = 1000,
+) -> Tuple[Optional[float], Optional[float], Optional[List[Tuple[float, float]]]]:
+    """Schedule frame transmission across multiple gate windows if needed.
     
-    Returns:
-        Bandwidth in Mbps, or 1000.0 if link not found (fallback)
-    """
-    for link in platform.links:
-        if link.src_es == src_es and link.dst_es == dst_es:
-            return link.bandwidth_mbps
-    return 1000.0  # fallback
-
-
-def link_propagation_delay_ms(platform: Platform, src_es: str, dst_es: str) -> float:
-    """Get propagation delay for link from src_es to dst_es.
-    
-    Returns:
-        Delay in milliseconds, or 0.0 if link not found
-    """
-    for link in platform.links:
-        if link.src_es == src_es and link.dst_es == dst_es:
-            return link.prop_delay_ms
-    return 0.0
-
-
-def is_open_in_cycle(t_in_cycle: float, intervals: List[Tuple[float, float]]) -> bool:
-    """Check if time t_in_cycle (relative to cycle start) falls in any open interval."""
-    return any(a <= t_in_cycle < b for a, b in intervals)
-
-
-def next_open_time(t_ms: float, sched: GateSchedule, queue: int) -> float:
-    """Find the earliest time >= t_ms when gate for queue is open.
+    Frame transmission can be interrupted by gate closures and resume when gate reopens.
+    This simulates real TSN behavior where frames transmit only during open windows.
     
     Args:
-        t_ms: Current time in milliseconds
+        t_earliest_ms: Earliest time frame can start transmitting
         sched: Gate schedule for this destination
-        queue: Queue number (egress port for this stream)
+        queue: Queue number
+        tx_duration_ms: Total time needed to transmit the complete frame
+        max_cycles: Maximum number of cycles to search
     
     Returns:
-        Time in milliseconds when gate is next open, or inf if no schedule defined
+        Tuple of (tx_start_ms, tx_end_ms, tx_segments) where tx_segments is a list of
+        (start, end) tuples for each continuous transmission period, or (None, None, None) if cannot schedule
     """
     cycle = sched.cycle_ms
     intervals = sched.open_intervals.get(queue, [])
     if not intervals:
-        return float("inf")
-
-    # Search forward through cycles
-    for _ in range(2 * int(cycle) + 1):  # safety bound
-        t_in = t_ms % cycle
-        if is_open_in_cycle(t_in, intervals):
-            return t_ms
-        # Find next interval start in current cycle
-        next_starts = [a for a, _ in intervals if a > t_in]
-        if next_starts:
-            return t_ms + (min(next_starts) - t_in)
-        # Jump to first interval in next cycle
-        return t_ms + (cycle - t_in) + min(a for a, _ in intervals)
-    return float("inf")
+        return None, None, None
+    
+    remaining_tx = tx_duration_ms
+    tx_start = None
+    current_time = t_earliest_ms
+    tx_segments = []
+    
+    # Search through gate windows until frame is fully transmitted
+    for cycle_num in range(max_cycles):
+        t_cycle_base = int(current_time / cycle) * cycle + (cycle_num - int(current_time / cycle)) * cycle
+        
+        for start_in_cycle, end_in_cycle in intervals:
+            window_start = t_cycle_base + start_in_cycle
+            window_end = t_cycle_base + end_in_cycle
+            
+            # Skip windows in the past
+            if window_end <= current_time:
+                continue
+            
+            # Effective start is the later of window start or current time
+            effective_start = max(window_start, current_time)
+            available_time = window_end - effective_start
+            
+            if available_time <= 0:
+                continue
+            
+            # Record the very first transmission start time
+            if tx_start is None:
+                tx_start = effective_start
+            
+            # Transmit as much as possible in this window
+            transmitted_in_window = min(remaining_tx, available_time)
+            segment_end = effective_start + transmitted_in_window
+            tx_segments.append((effective_start, segment_end))
+            
+            remaining_tx -= transmitted_in_window
+            current_time = segment_end
+            
+            # Check if we're done
+            if remaining_tx <= 0:
+                return tx_start, current_time, tx_segments
+    
+    # Could not schedule within max_cycles
+    return None, None, None
 
 
 def schedule_frames_on_switch(
@@ -128,6 +141,7 @@ def schedule_frames_on_switch(
     
     For same-ES delivery (src_es == dst_es), frames arrive instantly at producer.finish_ms.
     For cross-ES delivery, frames are scheduled through the switch using gate schedules.
+    Frames can ONLY transmit during open gate windows and must complete before gate closes.
     
     Args:
         frames: List of frames to schedule (modified in-place)
@@ -145,27 +159,71 @@ def schedule_frames_on_switch(
             fr.tx_start_ms = fr.ready_ms
             fr.tx_end_ms = fr.ready_ms
             fr.arrival_ms = fr.ready_ms
+            fr.tx_segments = [(fr.ready_ms, fr.ready_ms)]  # Single point segment for same-ES
         else:
-            # Cross-ES: go through switch
+            # Cross-ES: go through switch with ingress and egress
+            
+            # Step 1: Ingress transmission (ES -> Switch)
+            ingress_link = platform.get_ingress_link(fr.src_es)
+            if ingress_link is None:
+                fr.tx_start_ms = float("inf")
+                fr.tx_end_ms = float("inf")
+                fr.arrival_ms = float("inf")
+                fr.tx_segments = None
+                continue
+            
+            ingress_tx_time = tx_time_ms(fr.size_bytes, ingress_link.bandwidth_mbps)
+            ingress_start = fr.ready_ms
+            ingress_end = ingress_start + ingress_tx_time
+            switch_arrival = ingress_end + ingress_link.prop_delay_ms
+            
+            # Step 2: Egress scheduling (Switch -> ES)
             sched = platform.switch.egress_schedules.get(fr.dst_es)
             if sched is None:
                 # No schedule for this destination; cannot schedule
                 fr.tx_start_ms = float("inf")
                 fr.tx_end_ms = float("inf")
                 fr.arrival_ms = float("inf")
+                fr.tx_segments = None
                 continue
 
+            # Get egress link bandwidth for transmission time
+            egress_link = platform.get_egress_link(fr.dst_es)
+            if egress_link is None:
+                fr.tx_start_ms = float("inf")
+                fr.tx_end_ms = float("inf")
+                fr.arrival_ms = float("inf")
+                fr.tx_segments = None
+                continue
+            
+            egress_tx_duration = tx_time_ms(fr.size_bytes, egress_link.bandwidth_mbps)
+            
+            # Find earliest time this frame can start on egress (switch arrival or after previous frame)
             key = (fr.dst_es, fr.queue)
-            t0 = max(fr.ready_ms, next_free.get(key, 0.0))
-            t_gate = next_open_time(t0, sched, fr.queue)
+            t_earliest = max(switch_arrival, next_free.get(key, 0.0))
             
-            bw = link_bandwidth_mbps(platform, fr.src_es, fr.dst_es)
-            delay = link_propagation_delay_ms(platform, fr.src_es, fr.dst_es)
+            # Schedule frame egress across gate windows (may span multiple windows)
+            egress_start, egress_end, tx_segments = schedule_frame_with_gate_windows(
+                t_earliest, sched, fr.queue, egress_tx_duration
+            )
             
-            fr.tx_start_ms = t_gate
-            fr.tx_end_ms = t_gate + tx_time_ms(fr.size_bytes, bw)
-            fr.arrival_ms = fr.tx_end_ms + delay
-            next_free[key] = fr.tx_end_ms
+            if egress_start is None or egress_end is None:
+                # Cannot schedule (no open windows or exceeded max cycles)
+                fr.tx_start_ms = float("inf")
+                fr.tx_end_ms = float("inf")
+                fr.arrival_ms = float("inf")
+                fr.tx_segments = None
+                continue
+            
+            # Step 3: Final arrival at destination
+            final_arrival = egress_end + egress_link.prop_delay_ms
+            
+            # Store combined timing (ingress start to final arrival)
+            fr.tx_start_ms = ingress_start  # Start of ingress transmission
+            fr.tx_end_ms = egress_end       # End of egress transmission
+            fr.arrival_ms = final_arrival
+            fr.tx_segments = tx_segments    # Only egress segments (for visualization)
+            next_free[key] = egress_end
 
 
 def schedule_scenario(
@@ -240,8 +298,7 @@ def schedule_scenario(
 
             if hop_idx == 0:
                 # First hop: origin_seq is the producer job idx
-                bw = link_bandwidth_mbps(platform, stream.src_es, stream.dst_es)
-                tx_to_switch = tx_time_ms(stream.size_bytes, bw)
+                # Frame is ready after producer task finishes (no ingress delay at first hop)
                 for pj in producer_jobs:
                     frame = Frame(
                         stream=stream.name,
@@ -250,7 +307,7 @@ def schedule_scenario(
                         dst_es=stream.dst_es,
                         queue=stream.queue,
                         size_bytes=stream.size_bytes,
-                        ready_ms=pj.finish_ms + tx_to_switch,
+                        ready_ms=pj.finish_ms,  # Ready immediately after task completion
                         origin_seq=pj.idx,
                         tx_start_ms=None,
                         tx_end_ms=None,
@@ -264,9 +321,6 @@ def schedule_scenario(
                 for fr in prev_frames_by_seq.values():
                     if fr.origin_seq is not None:
                         origin_idx_by_prod_idx[fr.seq] = fr.origin_seq
-
-                bw = link_bandwidth_mbps(platform, stream.src_es, stream.dst_es)
-                tx_to_switch = tx_time_ms(stream.size_bytes, bw)
 
                 # For each producer job at this hop, find the prev producer job it depends on
                 for mj in producer_jobs:
@@ -291,7 +345,7 @@ def schedule_scenario(
                         dst_es=stream.dst_es,
                         queue=stream.queue,
                         size_bytes=stream.size_bytes,
-                        ready_ms=mj.finish_ms + tx_to_switch,
+                        ready_ms=mj.finish_ms,  # Ready immediately after task completion
                         origin_seq=origin_seq,
                         tx_start_ms=None,
                         tx_end_ms=None,
@@ -366,118 +420,127 @@ def analyze_chain_instances(
     jobs_by_task: Dict[str, List[Job]],
     all_frames: List[Frame],
 ) -> Dict[str, list]:
-    """Analyze job-level chain instances (complete job triplets for multi-hop chains).
+    """Analyze job-level chain instances for chains of any length.
     
-    For each chain (e.g., T1→T2→T3), finds all complete job triplets where:
-    - T1 job produced data
-    - T2 job consumed it and produced new data
-    - T3 job consumed that data
+    For each chain (T1→T2→...→TN), finds all complete job sequences where each
+    task consumes the latest-arriving data from the previous task before its start.
     
     Returns:
-        Dict mapping chain name to list of job triplet records:
+        Dict mapping chain name to list of job sequence records:
         {
             "chain_name": [
                 {
-                    "t1_idx": int,
-                    "t2_idx": int,
-                    "t3_idx": int,
-                    "t1_start_ms": float,
-                    "t1_finish_ms": float,
-                    "t2_start_ms": float,
-                    "t2_finish_ms": float,
-                    "t3_start_ms": float,
-                    "t3_finish_ms": float,
-                    "hop1_arrival_ms": float,
-                    "hop2_arrival_ms": float,
-                    "e2e_latency_ms": float,  # T3 finish - T1 start
+                    "task_indices": [t1_idx, t2_idx, ..., tN_idx],
+                    "task_start_ms": [t1_start, ..., tN_start],
+                    "task_finish_ms": [t1_finish, ..., tN_finish],
+                    "hop_arrival_ms": [arrive_1_2, ..., arrive_{N-1}_N],
+                    "e2e_latency_ms": tN_finish - t1_start,
+                    "first_idx": t1_idx,
+                    "first_start_ms": t1_start,
+                    "first_finish_ms": t1_finish,
+                    "last_idx": tN_idx,
+                    "last_start_ms": tN_start,
+                    "last_finish_ms": tN_finish,
                 }
                 ...
             ]
         }
     """
     results: Dict[str, list] = {}
-    
+
+    # Pre-index frames by stream for faster lookup
+    frames_by_stream: Dict[str, List[Frame]] = {}
+    for fr in all_frames:
+        frames_by_stream.setdefault(fr.stream, []).append(fr)
+
     for chain in chains:
-        chain_triplets = []
-        
-        # Get task and stream names
-        task_names = chain.tasks  # [T1, T2, T3, ...]
-        stream_names = chain.streams  # [Stream1, Stream2, ...]
-        
-        if len(task_names) < 2 or len(stream_names) < 1:
+        chain_sequences: List[dict] = []
+
+        task_names = chain.tasks
+        stream_names = chain.streams
+
+        if len(task_names) < 2 or len(stream_names) != len(task_names) - 1:
             results[chain.name] = []
             continue
-        
-        # For simplicity, focus on 3-task chains (can extend to N-task)
-        if len(task_names) != 3 or len(stream_names) != 2:
-            results[chain.name] = []
-            continue
-        
-        t1_name, t2_name, t3_name = task_names
-        s1_name, s2_name = stream_names
-        
-        t1_jobs = jobs_by_task[t1_name]
-        t2_jobs = jobs_by_task[t2_name]
-        t3_jobs = jobs_by_task[t3_name]
-        
-        stream1 = streams[s1_name]
-        stream2 = streams[s2_name]
-        
-        # Build frame maps for each stream
-        s1_frames = [fr for fr in all_frames if fr.stream == s1_name]
-        s2_frames = [fr for fr in all_frames if fr.stream == s2_name]
-        
-        # For each T3 job, trace backward to find matching T2 and T1
-        for t3_job in t3_jobs:
-            # T3 reads from which T2 job?
-            # Use latest arrival from stream2 <= t3.start_ms
-            best_t2_idx: Optional[int] = None
-            best_s2_arrival = -1.0
-            for fr in s2_frames:
-                if fr.seq < len(t2_jobs) and fr.arrival_ms is not None:
-                    if fr.arrival_ms <= t3_job.start_ms and fr.arrival_ms > best_s2_arrival:
-                        best_s2_arrival = fr.arrival_ms
-                        best_t2_idx = fr.seq
-            
-            if best_t2_idx is None or best_t2_idx >= len(t2_jobs):
+
+        last_task_name = task_names[-1]
+        last_task_jobs = jobs_by_task[last_task_name]
+
+        # For each last-task job, trace backward across hops
+        for last_job in last_task_jobs:
+            task_indices: List[Optional[int]] = [None] * len(task_names)
+            hop_arrivals: List[Optional[float]] = [None] * (len(task_names) - 1)
+
+            task_indices[-1] = last_job.idx
+            current_idx = last_job.idx
+            current_start = last_job.start_ms
+
+            complete = True
+
+            for hop in range(len(stream_names) - 1, -1, -1):
+                stream_name = stream_names[hop]
+                upstream_task = task_names[hop]
+                upstream_jobs = jobs_by_task[upstream_task]
+                frames = frames_by_stream.get(stream_name, [])
+
+                best_upstream_idx: Optional[int] = None
+                best_arrival = -1.0
+                for fr in frames:
+                    if fr.seq < len(upstream_jobs) and fr.arrival_ms is not None:
+                        if fr.arrival_ms <= current_start and fr.arrival_ms > best_arrival:
+                            best_arrival = fr.arrival_ms
+                            best_upstream_idx = fr.seq
+
+                if best_upstream_idx is None:
+                    complete = False
+                    break
+
+                task_indices[hop] = best_upstream_idx
+                hop_arrivals[hop] = best_arrival
+
+                current_idx = best_upstream_idx
+                current_start = upstream_jobs[best_upstream_idx].start_ms
+
+            if not complete or any(idx is None for idx in task_indices):
                 continue
-            
-            t2_job = t2_jobs[best_t2_idx]
-            
-            # T2 reads from which T1 job?
-            # Use latest arrival from stream1 <= t2.start_ms
-            best_t1_idx: Optional[int] = None
-            best_s1_arrival = -1.0
-            for fr in s1_frames:
-                if fr.seq < len(t1_jobs) and fr.arrival_ms is not None:
-                    if fr.arrival_ms <= t2_job.start_ms and fr.arrival_ms > best_s1_arrival:
-                        best_s1_arrival = fr.arrival_ms
-                        best_t1_idx = fr.seq
-            
-            if best_t1_idx is None or best_t1_idx >= len(t1_jobs):
-                continue
-            
-            t1_job = t1_jobs[best_t1_idx]
-            
-            # Found a complete triplet
-            triplet = {
-                "t1_idx": t1_job.idx,
-                "t2_idx": t2_job.idx,
-                "t3_idx": t3_job.idx,
-                "t1_start_ms": t1_job.start_ms,
-                "t1_finish_ms": t1_job.finish_ms,
-                "t2_start_ms": t2_job.start_ms,
-                "t2_finish_ms": t2_job.finish_ms,
-                "t3_start_ms": t3_job.start_ms,
-                "t3_finish_ms": t3_job.finish_ms,
-                "hop1_arrival_ms": best_s1_arrival,
-                "hop2_arrival_ms": best_s2_arrival,
-                "e2e_latency_ms": t3_job.finish_ms - t1_job.start_ms,
+
+            # Build timing arrays
+            task_starts = [jobs_by_task[task_names[i]][idx].start_ms for i, idx in enumerate(task_indices)]
+            task_finishes = [jobs_by_task[task_names[i]][idx].finish_ms for i, idx in enumerate(task_indices)]
+
+            t1_start = task_starts[0]
+            t1_finish = task_finishes[0]
+            tN_start = task_starts[-1]
+            tN_finish = task_finishes[-1]
+
+            sequence = {
+                "task_indices": task_indices,
+                "task_start_ms": task_starts,
+                "task_finish_ms": task_finishes,
+                "hop_arrival_ms": hop_arrivals,
+                "e2e_latency_ms": tN_finish - t1_start,
+                "first_idx": task_indices[0],
+                "first_start_ms": t1_start,
+                "first_finish_ms": t1_finish,
+                "last_idx": task_indices[-1],
+                "last_start_ms": tN_start,
+                "last_finish_ms": tN_finish,
             }
-            chain_triplets.append(triplet)
-        
-        results[chain.name] = chain_triplets
-    
+
+            # Add classic fields for 3-task chains for table compatibility
+            if len(task_indices) == 3:
+                sequence.update({
+                    "t2_idx": task_indices[1],
+                    "t2_start_ms": task_starts[1],
+                    "t2_finish_ms": task_finishes[1],
+                    "hop1_arrival_ms": hop_arrivals[0],
+                    "hop2_arrival_ms": hop_arrivals[1],
+                })
+
+            chain_sequences.append(sequence)
+
+        results[chain.name] = chain_sequences
+
     return results
 
 
@@ -504,16 +567,47 @@ def print_chain_analysis(analysis: Dict[str, list], jobs_by_task: Dict[str, List
         print()
 
         # Header
-        print("  T1_idx  T2_idx  T3_idx  |  T1_start  T1_finish  Hop1_arr  |  T2_start  T2_finish  Hop2_arr  |  T3_start  T3_finish  E2E_latency")
-        print("  " + "-" * 115)
+        task_indices = triplets[0].get("task_indices", [])
+        n_tasks = len(task_indices)
 
-        for triplet in triplets:
-            print(
-                f"  {triplet['t1_idx']:>5}  {triplet['t2_idx']:>5}  {triplet['t3_idx']:>5}  |  "
-                f"{triplet['t1_start_ms']:>9.2f}  {triplet['t1_finish_ms']:>10.2f}  {triplet['hop1_arrival_ms']:>9.2f}  |  "
-                f"{triplet['t2_start_ms']:>9.2f}  {triplet['t2_finish_ms']:>10.2f}  {triplet['hop2_arrival_ms']:>9.2f}  |  "
-                f"{triplet['t3_start_ms']:>9.2f}  {triplet['t3_finish_ms']:>10.2f}  {triplet['e2e_latency_ms']:>10.2f}"
-            )
+        if n_tasks == 0:
+            print("  (No task index data available)")
+        else:
+            idx_header = "  " + "  ".join([f"T{i+1}_idx" for i in range(n_tasks)])
+            time_header = "  ".join([f"T{i+1}_start  T{i+1}_finish" for i in range(n_tasks)])
+            hop_header = "  ".join([f"Hop{i+1}_arr" for i in range(n_tasks - 1)])
+
+            header = f"{idx_header}  |  {time_header}"
+            if hop_header:
+                header += f"  |  {hop_header}"
+            header += "  |  E2E_latency"
+
+            print(header)
+            print("  " + "-" * (len(header) - 2))
+
+            for triplet in triplets:
+                idxs = triplet.get("task_indices", [])
+                starts = triplet.get("task_start_ms", [])
+                finishes = triplet.get("task_finish_ms", [])
+                hops = triplet.get("hop_arrival_ms", [])
+                e2e = triplet.get("e2e_latency_ms", 0.0)
+
+                idx_str = "  " + "  ".join([f"{idx:>5}" for idx in idxs])
+                time_str = "  ".join([
+                    f"{starts[i]:>9.2f}  {finishes[i]:>10.2f}"
+                    for i in range(n_tasks)
+                ])
+                hop_str = "  ".join([
+                    f"{h:>9.2f}" if h is not None else f"{'None':>9}"
+                    for h in hops
+                ])
+
+                line = f"{idx_str}  |  {time_str}"
+                if hop_str:
+                    line += f"  |  {hop_str}"
+                line += f"  |  {e2e:>10.2f}"
+
+                print(line)
 
         # Compute and print statistics for data age and reaction if we have context
         ages: List[float] = []
@@ -530,18 +624,22 @@ def print_chain_analysis(analysis: Dict[str, list], jobs_by_task: Dict[str, List
                     break
 
         for t in triplets:
-            t3_finish = float(t['t3_finish_ms'])
-            t1_start = float(t['t1_start_ms'])
-            ages.append(t3_finish - t1_start)
+            last_finish = float(t["last_finish_ms"])
+            first_start = float(t["first_start_ms"])
+            ages.append(last_finish - first_start)
 
             # reaction uses previous producer start time (t1_idx - 1)
-            t1_idx = int(t['t1_idx'])
-            prev_idx = t1_idx - 1
+            first_idx = int(t["first_idx"])
+            prev_idx = first_idx - 1
             if jobs_by_task is not None and producer_task is not None and prev_idx >= 0:
                 prod_jobs = jobs_by_task.get(producer_task, [])
                 if prev_idx < len(prod_jobs):
                     prev_start = float(prod_jobs[prev_idx].start_ms)
-                    reactions.append(t3_finish - prev_start)
+                    reactions.append(last_finish - prev_start)
+                else:
+                    reactions.append(last_finish - first_start)
+            else:
+                reactions.append(last_finish - first_start)
 
         print()
         print("  Statistics:")

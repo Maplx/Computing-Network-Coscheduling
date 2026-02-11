@@ -28,47 +28,47 @@ def build_automotive_camera_perception_scenario() -> tuple:
 
     tasks = {
         # Chain A
-        "VisionCapture": TaskSpec(
-            name="VisionCapture",
+        "Cam": TaskSpec(
+            name="Cam",
             es="ES1",
             compute_unit="CPU_V1",
-            period_ms=100.0,
+            period_ms= 25.0,
             wcet_ms=8.0,
             offset_ms=0.0,
         ),
-        "VisionFusion": TaskSpec(
-            name="VisionFusion",
+        "Perc": TaskSpec(
+            name="Perc",
             es="ES2",
             compute_unit="GPU_F1",
-            period_ms=100.0,
+            period_ms=50.0,
             wcet_ms=12.0,
             offset_ms=20.0,
         ),
-        "Planning": TaskSpec(
-            name="Planning",
+        "Plan": TaskSpec(
+            name="Plan",
             es="ES3",
             compute_unit="CPU_P1",
-            period_ms=100.0,
+            period_ms=75.0,
             wcet_ms=15.0,
             offset_ms=40.0,
         ),
 
         # Chain B
-        "RadarCapture": TaskSpec(
-            name="RadarCapture",
+        "Radar": TaskSpec(
+            name="Radar",
             es="ES4",
             compute_unit="CPU_R1",
             period_ms=50.0,
             wcet_ms=5.0,
-            offset_ms=5.0,
+            offset_ms=0.0,
         ),
-        "RadarFusion": TaskSpec(
-            name="RadarFusion",
+        "Local": TaskSpec(
+            name="Local",
             es="ES2",
             compute_unit="GPU_F2",
-            period_ms=50.0,
+            period_ms=25.0,
             wcet_ms=10.0,
-            offset_ms=18.0,
+            offset_ms=10.0,
         ),
         "Tracking": TaskSpec(
             name="Tracking",
@@ -76,25 +76,25 @@ def build_automotive_camera_perception_scenario() -> tuple:
             compute_unit="CPU_T1",
             period_ms=50.0,
             wcet_ms=10.0,
-            offset_ms=35.0,
+            offset_ms=25.0,
         ),
     }
 
     streams = {
         # Chain A streams
-        "Vision_to_Fusion": StreamSpec(
-            name="Vision_to_Fusion",
-            producer_task="VisionCapture",
-            consumer_task="VisionFusion",
+        "cam_perc": StreamSpec(
+            name="cam_perc",
+            producer_task="Cam",
+            consumer_task="Perc",
             src_es="ES1",
             dst_es="ES2",
             queue=0,
-            size_bytes=1200,
+            size_bytes=1200*100,
         ),
-        "Fusion_to_Planning": StreamSpec(
-            name="Fusion_to_Planning",
-            producer_task="VisionFusion",
-            consumer_task="Planning",
+        "perc_plan": StreamSpec(
+            name="perc_plan",
+            producer_task="Perc",
+            consumer_task="Plan",
             src_es="ES2",
             dst_es="ES3",
             queue=0,
@@ -102,18 +102,18 @@ def build_automotive_camera_perception_scenario() -> tuple:
         ),
 
         # Chain B streams
-        "Radar_to_Fusion": StreamSpec(
-            name="Radar_to_Fusion",
-            producer_task="RadarCapture",
-            consumer_task="RadarFusion",
+        "radar_local": StreamSpec(
+            name="radar_local",
+            producer_task="Radar",
+            consumer_task="Local",
             src_es="ES4",
             dst_es="ES2",
             queue=1,
             size_bytes=600,
         ),
-        "Fusion_to_Tracking": StreamSpec(
-            name="Fusion_to_Tracking",
-            producer_task="RadarFusion",
+        "local_tracking": StreamSpec(
+            name="local_tracking",
+            producer_task="Local",
             consumer_task="Tracking",
             src_es="ES2",
             dst_es="ES3",
@@ -125,13 +125,13 @@ def build_automotive_camera_perception_scenario() -> tuple:
     chains = [
         ChainSpec(
             name="Chain A (Vision)",
-            streams=["Vision_to_Fusion", "Fusion_to_Planning"],
-            tasks=["VisionCapture", "VisionFusion", "Planning"],
+            streams=["cam_perc", "perc_plan"],
+            tasks=["Cam", "Perc", "Plan"],
         ),
         ChainSpec(
             name="Chain B (Radar)",
-            streams=["Radar_to_Fusion", "Fusion_to_Tracking"],
-            tasks=["RadarCapture", "RadarFusion", "Tracking"],
+            streams=["radar_local", "local_tracking"],
+            tasks=["Radar", "Local", "Tracking"],
         ),
     ]
 
@@ -142,10 +142,19 @@ def build_automotive_camera_perception_scenario() -> tuple:
         "ES4": EndSystem(name="ES4", compute_units=["CPU_R1"]),
     }
 
+    # Topology: Each ES connects to Switch via ingress and egress links
     links = [
-        Link(src_es="ES1", dst_es="ES2", bandwidth_mbps=1000.0, prop_delay_ms=0.1),
-        Link(src_es="ES2", dst_es="ES3", bandwidth_mbps=1000.0, prop_delay_ms=0.1),
-        Link(src_es="ES4", dst_es="ES2", bandwidth_mbps=1000.0, prop_delay_ms=0.1),
+        # Ingress links (ES -> Switch)
+        Link(src="ES1", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="ES2", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="ES3", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="ES4", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        
+        # Egress links (Switch -> ES)
+        Link(src="Switch", dst="ES1", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="Switch", dst="ES2", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="Switch", dst="ES3", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="Switch", dst="ES4", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
     ]
 
     switch = Switch(
@@ -232,13 +241,15 @@ def build_simple_two_task_scenario() -> tuple:
         "ES2": EndSystem(name="ES2", compute_units=["CPU2"]),
     }
     
+    # Topology: Each ES connects to Switch via ingress and egress links
     links = [
-        Link(
-            src_es="ES1",
-            dst_es="ES2",
-            bandwidth_mbps=1000.0,
-            prop_delay_ms=0.1,
-        ),
+        # Ingress links (ES -> Switch)
+        Link(src="ES1", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="ES2", dst="Switch", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        
+        # Egress links (Switch -> ES)
+        Link(src="Switch", dst="ES1", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
+        Link(src="Switch", dst="ES2", bandwidth_mbps=1000.0, prop_delay_ms=0.05),
     ]
     
     switch = Switch(

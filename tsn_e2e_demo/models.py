@@ -132,6 +132,7 @@ class Frame:
       - src_es / dst_es / queue / size_bytes: copied from StreamSpec
       - ready_ms: time when frame is ready to be queued for transmission (producer finish or mid-task publish)
       - tx_start_ms / tx_end_ms / arrival_ms: filled by the scheduler
+      - tx_segments: list of (start, end) tuples for each continuous transmission window
     """
     stream: str
     seq: int
@@ -145,6 +146,7 @@ class Frame:
     tx_start_ms: Optional[float] = None
     tx_end_ms: Optional[float] = None
     arrival_ms: Optional[float] = None
+    tx_segments: Optional[List[Tuple[float, float]]] = None
 
 
 __all__ = ["TaskSpec", "Job", "JobStream", "StreamSpec", "GateSchedule", "ChainSpec", "Frame"]
@@ -164,15 +166,20 @@ class EndSystem:
 
 @dataclass(frozen=True)
 class Link:
-    """Network link between two end systems.
+    """Network link between nodes (ES or Switch).
 
     Fields:
-      - src_es / dst_es: end-system names
+      - src: source node name (ES name or "Switch")
+      - dst: destination node name (ES name or "Switch")
       - bandwidth_mbps: link capacity
       - prop_delay_ms: propagation delay
+    
+    Examples:
+      - Ingress link: Link(src="ES1", dst="Switch", ...)
+      - Egress link: Link(src="Switch", dst="ES2", ...)
     """
-    src_es: str
-    dst_es: str
+    src: str
+    dst: str
     bandwidth_mbps: float
     prop_delay_ms: float = 0.00
 
@@ -194,11 +201,28 @@ class Platform:
     Fields:
       - end_systems: dict ES name -> EndSystem
       - switch: TSN switch with egress gate schedules
-      - links: list of network links with bandwidth info
+      - links: list of network links (both ingress ES->Switch and egress Switch->ES)
+    
+    Topology: Each ES connects to Switch via ingress link, Switch connects to each ES via egress link.
+    Example: ES1 --[ingress]--> Switch --[egress]--> ES2
     """
     end_systems: Dict[str, EndSystem]
     switch: Switch
     links: List[Link]
+    
+    def get_ingress_link(self, src_es: str) -> Optional[Link]:
+        """Get ingress link from ES to Switch."""
+        for link in self.links:
+            if link.src == src_es and link.dst == "Switch":
+                return link
+        return None
+    
+    def get_egress_link(self, dst_es: str) -> Optional[Link]:
+        """Get egress link from Switch to ES."""
+        for link in self.links:
+            if link.src == "Switch" and link.dst == dst_es:
+                return link
+        return None
 
 
 __all__ = ["TaskSpec", "Job", "StreamSpec", "GateSchedule", "ChainSpec", "Frame",

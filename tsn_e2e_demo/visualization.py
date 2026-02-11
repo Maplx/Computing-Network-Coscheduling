@@ -102,7 +102,7 @@ def draw_tsn_gates(ax, egress_schedule: GateSchedule, time_window: tuple[float, 
 def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
                           streams: dict[str, StreamSpec], egress_schedule: GateSchedule,
                           time_window: tuple[float, float], stream_colors: dict) -> None:
-    """Draw actual frame transmissions (dark boxes)."""
+    """Draw actual frame transmissions (dark boxes) showing fragmented transmission across gate windows."""
     t_start, t_end = time_window
     used_queues = sorted(egress_schedule.open_intervals.keys())
     
@@ -116,7 +116,37 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
         color = stream_colors.get(stream_name, "#999999")
         
         for frame in frames:
-            if frame.tx_start_ms is not None and frame.tx_end_ms is not None:
+            # Use tx_segments if available (fragmented transmission)
+            if frame.tx_segments is not None and len(frame.tx_segments) > 0:
+                for seg_idx, (seg_start, seg_end) in enumerate(frame.tx_segments):
+                    if t_start <= seg_end and seg_start <= t_end:
+                        seg_duration = seg_end - seg_start
+                        rect = Rectangle(
+                            (seg_start, y_pos - 0.25),
+                            seg_duration,
+                            0.5,
+                            linewidth=2,
+                            edgecolor="black",
+                            facecolor=color,
+                            alpha=0.9,
+                        )
+                        ax.add_patch(rect)
+                        
+                        # Label only the first segment and only for even-numbered frames
+                        if seg_idx == 0 and frame.seq % 2 == 0:
+                            label = f"{stream_name.replace('_to_', '')[:6]}{frame.seq}"
+                            ax.text(
+                                seg_start + seg_duration / 2,
+                                y_pos,
+                                label,
+                                ha="center",
+                                va="center",
+                                fontsize=6,
+                                weight="bold",
+                                color="white",
+                            )
+            # Fallback to old behavior if tx_segments not available
+            elif frame.tx_start_ms is not None and frame.tx_end_ms is not None:
                 if t_start <= frame.tx_end_ms and frame.tx_start_ms <= t_end:
                     tx_duration = frame.tx_end_ms - frame.tx_start_ms
                     rect = Rectangle(
@@ -130,7 +160,7 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
                     )
                     ax.add_patch(rect)
                     if frame.seq % 2 == 0:
-                        label = f"{stream_name.replace('F_', '')}{frame.seq}"
+                        label = f"{stream_name.replace('_to_', '')[:6]}{frame.seq}"
                         ax.text(
                             frame.tx_start_ms + tx_duration / 2,
                             y_pos,
@@ -199,9 +229,9 @@ def draw_chain_arrows(
         color = chain_colors.get(chain.name, "#444444")
 
         for idx, triplet in enumerate(triplets):
-            t1_job = jobs_by_task[t1_name][triplet["t1_idx"]]
+            t1_job = jobs_by_task[t1_name][triplet["first_idx"]]
             t2_job = jobs_by_task[t2_name][triplet["t2_idx"]]
-            t3_job = jobs_by_task[t3_name][triplet["t3_idx"]]
+            t3_job = jobs_by_task[t3_name][triplet["last_idx"]]
 
             if t1_job.finish_ms < t_start and t3_job.start_ms > t_end:
                 continue
@@ -308,6 +338,7 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
     ax_switch.set_yticks([])
     ax_switch.grid(True, axis="x", alpha=0.2, linestyle="--")
     ax_switch.set_xlim(t_start, t_end)
+    ax_switch.set_xlabel("Time (ms)", fontsize=11, weight="bold")
     ax_switch.set_title("TSN Gate Windows (light) & Frame Transmissions (dark)",
                        fontsize=10, style="italic", weight="bold")
     

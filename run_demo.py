@@ -36,7 +36,7 @@ def run_scenario(scenario_name: str = "automotive") -> None:
     # Calculate horizon (time limit for job generation)
     periods = [t.period_ms for t in tasks.values()]
     hyperperiod = calculate_hyperperiod(periods)
-    horizon_ms = hyperperiod * 2  # Simulate for 2 hyperperiods
+    horizon_ms = hyperperiod * 1  # Simulate for 1 hyperperiod
     
     print(f"\nHyperperiod: {hyperperiod:.1f} ms")
     print(f"Horizon: {horizon_ms:.1f} ms")
@@ -87,7 +87,7 @@ def run_scenario(scenario_name: str = "automotive") -> None:
     )
     
     # Print analysis
-    print_chain_analysis(analysis)
+    print_chain_analysis(analysis, jobs_by_task=jobs_by_task, chains=chains)
 
     frames_by_stream = {}
     for fr in all_frames:
