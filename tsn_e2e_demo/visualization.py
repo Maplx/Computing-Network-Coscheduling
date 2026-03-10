@@ -56,12 +56,13 @@ def draw_frame_arrivals(ax, frames_by_stream: dict[str, list[Frame]],
         stream = streams[stream_name]
         if stream.consumer_task == dst_task:
             for frame in frames:
-                if frame.arrival_ms is not None and t_start <= frame.arrival_ms <= t_end:
+                arrival_time = frame.tx_end_ms if frame.tx_end_ms is not None else frame.arrival_ms
+                if arrival_time is not None and t_start <= arrival_time <= t_end:
                     color = stream_colors.get(stream_name, "#999999")
-                    ax.plot(frame.arrival_ms, arrival_y, marker="v", markersize=8,
+                    ax.plot(arrival_time, arrival_y, marker="v", markersize=8,
                            color=color, alpha=0.9, markeredgecolor="black", markeredgewidth=1)
                     if frame.seq % 2 == 0:
-                        ax.text(frame.arrival_ms, arrival_y - 0.04, f"d{arrival_idx}",
+                        ax.text(arrival_time, arrival_y - 0.04, f"d{arrival_idx}",
                                ha="center", va="top", fontsize=6, weight="bold")
                     arrival_idx += 1
 
@@ -108,6 +109,11 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
     
     for stream_name, frames in frames_by_stream.items():
         stream = streams[stream_name]
+        
+        # Skip same-ES streams (local delivery doesn't use switch egress)
+        if stream.src_es == stream.dst_es:
+            continue
+        
         queue_id = stream.queue
         if queue_id not in used_queues:
             continue
@@ -280,8 +286,20 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
     """Create comprehensive timeline visualization."""
     t_start, t_end = time_window
     
-    palette = ["#FF6B6B", "#4ECDC4", "#FFE66D", "#95E1D3", "#B388EB", "#FFA726"]
-    task_colors = _build_color_map(list(tasks.keys()), palette)
+    # Use highly distinct color palette for better differentiation
+    palette = ["#E74C3C", "#3498DB", "#2ECC71", "#F39C12", "#9B59B6", "#E91E63"]
+    
+    # Group tasks by (end_system, compute_unit) and assign same color
+    es_cu_pairs = list(set((task.es, task.compute_unit) for task in tasks.values()))
+    es_cu_pairs.sort()  # Ensure consistent ordering
+    es_cu_colors = _build_color_map([f"{es}_{cu}" for es, cu in es_cu_pairs], palette)
+    
+    # Assign task colors based on their (ES, CU) pair
+    task_colors = {}
+    for task_name, task in tasks.items():
+        es_cu_key = f"{task.es}_{task.compute_unit}"
+        task_colors[task_name] = es_cu_colors[es_cu_key]
+    
     stream_colors = _build_color_map(list(streams.keys()), palette)
     chain_colors = _build_color_map(
         [c.name for c in chains] if chains else [],
@@ -334,7 +352,7 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
     
     # Formatting
     ax_switch.set_ylim(-0.5, len(used_queues) + 0.5)
-    ax_switch.set_ylabel("TSN Switch Queues", fontsize=11, weight="bold", labelpad=10)
+    #ax_switch.set_ylabel("TSN Switch Queues", fontsize=11, weight="bold", labelpad=10)
     ax_switch.set_yticks([])
     ax_switch.grid(True, axis="x", alpha=0.2, linestyle="--")
     ax_switch.set_xlim(t_start, t_end)

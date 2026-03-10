@@ -48,6 +48,58 @@ def gen_jobs(task: TaskSpec, horizon_ms: float) -> List[Job]:
     return jobs
 
 
+def gen_jobs_asap(tasks: Dict[str, TaskSpec], horizon_ms: float) -> Dict[str, List[Job]]:
+    """Generate jobs with ASAP scheduling per compute unit.
+
+    Each compute unit executes one job at a time. A job is released at 
+    offset + k*period and starts ASAP when the compute unit is idle.
+    """
+    jobs_by_task: Dict[str, List[Job]] = {name: [] for name in tasks}
+    next_idx: Dict[str, int] = {name: 0 for name in tasks}
+
+    # Group tasks by compute unit
+    tasks_by_cu: Dict[str, List[TaskSpec]] = {}
+    for task in tasks.values():
+        tasks_by_cu.setdefault(task.compute_unit, []).append(task)
+
+    for compute_unit, cu_tasks in tasks_by_cu.items():
+        # Build release events for this compute unit
+        events: List[Tuple[float, str]] = []
+        for task in cu_tasks:
+            k = 0
+            while True:
+                release = task.offset_ms + k * task.period_ms  # Include offset!
+                if release >= horizon_ms:
+                    break
+                events.append((release, task.name))
+                k += 1
+
+        # Order by release time, then task name for deterministic ties
+        events.sort(key=lambda x: (x[0], x[1]))
+
+        available_time = 0.0
+        for release, task_name in events:
+            task = tasks[task_name]
+            start = max(release, available_time)
+            finish = start + task.wcet_ms
+            idx = next_idx[task_name]
+            next_idx[task_name] += 1
+
+            job = Job(
+                task=task.name,
+                es=task.es,
+                idx=idx,
+                release_ms=release,
+                start_ms=start,
+                finish_ms=finish,
+                outgoing_stream=None,
+            )
+            jobs_by_task[task_name].append(job)
+            available_time = finish
+
+    return jobs_by_task
+
+
 def tx_time_ms(size_bytes: int, bandwidth_mbps: float) -> float:
     """Compute transmission time in milliseconds.
     
@@ -273,10 +325,8 @@ def schedule_scenario(
     Returns:
         Dict mapping task name to list of scheduled jobs with outgoing_stream populated
     """
-    # Generate all job instances
-    jobs_by_task: Dict[str, List[Job]] = {}
-    for task_name, task in tasks.items():
-        jobs_by_task[task_name] = gen_jobs(task, horizon_ms)
+    # Generate all job instances (ASAP scheduling per compute unit)
+    jobs_by_task: Dict[str, List[Job]] = gen_jobs_asap(tasks, horizon_ms)
 
     # Generate and schedule frames hop-by-hop per chain
     # This tracks the producer job and frames for mapping at next hop
@@ -563,7 +613,7 @@ def print_chain_analysis(analysis: Dict[str, list], jobs_by_task: Dict[str, List
             print("  (No complete job triplets found)")
             continue
 
-        print(f"  Total triplets in hyperperiod: {len(triplets)}")
+        print(f"  Total chains in hyperperiod: {len(triplets)}")
         print()
 
         # Header

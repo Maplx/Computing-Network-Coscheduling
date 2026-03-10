@@ -35,7 +35,7 @@ def run_scenario(scenario_name: str = "automotive") -> None:
     
     # Calculate horizon (time limit for job generation)
     periods = [t.period_ms for t in tasks.values()]
-    hyperperiod = calculate_hyperperiod(periods)
+    hyperperiod = calculate_hyperperiod(periods) *1
     horizon_ms = hyperperiod * 1  # Simulate for 1 hyperperiod
     
     print(f"\nHyperperiod: {hyperperiod:.1f} ms")
