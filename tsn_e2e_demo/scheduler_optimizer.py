@@ -15,9 +15,9 @@ Outputs the best schedule configuration.
 
 from __future__ import annotations
 
-from itertools import product
 from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass
+import random
 
 from .models import TaskSpec, StreamSpec, GateSchedule, ChainSpec, Platform
 from .simulation import schedule_scenario, analyze_chain_instances
@@ -30,6 +30,7 @@ class ScheduleConfig:
     cycle_ms: float
     task_offsets: Dict[str, float]  # task_name -> offset_ms
     stream_queues: Dict[str, int]   # stream_name -> queue_id
+    job_phases: Optional[Dict[str, Dict[int, float]]] = None  # task_name -> {job_idx: phase_ms}
     
     def __repr__(self) -> str:
         return (f"ScheduleConfig(cycle={self.cycle_ms}ms, "
@@ -49,6 +50,9 @@ class ScheduleMetrics:
     completion_rate: float
     has_producer_fanout: bool
     max_producer_fanout: int
+    deadline_miss_count: int
+    max_deadline_tardiness_ms: float
+    deadline_miss_rate: float
     
     def score(self, chain_weight: float = 1.0, age_weight: float = 1.0) -> float:
         """Compute aggregate score: maximize chains, minimize age."""
@@ -56,6 +60,30 @@ class ScheduleMetrics:
         chain_score = self.complete_chains * chain_weight
         age_score = -self.avg_data_age_ms * age_weight
         return chain_score + age_score
+
+
+def compute_deadline_stats(
+    tasks: Dict[str, TaskSpec],
+    jobs_by_task: Dict[str, List],
+) -> Tuple[int, float, float]:
+    """Compute implicit-deadline miss stats (deadline = release + period)."""
+    total_jobs = 0
+    miss_count = 0
+    max_tardiness = 0.0
+
+    for task_name, jobs in jobs_by_task.items():
+        period = tasks[task_name].period_ms
+        for job in jobs:
+            total_jobs += 1
+            deadline = job.release_ms + period
+            tardiness = job.finish_ms - deadline
+            if tardiness > 1e-9:
+                miss_count += 1
+                if tardiness > max_tardiness:
+                    max_tardiness = tardiness
+
+    miss_rate = miss_count / total_jobs if total_jobs > 0 else 0.0
+    return miss_count, max_tardiness, miss_rate
 
 
 def compute_data_ages(
@@ -159,14 +187,17 @@ def evaluate_schedule(
     
     # Create modified platform with new gate schedule
     from .models import Switch
-    switch = Switch(
-        egress_schedules={
-            "ES2": GateSchedule(
-                cycle_ms=config.cycle_ms,
-                open_intervals=config.queue_windows,
-            ),
-        },
-    )
+    egress_ports = list(platform_template.switch.egress_schedules.keys())
+    if not egress_ports:
+        egress_ports = [stream.dst_es for stream in streams_copy.values()]
+    egress_schedules = {
+        port: GateSchedule(
+            cycle_ms=config.cycle_ms,
+            open_intervals=config.queue_windows,
+        )
+        for port in sorted(set(egress_ports))
+    }
+    switch = Switch(egress_schedules=egress_schedules)
     platform = Platform(
         end_systems=platform_template.end_systems,
         switch=switch,
@@ -181,12 +212,14 @@ def evaluate_schedule(
             streams=streams_copy,
             chains=chains,
             horizon_ms=horizon_ms,
+            job_phase_overrides=config.job_phases,
         )
         
         # Compute metrics using real chain analysis
         avg_age, complete_chains, avg_e2e, has_fanout, max_fanout = compute_data_ages(
             platform, tasks_copy, streams_copy, chains, jobs_by_task, all_frames
         )
+        miss_count, max_tardiness, miss_rate = compute_deadline_stats(tasks_copy, jobs_by_task)
         
         # Count total hops and compute completion rate
         total_hops = sum(len(chain.streams) for chain in chains)
@@ -202,6 +235,9 @@ def evaluate_schedule(
             completion_rate=completion_rate,
             has_producer_fanout=has_fanout,
             max_producer_fanout=max_fanout,
+            deadline_miss_count=miss_count,
+            max_deadline_tardiness_ms=max_tardiness,
+            deadline_miss_rate=miss_rate,
         )
     except Exception as e:
         # If scheduling fails, return worst metrics
@@ -215,6 +251,9 @@ def evaluate_schedule(
             completion_rate=0.0,
             has_producer_fanout=False,
             max_producer_fanout=0,
+            deadline_miss_count=10**9,
+            max_deadline_tardiness_ms=float('inf'),
+            deadline_miss_rate=1.0,
         )
 
 
@@ -225,13 +264,16 @@ def search_schedules(
     chains: List[ChainSpec],
     horizon_ms: float,
     num_candidates: int = None,  # Ignored (brute force)
+    num_queues: int = 4,
+    cycle_ms: float = 10.0,
+    use_job_phase_search: bool = False,
+    random_seed: int = 42,
 ) -> List[ScheduleMetrics]:
-    """Brute force search over all possible schedule configurations.
-    
-    Exhaustively explores:
-    - Queue window splits: all combinations with 0.25ms granularity
-    - Job offsets: all combinations of task offsets (0-24ms with 1ms steps)
-    - Queue assignments: all 2^n combinations of queue assignments
+    """Search for a compute-first baseline schedule.
+
+    This phase keeps TSN queues always-open (no gate contention) and searches
+    task offsets only. This isolates compute phasing effects before gate-window
+    optimization.
     
     Args:
         platform: Platform template
@@ -240,34 +282,118 @@ def search_schedules(
         chains: Chain definitions
         horizon_ms: Simulation horizon
         num_candidates: Ignored (brute force explores all)
+        num_queues: Number of TSN queues to keep always-open
+        cycle_ms: Gate cycle length used for the always-open configuration
     
     Returns:
-        List of ScheduleMetrics sorted by score (best first)
+        List of ScheduleMetrics sorted by priority:
+        1) min deadline misses, 2) max complete chains,
+        3) min avg E2E latency, 4) min avg data age
     """
     candidates: List[ScheduleConfig] = []
-    
-    # FIXED: Use known good queue configuration
-    # Queue 0 gets 2ms (for cam_perc), Queue 1 gets 2ms (for radar_local)
-    cycle_ms_fixed = 4.0
+
+    # Keep all queues open for the full cycle to remove gate-induced delays.
     queue_windows_fixed = {
-        0: [(0.0, 2.0)],
-        1: [(2.0, 4.0)],
+        q: [(0.0, cycle_ms)] for q in range(num_queues)
     }
+
+    # Keep existing stream queue assignments if valid, otherwise wrap into range.
+    stream_queues_fixed: Dict[str, int] = {}
+    for name, stream in streams.items():
+        if 0 <= stream.queue < num_queues:
+            stream_queues_fixed[name] = stream.queue
+        else:
+            stream_queues_fixed[name] = stream.queue % num_queues
     
-    # FIXED: Use known good queue assignments
-    # cam_perc uses queue 0 and radar_local uses queue 1
-    stream_list = list(streams.keys())
-    stream_queues_fixed = {
-        "cam_perc": 0,
-        "radar_local": 1,
-        "perc_plan": 0,  # Local stream, doesn't matter
-        "local_tracking": 0,  # Local stream, doesn't matter
-    }
-    
-    # FOCUS: Exhaustive job offset search with reduced granularity
-    # Each task gets offsets at 0%, 25%, 50%, 75%, 100% of its period (5 options)
+    if use_job_phase_search:
+        rng = random.Random(random_seed)
+        task_offsets_fixed = {name: spec.offset_ms for name, spec in tasks.items()}
+
+        # Coarse phase choices to keep random search stable and debuggable.
+        phase_fractions = [0.0, 0.25, 0.5, 0.75]
+        sample_count = num_candidates if num_candidates is not None else 2000
+
+        # Include a deterministic baseline candidate with no per-job phase.
+        candidates.append(
+            ScheduleConfig(
+                queue_windows=queue_windows_fixed,
+                cycle_ms=cycle_ms,
+                task_offsets=task_offsets_fixed,
+                job_phases=None,
+                stream_queues=stream_queues_fixed,
+            )
+        )
+
+        print(f"\nOptimization search space:")
+        print(f"  Queue configuration: FIXED ({num_queues} queues always-open, cycle={cycle_ms}ms)")
+        print(f"  Queue assignments: FIXED (from stream definitions)")
+        print(f"  Mode: JOB-LEVEL phase search (random sampling)")
+        print(f"  Candidates: {sample_count + 1:,} (including baseline)")
+        print(f"  Phase fractions per job: {phase_fractions}")
+        print()
+
+        def _job_count(task: TaskSpec) -> int:
+            k = 0
+            while True:
+                nominal_release = task.offset_ms + k * task.period_ms
+                if nominal_release >= horizon_ms:
+                    break
+                k += 1
+            return k
+
+        for _ in range(sample_count):
+            job_phases: Dict[str, Dict[int, float]] = {}
+            for task_name, task in tasks.items():
+                count = _job_count(task)
+                per_job: Dict[int, float] = {}
+                for job_idx in range(count):
+                    frac = rng.choice(phase_fractions)
+                    per_job[job_idx] = round(frac * task.period_ms, 2)
+                job_phases[task_name] = per_job
+
+            config = ScheduleConfig(
+                queue_windows=queue_windows_fixed,
+                cycle_ms=cycle_ms,
+                task_offsets=task_offsets_fixed,
+                job_phases=job_phases,
+                stream_queues=stream_queues_fixed,
+            )
+            candidates.append(config)
+
+        print(f"Generated {len(candidates)} unique configurations")
+        print(f"Starting evaluation (job-level phase search)...")
+        print()
+
+        results: List[ScheduleMetrics] = []
+        for idx, config in enumerate(candidates, 1):
+            if idx % max(1, len(candidates) // 20) == 0 or idx == len(candidates):
+                pct = 100 * idx / len(candidates)
+                print(f"  Evaluated {idx}/{len(candidates)} ({pct:.0f}%)")
+
+            metrics = evaluate_schedule(
+                config, platform, tasks, streams, chains, horizon_ms
+            )
+            results.append(metrics)
+
+        print(f"\nEvaluation complete!")
+        results.sort(
+            key=lambda m: (
+                m.deadline_miss_count,
+                m.max_deadline_tardiness_ms,
+                -m.complete_chains,
+                m.avg_e2e_latency_ms,
+                m.avg_data_age_ms,
+            )
+        )
+        return results
+
+    # FOCUS: Task-level offset search with adaptive granularity for tractable runtime.
     task_list = list(tasks.keys())
-    phase_fractions = [i / 4.0 for i in range(5)]  # 5 phase values: 0, 1/4, 2/4, 3/4, 4/4
+    if len(task_list) <= 7:
+        phase_fractions = [i / 4.0 for i in range(5)]  # 5 values
+    else:
+        # Coarser grid for larger tasksets (e.g., 9-task zonal case)
+        phase_fractions = [0.0, 0.5, 1.0]  # 3 values
     
     # Generate offset patterns: each task offset = phase_fraction * task_period
     offset_patterns = []
@@ -283,12 +409,16 @@ def search_schedules(
             task_period = tasks[task_name].period_ms
             task_offsets[task_name] = round(phase_combo[i] * task_period, 2)
         offset_patterns.append(task_offsets)
+
+    if num_candidates is not None and num_candidates > 0 and len(offset_patterns) > num_candidates:
+        stride = max(1, len(offset_patterns) // num_candidates)
+        offset_patterns = offset_patterns[::stride][:num_candidates]
     
     total_configs = len(offset_patterns)
     print(f"\nOptimization search space:")
-    print(f"  Queue configuration: FIXED (cycle=4ms, q0=[0-2ms], q1=[2-4ms])")
-    print(f"  Queue assignments: FIXED (cam→q0, radar→q1)")
-    print(f"  Job offset patterns: {total_configs:,} (5 phase values per task)")
+    print(f"  Queue configuration: FIXED ({num_queues} queues always-open, cycle={cycle_ms}ms)")
+    print(f"  Queue assignments: FIXED (from stream definitions)")
+    print(f"  Job offset patterns: {total_configs:,} ({len(phase_fractions)} phase values per task)")
     print(f"  Estimated time: {total_configs * 5 / 1000:.0f}s - {total_configs * 15 / 1000:.0f}s (5-15ms per config)")
     print()
     
@@ -298,8 +428,9 @@ def search_schedules(
     for task_offsets in offset_patterns:
         config = ScheduleConfig(
             queue_windows=queue_windows_fixed,
-            cycle_ms=cycle_ms_fixed,
+            cycle_ms=cycle_ms,
             task_offsets=task_offsets,
+            job_phases=None,
             stream_queues=stream_queues_fixed,
         )
         candidates.append(config)
@@ -323,8 +454,20 @@ def search_schedules(
     
     print(f"\nEvaluation complete!")
     
-    # Sort by score (best first)
-    results.sort(key=lambda m: m.score(chain_weight=10.0, age_weight=0.1), reverse=True)
+    # Sort by requested priority:
+    # 1) minimize deadline misses
+    # 2) maximize complete chains
+    # 3) minimize avg E2E latency
+    # 4) minimize avg data age
+    results.sort(
+        key=lambda m: (
+            m.deadline_miss_count,
+            m.max_deadline_tardiness_ms,
+            -m.complete_chains,
+            m.avg_e2e_latency_ms,
+            m.avg_data_age_ms,
+        )
+    )
     
     return results
 
@@ -337,12 +480,14 @@ def print_results(results: List[ScheduleMetrics], top_k: int = 5) -> None:
     
     for rank, metrics in enumerate(results[:top_k], 1):
         print(f"Rank {rank}: {metrics.config}")
+        print(f"  Deadline Misses: {metrics.deadline_miss_count} ({metrics.deadline_miss_rate:.1%})")
+        print(f"  Max Deadline Tardiness: {metrics.max_deadline_tardiness_ms:.2f} ms")
         print(f"  Complete Chains: {metrics.complete_chains}")
         print(f"  Completion Rate: {metrics.completion_rate:.1%}")
         print(f"  Avg Data Age: {metrics.avg_data_age_ms:.2f} ms")
         print(f"  Avg E2E Latency: {metrics.avg_e2e_latency_ms:.2f} ms")
         print(f"  Producer Fanout: {metrics.max_producer_fanout} (has_fanout={metrics.has_producer_fanout})")
-        print(f"  Score: {metrics.score(chain_weight=10.0, age_weight=0.1):.2f}")
+        print(f"  Score (legacy): {metrics.score(chain_weight=10.0, age_weight=0.1):.2f}")
         print()
 
 

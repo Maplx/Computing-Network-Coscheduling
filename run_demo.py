@@ -8,6 +8,8 @@ automotive multi-hop task chains with job-level origin tracking.
 
 from __future__ import annotations
 
+import sys
+
 from tsn_e2e_demo.scenarios import SCENARIOS
 from tsn_e2e_demo.simulation import (
     schedule_scenario,
@@ -15,10 +17,10 @@ from tsn_e2e_demo.simulation import (
     print_chain_analysis,
 )
 from tsn_e2e_demo.analysis import calculate_hyperperiod
-from tsn_e2e_demo.visualization import plot_schedule
+from tsn_e2e_demo.visualization import build_network_layers, plot_schedule
 
 
-def run_scenario(scenario_name: str = "automotive") -> None:
+def run_scenario(scenario_name: str = "automotive", show_plot: bool = True) -> None:
     """Run a complete scenario with scheduling and analysis.
     
     Args:
@@ -93,21 +95,21 @@ def run_scenario(scenario_name: str = "automotive") -> None:
     for fr in all_frames:
         frames_by_stream.setdefault(fr.stream, []).append(fr)
 
-    egress_schedules = platform.switch.egress_schedules
-    egress_schedule = next(iter(egress_schedules.values())) if egress_schedules else None
+    network_layers = build_network_layers(platform, streams)
 
-    if egress_schedule is not None:
+    if network_layers:
         plot_schedule(
             jobs_by_task,
             frames_by_stream,
             tasks,
             streams,
             list(tasks.keys()),
-            egress_schedule,
+            network_layers=network_layers,
             chains=chains,
             chain_analysis=analysis,
             time_window=(0.0, horizon_ms),
             title=f"Task Schedule & Data Flow with Job-Level Chains ({scenario_name})",
+            show_plot=show_plot,
         )
     
     print(f"\n{'='*100}")
@@ -117,11 +119,20 @@ def run_scenario(scenario_name: str = "automotive") -> None:
 
 def main():
     """Main entry point."""
-    # Run automotive scenario
-    run_scenario(scenario_name="automotive")
-    
-    # Optionally run simple scenario
-    # run_scenario(scenario_name="simple")
+    scenario_name = "automotive"
+    show_plot = True
+
+    for arg in sys.argv[1:]:
+        if arg == "--no-plot":
+            show_plot = False
+        else:
+            scenario_name = arg
+
+    if scenario_name not in SCENARIOS:
+        available = ", ".join(sorted(SCENARIOS.keys()))
+        raise SystemExit(f"Unknown scenario '{scenario_name}'. Available scenarios: {available}")
+
+    run_scenario(scenario_name=scenario_name, show_plot=show_plot)
 
 
 if __name__ == "__main__":

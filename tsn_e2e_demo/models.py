@@ -9,6 +9,7 @@ and operate on plain data objects.
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
@@ -147,6 +148,7 @@ class Frame:
     tx_end_ms: Optional[float] = None
     arrival_ms: Optional[float] = None
     tx_segments: Optional[List[Tuple[float, float]]] = None
+    hop_tx_segments: Optional[Dict[str, List[Tuple[float, float]]]] = None
 
 
 __all__ = ["TaskSpec", "Job", "JobStream", "StreamSpec", "GateSchedule", "ChainSpec", "Frame"]
@@ -166,17 +168,18 @@ class EndSystem:
 
 @dataclass(frozen=True)
 class Link:
-    """Network link between nodes (ES or Switch).
+    """Directed network link between nodes (ES or Switch).
 
     Fields:
-      - src: source node name (ES name or "Switch")
-      - dst: destination node name (ES name or "Switch")
+      - src: source node name (ES name or switch name)
+      - dst: destination node name (ES name or switch name)
       - bandwidth_mbps: link capacity
       - prop_delay_ms: propagation delay
-    
+
     Examples:
-      - Ingress link: Link(src="ES1", dst="Switch", ...)
-      - Egress link: Link(src="Switch", dst="ES2", ...)
+      - ES to switch: Link(src="ES1", dst="Switch1", ...)
+      - Switch to switch: Link(src="Switch1", dst="Switch2", ...)
+      - Switch to ES: Link(src="Switch2", dst="ES2", ...)
     """
     src: str
     dst: str
@@ -189,38 +192,106 @@ class Switch:
     """TSN switch with per-egress gate schedules.
 
     Fields:
-      - egress_schedules: map from egress port (dst ES) to GateSchedule
+      - name: switch identifier
+      - egress_schedules: map from next hop node to GateSchedule
     """
     egress_schedules: Dict[str, GateSchedule]
+    name: str = "Switch"
 
 
 @dataclass(frozen=True)
 class Platform:
-    """Complete platform: end systems, switch, and network links.
+    """Complete platform: end systems, switches, and directed network links.
 
     Fields:
       - end_systems: dict ES name -> EndSystem
-      - switch: TSN switch with egress gate schedules
-      - links: list of network links (both ingress ES->Switch and egress Switch->ES)
-    
-    Topology: Each ES connects to Switch via ingress link, Switch connects to each ES via egress link.
-    Example: ES1 --[ingress]--> Switch --[egress]--> ES2
+      - switch: optional legacy single-switch view for backward compatibility
+      - links: list of directed network links
+      - switches: map switch name -> Switch
     """
     end_systems: Dict[str, EndSystem]
-    switch: Switch
     links: List[Link]
-    
-    def get_ingress_link(self, src_es: str) -> Optional[Link]:
-        """Get ingress link from ES to Switch."""
+    switch: Optional[Switch] = None
+    switches: Optional[Dict[str, Switch]] = None
+
+    def __post_init__(self) -> None:
+        switches = self.switches
+        legacy_switch = self.switch
+
+        if switches is None:
+            switches = {}
+            if legacy_switch is not None:
+                switches[legacy_switch.name] = legacy_switch
+        elif legacy_switch is None:
+            if len(switches) == 1:
+                legacy_switch = next(iter(switches.values()))
+            elif "Switch" in switches:
+                legacy_switch = switches["Switch"]
+
+        object.__setattr__(self, "switches", switches)
+        object.__setattr__(self, "switch", legacy_switch)
+
+    def is_switch(self, node_name: str) -> bool:
+        return node_name in (self.switches or {})
+
+    def get_link(self, src: str, dst: str) -> Optional[Link]:
+        """Get a directed link between two nodes."""
         for link in self.links:
-            if link.src == src_es and link.dst == "Switch":
+            if link.src == src and link.dst == dst:
                 return link
         return None
-    
-    def get_egress_link(self, dst_es: str) -> Optional[Link]:
-        """Get egress link from Switch to ES."""
+
+    def get_path(self, src: str, dst: str) -> Optional[List[str]]:
+        """Find a directed path between two nodes using BFS."""
+        if src == dst:
+            return [src]
+
+        adjacency: Dict[str, List[str]] = {}
         for link in self.links:
-            if link.src == "Switch" and link.dst == dst_es:
+            adjacency.setdefault(link.src, []).append(link.dst)
+
+        queue = deque([[src]])
+        visited = {src}
+        while queue:
+            path = queue.popleft()
+            current = path[-1]
+            for next_hop in adjacency.get(current, []):
+                if next_hop in visited:
+                    continue
+                next_path = path + [next_hop]
+                if next_hop == dst:
+                    return next_path
+                visited.add(next_hop)
+                queue.append(next_path)
+        return None
+
+    def get_route_switch_hops(self, src: str, dst: str) -> List[Tuple[str, str, GateSchedule]]:
+        """Get switch egress hops along the route from src to dst."""
+        route = self.get_path(src, dst)
+        if route is None:
+            return []
+
+        hops: List[Tuple[str, str, GateSchedule]] = []
+        for current, next_hop in zip(route, route[1:]):
+            if not self.is_switch(current):
+                continue
+            switch = self.switches[current]
+            schedule = switch.egress_schedules.get(next_hop)
+            if schedule is not None:
+                hops.append((current, next_hop, schedule))
+        return hops
+
+    def get_ingress_link(self, src_es: str) -> Optional[Link]:
+        """Get the first directed link from an end system into the network."""
+        for link in self.links:
+            if link.src == src_es and self.is_switch(link.dst):
+                return link
+        return None
+
+    def get_egress_link(self, dst_es: str) -> Optional[Link]:
+        """Get the final directed link from the network into an end system."""
+        for link in self.links:
+            if self.is_switch(link.src) and link.dst == dst_es:
                 return link
         return None
 

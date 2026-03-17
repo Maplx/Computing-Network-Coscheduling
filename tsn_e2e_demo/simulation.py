@@ -48,14 +48,17 @@ def gen_jobs(task: TaskSpec, horizon_ms: float) -> List[Job]:
     return jobs
 
 
-def gen_jobs_asap(tasks: Dict[str, TaskSpec], horizon_ms: float) -> Dict[str, List[Job]]:
+def gen_jobs_asap(
+    tasks: Dict[str, TaskSpec],
+    horizon_ms: float,
+    job_phase_overrides: Optional[Dict[str, Dict[int, float]]] = None,
+) -> Dict[str, List[Job]]:
     """Generate jobs with ASAP scheduling per compute unit.
 
     Each compute unit executes one job at a time. A job is released at 
     offset + k*period and starts ASAP when the compute unit is idle.
     """
     jobs_by_task: Dict[str, List[Job]] = {name: [] for name in tasks}
-    next_idx: Dict[str, int] = {name: 0 for name in tasks}
 
     # Group tasks by compute unit
     tasks_by_cu: Dict[str, List[TaskSpec]] = {}
@@ -64,31 +67,33 @@ def gen_jobs_asap(tasks: Dict[str, TaskSpec], horizon_ms: float) -> Dict[str, Li
 
     for compute_unit, cu_tasks in tasks_by_cu.items():
         # Build release events for this compute unit
-        events: List[Tuple[float, str]] = []
+        events: List[Tuple[float, str, int]] = []
         for task in cu_tasks:
             k = 0
             while True:
-                release = task.offset_ms + k * task.period_ms  # Include offset!
-                if release >= horizon_ms:
+                nominal_release = task.offset_ms + k * task.period_ms
+                phase = 0.0
+                if job_phase_overrides is not None:
+                    phase = job_phase_overrides.get(task.name, {}).get(k, 0.0)
+                release = nominal_release + phase
+                if nominal_release >= horizon_ms:
                     break
-                events.append((release, task.name))
+                events.append((release, task.name, k))
                 k += 1
 
-        # Order by release time, then task name for deterministic ties
-        events.sort(key=lambda x: (x[0], x[1]))
+        # Order by release time, then task name and nominal job index.
+        events.sort(key=lambda x: (x[0], x[1], x[2]))
 
         available_time = 0.0
-        for release, task_name in events:
+        for release, task_name, job_idx in events:
             task = tasks[task_name]
             start = max(release, available_time)
             finish = start + task.wcet_ms
-            idx = next_idx[task_name]
-            next_idx[task_name] += 1
 
             job = Job(
                 task=task.name,
                 es=task.es,
-                idx=idx,
+                idx=job_idx,
                 release_ms=release,
                 start_ms=start,
                 finish_ms=finish,
@@ -185,97 +190,188 @@ def schedule_frame_with_gate_windows(
     return None, None, None
 
 
+def _mark_frame_unschedulable(frame: Frame) -> None:
+    frame.tx_start_ms = float("inf")
+    frame.tx_end_ms = float("inf")
+    frame.arrival_ms = float("inf")
+    frame.tx_segments = []
+    frame.hop_tx_segments = {}
+
+
+def _schedule_frames_on_port(
+    frames: List[Frame],
+    ready_times: Dict[int, float],
+    sched: GateSchedule,
+    link,
+    port_key: str,
+) -> None:
+    """Schedule head-of-line arbitration for one switch egress port."""
+    queue_heads: Dict[int, List[Frame]] = {}
+    for frame in frames:
+        queue_heads.setdefault(frame.queue, []).append(frame)
+
+    for queue_id in queue_heads:
+        queue_heads[queue_id].sort(
+            key=lambda frame: (
+                ready_times[id(frame)],
+                frame.ready_ms,
+                frame.seq,
+                frame.stream,
+            )
+        )
+
+    port_free = 0.0
+    while any(queue_heads.values()):
+        best_frame: Optional[Frame] = None
+        best_start: Optional[float] = None
+        best_end: Optional[float] = None
+        best_segments: Optional[List[Tuple[float, float]]] = None
+
+        for queue_id, queue_frames in queue_heads.items():
+            if not queue_frames:
+                continue
+
+            frame = queue_frames[0]
+            t_earliest = max(port_free, ready_times[id(frame)])
+            tx_duration = tx_time_ms(frame.size_bytes, link.bandwidth_mbps)
+            cand_start, cand_end, cand_segments = schedule_frame_with_gate_windows(
+                t_earliest,
+                sched,
+                queue_id,
+                tx_duration,
+            )
+            if cand_start is None or cand_end is None:
+                continue
+
+            if (
+                best_start is None
+                or cand_start < best_start
+                or (cand_start == best_start and queue_id < best_frame.queue)
+                or (
+                    cand_start == best_start
+                    and queue_id == best_frame.queue
+                    and ready_times[id(frame)] < ready_times[id(best_frame)]
+                )
+            ):
+                best_frame = frame
+                best_start = cand_start
+                best_end = cand_end
+                best_segments = cand_segments
+
+        if best_frame is None or best_start is None or best_end is None:
+            for queue_frames in queue_heads.values():
+                for frame in queue_frames:
+                    _mark_frame_unschedulable(frame)
+                    ready_times[id(frame)] = float("inf")
+            return
+
+        if best_frame.hop_tx_segments is None:
+            best_frame.hop_tx_segments = {}
+        best_frame.hop_tx_segments[port_key] = best_segments or []
+
+        if best_frame.tx_segments is None:
+            best_frame.tx_segments = []
+        best_frame.tx_segments.extend(best_segments or [])
+
+        if best_frame.tx_start_ms is None:
+            best_frame.tx_start_ms = best_start
+        best_frame._switch_arrival = ready_times[id(best_frame)]  # type: ignore[attr-defined]
+        best_frame.tx_end_ms = best_end
+        best_frame.arrival_ms = best_end + link.prop_delay_ms
+        ready_times[id(best_frame)] = best_frame.arrival_ms
+        port_free = best_end
+        queue_heads[best_frame.queue].pop(0)
+
+
 def schedule_frames_on_switch(
     frames: List[Frame],
     platform: Platform,
 ) -> None:
-    """Compute tx_start/tx_end/arrival for each frame using TSN gate scheduling (in-place).
-    
-    For same-ES delivery (src_es == dst_es), frames arrive instantly at producer.finish_ms.
-    For cross-ES delivery, frames are scheduled through the switch using gate schedules.
-    Frames can ONLY transmit during open gate windows and must complete before gate closes.
-    
-    Args:
-        frames: List of frames to schedule (modified in-place)
-        platform: Platform with switch gate schedules and link info
-    """
-    # Sort frames by ready time for FIFO per queue
-    frames.sort(key=lambda fr: fr.ready_ms)
+    """Compute tx_start/tx_end/arrival for each frame across the routed network.
 
-    # Track next available time for each (destination, queue) pair
-    next_free: Dict[Tuple[str, int], float] = {}
+    Same-ES delivery remains instantaneous. Cross-ES delivery follows the directed
+    path discovered from the platform links. End-system transmissions are modeled
+    as immediate link transfers, while every switch egress port applies TSN gate
+    scheduling with per-port serialization.
+    """
+    frames.sort(key=lambda fr: (fr.ready_ms, fr.queue, fr.seq))
+
+    routes: Dict[int, List[str]] = {}
+    ready_times: Dict[int, float] = {}
+    max_edges = 0
 
     for fr in frames:
+        fr.tx_segments = []
+        fr.hop_tx_segments = {}
+
         if fr.src_es == fr.dst_es:
-            # Same-ES: instant delivery
             fr.tx_start_ms = fr.ready_ms
             fr.tx_end_ms = fr.ready_ms
             fr.arrival_ms = fr.ready_ms
-            fr.tx_segments = [(fr.ready_ms, fr.ready_ms)]  # Single point segment for same-ES
-        else:
-            # Cross-ES: go through switch with ingress and egress
-            
-            # Step 1: Ingress transmission (ES -> Switch)
-            ingress_link = platform.get_ingress_link(fr.src_es)
-            if ingress_link is None:
-                fr.tx_start_ms = float("inf")
-                fr.tx_end_ms = float("inf")
-                fr.arrival_ms = float("inf")
-                fr.tx_segments = None
-                continue
-            
-            ingress_tx_time = tx_time_ms(fr.size_bytes, ingress_link.bandwidth_mbps)
-            ingress_start = fr.ready_ms
-            ingress_end = ingress_start + ingress_tx_time
-            switch_arrival = ingress_end + ingress_link.prop_delay_ms
-            
-            # Step 2: Egress scheduling (Switch -> ES)
-            sched = platform.switch.egress_schedules.get(fr.dst_es)
-            if sched is None:
-                # No schedule for this destination; cannot schedule
-                fr.tx_start_ms = float("inf")
-                fr.tx_end_ms = float("inf")
-                fr.arrival_ms = float("inf")
-                fr.tx_segments = None
+            fr.tx_segments = [(fr.ready_ms, fr.ready_ms)]
+            continue
+
+        route = platform.get_path(fr.src_es, fr.dst_es)
+        if route is None or len(route) < 2:
+            _mark_frame_unschedulable(fr)
+            continue
+
+        routes[id(fr)] = route
+        ready_times[id(fr)] = fr.ready_ms
+        max_edges = max(max_edges, len(route) - 1)
+
+    for edge_idx in range(max_edges):
+        port_groups: Dict[Tuple[str, str], List[Frame]] = {}
+
+        for fr in frames:
+            route = routes.get(id(fr))
+            if route is None or edge_idx >= len(route) - 1:
                 continue
 
-            # Get egress link bandwidth for transmission time
-            egress_link = platform.get_egress_link(fr.dst_es)
-            if egress_link is None:
-                fr.tx_start_ms = float("inf")
-                fr.tx_end_ms = float("inf")
-                fr.arrival_ms = float("inf")
-                fr.tx_segments = None
+            current_ready = ready_times.get(id(fr), float("inf"))
+            if current_ready == float("inf"):
                 continue
-            
-            egress_tx_duration = tx_time_ms(fr.size_bytes, egress_link.bandwidth_mbps)
-            
-            # Find earliest time this frame can start on egress (switch arrival or after previous frame)
-            key = (fr.dst_es, fr.queue)
-            t_earliest = max(switch_arrival, next_free.get(key, 0.0))
-            
-            # Schedule frame egress across gate windows (may span multiple windows)
-            egress_start, egress_end, tx_segments = schedule_frame_with_gate_windows(
-                t_earliest, sched, fr.queue, egress_tx_duration
+
+            src_node = route[edge_idx]
+            dst_node = route[edge_idx + 1]
+            link = platform.get_link(src_node, dst_node)
+            if link is None:
+                _mark_frame_unschedulable(fr)
+                ready_times[id(fr)] = float("inf")
+                continue
+
+            if platform.is_switch(src_node):
+                fr._switch_arrival = current_ready  # type: ignore[attr-defined]
+                port_groups.setdefault((src_node, dst_node), []).append(fr)
+                continue
+
+            tx_start = current_ready
+            tx_end = tx_start + tx_time_ms(fr.size_bytes, link.bandwidth_mbps)
+            arrival = tx_end + link.prop_delay_ms
+            if fr.tx_start_ms is None:
+                fr.tx_start_ms = tx_start
+            ready_times[id(fr)] = arrival
+            if edge_idx == len(route) - 2:
+                fr.tx_end_ms = tx_end
+                fr.arrival_ms = arrival
+
+        for src_node, dst_node in sorted(port_groups.keys()):
+            switch = platform.switches.get(src_node) if platform.switches is not None else None
+            link = platform.get_link(src_node, dst_node)
+            sched = switch.egress_schedules.get(dst_node) if switch is not None else None
+            if switch is None or link is None or sched is None:
+                for fr in port_groups[(src_node, dst_node)]:
+                    _mark_frame_unschedulable(fr)
+                    ready_times[id(fr)] = float("inf")
+                continue
+
+            _schedule_frames_on_port(
+                port_groups[(src_node, dst_node)],
+                ready_times,
+                sched,
+                link,
+                f"{src_node}->{dst_node}",
             )
-            
-            if egress_start is None or egress_end is None:
-                # Cannot schedule (no open windows or exceeded max cycles)
-                fr.tx_start_ms = float("inf")
-                fr.tx_end_ms = float("inf")
-                fr.arrival_ms = float("inf")
-                fr.tx_segments = None
-                continue
-            
-            # Step 3: Final arrival at destination
-            final_arrival = egress_end + egress_link.prop_delay_ms
-            
-            # Store combined timing (ingress start to final arrival)
-            fr.tx_start_ms = ingress_start  # Start of ingress transmission
-            fr.tx_end_ms = egress_end       # End of egress transmission
-            fr.arrival_ms = final_arrival
-            fr.tx_segments = tx_segments    # Only egress segments (for visualization)
-            next_free[key] = egress_end
 
 
 def schedule_scenario(
@@ -284,6 +380,7 @@ def schedule_scenario(
     streams: Dict[str, StreamSpec],
     chains: List[ChainSpec],
     horizon_ms: float,
+    job_phase_overrides: Optional[Dict[str, Dict[int, float]]] = None,
 ) -> tuple:
     """Schedule all jobs and frames for a scenario.
     
@@ -326,138 +423,60 @@ def schedule_scenario(
         Dict mapping task name to list of scheduled jobs with outgoing_stream populated
     """
     # Generate all job instances (ASAP scheduling per compute unit)
-    jobs_by_task: Dict[str, List[Job]] = gen_jobs_asap(tasks, horizon_ms)
+    jobs_by_task: Dict[str, List[Job]] = gen_jobs_asap(
+        tasks,
+        horizon_ms,
+        job_phase_overrides=job_phase_overrides,
+    )
 
-    # Generate and schedule frames hop-by-hop per chain
-    # This tracks the producer job and frames for mapping at next hop
+    # Generate frames per-stream, not per-chain.
+    # A Frame is a physical network packet produced by one task instance.
+    # Chain-level dependency tracing is done at analysis time, not embedded in frames.
     all_frames: List[Frame] = []
+    frames_by_stream_name: Dict[str, List[Frame]] = {}
 
-    for chain in chains:
-        prev_producer_jobs: List[Job] = []
-        prev_frames_by_seq: Dict[int, Frame] = {}
+    for stream_name, stream in streams.items():
+        producer_jobs = jobs_by_task[stream.producer_task]
+        stream_frames: List[Frame] = []
+        for pj in producer_jobs:
+            frame = Frame(
+                stream=stream.name,
+                seq=pj.idx,
+                src_es=stream.src_es,
+                dst_es=stream.dst_es,
+                queue=stream.queue,
+                size_bytes=stream.size_bytes,
+                ready_ms=pj.finish_ms,
+                origin_seq=pj.idx,  # origin_seq == seq for direct producer frames
+                tx_start_ms=None,
+                tx_end_ms=None,
+                arrival_ms=None,
+            )
+            stream_frames.append(frame)
+        all_frames.extend(stream_frames)
+        frames_by_stream_name[stream_name] = stream_frames
 
-        for hop_idx, stream_name in enumerate(chain.streams):
-            stream = streams[stream_name]
-            producer_task_name = stream.producer_task
-            consumer_task_name = stream.consumer_task
-            producer_jobs = jobs_by_task[producer_task_name]
-            consumer_jobs = jobs_by_task[consumer_task_name]
+    # Schedule all frames through the switch in one pass
+    schedule_frames_on_switch(all_frames, platform)
 
-            # Create frames for this hop
-            frames_for_hop: List[Frame] = []
-
-            if hop_idx == 0:
-                # First hop: origin_seq is the producer job idx
-                # Frame is ready after producer task finishes (no ingress delay at first hop)
-                for pj in producer_jobs:
-                    frame = Frame(
-                        stream=stream.name,
-                        seq=pj.idx,
-                        src_es=stream.src_es,
-                        dst_es=stream.dst_es,
-                        queue=stream.queue,
-                        size_bytes=stream.size_bytes,
-                        ready_ms=pj.finish_ms,  # Ready immediately after task completion
-                        origin_seq=pj.idx,
-                        tx_start_ms=None,
-                        tx_end_ms=None,
-                        arrival_ms=None,
-                    )
-                    frames_for_hop.append(frame)
-            else:
-                # Subsequent hop: determine origin_seq by job mapping from previous hop
-                # Map mid_jobs (consumers of prev hop) to prev_producer jobs by latest arrival
-                origin_idx_by_prod_idx: Dict[int, int] = {}
-                for fr in prev_frames_by_seq.values():
-                    if fr.origin_seq is not None:
-                        origin_idx_by_prod_idx[fr.seq] = fr.origin_seq
-
-                # For each producer job at this hop, find the prev producer job it depends on
-                for mj in producer_jobs:
-                    # Find latest arrival from previous hop <= mj.start_ms
-                    best_prev_seq: Optional[int] = None
-                    best_arrival = -1.0
-                    for prev_mj in prev_producer_jobs:
-                        prev_frame = prev_frames_by_seq.get(prev_mj.idx)
-                        if prev_frame and prev_frame.arrival_ms is not None:
-                            if prev_frame.arrival_ms <= mj.start_ms and prev_frame.arrival_ms > best_arrival:
-                                best_arrival = prev_frame.arrival_ms
-                                best_prev_seq = prev_mj.idx
-
-                    origin_seq: Optional[int] = None
-                    if best_prev_seq is not None:
-                        origin_seq = origin_idx_by_prod_idx.get(best_prev_seq)
-
-                    frame = Frame(
-                        stream=stream.name,
-                        seq=mj.idx,
-                        src_es=stream.src_es,
-                        dst_es=stream.dst_es,
-                        queue=stream.queue,
-                        size_bytes=stream.size_bytes,
-                        ready_ms=mj.finish_ms,  # Ready immediately after task completion
-                        origin_seq=origin_seq,
-                        tx_start_ms=None,
-                        tx_end_ms=None,
-                        arrival_ms=None,
-                    )
-                    frames_for_hop.append(frame)
-
-            # Add frames and schedule them
-            all_frames.extend(frames_for_hop)
-            schedule_frames_on_switch(all_frames, platform)
-
-            # Prepare for next hop
-            prev_producer_jobs = producer_jobs
-            prev_frames_by_seq = {fr.seq: fr for fr in frames_for_hop}
-
-    # Now map consumer jobs to producer jobs using origin_seq from final hop
-    # and populate outgoing_stream for each producer job
-    for chain in chains:
-        final_stream_name = chain.streams[-1]
-        final_stream = streams[final_stream_name]
-        original_producer_task = chain.tasks[0]
-        final_consumer_task = final_stream.consumer_task
-
-        producer_jobs = jobs_by_task[original_producer_task]
-        consumer_jobs = jobs_by_task[final_consumer_task]
-
-        # Build arrival map: origin_seq -> latest arrival at final consumer
-        arrival_by_origin: Dict[int, float] = {}
-        for frame in all_frames:
-            if frame.stream == final_stream_name and frame.origin_seq is not None and frame.arrival_ms is not None:
-                prev = arrival_by_origin.get(frame.origin_seq)
-                if prev is None or frame.arrival_ms > prev:
-                    arrival_by_origin[frame.origin_seq] = frame.arrival_ms
-
-        # Map consumer jobs to origin producer jobs
-        for cj in consumer_jobs:
-            best_origin_idx: Optional[int] = None
-            best_arrival = -1.0
-            for origin_idx, arrival in arrival_by_origin.items():
-                if arrival <= cj.start_ms and arrival > best_arrival:
-                    best_arrival = arrival
-                    best_origin_idx = origin_idx
-
-            if best_origin_idx is not None and best_origin_idx < len(producer_jobs):
-                pj = producer_jobs[best_origin_idx]
-                # Create JobStream for this producer job
-                final_frames_for_origin = [
-                    fr for fr in all_frames
-                    if fr.stream == final_stream_name and fr.origin_seq == best_origin_idx
-                ]
-                if final_frames_for_origin:
-                    fr = final_frames_for_origin[0]  # Use latest/first frame
-                    job_stream = JobStream(
-                        stream_name=final_stream_name,
-                        origin_producer_idx=best_origin_idx,
-                        producer_finish_ms=pj.finish_ms,
-                        stream_arrival_ms=fr.arrival_ms if fr.arrival_ms is not None else pj.finish_ms,
-                        tx_start_ms=fr.tx_start_ms,
-                        tx_end_ms=fr.tx_end_ms,
-                    )
-                    if pj.outgoing_stream is None:
-                        pj.outgoing_stream = job_stream
+    # Populate outgoing_stream for each producer job from its direct frame
+    for stream_name, stream in streams.items():
+        producer_jobs = jobs_by_task[stream.producer_task]
+        stream_frames = frames_by_stream_name[stream_name]
+        frame_by_seq = {fr.seq: fr for fr in stream_frames}
+        for pj in producer_jobs:
+            fr = frame_by_seq.get(pj.idx)
+            if fr is not None:
+                job_stream = JobStream(
+                    stream_name=stream_name,
+                    origin_producer_idx=pj.idx,
+                    producer_finish_ms=pj.finish_ms,
+                    stream_arrival_ms=fr.arrival_ms if fr.arrival_ms is not None else pj.finish_ms,
+                    tx_start_ms=fr.tx_start_ms,
+                    tx_end_ms=fr.tx_end_ms,
+                )
+                if pj.outgoing_stream is None:
+                    pj.outgoing_stream = job_stream
 
     return jobs_by_task, all_frames
 

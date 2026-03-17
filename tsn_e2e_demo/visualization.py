@@ -8,7 +8,18 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.text import Annotation
 
-from tsn_e2e_demo.models import TaskSpec, StreamSpec, GateSchedule, Job, Frame, ChainSpec
+from tsn_e2e_demo.models import TaskSpec, StreamSpec, GateSchedule, Job, Frame, ChainSpec, Platform
+
+
+def build_network_layers(platform: Platform, streams: dict[str, StreamSpec]) -> List[tuple[str, GateSchedule]]:
+    """Build ordered switch-egress layers used by the active streams."""
+    layers: Dict[str, GateSchedule] = {}
+    for stream in streams.values():
+        if stream.src_es == stream.dst_es:
+            continue
+        for switch_name, next_hop, schedule in platform.get_route_switch_hops(stream.src_es, stream.dst_es):
+            layers[f"{switch_name}->{next_hop}"] = schedule
+    return sorted(layers.items(), key=lambda item: item[0])
 
 
 def draw_task_layer(ax, jobs_by_task: dict[str, list[Job]], tasks: dict[str, TaskSpec],
@@ -50,8 +61,7 @@ def draw_frame_arrivals(ax, frames_by_stream: dict[str, list[Frame]],
     """Draw frame arrival markers on an axis for a task."""
     t_start, t_end = time_window
     arrival_y = 0.08
-    arrival_idx = 0
-    
+
     for stream_name, frames in frames_by_stream.items():
         stream = streams[stream_name]
         if stream.consumer_task == dst_task:
@@ -61,10 +71,18 @@ def draw_frame_arrivals(ax, frames_by_stream: dict[str, list[Frame]],
                     color = stream_colors.get(stream_name, "#999999")
                     ax.plot(arrival_time, arrival_y, marker="v", markersize=8,
                            color=color, alpha=0.9, markeredgecolor="black", markeredgewidth=1)
-                    if frame.seq % 2 == 0:
-                        ax.text(arrival_time, arrival_y - 0.04, f"d{arrival_idx}",
-                               ha="center", va="top", fontsize=6, weight="bold")
-                    arrival_idx += 1
+                    # Label with the producer's job index (seq = direct producer job idx).
+                    origin_idx = frame.seq
+                    producer_tag = stream.producer_task[0].upper()
+                    ax.text(
+                        arrival_time,
+                        arrival_y - 0.04,
+                        f"{producer_tag}{origin_idx}",
+                        ha="center",
+                        va="top",
+                        fontsize=6,
+                        weight="bold",
+                    )
 
 
 def draw_tsn_gates(ax, egress_schedule: GateSchedule, time_window: tuple[float, float],
@@ -102,6 +120,7 @@ def draw_tsn_gates(ax, egress_schedule: GateSchedule, time_window: tuple[float, 
 
 def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
                           streams: dict[str, StreamSpec], egress_schedule: GateSchedule,
+                          layer_key: str,
                           time_window: tuple[float, float], stream_colors: dict) -> None:
     """Draw actual frame transmissions (dark boxes) showing fragmented transmission across gate windows."""
     t_start, t_end = time_window
@@ -122,9 +141,14 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
         color = stream_colors.get(stream_name, "#999999")
         
         for frame in frames:
-            # Use tx_segments if available (fragmented transmission)
-            if frame.tx_segments is not None and len(frame.tx_segments) > 0:
-                for seg_idx, (seg_start, seg_end) in enumerate(frame.tx_segments):
+            segments: List[tuple[float, float]] = []
+            if frame.hop_tx_segments is not None:
+                segments = frame.hop_tx_segments.get(layer_key, [])
+            elif frame.tx_segments is not None:
+                segments = frame.tx_segments
+
+            if segments:
+                for seg_start, seg_end in segments:
                     if t_start <= seg_end and seg_start <= t_end:
                         seg_duration = seg_end - seg_start
                         rect = Rectangle(
@@ -137,21 +161,6 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
                             alpha=0.9,
                         )
                         ax.add_patch(rect)
-                        
-                        # Label only the first segment and only for even-numbered frames
-                        if seg_idx == 0 and frame.seq % 2 == 0:
-                            label = f"{stream_name.replace('_to_', '')[:6]}{frame.seq}"
-                            ax.text(
-                                seg_start + seg_duration / 2,
-                                y_pos,
-                                label,
-                                ha="center",
-                                va="center",
-                                fontsize=6,
-                                weight="bold",
-                                color="white",
-                            )
-            # Fallback to old behavior if tx_segments not available
             elif frame.tx_start_ms is not None and frame.tx_end_ms is not None:
                 if t_start <= frame.tx_end_ms and frame.tx_start_ms <= t_end:
                     tx_duration = frame.tx_end_ms - frame.tx_start_ms
@@ -165,18 +174,6 @@ def draw_tsn_transmissions(ax, frames_by_stream: dict[str, list[Frame]],
                         alpha=0.9,
                     )
                     ax.add_patch(rect)
-                    if frame.seq % 2 == 0:
-                        label = f"{stream_name.replace('_to_', '')[:6]}{frame.seq}"
-                        ax.text(
-                            frame.tx_start_ms + tx_duration / 2,
-                            y_pos,
-                            label,
-                            ha="center",
-                            va="center",
-                            fontsize=6,
-                            weight="bold",
-                            color="white",
-                        )
 
 
 def _build_color_map(names: List[str], palette: List[str]) -> Dict[str, str]:
@@ -224,52 +221,43 @@ def draw_chain_arrows(
 ) -> None:
     t_start, t_end = time_window
     for chain in chains:
-        triplets = chain_analysis.get(chain.name, [])
-        if not triplets or len(chain.tasks) < 3:
+        sequences = chain_analysis.get(chain.name, [])
+        if not sequences or len(chain.tasks) < 2:
             continue
-
-        t1_name, t2_name, t3_name = chain.tasks[:3]
-        t1 = tasks[t1_name]
-        t2 = tasks[t2_name]
-        t3 = tasks[t3_name]
         color = chain_colors.get(chain.name, "#444444")
 
-        for idx, triplet in enumerate(triplets):
-            t1_job = jobs_by_task[t1_name][triplet["first_idx"]]
-            t2_job = jobs_by_task[t2_name][triplet["t2_idx"]]
-            t3_job = jobs_by_task[t3_name][triplet["last_idx"]]
-
-            if t1_job.finish_ms < t_start and t3_job.start_ms > t_end:
+        for seq_idx, sequence in enumerate(sequences):
+            task_indices = sequence.get("task_indices", [])
+            if len(task_indices) != len(chain.tasks):
                 continue
 
-            y_offset = 0.02 * (idx % 3 - 1)
-            y_from = 0.5 + y_offset
-            y_to = 0.5 - y_offset
+            # Light vertical staggering to reduce overlap in dense chains.
+            y_offset = 0.02 * (seq_idx % 3 - 1)
 
-            if t_start <= t1_job.finish_ms <= t_end or t_start <= t2_job.start_ms <= t_end:
+            for hop in range(len(chain.tasks) - 1):
+                src_task = chain.tasks[hop]
+                dst_task = chain.tasks[hop + 1]
+                src_idx = task_indices[hop]
+                dst_idx = task_indices[hop + 1]
+                if src_idx is None or dst_idx is None:
+                    continue
+
+                src_job = jobs_by_task[src_task][src_idx]
+                dst_job = jobs_by_task[dst_task][dst_idx]
+
+                if src_job.finish_ms < t_start and dst_job.start_ms > t_end:
+                    continue
+
                 _draw_chain_arrow(
                     fig,
-                    axes_by_task[t1_name],
-                    axes_by_task[t2_name],
-                    t1_job.finish_ms,
-                    t2_job.start_ms,
-                    y_from,
-                    y_to,
+                    axes_by_task[src_task],
+                    axes_by_task[dst_task],
+                    src_job.finish_ms,
+                    dst_job.start_ms,
+                    0.5 + y_offset,
+                    0.5 - y_offset,
                     color,
-                    0.55,
-                )
-
-            if t_start <= t2_job.finish_ms <= t_end or t_start <= t3_job.start_ms <= t_end:
-                _draw_chain_arrow(
-                    fig,
-                    axes_by_task[t2_name],
-                    axes_by_task[t3_name],
-                    t2_job.finish_ms,
-                    t3_job.start_ms,
-                    y_from,
-                    y_to,
-                    color,
-                    0.55,
+                    0.5,
                 )
 
 
@@ -278,11 +266,14 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
                  tasks: dict[str, TaskSpec],
                  streams: dict[str, StreamSpec],
                  task_order: list[str],
-                 egress_schedule: GateSchedule,
+                 egress_schedule: Optional[GateSchedule] = None,
+                 network_layers: Optional[List[tuple[str, GateSchedule]]] = None,
                  chains: Optional[List[ChainSpec]] = None,
                  chain_analysis: Optional[Dict[str, list]] = None,
                  time_window: tuple[float, float] = (0.0, 120.0),
-                 title: str = "Task Schedule & Data Flow") -> None:
+                 title: str = "Task Schedule & Data Flow",
+                 save_path: Optional[str] = None,
+                 show_plot: bool = True) -> None:
     """Create comprehensive timeline visualization."""
     t_start, t_end = time_window
     
@@ -306,12 +297,20 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
         ["#2E86AB", "#A23B72", "#3E885B", "#C06E52"],
     )
     queue_colors = {0: "#FF6B6B", 1: "#FFE66D", 2: "#95E1D3"}
+
+    if network_layers is None:
+        network_layers = []
+        if egress_schedule is not None:
+            network_layers.append(("TSN", egress_schedule))
     
-    # Create figure
-    fig = plt.figure(figsize=(20, 12))
-    gs = fig.add_gridspec(len(task_order) + 1, 1, 
-                         height_ratios=[2.2] * len(task_order) + [2.5], 
-                         hspace=0.6)
+    # Create figure with dynamic size for larger task/chains scenarios.
+    network_row_count = max(1, len(network_layers))
+    fig_height = max(12, 1.6 * (len(task_order) + network_row_count) + 2)
+    fig_width = max(20, min(30, 18 + 0.8 * len(task_order)))
+    fig = plt.figure(figsize=(fig_width, fig_height))
+    gs = fig.add_gridspec(len(task_order) + network_row_count, 1, 
+                         height_ratios=[2.2] * len(task_order) + [2.5] * network_row_count, 
+                         hspace=0.45)
     
     # Draw task layers (one axis per task)
     axes_by_task: Dict[str, plt.Axes] = {}
@@ -336,35 +335,52 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
         if ax_idx < len(task_order) - 1:
             ax.set_xticklabels([])
     
-    # Draw TSN switch layer
-    ax_switch = fig.add_subplot(gs[len(task_order)])
-    
-    draw_tsn_gates(ax_switch, egress_schedule, time_window, queue_colors)
-    draw_tsn_transmissions(ax_switch, frames_by_stream, streams, egress_schedule,
-                          time_window, stream_colors)
-    
-    # Add queue labels
-    used_queues = sorted(egress_schedule.open_intervals.keys())
-    for i, queue_id in enumerate(used_queues):
-        y_pos = len(used_queues) - i - 0.5
-        ax_switch.text(t_start - 2, y_pos, f"Q{queue_id}", fontsize=10, weight="bold",
-                      ha="right", va="center")
-    
-    # Formatting
-    ax_switch.set_ylim(-0.5, len(used_queues) + 0.5)
-    #ax_switch.set_ylabel("TSN Switch Queues", fontsize=11, weight="bold", labelpad=10)
-    ax_switch.set_yticks([])
-    ax_switch.grid(True, axis="x", alpha=0.2, linestyle="--")
-    ax_switch.set_xlim(t_start, t_end)
-    ax_switch.set_xlabel("Time (ms)", fontsize=11, weight="bold")
-    ax_switch.set_title("TSN Gate Windows (light) & Frame Transmissions (dark)",
-                       fontsize=10, style="italic", weight="bold")
+    for layer_idx in range(network_row_count):
+        ax_switch = fig.add_subplot(gs[len(task_order) + layer_idx])
+
+        if layer_idx < len(network_layers):
+            layer_name, schedule = network_layers[layer_idx]
+            draw_tsn_gates(ax_switch, schedule, time_window, queue_colors)
+            draw_tsn_transmissions(
+                ax_switch,
+                frames_by_stream,
+                streams,
+                schedule,
+                layer_name,
+                time_window,
+                stream_colors,
+            )
+
+            used_queues = sorted(schedule.open_intervals.keys())
+            for i, queue_id in enumerate(used_queues):
+                y_pos = len(used_queues) - i - 0.5
+                ax_switch.text(t_start - 2, y_pos, f"Q{queue_id}", fontsize=10, weight="bold",
+                              ha="right", va="center")
+
+            ax_switch.set_ylim(-0.5, len(used_queues) + 0.5)
+            ax_switch.set_title(
+                f"TSN Gate Windows & Frame Transmissions ({layer_name})",
+                fontsize=10,
+                style="italic",
+                weight="bold",
+            )
+        else:
+            ax_switch.set_ylim(-0.5, 1.5)
+            ax_switch.set_title("No TSN transmission layers", fontsize=10, style="italic", weight="bold")
+
+        ax_switch.set_yticks([])
+        ax_switch.grid(True, axis="x", alpha=0.2, linestyle="--")
+        ax_switch.set_xlim(t_start, t_end)
+        ax_switch.set_xlabel("Time (ms)", fontsize=11, weight="bold")
     
     fig.suptitle(title, fontsize=14, weight="bold", y=0.995)
     axes = [fig.get_axes()[i] for i in range(len(task_order))]
     axes[0].set_title("Task Execution (arrival markers = data received)",
                      fontsize=10, style="italic", loc="left")
     
+    # Finalize axes layout before drawing figure-level arrows.
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.06, hspace=0.5)
+
     if chains and chain_analysis:
         draw_chain_arrows(
             fig,
@@ -377,5 +393,10 @@ def plot_schedule(jobs_by_task: dict[str, list[Job]],
             chain_colors,
         )
 
-    plt.tight_layout()
-    plt.show()
+    if save_path:
+        fig.savefig(save_path, dpi=180)
+
+    if show_plot:
+        plt.show()
+    else:
+        plt.close(fig)
