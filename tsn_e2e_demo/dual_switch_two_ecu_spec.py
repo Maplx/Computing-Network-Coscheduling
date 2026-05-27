@@ -49,7 +49,7 @@ TASKS = [
         "compute_unit": "CPU_ECU1",
         "period_ms": 50.0,
         "wcet_ms": 8.0,
-        "offset_ms": 12.0,
+        "offset_ms": 0.0,
     },
     {
         "name": "Perception",
@@ -57,7 +57,7 @@ TASKS = [
         "compute_unit": "CPU_ECU2",
         "period_ms": 50.0,
         "wcet_ms": 14.0,
-        "offset_ms": 50.0,
+        "offset_ms": 0.0,
     },
     {
         "name": "Localization",
@@ -65,15 +65,15 @@ TASKS = [
         "compute_unit": "CPU_ECU2",
         "period_ms": 50.0,
         "wcet_ms": 10.0,
-        "offset_ms": 58.0,
+        "offset_ms": 0.0,
     },
     {
         "name": "Planning",
         "ecu": "ECU2",
         "compute_unit": "CPU_ECU2",
-        "period_ms": 100.0,
+        "period_ms": 75.0,
         "wcet_ms": 12.0,
-        "offset_ms": 74.0,
+        "offset_ms": 0.0,
     },
 ]
 
