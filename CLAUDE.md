@@ -9,7 +9,8 @@ Do not work on, modify, or propose changes to `tsn_e2e_demo/` (Simulator B) or i
 **Why:** the user explicitly stated they only care about the `src/` simulator and moved every Simulator-B-related file into `tsn_e2e_demo/` to get it out of the repo root. Reopening that folder wastes their time.
 
 **How to apply:**
-- New features, visualizations, refactors, tests → land in `src/`, `examples/`, `tests/` only.
+- New features, visualizations, refactors, tests → land in `src/`, `examples/`, `tests/`, or `multirate_dag/` only.
+- `multirate_dag/` is a separate, in-scope paper reproduction (see its own section below); it shares no code with `src/` and must never import from / be coupled to `tsn_e2e_demo/`.
 - If a request is ambiguous about which simulator, assume Simulator A and confirm before touching `tsn_e2e_demo/`.
 - If a change in `src/` would require parallel updates in `tsn_e2e_demo/` to stay consistent, skip the `tsn_e2e_demo/` side and note it in the response rather than silently editing.
 - The only acceptable edits inside `tsn_e2e_demo/` are mechanical moves/cleanups the user explicitly requests.
@@ -29,7 +30,8 @@ src/                                  # Simulator A: "Layer 1" baseline (data-aw
   layer1_synthesizer.py               # end-to-end pipeline (entry point)
   visualization.py                    # plot_topology / plot_task_dag / plot_mapping_table / plot_chain
 examples/small_example.py             # Driver for Simulator A
-tests/                                # pytest suite for Simulator A
+tests/                                # pytest suite (Simulator A + multirate_dag)
+multirate_dag/                        # RTAS'20 paper reproduction (single platform, NO networking) — in scope
 tsn_e2e_demo/                         # Simulator B — PARKED, do not modify (see scope above)
 outputs/                              # Generated figures (Gantt PNGs etc.)
 ```
@@ -72,6 +74,42 @@ This project does not implement any routing algorithm. The Layer 1 simulator doe
 - When adding new scenarios or examples, hand-build the `routes` dict by calling `network.get_link(src, dst)` and assembling `Route(links=(...))` tuples manually.
 - If a new dependency requests a route that isn't in the table, raise a clear error (`stream_builder.build_streams` already does this).
 - Do not suggest auto-routing as a "next step" or improvement.
+
+## `multirate_dag/` — RTAS'20 paper reproduction (in scope, no networking)
+
+A self-contained Python reproduction of **Verucchi, Theile, Caccamo, Bertogna, "Latency-Aware Generation of Single-Rate DAGs from Multi-Rate Task Sets", IEEE RTAS 2020** (DOI 10.1109/RTAS48715.2020.00023). Original C++ tool: https://github.com/mive93/multi-rate-DAG. This is **the paper that inspired `src/`**, but on a *single multi-core platform with NO network*. Kept deliberately separate from `src/`; shares no code.
+
+**Why it exists:** `src/` ≈ this paper **+ a TSN network layer − the paper's DAG candidate-generation/optimization**. The reproduction lets the two be compared, and gives `src/` a future on-ramp to (a) formal data-age / reaction-time analysis and (b) job-arrangement *optimization* instead of the single latest-producer heuristic.
+
+### Deep understanding of the paper (the load-bearing ideas)
+
+- **Input → output.** Multi-rate periodic task set `tau_x = (WC, BC, T, D)` with data edges + per-chain latency bounds → a single-rate DAG `(V, E, HP)` where `V` = all job instances over one hyper-period `HP = lcm(T_x)`, `E` = job-level precedence edges. The whole application becomes ONE DAG.
+- **Two latency metrics.** *Data age* = how long an input keeps influencing the output (freshness); = LFT(last reaction) − EST(start). *Reaction time* = how fast a new input first reaches the output; = LFT(first reaction) − EST(start). `react(i→j)` ⇔ `j` is a DAG-descendant of `i` **OR** `EST_j ≥ LFT_i` (the latter carries reactions across hyper-periods, since the schedule repeats with period HP).
+- **The method generates MANY DAGs, then picks the best.** Job-level dependencies are not fixed by a heuristic; instead every valid *job arrangement* `A(pre, post, psi)` (how many jobs of the faster task run before / parallel-to / after each slower-task job, `pre+post+psi = q`) is enumerated. Each combination across data edges = one candidate DAG. Survivors (no cycle, longest WCET path ≤ HP, schedulable, meeting latency bounds) are scored by weighted end-to-end latency and the best is chosen. This is why it beats a one-shot heuristic on latency, at exponential cost.
+- **Permutation-space reduction:** only *homogeneous* arrangements (same per-super-period pattern) are kept — proven to dominate heterogeneous ones for latency variability.
+
+### Coding implementation — the matrix computation (paper Sec. IV)
+
+A DAG over `n` nodes is a 0/1 adjacency matrix `T` with **row = source** convention: `T[i][j] == 1` ⇔ edge `i → j`. (The paper's prose uses the transpose "column-row" form; its *printed* matrices read row = source, which is what we match.) All in `multirate_dag/boolean_matrix.py`:
+
+- **Boolean product** `C = AB`, `c[i][j] = OR_k (a[i][k] AND b[k][j])` (eq. 1–2).
+- **Transitive closure** `D = (T | I)^n & ~I` (eq. 6) via exponentiation-by-squaring, diagonal cleared. `D[i][j]=1` ⇔ path `i → j` (`j` is a descendant). Used for reachability + reduction.
+- **Transitive reduction** `Tr = T & ~(T · D)` (eq. 18) — removes a direct edge `i→j` when `i` already reaches `j` in >1 step. 4th generation stage.
+- **Cycle detection** via state propagation `x_{k+1} = T x_k` from `x0 = 1` (eq. 7): an acyclic graph is all-zero after ≤ n steps; leftover 1s ⇒ cycle.
+- **Longest WCET path** via max-product fixed point `v = maxProduct(T, v + c)` (eq. 9–10): `v[i] + c[i]` is the heaviest path through `i`; if `> HP` the DAG is pruned.
+- **Timing attributes** (in `dag.py`, paper Sec. VI): `EST_i = max(offset_i, max_{j→i}(EST_j + BC_j))`, `EFT_i = EST_i + BC_i`, `LFT_i = min(absDeadline_i, min_{i→j}(LFT_j − WC_j))`, `LST_i = LFT_i − WC_i`, solved by fixed-point iteration.
+
+### Two deliberate simplifications (and why they are safe)
+
+1. **No synchronization/dummy nodes.** The paper inserts σ (WC=BC=0) + δ (WC=BC=timestamp gap) nodes to build a "time skeleton" so that each job's release/deadline window *emerges* from the same matrix propagation. We instead store the window directly on the job (`Node.offset`, `Node.abs_deadline`) and clamp in `compute_timing`. This is **equivalent for every quantity we report**: EST/LST/EFT/LFT come out identical (the dummy gaps are built so `σ_t.EST = t` exactly = the offset clamp); cycle detection is unaffected (the skeleton is acyclic); and the *only* reachability the skeleton adds — "i finishes before j's window" — is exactly recovered by the `EST_j ≥ LFT_i` clause in `react` (since `absDeadline_i ≤ offset_j ⇒ EST_j ≥ LFT_i`). Net effect on the intermediate `D` matrix: ours has fewer 1s, but `D` is never an output. The only looser part — the longest-path pre-filter omits forced-idle-gap time — cannot let an infeasible DAG through, because Algorithm 2 re-enforces EST/LFT exactly.
+2. **Non-harmonic permutations approximated.** Harmonic pairs (`Ts % Tf == 0`, e.g. Example 1) are reproduced exactly. For non-harmonic pairs, interacting fast jobs are found by activation-window overlap (eqs. 11–12) and the extra `q+1` job is absorbed into the parallel bucket — a documented homogeneous policy, not the paper's full non-harmonic enumeration.
+
+### Module map & entry points
+
+`models.py` (system model), `boolean_matrix.py` (Sec. IV math above), `dag.py` (`SingleRateDAG` + timing), `generation.py` (4-stage generation: replication → sync-as-bounds → permutation arrangements → reduction), `latency.py` (`find_reactions` = Alg. 1, `data_age`, `reaction_time`), `schedulability.py` (`schedule_dag` = Alg. 2 list scheduler + schedule extraction), `pipeline.py` (`synthesize`: generate → prune → filter → select min weighted latency), `example_paper.py` + `README.md`.
+
+- Run: `python -m multirate_dag.example_paper`  •  Tests: `python -m pytest tests/test_multirate_dag.py -v`
+- **Validated against paper Example 1** (`T0=(7,5,10,10), T1=(13,10,30,30), T2=(10,8,30,30)`, chain `{T0,T1,T2}`, max age < 50): matrix `T` (Fig. 3c), `Tr` (Fig. 3d), Table I timing, longest path = HP = 30, **data age = 30, reaction = 50**, schedulable on 2 cores, `10×3 = 30` candidates generated. 15 tests; full suite 40 passing.
 
 ## Concept glossary
 
