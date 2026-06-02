@@ -10,7 +10,7 @@ Do not work on, modify, or propose changes to `tsn_e2e_demo/` (Simulator B) or i
 
 **How to apply:**
 - New features, visualizations, refactors, tests → land in `src/`, `examples/`, `tests/`, or `multirate_dag/` only.
-- `multirate_dag/` is a separate, in-scope paper reproduction (see its own section below); it shares no code with `src/` and must never import from / be coupled to `tsn_e2e_demo/`.
+- `multirate_dag/` (matrix backend) and `multirate_dag_graph/` (graph-algorithm backend + WATERS benchmark) are separate, in-scope paper-reproduction packages (see their sections below); they share no code with `src/` and must never import from / be coupled to `tsn_e2e_demo/`.
 - If a request is ambiguous about which simulator, assume Simulator A and confirm before touching `tsn_e2e_demo/`.
 - If a change in `src/` would require parallel updates in `tsn_e2e_demo/` to stay consistent, skip the `tsn_e2e_demo/` side and note it in the response rather than silently editing.
 - The only acceptable edits inside `tsn_e2e_demo/` are mechanical moves/cleanups the user explicitly requests.
@@ -32,9 +32,15 @@ src/                                  # Simulator A: "Layer 1" baseline (data-aw
 examples/small_example.py             # Driver for Simulator A
 tests/                                # pytest suite (Simulator A + multirate_dag)
 multirate_dag/                        # RTAS'20 paper reproduction (single platform, NO networking) — in scope
+multirate_dag_graph/                  # graph-algorithm backend of multirate_dag + WATERS'15 benchmark — in scope
+cpp_benchmark/                        # C++ (upstream) matrix vs Python graph timing; clones GPL upstream+Eigen (git-ignored) — in scope
+docs/papers/                          # citations for RTAS'20 + WATERS'15 (PDFs git-ignored; drop them here)
+REPRODUCTION.md                       # top-level overview + findings for the 3 reproduction packages
 tsn_e2e_demo/                         # Simulator B — PARKED, do not modify (see scope above)
 outputs/                              # Generated figures (Gantt PNGs etc.)
 ```
+
+**Reproduction overview:** [`REPRODUCTION.md`](REPRODUCTION.md) ties together `multirate_dag/`, `multirate_dag_graph/`, `cpp_benchmark/` (papers, validation, complexity lens, all benchmark results).
 
 **Entry point:** `python -m examples.small_example` (runs A→B→C task chain in 2 configs and saves overview + Gantt PNGs).
 **Tests:** `python -m pytest tests/ -v`.
@@ -109,7 +115,23 @@ A DAG over `n` nodes is a 0/1 adjacency matrix `T` with **row = source** convent
 `models.py` (system model), `boolean_matrix.py` (Sec. IV math above), `dag.py` (`SingleRateDAG` + timing), `generation.py` (4-stage generation: replication → sync-as-bounds → permutation arrangements → reduction), `latency.py` (`find_reactions` = Alg. 1, `data_age`, `reaction_time`), `schedulability.py` (`schedule_dag` = Alg. 2 list scheduler + schedule extraction), `pipeline.py` (`synthesize`: generate → prune → filter → select min weighted latency), `example_paper.py` + `README.md`.
 
 - Run: `python -m multirate_dag.example_paper`  •  Tests: `python -m pytest tests/test_multirate_dag.py -v`
-- **Validated against paper Example 1** (`T0=(7,5,10,10), T1=(13,10,30,30), T2=(10,8,30,30)`, chain `{T0,T1,T2}`, max age < 50): matrix `T` (Fig. 3c), `Tr` (Fig. 3d), Table I timing, longest path = HP = 30, **data age = 30, reaction = 50**, schedulable on 2 cores, `10×3 = 30` candidates generated. 15 tests; full suite 40 passing.
+- **Validated against paper Example 1** (`T0=(7,5,10,10), T1=(13,10,30,30), T2=(10,8,30,30)`, chain `{T0,T1,T2}`, max age < 50): matrix `T` (Fig. 3c), `Tr` (Fig. 3d), Table I timing, longest path = HP = 30, **data age = 30, reaction = 50**, schedulable on 2 cores, `10×3 = 30` candidates generated.
+
+### `multirate_dag_graph/` — graph-algorithm backend + WATERS benchmark
+
+`GraphDAG` reimplements the same analysis with **classic graph algorithms** instead of matrices (Kahn topo-sort cycle test `O(V+E)`; reverse-topo descendant union for reachability; per-node test for transitive reduction; topo DP for longest path; one forward + one backward topo pass for EST/LFT). It is **duck-type compatible** with `SingleRateDAG`, so the identical pipeline runs on either backend: `generate_dags(..., dag_factory=GraphDAG)` / `synthesize(..., dag_factory=GraphDAG)` (the matrix package was made backend-pluggable via a `dag_factory` param defaulting to `SingleRateDAG`). `waters.py` generates realistic task sets from the **WATERS'15 BOSCH benchmark** (period/ACET/factor/chain tables) + `build_single_dag` (replication + latest-producer wiring, avoiding the exponential candidate enumeration). `benchmark.py` times both backends, cross-checks identical results, and sweeps DAG size.
+
+- **Key finding:** results are **bit-for-bit identical** between backends; the matrix formulation is `~O(n³)` and becomes impractical past a few hundred job nodes in pure Python, while the graph backend stays in tens of ms into the thousands of nodes. Measured (pool `[10,20,50,100,1000]`): n=211 → **273×**, n=441 → **433×** total speedup; the two non-matrix ops in the matrix package (timing fixed-point, latency reaction-walk) show only ~1–12×, as expected. So it's a constant-factor/implementation story, not correctness — see [`multirate_dag/README.md`](multirate_dag/README.md) discussion of when the matrix view earns its keep (uniform primitive, all-pairs, bitset/BLAS vectorization).
+- Run: `python -m multirate_dag_graph.benchmark`  •  Tests: `tests/test_multirate_dag_graph.py` (7). Full suite: 47 passing.
+
+### `cpp_benchmark/` — upstream C++ matrix vs our Python graph (the decisive test)
+
+`build.sh` clones the **upstream author's actual C++ code** (github.com/mive93/multi-rate-DAG, GPLv2) + Eigen (both git-ignored) and compiles `bench.exe` (g++ -O2) reusing their real Eigen-backed `DAG` matrix ops (`isCyclic`, `createMats`=closure, `checkLongestChain`, `transitiveReduction`). `compare.py` exports each WATERS DAG and times it three ways on the identical graph: **C++ matrix vs Python matrix vs Python graph**, cross-checking results agree.
+
+- **Finding (corrects an earlier hand-wave):** C++ matrix beats Python matrix by only ~8–40× (same algorithm, language constant factor — and Eigen does *not* vectorize integer matmul, so it's not even the matrix method at its best). But **our pure-Python graph backend beats the optimized C++ matrix backend on every op, from n≈180 upward**: closure ~49× faster at n=213 → ~1587× at n=1285; transitive reduction ~28× → ~695×. The asymptotic `O(V+E)` vs `O(n³)` advantage dominates the C++-vs-Python constant factor. **Conclusion: for this analysis, algorithm choice dominates language choice** — slow language + right complexity beats fast language + wrong complexity. So the earlier claim that "the matrix-vs-graph gap is mostly a Python penalty C++ would erase" was wrong.
+- Requires a C++14 compiler (tested MinGW g++ 8.1) + git; `compat.h` shims two SSE intrinsics missing on g++ < 9. See [`cpp_benchmark/README.md`](cpp_benchmark/README.md).
+- **Script suite** (all in `cpp_benchmark/`, results saved to `results_*.{csv,json}`): `bench.exe`+`compare.py` (per-DAG, 4 matrix ops, scaled by tasks), `synth.exe`+`synth_compare.py` (end-to-end "find optimal DAG", task-scaled, with a `psi0` switch aligning candidate spaces and a `--double` flag for the upstream chain quirk), `latcheck.py` (proves C++ `getLatencyInfo` == our `find_reactions` bit-for-bit), `bench_waters.py` (verucchi-5t-15c + WATERS task-level configs), `bench_scaling.py` (scale tasks/edges/chains; large-HP geometric-ladder variant for big DAGs). The taskset-file format includes a precedence-edge section; `synth.cpp` skips single-task chains (no inter-task latency).
+- **Headline finding:** end-to-end cost = (#candidates ≈ 3^edges) × (per-candidate: matrix O(n³) vs graph O(V+E)). So matrix/graph ≈ n² × language-constant — small DAGs ⇒ C++ matrix wins (language), big DAGs ⇒ Python graph wins (algorithm); the per-DAG `compare.py` shows graph beating even C++ matrix from n≈180 up (102× at n=203, 1125× at n=800). Latency algorithm verified identical. The upstream code enumerates `q+1` arrangements/edge (no parallelism) vs the paper's `(q+1)(q+2)/2`.
 
 ## Concept glossary
 

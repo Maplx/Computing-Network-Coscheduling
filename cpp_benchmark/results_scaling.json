@@ -1,0 +1,112 @@
+[
+  {
+    "tasks": 5,
+    "data_edges": 4,
+    "chains": 3,
+    "hp": 160.0,
+    "nodes": 31,
+    "cpp": {
+      "generated": 81.0,
+      "dags": 81.0,
+      "schedulable": 81.0,
+      "feasible": 1.0,
+      "build_ms": 0.0402,
+      "gen_ms": 148.206,
+      "eval_ms": 740.687,
+      "total_ms": 888.934,
+      "best_cost": 259.908,
+      "best_age": 30.0,
+      "best_react": 229.908
+    },
+    "py_graph": {
+      "candidates": 81,
+      "admissible": 81,
+      "schedulable": 81,
+      "feasible": 0,
+      "gen_ms": 20.061200004420243,
+      "eval_ms": 234.91879999346565,
+      "total_ms": 254.9799999978859,
+      "best_score": 230.0,
+      "best_age": 30.0,
+      "best_react": 200.0
+    },
+    "py_matrix": {
+      "candidates": 81,
+      "admissible": 81,
+      "schedulable": 81,
+      "feasible": 0,
+      "gen_ms": 275.34120000200346,
+      "eval_ms": 555.1934999966761,
+      "total_ms": 830.5346999986796,
+      "best_score": 230.0,
+      "best_age": 30.0,
+      "best_react": 200.0
+    }
+  },
+  {
+    "tasks": 6,
+    "data_edges": 5,
+    "chains": 3,
+    "hp": 320.0,
+    "nodes": 63,
+    "cpp": {
+      "generated": 243.0,
+      "dags": 243.0,
+      "schedulable": 243.0,
+      "feasible": 1.0,
+      "build_ms": 0.0401,
+      "gen_ms": 4000.54,
+      "eval_ms": 13183.7,
+      "total_ms": 17184.3,
+      "best_cost": 399.849,
+      "best_age": 29.9243,
+      "best_react": 369.924
+    },
+    "py_graph": {
+      "candidates": 243,
+      "admissible": 243,
+      "schedulable": 243,
+      "feasible": 0,
+      "gen_ms": 141.70500000182074,
+      "eval_ms": 1343.336799996905,
+      "total_ms": 1485.0417999987258,
+      "best_score": 379.84856287833117,
+      "best_age": 29.92428143916561,
+      "best_react": 349.92428143916555
+    },
+    "py_matrix": null
+  },
+  {
+    "tasks": 7,
+    "data_edges": 6,
+    "chains": 3,
+    "hp": 640.0,
+    "nodes": 127,
+    "cpp": {
+      "generated": 729.0,
+      "dags": 729.0,
+      "schedulable": 729.0,
+      "feasible": 1.0,
+      "build_ms": 0.0396,
+      "gen_ms": 97504.3,
+      "eval_ms": 462945.0,
+      "total_ms": 560449.0,
+      "best_cost": 259.929,
+      "best_age": 29.9647,
+      "best_react": 229.965
+    },
+    "py_graph": {
+      "candidates": 729,
+      "admissible": 729,
+      "schedulable": 729,
+      "feasible": 0,
+      "gen_ms": 993.4481000091182,
+      "eval_ms": 16864.377699996112,
+      "total_ms": 17857.82580000523,
+      "best_score": 219.92919609070236,
+      "best_age": 29.96459804535118,
+      "best_react": 189.96459804535118
+    },
+    "py_matrix": null
+  }
+]

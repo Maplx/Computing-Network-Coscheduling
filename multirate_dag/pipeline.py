@@ -80,10 +80,23 @@ def synthesize(
     precedence_edges: Sequence[PrecedenceEdge] = (),
     cost_fn: CostFn = default_cost,
     keep_candidates: bool = False,
+    dag_factory=None,
+    psi0: bool = False,
 ) -> SynthesisResult:
-    """Run the full generation + selection pipeline."""
+    """Run the full generation + selection pipeline.
+
+    ``dag_factory`` selects the DAG backend (defaults to the matrix-backed
+    ``SingleRateDAG``); pass ``multirate_dag_graph.GraphDAG`` to run the same
+    pipeline on the graph-algorithm backend.
+
+    ``psi0=True`` restricts the candidate space to the upstream C++ tool's
+    no-parallelism arrangements (q+1 per edge) for a like-for-like comparison.
+    """
     chains = list(chains)
-    dags = generate_dags(tasks, data_edges, precedence_edges)
+    if dag_factory is None:
+        from .dag import SingleRateDAG as dag_factory  # default backend
+    dags = generate_dags(tasks, data_edges, precedence_edges,
+                         dag_factory=dag_factory, psi0=psi0)
 
     res = SynthesisResult(num_generated=len(dags))
     best_feasible: Optional[Tuple[float, Candidate]] = None

@@ -60,6 +60,10 @@ class SingleRateDAG:
             self._closure = bm.transitive_closure(self.T)
         return self._closure
 
+    def clear_cache(self) -> None:
+        """Drop the cached transitive closure (for re-timing recomputation)."""
+        self._closure = None
+
     def reduce_redundant_edges(self) -> None:
         """Apply transitive reduction in place (4th generation stage)."""
         self.T = bm.transitive_reduction(self.T, self.closure())
@@ -72,6 +76,19 @@ class SingleRateDAG:
         """True iff there is a path src -> dst (dst is a descendant of src)."""
         d = self.closure()
         return d[self.index[src_id]][self.index[dst_id]] == 1
+
+    def compute_reachability(self):
+        """Full all-pairs reachability (the matrix transitive closure)."""
+        return self.closure()
+
+    def edges(self):
+        """Set of (src_id, dst_id) for every 1 in the adjacency matrix."""
+        n = len(self.nodes)
+        ids = [nd.node_id for nd in self.nodes]
+        return {
+            (ids[i], ids[j])
+            for i in range(n) for j in range(n) if self.T[i][j]
+        }
 
     # ---- longest path / schedulability sanity (eq. 9) -------------------
 

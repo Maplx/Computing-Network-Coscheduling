@@ -1,0 +1,277 @@
+[
+  {
+    "name": "t20",
+    "pool": [
+      5,
+      10,
+      20
+    ],
+    "hp": 20.0,
+    "tasks": 20,
+    "edges": 1,
+    "chains": 1,
+    "nodes": 36,
+    "edge_qs": [
+      4
+    ],
+    "cand_psi0": 5,
+    "cand_full": 15,
+    "cpp": {
+      "generated": 5.0,
+      "dags": 5.0,
+      "schedulable": 4.0,
+      "feasible": 1.0,
+      "build_ms": 0.0583,
+      "gen_ms": 3.3381,
+      "eval_ms": 0.568,
+      "total_ms": 3.9644,
+      "best_cost": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    },
+    "py_psi0": {
+      "candidates": 5,
+      "admissible": 5,
+      "schedulable": 5,
+      "feasible": 5,
+      "gen_ms": 1.606499994522892,
+      "eval_ms": 4.964399995515123,
+      "total_ms": 6.570899990038015,
+      "best_score": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    },
+    "py_full": {
+      "candidates": 15,
+      "admissible": 15,
+      "schedulable": 15,
+      "feasible": 15,
+      "gen_ms": 3.58550000237301,
+      "eval_ms": 14.700300002004951,
+      "total_ms": 18.28580000437796,
+      "best_score": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    }
+  },
+  {
+    "name": "t60",
+    "pool": [
+      5,
+      10,
+      20
+    ],
+    "hp": 20.0,
+    "tasks": 60,
+    "edges": 1,
+    "chains": 1,
+    "nodes": 101,
+    "edge_qs": [
+      2
+    ],
+    "cand_psi0": 3,
+    "cand_full": 6,
+    "cpp": {
+      "generated": 3.0,
+      "dags": 3.0,
+      "schedulable": 3.0,
+      "feasible": 1.0,
+      "build_ms": 0.0953,
+      "gen_ms": 24.3717,
+      "eval_ms": 27.024,
+      "total_ms": 51.491,
+      "best_cost": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    },
+    "py_psi0": {
+      "candidates": 3,
+      "admissible": 3,
+      "schedulable": 3,
+      "feasible": 3,
+      "gen_ms": 3.003799996804446,
+      "eval_ms": 15.485100011574104,
+      "total_ms": 18.48890000837855,
+      "best_score": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    },
+    "py_full": {
+      "candidates": 6,
+      "admissible": 6,
+      "schedulable": 6,
+      "feasible": 6,
+      "gen_ms": 5.897099996218458,
+      "eval_ms": 31.709800008684397,
+      "total_ms": 37.606900004902855,
+      "best_score": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    }
+  },
+  {
+    "name": "t120",
+    "pool": [
+      5,
+      10,
+      20
+    ],
+    "hp": 20.0,
+    "tasks": 120,
+    "edges": 1,
+    "chains": 1,
+    "nodes": 198,
+    "edge_qs": [
+      2
+    ],
+    "cand_psi0": 3,
+    "cand_full": 6,
+    "cpp": {
+      "generated": 3.0,
+      "dags": 3.0,
+      "schedulable": 3.0,
+      "feasible": 1.0,
+      "build_ms": 0.0836,
+      "gen_ms": 135.083,
+      "eval_ms": 113.653,
+      "total_ms": 248.82,
+      "best_cost": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    },
+    "py_psi0": {
+      "candidates": 3,
+      "admissible": 3,
+      "schedulable": 3,
+      "feasible": 3,
+      "gen_ms": 8.560400005080737,
+      "eval_ms": 55.715099995722994,
+      "total_ms": 64.27550000080373,
+      "best_score": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    },
+    "py_full": {
+      "candidates": 6,
+      "admissible": 6,
+      "schedulable": 6,
+      "feasible": 6,
+      "gen_ms": 17.442800002754666,
+      "eval_ms": 112.7868000039598,
+      "total_ms": 130.22960000671446,
+      "best_score": 30.0,
+      "best_age": 10.0,
+      "best_react": 20.0
+    }
+  },
+  {
+    "name": "t200",
+    "pool": [
+      5,
+      10,
+      20
+    ],
+    "hp": 20.0,
+    "tasks": 200,
+    "edges": 1,
+    "chains": 1,
+    "nodes": 308,
+    "edge_qs": [
+      4
+    ],
+    "cand_psi0": 5,
+    "cand_full": 15,
+    "cpp": {
+      "generated": 5.0,
+      "dags": 5.0,
+      "schedulable": 4.0,
+      "feasible": 1.0,
+      "build_ms": 0.1134,
+      "gen_ms": 761.494,
+      "eval_ms": 1431.66,
+      "total_ms": 2193.27,
+      "best_cost": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    },
+    "py_psi0": {
+      "candidates": 5,
+      "admissible": 5,
+      "schedulable": 5,
+      "feasible": 5,
+      "gen_ms": 33.519900011015125,
+      "eval_ms": 236.95199999201577,
+      "total_ms": 270.4719000030309,
+      "best_score": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    },
+    "py_full": {
+      "candidates": 15,
+      "admissible": 15,
+      "schedulable": 15,
+      "feasible": 15,
+      "gen_ms": 97.13570000894833,
+      "eval_ms": 713.3943999942858,
+      "total_ms": 810.5301000032341,
+      "best_score": 25.0,
+      "best_age": 5.0,
+      "best_react": 20.0
+    }
+  },
+  {
+    "name": "t300",
+    "pool": [
+      5,
+      10,
+      20
+    ],
+    "hp": 20.0,
+    "tasks": 300,
+    "edges": 1,
+    "chains": 1,
+    "nodes": 498,
+    "edge_qs": [
+      2
+    ],
+    "cand_psi0": 3,
+    "cand_full": 6,
+    "cpp": {
+      "generated": 3.0,
+      "dags": 3.0,
+      "schedulable": 2.0,
+      "feasible": 1.0,
+      "build_ms": 0.1423,
+      "gen_ms": 1773.4,
+      "eval_ms": 5816.49,
+      "total_ms": 7590.04,
+      "best_cost": 20.0,
+      "best_age": 5.0,
+      "best_react": 15.0
+    },
+    "py_psi0": {
+      "candidates": 3,
+      "admissible": 3,
+      "schedulable": 3,
+      "feasible": 3,
+      "gen_ms": 42.53949999110773,
+      "eval_ms": 349.06819999741856,
+      "total_ms": 391.6076999885263,
+      "best_score": 15.0,
+      "best_age": 5.0,
+      "best_react": 10.0
+    },
+    "py_full": {
+      "candidates": 6,
+      "admissible": 6,
+      "schedulable": 6,
+      "feasible": 6,
+      "gen_ms": 85.43490000010934,
+      "eval_ms": 707.5525999971433,
+      "total_ms": 792.9874999972526,
+      "best_score": 15.0,
+      "best_age": 5.0,
+      "best_react": 10.0
+    }
+  }
+]

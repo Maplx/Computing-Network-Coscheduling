@@ -1,0 +1,11 @@
+# Cloned third-party code (GPLv2 / MPL2) — fetched locally, NOT committed here.
+upstream/
+eigen3/
+# build artifacts
+bench.exe
+synth.exe
+*.o
+# scratch task-set / dag exports (all start with "_")
+_*.txt
+# NOTE: results_*.{csv,json} are intentionally NOT ignored — they hold the saved
+# benchmark numbers so tables/plots can be regenerated without rerunning.

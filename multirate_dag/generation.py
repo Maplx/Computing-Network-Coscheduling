@@ -100,14 +100,21 @@ def _build_base(
 # Stage 3 helpers: job arrangements
 # ------------------------------------------------------------
 
-def arrangements(q: int) -> List[Tuple[int, int, int]]:
-    """All (pre, post, psi) with pre + post + psi == q  (eq. 13/14).
+def arrangements(q: int, psi0: bool = False) -> List[Tuple[int, int, int]]:
+    """Job arrangements (pre, post, psi) with pre + post + psi == q.
 
-    Count is sum_{psi=0..q}(q + 1 - psi) = (q+1)(q+2)/2, matching the paper
-    (q=3 -> 10, q=1 -> 3).
+    psi0=False (default, faithful to paper eq. 13/14): enumerate ALL splits,
+    including parallel jobs (psi > 0). Count = sum_{psi=0..q}(q+1-psi) =
+    (q+1)(q+2)/2  (q=3 -> 10, q=1 -> 3).
+
+    psi0=True (matches the upstream C++ code, MultiEdge.cpp): NO parallelism --
+    every fast job is forced strictly before or after the slow job. Only psi=0
+    splits, so count = q+1. This lets us align the candidate space with the
+    upstream tool, which never enumerates parallel arrangements.
     """
     out: List[Tuple[int, int, int]] = []
-    for psi in range(q + 1):
+    psi_values = [0] if psi0 else range(q + 1)
+    for psi in psi_values:
         rest = q - psi
         for pre in range(rest + 1):
             post = rest - pre
@@ -137,6 +144,7 @@ def _edge_choices_for_data_edge(
     edge: DataEdge,
     tasks_by_name: Dict[str, MultiRateTask],
     jobs_by_task: Dict[str, List[Node]],
+    psi0: bool = False,
 ) -> List[List[Tuple[str, str]]]:
     """Return one edge-list per homogeneous arrangement of this data edge."""
     tp = tasks_by_name[edge.producer].period
@@ -160,7 +168,7 @@ def _edge_choices_for_data_edge(
         return [[]]
 
     choices: List[List[Tuple[str, str]]] = []
-    for pre, post, psi in arrangements(q):
+    for pre, post, psi in arrangements(q, psi0=psi0):
         elist: List[Tuple[str, str]] = []
         for s_node, g in zip(slow_jobs, groups):
             if not g:
@@ -214,7 +222,9 @@ def generate_dags(
     precedence_edges: Sequence[PrecedenceEdge] = (),
     *,
     reduce_edges: bool = True,
-) -> List[SingleRateDAG]:
+    dag_factory=SingleRateDAG,
+    psi0: bool = False,
+) -> List:
     """Generate every candidate single-rate DAG (Stages 1-4).
 
     The number of DAGs is the product over data edges of the per-edge
@@ -222,6 +232,15 @@ def generate_dags(
     ``pipeline.synthesize`` (or filter on ``dag.has_cycle`` /
     ``dag.longest_path_wcet`` yourself) so that pruning policy stays separate
     from generation.
+
+    ``dag_factory(nodes, hp)`` builds each DAG; defaults to the matrix-backed
+    ``SingleRateDAG`` but any duck-compatible backend works (e.g. the
+    adjacency-list ``multirate_dag_graph.GraphDAG``), so the identical pipeline
+    can be run on either implementation.
+
+    ``psi0=True`` restricts arrangements to the no-parallelism family the
+    upstream C++ code uses (q+1 per edge instead of (q+1)(q+2)/2), so the
+    candidate space matches the upstream tool for a like-for-like comparison.
     """
     tasks = list(tasks)
     tasks_by_name = {t.name: t for t in tasks}
@@ -236,15 +255,15 @@ def generate_dags(
 
     # per-data-edge arrangement choices
     per_edge_choices: List[List[List[Tuple[str, str]]]] = [
-        _edge_choices_for_data_edge(e, tasks_by_name, jobs_by_task)
+        _edge_choices_for_data_edge(e, tasks_by_name, jobs_by_task, psi0=psi0)
         for e in data_edges
     ]
 
-    dags: List[SingleRateDAG] = []
+    dags: List = []
     combos = product(*per_edge_choices) if per_edge_choices else [()]
     for combo in combos:
         nodes = _clone_nodes(base_nodes)
-        dag = SingleRateDAG(nodes, hp)
+        dag = dag_factory(nodes, hp)
         for s, d in fixed_edges:
             dag.add_edge(s, d)
         for elist in combo:

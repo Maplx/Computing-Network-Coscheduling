@@ -1,0 +1,72 @@
+[
+  {
+    "name": "verucchi-5t-15c",
+    "tasks": 5,
+    "data_edges": 7,
+    "prec_edges": 0,
+    "chains": 15,
+    "hp": 20.0,
+    "nodes": 15,
+    "candidates": 10125,
+    "cpp": {
+      "generated": 10125.0,
+      "dags": 393.0,
+      "schedulable": 393.0,
+      "feasible": 1.0,
+      "build_ms": 0.0747,
+      "gen_ms": 144.593,
+      "eval_ms": 112.264,
+      "total_ms": 256.932,
+      "best_cost": 338.529,
+      "best_age": 74.8238,
+      "best_react": 263.705
+    },
+    "py": {
+      "candidates": 10125,
+      "admissible": 1753,
+      "schedulable": 393,
+      "feasible": 0,
+      "gen_ms": 1255.3499000059674,
+      "eval_ms": 2575.3326999983983,
+      "total_ms": 3830.6826000043657,
+      "best_score": 318.99002002637513,
+      "best_age": 74.82379117069047,
+      "best_react": 244.16622885568466
+    }
+  },
+  {
+    "name": "waters-tasklevel",
+    "tasks": 19,
+    "data_edges": 4,
+    "prec_edges": 0,
+    "chains": 15,
+    "hp": 20.0,
+    "nodes": 50,
+    "candidates": 81,
+    "cpp": {
+      "generated": 81.0,
+      "dags": 81.0,
+      "schedulable": 63.0,
+      "feasible": 1.0,
+      "build_ms": 0.0484,
+      "gen_ms": 81.4324,
+      "eval_ms": 154.681,
+      "total_ms": 236.162,
+      "best_cost": 65.0,
+      "best_age": 15.0,
+      "best_react": 50.0
+    },
+    "py": {
+      "candidates": 81,
+      "admissible": 81,
+      "schedulable": 81,
+      "feasible": 0,
+      "gen_ms": 25.18229999986943,
+      "eval_ms": 165.57100000500213,
+      "total_ms": 190.75330000487156,
+      "best_score": 55.0,
+      "best_age": 15.0,
+      "best_react": 40.0
+    }
+  }
+]
