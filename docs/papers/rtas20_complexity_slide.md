@@ -52,7 +52,6 @@ Let **R** = largest period ratio in the task set, **N** = number of tasks  (node
 ```
         O( perm_ψ × perm_A × n⁴ )  =  O(  R^|E|  ×  R^|E|  ×  (RN)⁴  )  =  O( R^(2|E|) · (RN)⁴ )
 ```
-
 ### Takeaway
 - **Exponential in #edges** `R^(2|E|)` — searching all DAGs — is what makes large task sets intractable.
 - **Polynomial per DAG** `(RN)⁴` — dominated by the transitive-closure matrix power.
