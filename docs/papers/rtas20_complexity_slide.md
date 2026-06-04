@@ -52,7 +52,45 @@ Let **R** = largest period ratio in the task set, **N** = number of tasks  (node
 ```
         O( perm_ψ × perm_A × n⁴ )  =  O(  R^|E|  ×  R^|E|  ×  (RN)⁴  )  =  O( R^(2|E|) · (RN)⁴ )
 ```
+
 ### Takeaway
 - **Exponential in #edges** `R^(2|E|)` — searching all DAGs — is what makes large task sets intractable.
 - **Polynomial per DAG** `(RN)⁴` — dominated by the transitive-closure matrix power.
 - The exponential search is the price for **jointly** optimizing all chains + data-age + reaction-time + schedulability.
+
+---
+
+# Slide 2 — Extending the Method to Our Problem: Is It Even Possible?
+
+### The bottleneck is the **number of permutations**, not the per-DAG analysis
+
+```
+   per-DAG analysis   (RN)⁴     polynomial  →  already cut to O(V+E) by our graph backend
+   # candidate DAGs   R^(2|E|)  EXPONENTIAL →  THIS is what blows up        ★
+```
+
+> To extend the method to our (TSN co-scheduling) problem, we would need to make this
+> exponential permutation count **at least polynomial**. **We do not yet have a way to do
+> this** — so the first thing to settle is whether one can even exist.
+
+### Step 1 — Is this problem NP-hard?
+
+- **Formalize it:** choose one job arrangement per data edge to minimize the weighted
+  end-to-end latency, subject to schedulability.
+- **Attempt an NP-hardness proof** — reduce a known NP-hard problem to it.
+
+### Step 2 — Act on the answer
+
+```
+   IF NP-hard   →  no polynomial exact algorithm exists (unless P = NP).
+                   A general polynomial method is IMPOSSIBLE — stop chasing it.
+
+   THE REAL QUESTION THEN:  under WHAT conditions is the problem NOT NP-hard,
+                            i.e. which restrictions make it polynomially solvable?
+```
+
+### Step 3 — Characterize the tractable cases  (open questions, not results yet)
+
+- Single chain only?  •  Edge-disjoint chains (no shared edges)?
+- One metric instead of two?  •  Bounded coupling between chains?
+- Goal: find the **boundary** between the tractable and the intractable versions.
