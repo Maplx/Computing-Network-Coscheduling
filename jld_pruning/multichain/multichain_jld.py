@@ -38,7 +38,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 from jld_pruning_core import (
-    consumer_specs, edge_histogram, mda_min_edge, rtas_arrangement_count,
+    consumer_specs, edge_histogram, homog_edge_histogram, homog_mda_min,
+    mda_min_edge, rtas_arrangement_count,
 )
 from multichain_cases import (
     CASES, HARM_POOL, NONHARM_POOL, case_nodes, periods_for_case,
@@ -72,16 +73,16 @@ def system_counts(case, period, alpha=1.0, basis="hp"):
     cedges = [set(_chain_edges(ch)) for ch in chains]
     edge_chains = {e: [ci for ci, ce in enumerate(cedges) if e in ce] for e in edges}
 
-    def edge_hp(e):
-        Tp, Tc = ep[e]
-        return HP if basis == "hp" else _lcm([Tp, Tc])
-
+    # Both bases use the SAME consumers over the global HP; the homogeneous basis
+    # restricts to the SP-periodic subset, so its count is guaranteed <= the
+    # heterogeneous one (per edge, hence jointly).
     specs, mdamin = {}, {}
     for e in edges:
         Tp, Tc = ep[e]
-        s, _ = consumer_specs(Tp, Tc, edge_hp(e))
+        s, _ = consumer_specs(Tp, Tc, HP)
         specs[e] = s
-        mdamin[e] = mda_min_edge(s, Tp)
+        mdamin[e] = (mda_min_edge(s, Tp) if basis == "hp"
+                     else homog_mda_min(s, Tp, Tc, HP))
 
     # per-edge budget = min over chains through e of  L_E - Σ_{e'≠e in E} MDĀ_min(e')
     B = {}
@@ -93,7 +94,11 @@ def system_counts(case, period, alpha=1.0, basis="hp"):
             B[e] = min(L[ci] - sum(mdamin[ee] for ee in cedges[ci] if ee != e)
                        for ci in cs)
 
-    hist = {e: edge_histogram(specs[e], ep[e][0], B[e]) for e in edges}
+    if basis == "hp":
+        hist = {e: edge_histogram(specs[e], ep[e][0], B[e]) for e in edges}
+    else:
+        hist = {e: homog_edge_histogram(specs[e], ep[e][0], ep[e][1], HP, B[e])
+                for e in edges}
 
     # RTAS: product of faithful per-edge arrangement counts (chain-independent)
     rtas = 1

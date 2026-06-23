@@ -28,9 +28,12 @@ python jld_pruning/multichain/multichain_jld.py      # count + comparison figure
 - **JLD compositional (global HP)** — per-edge MDĀ histograms over the global
   hyperperiod; a **joint branch-and-bound DP** over all edges keeps only
   combinations with `Σ_{e∈E} MDĀ(e) < L_E` for **every** chain `E`. HP-dependent.
-- **JLD compositional + homogeneous (per super-period)** — identical, but each
-  edge's histogram is counted over its own `SP = lcm(Tp,Tc)` (the RTAS-matched,
-  HP-independent basis). This is the fair comparison.
+- **JLD compositional + homogeneous** — the **SP-periodic subset** of the
+  heterogeneous patterns (those that repeat every super-period, RTAS's dominance
+  class). Counted on the *same* basis (consumers over the global HP, same ages) via
+  `homog_edge_histogram`, so it is **guaranteed ≤ JLD compositional** for every chain
+  — a homogeneous pattern is literally one of the heterogeneous patterns plus the
+  repeat constraint. HP-independent in value.
 
 `L_E(chain) = α · Σ(periods of the chain's tasks)`, α = 1.
 
@@ -47,14 +50,14 @@ The per-edge budget `B_e = min` over chains through `e` of
 
 Consistent with the single-chain result:
 
-- **JLD + homogeneous (per-SP) sits well below RTAS in BOTH regimes** — the user's
-  method generates far fewer candidates once both sides are counted on the same
-  (HP-independent) basis.
-- **Global-HP JLD blows up for non-harmonic pools** (the HP-explosion artifact:
-  `lcm` of the non-harmonic pool is large, inflating job counts) — it can exceed
-  RTAS by many orders of magnitude. This is the same apples-to-oranges effect
-  documented in `../singlechain/` and is *not* a property of the method, only of
-  counting over the global HP.
+- **JLD + homogeneous is strictly below JLD compositional** (it is a subset) **and
+  below RTAS** in both regimes — the homogeneous-restricted method generates far
+  fewer candidates.
+- **Global-HP heterogeneous JLD blows up for non-harmonic pools** (the HP-explosion
+  artifact: `lcm` of the non-harmonic pool is large, inflating job counts) — it can
+  exceed RTAS by many orders of magnitude. This is *not* a property of the method,
+  only of counting the full heterogeneous space over the global HP; the homogeneous
+  (RTAS-matched) count does not have it.
 
 See the repo-root `CLAUDE.md` (`jld_pruning/` section) for the load-bearing
 caveats (MDĀ is a guessed definition; verdict is setup-dependent; RTAS is

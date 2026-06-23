@@ -26,7 +26,7 @@ from jld_pruning_core import (
 from jld_pruning_singlechain_jld import HARM, NONHARM, NS, SEED, _gmean, _lcm, sample_chains
 
 ALPHAS = [1.0, 0.8, 0.6, 0.4]
-REPS = 10000                                  # 4 alphas x full-HP -> keep modest
+REPS = 3000                                  # 4 alphas x full-HP -> keep modest
 ACOL = {1.0: "#f4a582", 0.8: "#d6604d", 0.6: "#b2182b", 0.4: "#67001f"}
 
 OUT = Path(__file__).resolve().parent / "figures"

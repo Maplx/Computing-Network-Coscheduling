@@ -1,22 +1,23 @@
-"""PER-SUPER-PERIOD (HP-independent) JLD vs RTAS candidate count.
+"""HOMOGENEOUS (HP-independent) JLD vs RTAS candidate count.
 
-Companion to jld_pruning_singlechain_jld.py (which counts JLD over the global
-chain hyperperiod). Here JLD is counted PER SUPER-PERIOD (homogeneous): each edge's
-consumers are enumerated over its own SP = lcm(Tp,Tc), the SAME basis RTAS'20
-uses (eq 16). That removes the unfair HP dependence on the JLD side, so both
-sides are HP-independent and the comparison is apples-to-apples.
+Companion to jld_pruning_singlechain_jld.py (which counts the full HETEROGENEOUS
+JLD space over the global chain hyperperiod). Here JLD is restricted to the
+HOMOGENEOUS patterns -- those that repeat every super-period SP = lcm(Tp,Tc), the
+same dominance class RTAS'20 keeps (eq 16). A homogeneous pattern is a STRICT
+SUBSET of the heterogeneous ones (it is one of them, plus the constraint that the
+per-super-period reads repeat), so by construction
 
-Rationale: by RTAS'20's homogeneous-dominance argument the optimal arrangement
-repeats every super-period, so only one super-period of JLD choices needs to be
-counted. For a homogeneous pattern the per-edge MDĀ *value* is identical to the
-full-HP value (it repeats), so only the *count* shrinks to the fair basis.
+    JLD + homogeneous  <=  JLD compositional        (for every chain, always).
+
+Crucially we count it as that subset on the SAME basis (consumers over the global
+HP, same per-consumer ages): homog_edge_histogram restricts edge_histogram's
+patterns to one STEADY-STATE super-period block (with the cross-boundary
+wrap-around read, so the data age is the true steady-state age, not an
+under-counted within-block age). The value is HP-independent (the steady block
+repeats), only the count shrinks.
 
 Same pools / chains / L_E as jld_pruning_singlechain_jld.py (imported), so the
 two figures are directly comparable. -> figures/singlechain_jld_homogeneous.png
-
-Caveat: a super-period's first consumer is treated as optional and a consumer
-reading a producer from the PREVIOUS super-period is not modelled -- a small
-under-count of JLD (does not change the qualitative JLD < RTAS).
 """
 
 from __future__ import annotations
@@ -31,8 +32,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 from jld_pruning_core import (
-    consumer_specs, convolve_count_below, edge_histogram,
-    mda_min_edge, rtas_arrangement_count,
+    consumer_specs, convolve_count_below, homog_edge_histogram,
+    homog_mda_min, rtas_arrangement_count,
 )
 from jld_pruning_singlechain_jld import (
     HARM, NONHARM, NS, REPS, SEED, _gmean, _lcm, sample_chains,
@@ -43,17 +44,20 @@ OUT.mkdir(exist_ok=True)
 
 
 def counts_for(per):
-    """(RTAS, JLD), both per super-period -> HP-independent. L_E = sum(per)."""
+    """(RTAS, JLD+homogeneous). JLD = the SP-periodic SUBSET of the heterogeneous
+    patterns of jld_pruning_singlechain_jld.py (same consumers over the global HP),
+    so it is guaranteed <= that script's JLD count. HP-independent in value. L_E = sum(per)."""
+    hp = _lcm(sorted(set(per)))
     edges = list(zip(per, per[1:]))
-    rtas = rtas_arrangement_count(per, psi0=False)                       # already per-SP
-    specs = [consumer_specs(Tp, Tc, _lcm([Tp, Tc])) for Tp, Tc in edges]  # SP, not global HP
-    mins = [mda_min_edge(s, Tp) for (s, _), (Tp, _) in zip(specs, edges)]
+    rtas = rtas_arrangement_count(per, psi0=False)
+    specs = [consumer_specs(Tp, Tc, hp)[0] for Tp, Tc in edges]           # same basis as hetero
+    mins = [homog_mda_min(s, Tp, Tc, hp) for s, (Tp, Tc) in zip(specs, edges)]
     L = sum(per)
     sum_min = sum(mins)
     hists = []
-    for (s, _), (Tp, _), mn in zip(specs, edges, mins):
+    for s, (Tp, Tc), mn in zip(specs, edges, mins):
         B_e = L - (sum_min - mn)
-        hists.append(edge_histogram(s, Tp, B_e))
+        hists.append(homog_edge_histogram(s, Tp, Tc, hp, B_e))
     return float(rtas), float(convolve_count_below(hists, L))
 
 
@@ -86,12 +90,13 @@ def main():
         ax.legend(fontsize=10, loc="upper left")
     axes[0].set_ylabel("# candidates  (log scale)", fontsize=12)
 
-    fig.suptitle("JLD compositional vs RTAS'20 -- BOTH counted PER SUPER-PERIOD "
-                 f"(HP-independent; L_E = Σ task periods; geo-mean over {REPS} chains/N)",
+    fig.suptitle("JLD compositional + HOMOGENEOUS vs RTAS'20  (homogeneous = SP-periodic "
+                 f"subset, HP-independent; L_E = Σ task periods; geo-mean over {REPS} chains/N)",
                  fontsize=12.5, fontweight="bold")
     fig.text(0.5, -0.02,
-             "Fair basis (both per super-period, like RTAS eq 16): JLD compositional sits BELOW "
-             "RTAS in both regimes -- the earlier 'JLD huge' was an artifact of counting JLD over the full HP.",
+             "Homogeneous restriction (same dominance class as RTAS eq 16, and a strict subset of the "
+             "heterogeneous JLD): sits BELOW RTAS in both regimes -- the earlier 'JLD huge' was the full "
+             "heterogeneous space over the global HP.",
              ha="center", fontsize=9.5, color="#444")
 
     out = OUT / "singlechain_jld_homogeneous.png"

@@ -159,6 +159,63 @@ def edge_histogram(specs, Tp, B_e):
     return dict(hist)
 
 
+def homog_edge_histogram(specs, Tp, Tc, hp, B_e):
+    """{ MDA-hat value : #homogeneous patterns } — the SP-periodic SUBSET of the
+    heterogeneous patterns edge_histogram enumerates over the SAME `specs`/`hp`.
+
+    A *homogeneous* pattern repeats every super-period SP = lcm(Tp,Tc), so it is
+    fully determined by ONE super-period's reads, replicated. We therefore count the
+    order-preserving reads of a single STEADY-STATE super-period block of consumers
+    (the 2nd block, which already has a full super-period of producers behind it, so
+    every consumer is mandatory — no 'read nothing'), with the wrap constraint
+    `i_last ≤ i_first + n_SP` so the periodic extension stays order-preserving. The
+    ages are the steady-state data ages (identical across blocks), exactly the ages
+    edge_histogram records for those same consumers. Hence this is a bucket-wise
+    subset of the heterogeneous histogram ⇒ after any Σ<L filter the homogeneous
+    count is guaranteed ≤ the heterogeneous count.
+
+    When the HP holds only ONE super-period of this edge (K = 1) there is no
+    repetition to constrain, so homogeneous == heterogeneous and we return the
+    heterogeneous histogram directly.
+    """
+    Tp = int(round(Tp)); Tc = int(round(Tc))
+    SP = Tp * Tc // gcd(Tp, Tc)
+    m_SP, n_SP = SP // Tc, SP // Tp
+    m = len(specs)
+    K = m // m_SP if m_SP else 0
+    if K <= 1:
+        return edge_histogram(specs, Tp, B_e)            # single block: homog == hetero
+
+    block = specs[m_SP:2 * m_SP]                          # one steady-state super-period
+
+    def p_oldest(dC):
+        return 0 if B_e == INF else max(0, int(floor((dC - B_e) / Tp + EPS)) + 1)
+
+    hist = defaultdict(int)
+    dC0, pl0 = block[0][0], block[0][1]
+    for i0 in range(p_oldest(dC0), pl0 + 1):             # fix first read (handles the wrap)
+        states = {(i0, dC0 - i0 * Tp): 1}                # (last producer idx, running max age)
+        for p in range(1, m_SP):
+            dC, pl = block[p][0], block[p][1]
+            cap = i0 + n_SP                               # wrap: i_p ≤ i_first + n_SP
+            nd = defaultdict(int)
+            for (last, mx), cnt in states.items():
+                a, b = max(p_oldest(dC), last), min(pl, cap)
+                for i in range(a, b + 1):
+                    age = dC - i * Tp
+                    nd[(i, max(mx, age))] += cnt
+            states = nd
+        for (_last, mx), cnt in states.items():
+            hist[mx] += cnt
+    return dict(hist)
+
+
+def homog_mda_min(specs, Tp, Tc, hp):
+    """Smallest achievable max-age of a homogeneous pattern (all phases freshest)."""
+    h = homog_edge_histogram(specs, Tp, Tc, hp, INF)
+    return min(h) if h else 0
+
+
 def convolve_count_below(hists, L):
     """#combinations (one pattern per edge) with sum of MDA-hat < L."""
     dp = {0: 1}
