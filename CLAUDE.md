@@ -34,7 +34,8 @@ tests/                                # pytest suite (Simulator A + multirate_da
 multirate_dag/                        # RTAS'20 paper reproduction (single platform, NO networking) — in scope
 multirate_dag_graph/                  # graph-algorithm backend of multirate_dag + WATERS'15 benchmark — in scope
 cpp_benchmark/                        # C++ (upstream) matrix vs Python graph timing; clones GPL upstream+Eigen (git-ignored) — in scope
-docs/papers/                          # citations for RTAS'20 + WATERS'15 (PDFs git-ignored; drop them here)
+jld_pruning/                          # empirical JLD-vs-RTAS candidate-count experiments (see its section + README) — in scope
+docs/papers/                          # citations for RTAS'20 + WATERS'15; PDFs ARE present in docs/papers/pdf/ + extracted text in _extracted/
 REPRODUCTION.md                       # top-level overview + findings for the 3 reproduction packages
 tsn_e2e_demo/                         # Simulator B — PARKED, do not modify (see scope above)
 outputs/                              # Generated figures (Gantt PNGs etc.)
@@ -80,6 +81,116 @@ This project does not implement any routing algorithm. The Layer 1 simulator doe
 - When adding new scenarios or examples, hand-build the `routes` dict by calling `network.get_link(src, dst)` and assembling `Route(links=(...))` tuples manually.
 - If a new dependency requests a route that isn't in the table, raise a clear error (`stream_builder.build_streams` already does this).
 - Do not suggest auto-routing as a "next step" or improvement.
+
+## Compositional-property-based JLD pruning (Subproblem 1 — research design)
+
+**Status: design / strategy the user invented, NOT yet implemented in code.** This is the planned candidate-generation+pruning approach for the *real* compute+network co-scheduling problem (the project `src/` is the Layer-1 baseline of). It is the user's own contribution, presented in the 2026-06-16 meeting slides. Capture and reason about it faithfully; do not confuse it with the RTAS'20 reproduction in `multirate_dag/` (that is single-platform, no network; this is the networked problem).
+
+### The problem it serves (Subproblem 1 — Synthesis + Verification)
+
+- **Given:** task DAG `G_A` (task periods, deadlines, data dependencies, task→compute-unit mapping; flows' PCP value, queues, stream size; cause-effect-chain latency bounds for **data age & reaction time**) + platform `G_P` (network topology, link rates).
+- **Output:** a realizable **job DAG + TSN schedule** s.t. (a) every compute job meets its deadline, (b) every job chain satisfies its latency bound, (c) every frame transmission is scheduled on TSN links.
+- **Goal is FEASIBILITY, not optimality.** The user explicitly wants *a* feasible solution, not the min-latency one. This justifies the conservative (possibly-overpruning) filter below.
+
+### JLD pattern = the per-edge job-level dependency choice (= RTAS "arrangement", re-parameterized)
+
+- For one data edge `τ_p → τ_c`, a **JLD pattern** decides, for **each consumer job**, which producer job's data it reads: `P_{c,p}: τ_{c,j} ← τ_{p,i}`. Multiple data edges ⇒ each edge has its own pattern (`P_{A,C}, P_{B,C}, P_{C,D}, …`).
+- This is the same design knob as the RTAS'20 "arrangement", but parameterized as a per-consumer producer assignment rather than `(pre, post, psi)` counts.
+- **Count per edge:** `n_p` producer jobs, `m_c` consumer jobs ⇒ free choice `n_p^{m_c}`; with **order-preserving** JLD (a later consumer cannot read an older producer version than an earlier one, `i_1 ≤ i_2 ≤ … ≤ i_{m_c}`) it drops to `C(n_p + m_c − 1, m_c)` — still exponential. Total raw combinations `= ∏_{(τ_p,τ_c)∈E} C(n_p+m_c−1, m_c)`. **Order-preserving is lossless** (confirmed by the user — no MDA-optimal pattern is excluded).
+
+### Two load-bearing theorems (the foundation — verify against the cited papers before trusting)
+
+1. **MRT = MDA** — Maximum Reaction Time equals Maximum Data Age for cause-effect chains (Günzel, Teper, Chen, von der Brüggen, Chen, **ECRTS 2023**, DOI 10.4230/LIPIcs.ECRTS.2023.10). ⇒ reason only about **MDA**; reaction time follows.
+2. **Compositional property** — a chain's end-to-end latency is **upper-bounded by the sum of its components' latencies** (Günzel, Chen, Ueter, von der Brüggen, Dürr, Chen, **RTAS 2021**, DOI 10.1109/RTAS52030.2021.00012): `MDA(E) ≤ Σ_j MDA(E_j)` (same for MRT). **The operative decomposition is per-edge** (each data edge = one 2-task component; the user said "按 slide 7 来做"): `MDA(E) ≤ Σ_{e∈E} MDA(e)`. (Slide 6's `E_1=τ_1..τ_k`, `E_2=τ_{k+1}..τ_n` notation reads vertex-disjoint and would drop the connecting edge; ignore that and use the per-edge form of slide 7.)
+
+### Per-edge worst-case MDA upper bound `MDĀ(e, p_e)`
+
+- The schedule is not generated yet, so the exact MDA is unknown. Compute a **conservative worst-case MDA upper bound from job release times and deadlines only**.
+- **It already includes network delay** (confirmed): because the JLD reasoning is done over each job's `[release, deadline]` window, and any network transmission time is contained within those windows, `MDĀ` does not need a separate stream-delay term — inter-ECU edges are covered.
+- **`MDĀ(e, p_e)` depends only on edge `e`'s own pattern**, not on other edges' choices (confirmed). This independence is what makes the budget propagation and B&B lower bound below admissible.
+
+### Certification (sufficient condition — slide 7)
+
+For a chain `E` with one pattern per edge `P_E = {p_{e_1},…,p_{e_k}}`: by the compositional property and the per-edge bound,
+`MDA(E) ≤ Σ_j MDA(e_j) ≤ Σ_j MDĀ(e_j, p_{e_j})`.
+**Therefore if `Σ_j MDĀ(e_j, p_{e_j}) < L_E`, the combination is guaranteed to satisfy the chain bound `MDA(E) < L_E`.** This is **sufficient, not necessary**: it can prune patterns whose *true* MDA is fine but whose conservative bound exceeds `L_E` (false negatives). The user accepts this — goal is a feasible solution, not the optimum.
+
+### Budget-induced candidate producer set (slides 8–9) and the mandatory/optional/impossible consumer trichotomy (discussion result)
+
+- **Min-MDA pattern per edge:** `p_e^min = argmin_{p_e} MDĀ(e, p_e)` — intuitively each consumer reads the **latest producer that could possibly be used** (freshest ⇒ smallest age).
+- **Producer timing-feasibility test (slide 8):** producer `P_i` is usable by consumer `C_j` if `r(P_i) + WCET(P_i) < d(C_j) − WCET(C_j)`.
+- **Per-edge MDA budget:** `B_e = L_E − Σ_{e'≠e} MDĀ(e', p_{e'}^min)` — "even if every other edge takes its best pattern, edge `e` may not exceed `B_e`." During generation keep only patterns with `MDĀ(e, p_e) < B_e`.
+- **Per consumer `C_j` the budget + timing give a producer window.** Three regimes (the discussion nailed this down):
+  - **Mandatory** — some producer is *guaranteed* done before `C_j` releases (`d(P_i) ≤ r(C_j)`). `C_j` **must** read a producer. Window `[P^oldest(C_j), P^latest(C_j)]`, **no empty option**. `P^latest` = freshest timing-feasible producer (slide-8 test); `P^oldest` = oldest producer still within budget `B_e`.
+  - **Optional** — no producer is guaranteed done, but some producer is *possibly* available. `C_j` **may** read a producer **or read nothing**. Window `[P^oldest(C_j), None]`: same budget floor `P^oldest`, but the upper end is **`None`** (read-nothing) instead of a concrete `P^latest`, because "read nothing" is the freshest / zero-age extreme. **The intermediate concrete producers are still candidates** — `None` is appended as the *top* of the ordered candidate list (the user confirmed reading "A": `{P^oldest, …, possibly-available producers, None}`), not a two-endpoint-only choice.
+  - **Impossible** — no producer can possibly be available ⇒ forced empty (reads nothing).
+- **Boundary effect:** optional/free consumers appear at the **start of the hyperperiod**, and there are *more* of them when the **consumer is faster than the producer** (consumer period < producer period): every consumer releasing before the first producer's guaranteed completion `d(P_0)` is free. So the effective `m_c` in the count is the number of *constrained* consumers; each optional consumer adds one extra `None` branch.
+
+### Combination-level pruning = incremental branch-and-bound (slide 10)
+
+- Combine per-edge candidate patterns into a full job-level DAG while tracking the **accumulated MDA upper bound per chain**.
+- **Prune a partial combination** as soon as `Σ_{e∈selected} MDĀ(e, p_e) > L_E` — no completion of it can be certified.
+- **Stronger (admissible) prune:** `Σ_{e∈selected} MDĀ(e, p_e) + Σ_{e∈remaining} MDĀ(e, p_e^min) > L_E` — even if every remaining edge takes its min-MDA pattern it cannot be certified ⇒ cut the whole subtree. (`Σ p_e^min` is a valid lower bound *because* `MDĀ` is per-edge-independent.)
+- Search shape: **generate edge candidates → combine → prune partial combinations early.**
+
+### After pruning (slide 11) — what survivors guarantee, what they don't
+
+- Every surviving candidate job DAG satisfies `Σ_{e∈E} MDĀ(e, p_e) < L_E`, so **if it is schedulable, all its job chains are guaranteed `MDA < L_E`** (and by MRT=MDA, reaction time too).
+- But only the **compositional MDA condition** is established; **schedulability under data-aware EDF and TSN frame feasibility are NOT yet checked** ⇒ survivors still go through a per-candidate schedulability + network check.
+
+### How this fits the rest of the repo
+
+- This attacks the **N (candidate-count)** factor of `total = N × C` via latency reasoning + B&B; the `multirate_dag_graph/` graph-algorithm work attacks the **C (per-candidate analysis cost)** factor. **Orthogonal and composable.**
+- It is the concrete answer to the standing question "can a structural property cut the permutation explosion?" — the compositional property supplies an **admissible lower bound** enabling branch-and-bound. Worst case is still exponential (B&B), but it prunes massively and is *sound for feasibility* (never certifies a chain that violates its bound), at the cost of completeness (may discard truly-feasible-but-not-certifiable candidates).
+
+## `jld_pruning/` — empirical JLD-vs-RTAS candidate-count experiments (in scope)
+
+Scripts that **count** how many candidates the compositional JLD pruning leaves vs RTAS'20's arrangement count. Created 2026-06-23. Self-contained; depends only on `multirate_dag/` (for the faithful RTAS enumeration). Has its own [`jld_pruning/README.md`](jld_pruning/README.md). The full session reasoning is below — read it before re-running or trusting any single figure, because the verdict is **setup-dependent**.
+
+### Layout (reorganized 2026-06-23 into subdirectories)
+```
+jld_pruning/
+  jld_pruning_core.py     # shared counting engine (stays at top; every script imports it)
+  singlechain/            # ONE long chain = whole task path
+  multichain/             # several chains over a shared-task DAG, N=5..12  ← newest
+  legacy/                 # older harmonic / nonharmonic / sim / WATERS probes
+```
+Each subdir script adds the parent dir (`jld_pruning/`) to `sys.path` so `import jld_pruning_core` works; `legacy/jld_pruning_sim.py` adds the repo root too (for `multirate_dag*`).
+
+### Files
+- `jld_pruning_core.py` — the counting engine (no experiment of its own): per-edge MDĀ histogram, budget windows (slides 8–9), combination-level convolution count (slide 10), and `rtas_arrangement_count()` (the **faithful** RTAS count, see below). Everything imports from here; `run(period_fn, ns)` is period-agnostic. **Was named `jld_pruning_scaling.py`** — renamed because "scaling" read as harmonic and confused vs `nonharmonic`.
+- **`singlechain/`** — single chain = whole task path `T0→…→T_{N-1}`. Each task's period drawn **independently at random** from a pool; short chains with `P^N ≤ REPS` distinct realisations are **enumerated exactly** (`sample_chains`), else sampled.
+  - `jld_pruning_singlechain_jld.py` — **the main figure**: harmonic vs non-harmonic, JLD vs RTAS, JLD over the **global HP** (geo-mean over REPS chains/N). → `figures/singlechain_jld.png`.
+  - `jld_pruning_singlechain_jld_homogeneous.py` — same but JLD counted **per super-period** (HP-independent, RTAS-matched basis). Legend "JLD compositional + homogeneous". → `figures/singlechain_jld_homogeneous.png`.
+  - `jld_pruning_singlechain_jld_combined.py` — RTAS + JLD(HP) + JLD+homogeneous on one figure. → `figures/singlechain_jld_combined.png`.
+  - `jld_pruning_singlechain_jld_alpha.py` — **sweeps the latency tightness α** (`L_E = α·Σ periods`, α=1.0→0.4); JLD drops and crosses below RTAS as α tightens. → `figures/singlechain_jld_alpha.png`.
+- **`multichain/`** — several cause-effect chains over **one task DAG, sharing tasks/edges**. Has its own [`multichain/README.md`](jld_pruning/multichain/README.md).
+  - `multichain_cases.py` — 8 hand-built DAG cases **N=5..12** (a ladder of "diamonds" `a→{b,c}→d` so chains overlap on shared fork/join nodes, plus side branches). Validates (acyclic, chains are real paths, edge coverage) and **draws all 8 in one grid** so each case's structure is visible. → `figures/multichain_dags.png`.
+  - `multichain_jld.py` — counts RTAS / JLD(HP) / JLD+homogeneous(per-SP) per case. Because one edge can sit on several chains, it uses a **joint branch-and-bound DP** over all edges tracking each chain's accumulated MDĀ sum (prune when any chain ≥ its `L_E`) — convolving one chain in isolation is wrong when edges are shared. → `figures/multichain_jld.png`. **Finding: JLD+homogeneous(per-SP) sits well below RTAS in both regimes; global-HP JLD blows up for non-harmonic (HP-explosion artifact)** — same story as single-chain.
+- **`legacy/`** — `jld_pruning_harmonic.py` / `jld_pruning_nonharmonic.py` (harmonic tent path / cycled pool tables), `jld_pruning_plot.py` (scaling line chart → `legacy/figures/jld_pruning_lines.png`), `jld_pruning_waters.py` (WATERS-style attempt, **parked/WIP**; tasks not shared, small pool), `jld_pruning_sim.py` (earliest 3-ladder-case per-edge probe).
+
+### The MDĀ used (a guess the user accepted — not derived from a paper)
+`MDĀ(e, p_e) = max over consumers reading a producer of [ d(C_j) − r(P_{i(j)}) ]` (release-to-deadline span; None-reads = 0). Feasibility (slide 8): `r(P_i)+W < d(C_j)−W` (W=1). The compositional count = #JLD combinations with `Σ_e MDĀ(e) < L_E`, via convolving per-edge MDĀ histograms (no enumeration of the huge per-edge sets). Swapping the real MDĀ shifts numbers, not structure.
+
+### The faithful RTAS count (paper eqs 11–16) — a real correction made this session
+RTAS candidate count = `∏_edges (per-edge arrangement count)`. Per edge `Tx≤Ty`: super-period `SP=lcm(Tx,Ty)` holds `SP/Ty` slow jobs; slow job `s` interacts with `Q_s∈{q,q+1}` fast jobs (eqs 11–12, activation-window overlap, `q=⌈Ty/Tx⌉`); **per-edge count = `∏_s (Q_s+1)(Q_s+2)/2`** (eq 14 full / ψ-included, eq 16 product over the super-period's slow jobs). Harmonic = 1 slow job/SP → `(q+1)(q+2)/2`. **An earlier version applied ONE arrangement to all slow jobs (`q=min`) and badly under-counted non-harmonic** (e.g. edge 12→20 has slow-job groups [2,3,2] → faithful 6·10·6=360, old min-q gave 6). The fix is now in `rtas_arrangement_count`. ψ=0 (`(q+1)` per slow job) is the upstream C++ family; default is the paper's full.
+
+### Load-bearing findings / corrections (do not re-learn the hard way)
+- **RTAS is HP-independent; JLD grows with HP.** RTAS depends only on period *ratios* (q per edge); the heterogeneous JLD space depends on job counts `= HP/period`. So **small HP ⇒ JLD prunable below RTAS (JLD wins); large HP ⇒ JLD too big (JLD loses)**. HP is set by the period choice.
+- **The HP dependence was an unfair-counting artifact (fixed in the `_homogeneous` script).** I was counting JLD over the *global hyperperiod* (all `HP/Tc` consumers) while giving RTAS the *per-super-period* (homogeneous, eq 16) treatment — apples-to-oranges. By RTAS'20's homogeneous-dominance argument the same reduction applies to JLD: enumerate JLD over **one super-period `SP=lcm(Tp,Tc)`** per edge (the MDĀ *value* is unchanged since it repeats; only the count shrinks). Counted on this fair HP-independent basis, **JLD compositional sits BELOW RTAS in both harmonic and non-harmonic** (most decisively non-harmonic). So the user's method does win on count once both are counted the same way; the global-HP version is kept (`singlechain_jld.py`) only as the apples-to-oranges baseline. Caveat: the per-SP count treats each super-period's first consumer as optional and ignores cross-super-period producer reads (small JLD under-count).
+- **heterogeneous (JLD) vs homogeneous (RTAS) is the crux.** JLD = order-preserving *per-consumer* choice (`∏ C(n_p+m_c−1, m_c)` raw); RTAS = the dominance-reduced *homogeneous* arrangement. JLD's space is inherently larger, so at a loose `L_E` the compositional count can exceed RTAS even though it only keeps certifiable combos.
+- **Whether JLD beats RTAS is genuinely setup-dependent** (period pool, HP, and how tight `L_E` is). Early "JLD wins" results were on a small-HP cycled pool with an *inflated* `L_E`; clean random-pool runs (REPS≥100) show JLD ≥ RTAS in both regimes with the gap merely narrower for non-harmonic. Do not claim a blanket "JLD wins."
+- **`L_E` conventions matter and are easy to get wrong.** `run()` uses `L_E = α · sum(per)` = **sum over all tasks (counts repeats)**, NOT sum of distinct periods. The WATERS benchmark bound is `Σ(distinct involved periods)` (e.g. 3×10ms + 2×20ms ⇒ 30 = 10+20). Cycled-period scripts therefore use an *inflated* (looser) `L_E`; `compare.py` (distinct/random) is closer to sum-of-distinct. α=1 = the benchmark bound, which is the **loose** end (often near the feasibility floor); JLD only undercut RTAS at α<1 in the old runs.
+- **Conservativeness ⇒ certifiability cliff.** Too-tight `L_E` makes `Σ MDĀ < L_E` reject feasible chains (false negatives), worse for non-harmonic.
+- **log-axis caveat:** the count curves look "linear" because the y-axis is log — a straight line on log-y *is* exponential growth (`∏` of per-edge factors). That is expected, not a bug.
+
+### WATERS'15 facts (from the PDF in `docs/papers/pdf/`, Sec. IV-E / Tables VI–VII)
+30–60 critical cause-effect chains per system; each spans **1–3 distinct activation patterns** (70/20/10%), 2–5 runnables per pattern; **L_E = sum of the involved distinct periods**; **no cyclic period transitions** (e.g. 10→20→10 forbidden); multi-pattern chains are usually time-sync↔angle-sync. **The user rejects "no cyclic transitions" for this project** — in the compute+network problem each task has its own period independent of the others, so chains may revisit/repeat periods (hence `compare.py` draws each task's period at random from the pool).
+
+### Status / open items
+- `compare.py` is the live figure; verdict still pool-sensitive. Next candidates: a **JLD÷RTAS ratio panel** (ref line at 1.0) and a **sweep over several non-harmonic pools** to test robustness.
+- WATERS multi-chain (`jld_pruning_waters.py`) is parked until a single shared-task-pool model is defined.
+- No commit/push unless the user asks.
 
 ## `multirate_dag/` — RTAS'20 paper reproduction (in scope, no networking)
 
