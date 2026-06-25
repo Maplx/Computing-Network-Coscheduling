@@ -7,15 +7,15 @@ chains). We grow the DAG from 5 to 12 tasks as a ladder of "diamonds"
 (a -> {b,c} -> d) — every diamond makes two chains that share the fork node `a`
 and the join node `d` — plus a few side branches.
 
-Each case is a dict:
-    nodes  : list of task ids (0..N-1)
-    edges  : list of (u, v) data edges (a DAG)
-    chains : list of cause-effect chains, each a path (list of node ids); chains
-             share nodes/edges.
+Each case is a dict with `edges` (the DAG). Its `chains` are set at import to the
+COMPLETE set of cause-effect chains = every source->sink path (all_paths), NOT a
+hand-picked subset -- so the chain count is whatever the structure gives
+(N = 2,2,4,4,5,8,12,15 for N = 5..12; e.g. three diamonds in series => 2^3 = 8).
 
-Periods are assigned to NODES from a pool (period[v] = pool[v % len(pool)]); an
-edge (u,v) then has producer period = period[u], consumer period = period[v].
-Two pools (harmonic / non-harmonic) reuse the SAME structures.
+Periods are assigned to nodes at COUNT time by drawing each node's period at random
+from a pool (multichain_jld.py); an edge (u,v) has producer period = period[u],
+consumer period = period[v]. Two pools (harmonic / non-harmonic) reuse the SAME
+structures.
 
 `draw_cases()` renders all cases in one grid figure so the structure of every
 case is visible. -> figures/multichain_dags.png
@@ -37,50 +37,28 @@ OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
 
 
-# --- the 8 cases (N = 5..12) ---------------------------------------------------
-# Built so chains overlap. Each diamond a->{b,c}->d yields two chains sharing a,d.
+# --- the 8 cases (N = 5..12), defined by EDGES only ----------------------------
+# A ladder of "diamonds" a->{b,c}->d (chains share the fork a and join d) plus side
+# branches. The cause-effect chains are NOT hand-picked: each case's `chains` is the
+# COMPLETE set of source->sink paths (computed below by all_paths). So the chain count
+# is whatever the structure gives -- N = 2,2,4,4,5,8,12,15 for N = 5..12.
 
 CASES = {
-    5: dict(  # one diamond + tail
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)],
-        chains=[[0, 1, 3, 4], [0, 2, 3, 4]],
-    ),
-    6: dict(  # one diamond + 2-node tail (longer shared tail)
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)],
-        chains=[[0, 1, 3, 4, 5], [0, 2, 3, 4, 5]],
-    ),
-    7: dict(  # two diamonds in series (share the middle join node 3)
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 6), (5, 6)],
-        chains=[[0, 1, 3, 4, 6], [0, 2, 3, 5, 6], [0, 1, 3, 5, 6]],
-    ),
-    8: dict(  # two diamonds + shared sink tail node 7
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
-               (4, 6), (5, 6), (6, 7)],
-        chains=[[0, 1, 3, 4, 6, 7], [0, 2, 3, 5, 6, 7], [0, 1, 3, 5, 6, 7]],
-    ),
-    9: dict(  # two diamonds + an extra input task 7 feeding the 2nd diamond
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
-               (4, 6), (5, 6), (7, 5), (6, 8)],
-        chains=[[0, 1, 3, 4, 6, 8], [0, 2, 3, 5, 6, 8], [7, 5, 6, 8]],
-    ),
-    10: dict(  # three diamonds in series (ladder)
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
-               (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9)],
-        chains=[[0, 1, 3, 4, 6, 7, 9], [0, 2, 3, 5, 6, 8, 9],
-                [0, 1, 3, 5, 6, 7, 9]],
-    ),
-    11: dict(  # three diamonds + side sink 10 off the middle join
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
-               (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9), (6, 10)],
-        chains=[[0, 1, 3, 4, 6, 7, 9], [0, 2, 3, 5, 6, 8, 9],
-                [0, 1, 3, 5, 6, 7, 9], [0, 2, 3, 4, 6, 10]],
-    ),
-    12: dict(  # three diamonds + side sink 10 + extra input 11 into 2nd diamond
-        edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
-               (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9), (6, 10), (11, 4)],
-        chains=[[0, 1, 3, 4, 6, 7, 9], [0, 2, 3, 5, 6, 8, 9],
-                [0, 1, 3, 5, 6, 7, 9], [11, 4, 6, 10]],
-    ),
+    5: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)]),                  # one diamond + tail
+    6: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (4, 5)]),          # diamond + 2-node tail
+    7: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                   (4, 6), (5, 6)]),                                          # two diamonds in series
+    8: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                   (4, 6), (5, 6), (6, 7)]),                                  # two diamonds + tail node 7
+    9: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                   (4, 6), (5, 6), (7, 5), (6, 8)]),                          # two diamonds + extra input 7
+    10: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                    (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9)]),         # three diamonds in series
+    11: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                    (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9), (6, 10)]),  # three diamonds + side sink 10
+    12: dict(edges=[(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5),
+                    (4, 6), (5, 6), (6, 7), (6, 8), (7, 9), (8, 9),
+                    (6, 10), (11, 4)]),                                       # + side sink 10 + extra input 11
 }
 
 
@@ -89,6 +67,36 @@ def case_nodes(case):
     for u, v in case["edges"]:
         ns.add(u); ns.add(v)
     return sorted(ns)
+
+
+def all_paths(case):
+    """The COMPLETE set of cause-effect chains = every source->sink path in the DAG
+    (no hand-picked subset). DFS from every source (in-degree 0) to every sink
+    (out-degree 0)."""
+    nodes = case_nodes(case)
+    adj = {v: [] for v in nodes}
+    indeg = {v: 0 for v in nodes}
+    outdeg = {v: 0 for v in nodes}
+    for u, v in case["edges"]:
+        adj[u].append(v); indeg[v] += 1; outdeg[u] += 1
+    sinks = {v for v in nodes if outdeg[v] == 0}
+    paths = []
+
+    def dfs(u, path):
+        if u in sinks:
+            paths.append(path[:])
+            return
+        for w in sorted(adj[u]):
+            dfs(w, path + [w])
+
+    for s in sorted(v for v in nodes if indeg[v] == 0):
+        dfs(s, [s])
+    return paths
+
+
+# chains = ALL source->sink paths (set once at import; structure-determined count).
+for _case in CASES.values():
+    _case["chains"] = all_paths(_case)
 
 
 def periods_for_case(nodes, pool):
@@ -164,11 +172,13 @@ def _positions(nodes, edges):
     return pos
 
 
-def draw_case(ax, n, case, pool):
+def draw_case(ax, n, case):
+    """Draw one DAG: nodes are tasks tau_i (no period — periods are drawn at random
+    from the pool per run in multichain_jld.py, so a fixed label would be misleading).
+    The cause-effect chains are listed below the DAG in tau-notation."""
     nodes = case_nodes(case)
-    per = periods_for_case(nodes, pool)
     pos = _positions(nodes, case["edges"])
-    r = 0.26
+    r = 0.32
     for u, v in case["edges"]:
         x0, y0 = pos[u]; x1, y1 = pos[v]
         ux, uy = (x1 - x0), (y1 - y0)
@@ -182,33 +192,35 @@ def draw_case(ax, n, case, pool):
         x, y = pos[v]
         ax.add_patch(Circle((x, y), r, facecolor="#dbe9f6",
                             edgecolor="#1f5fa8", lw=1.4, zorder=2))
-        ax.text(x, y + 0.04, f"$\\tau_{{{v}}}$", ha="center", va="center",
-                fontsize=8.5, zorder=3)
-        ax.text(x, y - 0.115, f"{per[v]}", ha="center", va="center",
-                fontsize=6.0, color="#b2182b", zorder=3)
+        ax.text(x, y, rf"$\tau_{{{v}}}$", ha="center", va="center",
+                fontsize=18, zorder=3)
     xs = [p[0] for p in pos.values()]; ys = [p[1] for p in pos.values()]
     ax.set_xlim(min(xs) - 0.6, max(xs) + 0.6)
-    ax.set_ylim(min(ys) - 0.9, max(ys) + 0.9)
+    ax.set_ylim(min(ys) - 1.7, max(ys) + 0.8)
     ax.set_aspect("equal"); ax.axis("off")
-    chains_txt = "\n".join(
-        "  " + "→".join(str(c) for c in ch) for ch in case["chains"])
+    chains = case["chains"]
+    if len(chains) <= 6:                                   # list them all
+        chains_txt = "\n".join(
+            "$" + r"\!\to\!".join(rf"\tau_{{{c}}}" for c in ch) + "$"
+            for ch in chains)
+    else:                                                  # too many to list -> show 3 + count
+        head = "\n".join(
+            "$" + r"\!\to\!".join(rf"\tau_{{{c}}}" for c in ch) + "$"
+            for ch in chains[:3])
+        chains_txt = head + f"\n  … {len(chains)} source→sink chains total"
     ax.set_title(f"N={n}  ({len(nodes)} tasks, {len(case['edges'])} edges, "
-                 f"{len(case['chains'])} chains)", fontsize=9, fontweight="bold")
-    ax.text(0.5, -0.02, chains_txt, transform=ax.transAxes, ha="center",
-            va="top", fontsize=6.3, color="#333", family="monospace")
+                 f"{len(chains)} chains)", fontsize=13, fontweight="bold")
+    ax.text(0.5, -0.06, chains_txt, transform=ax.transAxes, ha="center",
+            va="top", fontsize=15, color="#222")
 
 
-def draw_cases(pool=HARM_POOL, fname="multichain_dags.png"):
+def draw_cases(fname="multichain_dags.png"):
     items = sorted(CASES.items())
-    fig, axes = plt.subplots(2, 4, figsize=(18, 8.5))
+    fig, axes = plt.subplots(2, 4, figsize=(20, 12))
     for ax, (n, case) in zip(axes.flat, items):
-        draw_case(ax, n, case, pool)
+        draw_case(ax, n, case)
     for ax in list(axes.flat)[len(items):]:
         ax.axis("off")
-    fig.suptitle("Multi-chain task DAGs with SHARED tasks  "
-                 f"(node label = $\\tau_i$, red = period; pool {pool})",
-                 fontsize=13, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
     out = OUT / fname
     fig.savefig(out, dpi=170, bbox_inches="tight", facecolor="white")
     print(f"saved {out}")
@@ -222,4 +234,4 @@ if __name__ == "__main__":
         tag = f"  (free edges: {sorted(free)})" if free else ""
         print(f"N={n:2d}: {len(nodes)} tasks, {len(case['edges'])} edges, "
               f"{len(case['chains'])} chains{tag}")
-    draw_cases(HARM_POOL, "multichain_dags.png")
+    draw_cases("multichain_dags.png")

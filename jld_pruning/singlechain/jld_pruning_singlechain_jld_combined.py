@@ -29,6 +29,7 @@ from jld_pruning_singlechain_jld_homogeneous import counts_for as counts_sp
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
 
+REPS = 3000
 
 def series(pool):
     rng = random.Random(SEED)
@@ -52,9 +53,9 @@ def main():
         ax.plot(ns, rtas_g, "s-", color="black", lw=2.8, ms=5, zorder=5,
                 label="RTAS'20")
         ax.plot(ns, hp_g, "o-", color="#d62728", lw=2.2, ms=4,
-                label="JLD compositional")
+                label="JLD")
         ax.plot(ns, sp_g, "o-", color="#1f77b4", lw=2.2, ms=4,
-                label="JLD compositional + homogeneous")
+                label="JLD + RTAS'20")
         ax.set_yscale("log")
         ax.set_xlabel("chain length  N  (# tasks; period per task random from pool)", fontsize=11)
         ax.set_title(title, fontsize=12, fontweight="bold")
@@ -63,8 +64,8 @@ def main():
         ax.legend(fontsize=9.5, loc="upper left")
     axes[0].set_ylabel("# candidates  (log scale)", fontsize=12)
 
-    fig.suptitle("Single-chain JLD vs RTAS'20  (L_E = Σ task periods; "
-                 f"geo-mean over {REPS} random chains/N)",
+    fig.suptitle("Single-chain JLD vs RTAS'20 vs JLD + RTAS'20, "
+                 f"mean over {REPS} random chains/N)",
                  fontsize=13, fontweight="bold")
 
 

@@ -9,14 +9,16 @@ constrained by *every* chain through it at once.
 
 | file | what it does |
 |---|---|
-| `multichain_cases.py` | 8 hand-built DAG cases, **N = 5..12 tasks**, each a ladder of "diamonds" (`a → {b,c} → d`, two chains sharing `a` and `d`) plus side branches, so chains overlap on shared tasks. Validates each case (acyclic, chains are real paths, edge coverage) and renders all 8 in one grid → `figures/multichain_dags.png`. Periods are assigned to nodes from a pool (`period[v] = pool[v % len]`). |
-| `multichain_jld.py` | Counts candidates per case and draws the comparison → `figures/multichain_jld.png`. |
+| `multichain_cases.py` | 8 hand-built DAG cases (EDGES only), **N = 5..12 tasks**, a ladder of "diamonds" (`a → {b,c} → d`) plus side branches. Each case's **`chains` = the COMPLETE set of source→sink paths** (`all_paths`, not a hand-picked subset), so the chain count is structure-determined: **2, 2, 4, 4, 5, 8, 12, 15** for N = 5..12 (e.g. three diamonds in series ⇒ 2³ = 8). Renders all 8 in one grid → `figures/multichain_dags.png`. Periods are drawn at random from a pool at count time. |
+| `multichain_jld.py` | Counts candidates per case (α = 1) and draws RTAS / JLD / JLD+homogeneous → `figures/multichain_jld.png`. |
+| `multichain_jld_alpha.py` | Sweeps the latency tightness α = 1.0, 0.9, 0.8, 0.7 (global-HP JLD, RTAS as the α-independent reference) → `figures/multichain_jld_alpha.png`. Uses the floor-to-1 geo-mean (same batch, count 0 → 1) so the α lines stay monotone. |
 
 ## How to run
 
 ```bash
-python jld_pruning/multichain/multichain_cases.py   # validate + draw the 8 DAGs
-python jld_pruning/multichain/multichain_jld.py      # count + comparison figure
+python jld_pruning/multichain/multichain_cases.py      # validate + draw the 8 DAGs
+python jld_pruning/multichain/multichain_jld.py         # count + comparison figure
+python jld_pruning/multichain/multichain_jld_alpha.py   # alpha sweep figure
 ```
 
 ## What is counted (per case, per period pool harmonic/non-harmonic)

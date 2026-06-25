@@ -75,11 +75,19 @@ python jld_pruning/legacy/jld_pruning_plot.py        # -> legacy/figures/jld_pru
 ## The MDĀ used (a guessed definition — confirm before trusting)
 
 `MDĀ(e, p_e) = max over consumers reading a producer of [ d(C_j) − r(P_{i(j)}) ]`
-(release-to-deadline span; None-reads contribute 0). Feasibility test (slide 8):
-`r(P_i)+W < d(C_j)−W`. Consumer trichotomy mandatory/optional/impossible and the
-`[P^oldest, P^latest]` (or `[P^oldest, None]`) windows per the design. The user
-said this definition is acceptable, but it is still an instantiation — swapping
-the real MDĀ shifts the numbers (not the structure).
+(release-to-deadline span; impossible/None-reads contribute 0). Feasibility test
+(slide 8): `r(P_i)+W < d(C_j)−W`. The user said this definition is acceptable, but
+it is still an instantiation — swapping the real MDĀ shifts the numbers (not the
+structure).
+
+**Consumer classification (2026-06-24 revision, SWAPPABLE).** A consumer either
+**reads** (a feasible producer exists by its **deadline**, `p_latest ≥ 0`) or is
+**impossible** (`∀i: r(P_i)+W_i > d(C_j)−W_j` → reads nothing). The slides' middle
+**Optional** category was dropped: gating Mandatory on "producer guaranteed done
+before the consumer's *release*" made whole edges Optional at small HP (harmonic)
+→ min-MDA collapsed to 0 (a bug). The gate is now feasibility at the *deadline*.
+Pluggable via `jld_pruning_core.CONSUMER_POLICY` / `classify_consumer(policy=)`:
+`"feasible"` (default) vs `"guaranteed"` (legacy slide behavior, kept for rollback).
 
 ## Findings so far (and the load-bearing caveats)
 

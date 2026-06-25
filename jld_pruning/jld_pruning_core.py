@@ -54,6 +54,25 @@ NS = list(range(5, 16))
 ALPHAS = [1.0, 0.7, 0.5, 0.4, 0.3, 0.2]
 INF = float("inf")
 
+# --- consumer-classification policy (SWAPPABLE — the user may revisit this) -----------
+# Decides, per consumer C_j, whether it "reads" (mandatory) or "reads nothing"
+# (impossible). The whole downstream pipeline (edge_histogram / mda_min_edge /
+# homog_*) only reads the (mandatory, impossible) flags, so changing the model =
+# changing classify_consumer() / this constant ONLY.
+#
+#   "feasible"   (default, current model): a consumer reads iff a timing-feasible
+#                producer exists (slide-8 test on its DEADLINE). NO optional category.
+#                impossible  <=>  for all i: r(P_i)+Wp > d(C_j)-Wc   (nothing readable).
+#                Rationale: C_j executes in [release, deadline] and reads the freshest
+#                producer done by its DEADLINE, so feasibility (deadline-based) is the
+#                gate. (This fixes the bug where small-HP boundary consumers were judged
+#                "optional" -> read None -> whole-edge min-MDA collapsed to 0.)
+#   "guaranteed" (LEGACY, kept for rollback/comparison): mandatory only if a producer is
+#                GUARANTEED done before the consumer's RELEASE (d(P_i) <= r(C_j));
+#                feasible-but-not-guaranteed = optional (may read OR read None). This is
+#                the version that under-counts data age at small HP.
+CONSUMER_POLICY = "feasible"
+
 
 def lcm_list(xs):
     return reduce(lambda a, b: a * b // gcd(a, b), xs)
@@ -105,17 +124,30 @@ def rtas_arrangement_count(per, psi0=False):
     return total
 
 
-def consumer_specs(Tp, Tc, hp):
-    """Per consumer: dC, P^latest, mandatory/impossible flags (alpha-independent)."""
+def classify_consumer(rC, dC, Tp, Dp, n_p, policy=None, Wp=W, Wc=W):
+    """One consumer's (p_latest, mandatory, impossible). SWAPPABLE via `policy`
+    (see CONSUMER_POLICY). p_latest = newest timing-feasible producer index
+    (slide-8: r(P_i)+Wp < d(C_j)-Wc); impossible = no feasible producer at all."""
+    policy = policy or CONSUMER_POLICY
+    p_latest = min(int(floor((dC - Wp - Wc) / Tp - EPS)), n_p - 1)     # newest feasible
+    impossible = p_latest < 0
+    if policy == "guaranteed":                                        # LEGACY split
+        guar = int(floor((rC - Dp) / Tp + EPS))                       # guaranteed-done producer
+        mandatory = (not impossible) and guar >= 0                    # else -> optional
+    else:                                                             # "feasible" (default)
+        mandatory = not impossible                                    # read iff feasible; no optional
+    return p_latest, mandatory, impossible
+
+
+def consumer_specs(Tp, Tc, hp, policy=None):
+    """Per consumer: (dC, P^latest, mandatory, impossible) flags (alpha-independent).
+    Classification rule is swappable via `policy` / CONSUMER_POLICY."""
     Dp, Dc = Tp, Tc
     n_p, m_c = hp // Tp, hp // Tc
     specs = []
     for j in range(m_c):
         rC, dC = j * Tc, j * Tc + Dc
-        p_latest = min(int(floor((dC - W - W) / Tp - EPS)), n_p - 1)   # newest feasible
-        impossible = p_latest < 0
-        guar = int(floor((rC - Dp) / Tp + EPS))                       # guaranteed-done producer
-        mandatory = (not impossible) and guar >= 0
+        p_latest, mandatory, impossible = classify_consumer(rC, dC, Tp, Dp, n_p, policy)
         specs.append((dC, p_latest, mandatory, impossible))
     return specs, n_p
 

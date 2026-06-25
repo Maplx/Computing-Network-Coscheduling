@@ -23,11 +23,23 @@ from jld_pruning_core import (
     consumer_specs, convolve_count_below, edge_histogram,
     mda_min_edge, rtas_arrangement_count,
 )
+import math
+
 from jld_pruning_singlechain_jld import HARM, NONHARM, NS, SEED, _gmean, _lcm, sample_chains
 
-ALPHAS = [1.0, 0.8, 0.6, 0.4]
+
+def _gmean_floor(xs):
+    """Geo-mean over the FULL (same) batch of chains, infeasible (count=0) floored to 1.
+    Because we never DROP chains, the per-alpha average stays over an identical set, so
+    it is monotone in alpha (tighter alpha -> never more candidates). Dropping zeros (as
+    plain geo-mean does) averages a different, count-biased subset per alpha and can make
+    a smaller alpha sit ABOVE a larger one -- a selection artifact, not a real effect."""
+    xs = [x if x > 0 else 1.0 for x in xs]
+    return math.exp(sum(math.log(x) for x in xs) / len(xs))
+
+ALPHAS = [1.0, 0.9, 0.8, 0.7]
 REPS = 3000                                  # 4 alphas x full-HP -> keep modest
-ACOL = {1.0: "#f4a582", 0.8: "#d6604d", 0.6: "#b2182b", 0.4: "#67001f"}
+ACOL = {1.0: "#f4a582", 0.9: "#d6604d", 0.8: "#b2182b", 0.7: "#67001f"}
 
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
@@ -64,7 +76,7 @@ def series(pool):
                 jl[a].append(j[a])
         ns.append(n); rtas_g.append(_gmean(rt))
         for a in ALPHAS:
-            jld_g[a].append(_gmean(jl[a]))
+            jld_g[a].append(_gmean_floor(jl[a]))   # same batch, count=0 -> 1: monotone in alpha
     return ns, rtas_g, jld_g
 
 
@@ -88,8 +100,8 @@ def main():
     axes[0].set_ylabel("# candidates  (log scale)", fontsize=12)
 
     fig.suptitle("Single-chain JLD vs RTAS as the latency bound tightens  "
-                 f"(L_E = α·Σ task periods; geo-mean over {REPS} random chains/N)",
-                 fontsize=12.5, fontweight="bold")
+                 f"(L = α·Σ task periods; mean over {REPS} random chains/N, )",
+                 fontsize=12, fontweight="bold")
 
 
     out = OUT / "singlechain_jld_alpha.png"

@@ -110,7 +110,7 @@ def main():
         ax.plot(ns, jld_g, "o-", color="#d62728", lw=2.4, ms=5,
                 label="JLD compositional")
         ax.set_yscale("log")
-        ax.set_xlabel("chain length  N  (# tasks; period per task random from pool)", fontsize=11)
+        ax.set_xlabel("chain length  N  (# tasks)", fontsize=11)
         ax.set_title(title, fontsize=12, fontweight="bold")
         ax.set_xticks(ns)
         ax.grid(True, which="both", ls=":", alpha=0.4)
@@ -118,7 +118,7 @@ def main():
     axes[0].set_ylabel("# candidates  (log scale)", fontsize=12)
 
     fig.suptitle("JLD compositional vs RTAS'20 candidate count  "
-                 f"(L_E = Σ task periods; geo-mean over {REPS} random chains per N)",
+                 f"(L = Σ task periods; mean over {REPS} random chains per N)",
                  fontsize=13, fontweight="bold")
 
 
