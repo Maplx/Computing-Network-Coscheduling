@@ -191,6 +191,50 @@ def edge_histogram(specs, Tp, B_e):
     return dict(hist)
 
 
+def best_edge_histogram(specs, Tp, Tc, W=W):
+    """{ best-case edge MDA value : #order-preserving patterns }, over the SAME pattern
+    space as edge_histogram but using the per-edge CONSISTENT best-case data age.
+
+    Data age of a (consumer C, producer P) read = (consumer finish) − (producer start),
+    minimised over schedules where both obey their [release, deadline] windows + precedence
+    and EXECUTION TIMES count (producer & consumer WCET = W). The minimum is obtained by
+    producing as LATE as possible; but all consumers reading the SAME producer share ONE
+    producer finish time f_P, bound by the EARLIEST reader (so it can still execute):
+        f_P = min( d_{P_i},  d_{C_first} − W ),   clamped to ≥ r_{P_i} + W
+        DA_best(C) = max(r_C − f_P, 0) + 2W        ( ≥ 2W = producer + consumer execution )
+    The edge value is the max over its consumers. Order-preserving ⇒ the consumers reading
+    one producer are contiguous, so the first (earliest-deadline) one sets f_P. Since
+    DA_best ≤ DA_worst, the resulting count (Σ < L_E) is ≥ the worst-case (sufficient) one
+    -> a NECESSARY filter. (Per-edge consistent; cross-edge job-sharing — a job that is a
+    consumer of one edge and producer of the next — is NOT modelled; that needs a full
+    job-DAG best-case timing analysis.)"""
+    dp = defaultdict(int)
+    dp[(-1, 0, 0)] = 1                # (last producer idx, current group's f_P, running max DA)
+    for dC, p_latest, mandatory, impossible in specs:
+        rC = dC - Tc
+        nd = defaultdict(int)
+        for (last, fP, mx), cnt in dp.items():
+            if impossible:
+                nd[(last, fP, mx)] += cnt
+                continue
+            if not mandatory:                        # optional: read None (no age)
+                nd[(last, fP, mx)] += cnt
+            a = 0 if last < 0 else last               # order-preserving
+            for i in range(a, p_latest + 1):
+                if i == last:
+                    f = fP                            # same producer group: shared finish
+                else:
+                    f = min((i + 1) * Tp, dC - W)     # new group: earliest reader binds f_P
+                    f = max(f, i * Tp + W)            # >= producer earliest finish
+                da = max(rC - f, 0) + 2 * W
+                nd[(i, f, max(mx, da))] += cnt
+        dp = nd
+    hist = defaultdict(int)
+    for (last, fP, mx), cnt in dp.items():
+        hist[mx] += cnt
+    return dict(hist)
+
+
 def homog_edge_histogram(specs, Tp, Tc, hp, B_e):
     """{ MDA-hat value : #homogeneous patterns } — the SP-periodic SUBSET of the
     heterogeneous patterns edge_histogram enumerates over the SAME `specs`/`hp`.
