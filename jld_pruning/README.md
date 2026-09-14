@@ -1,128 +1,74 @@
-# JLD compositional-pruning experiments
+# `jld_pruning/` — pruning the job-level-dependency candidate space
 
-Candidate-count experiments for the **compositional-property-based JLD pruning**
-(Subproblem 1 — see the section of the same name in the repo-root `CLAUDE.md`).
-The question these scripts answer: **how many job-level-dependency (JLD) pattern
-combinations does compositional pruning leave, vs RTAS'20's arrangement count?**
+Given a task chain (periods, WCETs) and a data-age bound `L`, how many **graph JLDs**
+(one producer→consumer assignment per edge, i.e. one candidate job DAG) can be ruled
+in or out *before* any schedule exists? These scripts answer that empirically.
 
-> These are research/exploration scripts, not part of the `src/` simulator.
-> They only depend on `multirate_dag/` (for the faithful RTAS arrangement
-> enumeration) — nothing here touches `src/` or `tsn_e2e_demo/`.
+Two verdicts per candidate, both schedule-independent:
 
-## Layout (subdirectories)
+| verdict | meaning |
+| --- | --- |
+| **latency-safe** | *schedulable ⇒ every chain meets its bound.* Does **not** claim the candidate is schedulable. |
+| **latency-possible** | cannot be proven to violate any bound. A **superset** of latency-safe; the rest still needs a schedule + exact check. |
 
-```
-jld_pruning/
-  jld_pruning_core.py     # shared counting engine (no experiment of its own)
-  singlechain/            # ONE long chain = whole task path (clean scaling trends)
-  multichain/             # several chains over a shared-task DAG, N=5..12  ← newest
-  legacy/                 # older harmonic / non-harmonic / sim / WATERS probes
-```
+Convention everywhere: `L = α · Σ(task periods)`, α = 1 unless stated.
 
-`jld_pruning_core.py` stays at the top; every script imports it (each adds the
-parent dir to `sys.path` so the import works from its subdirectory).
+## Core algorithms (top level)
 
-### `jld_pruning_core.py` — shared engine
+| file | what it is |
+| --- | --- |
+| `ejld_core.py` | The framework. Per-edge JLD sets (order-preserving, timing-feasible, **local-edge freshness floor**), the three schedule-independent DA quantities per ejld (`DA_max^UB`, `DA_max^LB`, `DA_min^LB`), per-ejld junction bounds, the graph-level *impossible*/*certified* tests, and `edge_triple_histogram` — a DP twin that produces an edge's histogram **without enumerating** its (astronomically many) ejlds. |
+| `ejld_pair.py` | **Pair-level exact bounds.** Two adjacent edges fix a concrete 3-job chain, so EF/LS can be propagated directly — no junction slack inside the segment. Also `pair_feasible`, which finds **dead pairs**: combinations where the chained waits already miss a deadline, so *no* schedule exists. Strictly the tightest test here. |
+| `ejld_pair_hist.py` | DP twin of the above: a 2-edge segment's histograms over the **full** pair space without enumerating it. Verified bucket-identical to explicit enumeration on a 72-case battery. Raises `StateExplosion` past `MAX_STATES`. |
+| `ejld_conditioned.py` | Set-level ejld deletion at near-pair tightness without enumerating partners: a bottleneck (min-max) DP over the partner's read positions. The scalable form for huge non-harmonic sets. |
+| `gcl_net.py`, `topo.txt` | Fixed-GCL network model (ring of 4 switches, 3 ECUs, manual routes, per-port gate windows). `arrival`/`next_start` give the **best-case** multi-hop arrival; an arrival already past the consumer's latest start is a proof that the dependency cannot be served. |
+| `jld_pruning_core.py` | The RTAS'20 baseline count (`rtas_arrangement_count`, paper eqs 11–16) plus the older MDĀ-histogram engine that the EJLD framework superseded. |
 
-The per-edge MDĀ histogram, budget windows (slide 8–9), combination-level count
-(slide 10), and `rtas_arrangement_count()` = the **real** RTAS arrangement
-enumeration (activation-window overlap, eqs 11–16, handles non-harmonic).
-Period-agnostic: `run(period_fn=...)`.
+`FRESHNESS_POLICY` / `DataEdge.local` gate the freshness floor: it holds only on
+**local** (same-ECU) edges, where the producer's value dies when the next producer
+job writes. On a remote edge the consumer's copy is refreshed on frame arrival, so
+the overwrite instant carries an unknown network delay — build those with
+`local=False`.
 
-### `singlechain/` — SINGLE-CHAIN simplification (clean & controllable)
+## Experiments
 
-Models the cause-effect chain as **ONE long chain = the entire task path**
-`T0 → … → T_{N-1}` (N tasks, N-1 JLD edges, **1 chain**), `L_E = α · Σ(periods)`.
-A deliberate simplification (NOT the WATERS structure). Each task draws its period
-independently at random from a pool (repeats allowed); short chains with `P^N ≤ REPS`
-distinct realisations are **enumerated exactly** (no sampling), else sampled.
+| file | question | output |
+| --- | --- | --- |
+| `singlechain/singlechain_enhanced_n5_10.py` | **The main experiment.** Enhanced ladder (2-edge segments + dead pairs + junction-aware constants) on N=5..12, both pools, α=1. | `singlechain/figures/singlechain_enhanced_n5_10{,_table}.png` + per-chain JSON (`--replot` re-renders in seconds) |
+| `singlechain/singlechain_enhanced_nh_noguard.py` | Same, but **unbiased**: no size guard, no redraws; chains the prototype cannot compute are reported, never replaced. | `..._nh_noguard{,_table}.png` + JSON |
+| `singlechain/jld_pruning_singlechain_jld.py` | The JLD-vs-RTAS candidate-count baseline; also owns the shared pools/seed (`HARM`, `NONHARM`, `SEED`). | `singlechain_jld.png` |
+| `singlechain/gcl_enh_table.py` | GCL test alone vs enhanced vs both, N=3..8 (also sweeps GCL configs and placements). | `gcl_enh_table_{1,2}.png` |
+| `singlechain/gcl_only_table.py` | GCL test alone across GCL configs, every column on identical chains. | `gcl_only_table.png` |
 
-| script | figure | what it does |
-|---|---|---|
-| `jld_pruning_singlechain_jld.py` | `singlechain_jld.png` | JLD (global HP) vs RTAS, harmonic & non-harmonic panels. |
-| `jld_pruning_singlechain_jld_homogeneous.py` | `singlechain_jld_homogeneous.png` | JLD counted **per super-period** (HP-independent, RTAS-matched) — JLD sits below RTAS. |
-| `jld_pruning_singlechain_jld_combined.py` | `singlechain_jld_combined.png` | RTAS + JLD(HP) + JLD+homogeneous on one figure. |
-| `jld_pruning_singlechain_jld_alpha.py` | `singlechain_jld_alpha.png` | sweeps the latency tightness α; JLD drops and crosses below RTAS as α tightens. |
+## `paper45/` — clean-room implementation of the paper's Sections 3–5
 
-### `multichain/` — SHARED-TASK DAGs (N = 5..12)
+Implements the draft's equations by number, independently of `ejld_core`.
 
-Several cause-effect chains over one DAG, **sharing tasks/edges**. See
-[`multichain/README.md`](multichain/README.md). `multichain_cases.py` defines &
-draws the 8 cases (`figures/multichain_dags.png`); `multichain_jld.py` counts via a
-**joint branch-and-bound DP** across the overlapping chains and compares RTAS /
-JLD(HP) / JLD+homogeneous (`figures/multichain_jld.png`).
+| file | what |
+| --- | --- |
+| `paper45_core.py` | eq 3 LS, eq 5 DA_UB, eqs 6–8 DA_LB (incl. periodic wrap), Sec-4 summaries (eqs 9–10) + Step A (eq 11), Sec-5 job-correspondence recursions (eqs 13–18), and the junction-aware variants. |
+| `verify_paper45.py` | The trust anchor: paper anchors, cross-check against `ejld_core` (sets and per-consumer rows identical), Theorem 5/6 invariants over full graph-JLD spaces, Step-A soundness, and the measured slack of Sec-5 vs the exact pair bounds. |
+| `sec4j_singlechain.py`, `sec5j_singlechain.py` | Section 4 / Section 5 (both **+junction**) run on the *identical* chains as the main enhanced experiment, in the same table/figure format, so the two can be read cell by cell. |
+| `compare_multichain_short.py` | Many short chains over a shared-task DAG — the regime where Section 5's job correspondence actually pays off. |
 
-### `legacy/` — older probes (kept, lower priority)
+`paper45_core.FRESHNESS_POLICY` defaults to `"off"` so this package stays faithful
+to the paper; `verify_paper45.py` forces both modules to `"off"`.
 
-| script | what it does |
-|---|---|
-| `jld_pruning_harmonic.py` | HARMONIC single-chain table: N=5..15 × α on the harmonic "tent" path `{10,20,40,80}`. |
-| `jld_pruning_nonharmonic.py` | Cycles a period **pool** (HP=lcm); harmonic vs non-harmonic pool table. |
-| `jld_pruning_plot.py` | Line chart of `run()`: count vs N → `figures/jld_pruning_lines.png`. |
-| `jld_pruning_sim.py` | Earliest probe: 3 `cpp_benchmark` ladder cases (5/6/7 tasks), per-edge breakdown. |
-| `jld_pruning_waters.py` | First WATERS'15 attempt (disjoint chains, parked — see caveats below). |
+## Headline findings
 
-## How to run
+- On long single chains at α=1 the whole summary/correspondence family (Sec 4, 4+junc,
+  5, 5+junc) classifies **nothing** — possible/raw 100 %, safe 0 — while the enhanced
+  pair ladder on the *same chains* reaches possible/raw 65 %→31 % with latency-safe
+  candidates on 100 % of chains. Only pair-level segments break through.
+- Method ordering: `Sec4 < {Sec5, Sec4+junc} < Sec5+junc < enhanced pair ladder`.
+- Per-edge *impossibility* pruning is structurally dead: the LB-side junction slack
+  `2·Σ_junc T` does not shrink with α while the provable age of any ejld caps at ~HP.
+  The fix is coarser segmentation, which is what the pair ladder does.
+- Dead pairs (no schedule exists at all) account for ~49–66 % of the raw space and are
+  invisible to every per-edge test.
+- The fixed-GCL network test prunes broadly on its own (grows with N) and overlaps
+  heavily with the latency tests; their union adds only ~10–20 points.
 
-```bash
-python jld_pruning/multichain/multichain_cases.py   # draw the 8 shared-task DAGs
-python jld_pruning/multichain/multichain_jld.py      # multi-chain JLD vs RTAS figure
-python jld_pruning/singlechain/jld_pruning_singlechain_jld_combined.py
-python jld_pruning/singlechain/jld_pruning_singlechain_jld_alpha.py
-python jld_pruning/legacy/jld_pruning_plot.py        # -> legacy/figures/jld_pruning_lines.png
-```
-
-## The MDĀ used (a guessed definition — confirm before trusting)
-
-`MDĀ(e, p_e) = max over consumers reading a producer of [ d(C_j) − r(P_{i(j)}) ]`
-(release-to-deadline span; impossible/None-reads contribute 0). Feasibility test
-(slide 8): `r(P_i)+W < d(C_j)−W`. The user said this definition is acceptable, but
-it is still an instantiation — swapping the real MDĀ shifts the numbers (not the
-structure).
-
-**Consumer classification (2026-06-24 revision, SWAPPABLE).** A consumer either
-**reads** (a feasible producer exists by its **deadline**, `p_latest ≥ 0`) or is
-**impossible** (`∀i: r(P_i)+W_i > d(C_j)−W_j` → reads nothing). The slides' middle
-**Optional** category was dropped: gating Mandatory on "producer guaranteed done
-before the consumer's *release*" made whole edges Optional at small HP (harmonic)
-→ min-MDA collapsed to 0 (a bug). The gate is now feasibility at the *deadline*.
-Pluggable via `jld_pruning_core.CONSUMER_POLICY` / `classify_consumer(policy=)`:
-`"feasible"` (default) vs `"guaranteed"` (legacy slide behavior, kept for rollback).
-
-## Findings so far (and the load-bearing caveats)
-
-1. **RTAS count is a REAL enumeration now.** `rtas_arrangement_count()` calls the
-   faithful repro's per-edge arrangement generation (activation-window overlap),
-   so it is correct for **non-harmonic** too. (An earlier `q = max//min` *formula*
-   undercounted non-harmonic — fixed.)
-2. **Heterogeneous vs homogeneous is the crux.** Our JLD space is the
-   *heterogeneous, order-preserving* per-consumer space (`∏ C(n_p+m_c−1, m_c)`);
-   RTAS's is the *homogeneous* arrangement space (`∏ (q+1)(q+2)/2`, after the
-   paper's dominance reduction). Heterogeneous is inherently far larger, so the
-   compositional (latency-feasible) count can EXCEED RTAS at loose latency even
-   though it only keeps certifiable combinations.
-3. **Whether we beat RTAS depends on latency tightness.** Single-chain tent
-   sweep: crossover near α≈0.5 (below it compositional < RTAS, advantage grows
-   with N). Non-harmonic: compositional prunes the (much larger) raw space far
-   harder, but the feasible α-window is narrower.
-4. **Conservative bound ⇒ a certifiability cliff.** Too tight an `L_E` and the
-   `Σ MDĀ < L_E` test rejects chains that may actually be feasible (false
-   negatives), worse for non-harmonic.
-
-## WATERS caveats (why group B is parked)
-
-The real WATERS'15 (paper in `docs/papers/pdf/`) says, for cause-effect chains:
-30–60 chains per system; each spans **1–3 distinct activation patterns** (70/20/10%),
-2–5 runnables each; `L_E = Σ(involved distinct periods)`; no cyclic period
-transitions; the multi-pattern ones are usually time-sync↔angle-sync. The current
-`jld_pruning_waters.py` does NOT yet match this: (a) tasks are not shared across
-chains (it's M disjoint chains, so the system total is just a product — unreal),
-(b) the period pool is small and mostly harmonic. A faithful rebuild needs a
-single shared task pool with chains routed through it, and a richer period pool.
-
-## Open decision (before the WATERS rebuild)
-
-Pick the comparison that matches the actual claim:
-- **(a)** heterogeneous JLD + latency filter **vs heterogeneous RTAS** (same base) → we always win (we filter, they don't);
-- **(c)** apply the homogeneous reduction to JLD too, then latency-filter → also always ≤ RTAS;
-- or argue the heterogeneous space buys **more feasible job-DAGs / better schedulability**, not just count.
+Full reasoning, numbers and caveats live in the `jld_pruning/` section of the
+repo-root [`CLAUDE.md`](../CLAUDE.md) — read it before trusting any single figure,
+because most verdicts are setup-dependent.

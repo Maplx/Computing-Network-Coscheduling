@@ -62,16 +62,46 @@ from math import floor
 EPS = 1e-9
 W = 1.0
 
+# ---------------------------------------------------------------------------------
+# LOCAL-edge freshness floor (see DataEdge.p_oldest)
+# ---------------------------------------------------------------------------------
+# On a same-ECU edge the producer's output lives in a shared register and is
+# destroyed the moment the NEXT producer job writes, so a consumer cannot read an
+# arbitrarily old producer job -- the old one is simply gone. The one-sided timing
+# filter (p_latest) does not express this, so the EJLD set used to contain ejlds no
+# schedule can realize (e.g. "every consumer reads P_0").
+#
+# NOT applicable to REMOTE edges: there the consumer reads a local copy refreshed on
+# FRAME ARRIVAL, so the overwrite instant is f(P_{i+1}) + network delay, which is not
+# known while the sets are being built. Build remote edges with policy "off".
+#
+#   "loose"  (default) the value survives iff d(P_{i+1}) >= r(C_j) -- the tie is
+#            KEPT. Never discards a realizable ejld; and if the consumer in fact
+#            latches the newer value, the true age is only smaller, so every DA_UB
+#            (certification) stays sound.
+#   "strict" d(P_{i+1}) > r(C_j): a write landing exactly at r(C_j) counts as
+#            already visible. Much more aggressive on harmonic edges (every
+#            comparison there is a tie) -- 10->10 @hp=300: 9.6e11 vs 5.4e8.
+#   "off"    legacy behaviour (no floor).
+FRESHNESS_POLICY = "loose"
+
 
 @dataclass(frozen=True)
 class DataEdge:
     """One data edge tau_p -> tau_c over horizon hp (jobs indexed from 0).
-    Wp/Wc = WCET of the producer/consumer task (default the legacy uniform W)."""
+    Wp/Wc = WCET of the producer/consumer task (default the legacy uniform W).
+
+    local: producer and consumer share an ECU, so the hand-off is a shared register
+    and the freshness floor of `p_oldest` applies. Set local=False for an edge whose
+    data crosses the network: there the consumer's copy is refreshed on FRAME
+    ARRIVAL, so the overwrite instant is f(P_{i+1}) + network delay -- unknown while
+    the sets are built, and applying the local bound would delete realizable ejlds."""
     Tp: int
     Tc: int
     hp: int
     Wp: float = W
     Wc: float = W
+    local: bool = True
 
     @property
     def n_p(self) -> int:
@@ -85,6 +115,26 @@ class DataEdge:
         """Newest timing-feasible producer for consumer j (r(P_i)+Wp < d(C_j)-Wc)."""
         return min(int(floor(((j + 1) * self.Tc - self.Wp - self.Wc) / self.Tp - EPS)),
                    self.n_p - 1)
+
+    def p_oldest(self, j: int, policy: str = None) -> int:
+        """Oldest producer job consumer j can still SEE -- LOCAL edges only.
+
+        P_{i+1} overwrites the register when it finishes, at the latest at its own
+        deadline d(P_{i+1}) = (i+2)*Tp; consumer j reads at its start, at the
+        earliest r(C_j) = j*Tc. So P_i's value can still be in the register only if
+        (i+2)*Tp >= r(C_j) ('>' under FRESHNESS_POLICY="strict"). No job-level
+        dependency can rescue a violation -- P_{i+1} cannot be pushed past its own
+        deadline. Note the bound is independent of the WCETs.
+
+        Clamped at 0: reads of the PREVIOUS hyperperiod's producers are not modelled
+        (the same t=0 boundary artifact already flagged for the GCL work), so the
+        first few consumers get a slightly narrower window than steady state."""
+        pol = FRESHNESS_POLICY if policy is None else policy
+        if pol == "off" or not self.local:
+            return 0
+        num = j * self.Tc - 2 * self.Tp                  # want smallest i: i*Tp >=/> num
+        i = (num // self.Tp + 1) if pol == "strict" else -((-num) // self.Tp)
+        return max(0, i)
 
 
 @dataclass(frozen=True)
@@ -188,13 +238,14 @@ class EJLD:
 def count_ejlds(edge: DataEdge) -> int:
     """|EJLD set| (order-preserving + feasible) without enumerating it."""
     lat = [edge.p_latest(j) for j in range(edge.m_c)]
+    old = [edge.p_oldest(j) for j in range(edge.m_c)]
     dp = defaultdict(int)
-    for i in range(0, lat[0] + 1):
+    for i in range(old[0], lat[0] + 1):
         dp[i] += 1
     for j in range(1, edge.m_c):
         nd = defaultdict(int)
         for last, c in dp.items():
-            for i in range(last, lat[j] + 1):
+            for i in range(max(last, old[j]), lat[j] + 1):
                 nd[i] += c
         dp = nd
     return sum(dp.values())
@@ -210,13 +261,14 @@ def build_ejld_set(edge: DataEdge, cap: int = 500_000) -> list:
         raise ValueError(f"|EJLD|={n} > cap={cap} for edge {edge.Tp}->{edge.Tc} "
                          f"(hp={edge.hp}); needs the DP variant")
     lat = [edge.p_latest(j) for j in range(edge.m_c)]
+    old = [edge.p_oldest(j) for j in range(edge.m_c)]
     out, reads = [], []
 
     def rec(j, last):
         if j == edge.m_c:
             out.append(EJLD(edge, tuple(reads)))
             return
-        for i in range(last, lat[j] + 1):
+        for i in range(max(last, old[j]), lat[j] + 1):
             reads.append(i)
             rec(j + 1, i)
             reads.pop()
@@ -394,15 +446,16 @@ def edge_triple_histogram(edge: DataEdge) -> dict:
     INF = float("inf")
     # bootstrap: consumer 0 chooses; its own chain stays pending
     dp = defaultdict(int)
-    for i in range(0, edge.p_latest(0) + 1):
+    for i in range(edge.p_oldest(0), edge.p_latest(0) + 1):
         ls0 = min((i + 1) * Tp, Tc - Wc) - Wp            # first reader is consumer 0
         dp[(i, i, ls0, 0.0, 0.0, INF)] += 1
     # consumers 1..m_c-1: choosing read i settles chain j-1 (source = last, next sink C_j)
     for j in range(1, m_c):
         lat = edge.p_latest(j)
+        old = edge.p_oldest(j)
         nd = defaultdict(int)
         for (i0, last, ls_last, mub, mlb, mnlb), cnt in dp.items():
-            for i in range(last, lat + 1):
+            for i in range(max(last, old), lat + 1):
                 ub = (j + 1) * Tc - last * Tp
                 cands = [j * Tc + Wc - ls_last, floor3]
                 if i != last:

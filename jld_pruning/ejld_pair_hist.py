@@ -81,6 +81,8 @@ def _sweep(e1: DataEdge, e2: DataEdge, last_seg: bool, mode: str,
     mB, mC = e1.m_c, e2.m_c
     lat1 = [e1.p_latest(j) for j in range(mB)]
     lat2 = [e2.p_latest(k) for k in range(mC)]
+    old1 = [e1.p_oldest(j) for j in range(mB)]      # local-edge freshness floor
+    old2 = [e2.p_oldest(k) for k in range(mC)]
     INF = float("inf")
     sur = mode == "sur"
     junc = not last_seg
@@ -139,7 +141,7 @@ def _sweep(e1: DataEdge, e2: DataEdge, last_seg: bool, mode: str,
                 a0, sa0, fB0, fC, k, pend, wrap, mLB, mnLB, jhi = st
             else:
                 a0, fB0, fC, k, ip, j0, mUB, jlo = st
-            for a in range(max(a0, 0), lat1[j] + 1):
+            for a in range(max(a0, 0, old1[j]), lat1[j] + 1):
                 fB = max(j * Tb, a * Ta + Wa, fB0) + Wb
                 if fB > (j + 1) * Tb + EPS:
                     continue
@@ -159,7 +161,7 @@ def _sweep(e1: DataEdge, e2: DataEdge, last_seg: bool, mode: str,
             nxt = defaultdict(int)
             for st, cnt in cur.items():
                 k = st[4] if sur else st[3]
-                can_place = k < mC and j <= lat2[k]
+                can_place = k < mC and old2[k] <= j <= lat2[k]
                 may_defer = k == mC or lat2[k] > j
                 if may_defer:
                     out[st] += cnt

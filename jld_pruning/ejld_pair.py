@@ -117,10 +117,9 @@ def pair_feasible(p1: EJLD, p2: EJLD) -> bool:
     eA, eB = p1.edge, p2.edge
     Ta, Tb, Tc = eA.Tp, eA.Tc, eB.Tc
     Wa, Wb, Wc = eA.Wp, eA.Wc, eB.Wc
-    fA = [i * Ta + Wa for i in range(eA.n_p)]
     fB, prev = [], 0.0
     for j, i in enumerate(p1.reads):
-        f = max(j * Tb, fA[i], prev) + Wb
+        f = max(j * Tb, i * Ta + Wa, prev) + Wb        # i may be < 0 (previous-HP producer)
         if f > (j + 1) * Tb + EPS:
             return False
         fB.append(f)

@@ -1,0 +1,10 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# C++ benchmark: upstream GPL sources + Eigen are cloned by build.sh, never committed
+cpp_benchmark/multi-rate-DAG/
+cpp_benchmark/eigen/
+cpp_benchmark/*.exe
+cpp_benchmark/*.o
