@@ -1,0 +1,31 @@
+{
+ "tag": "big2c",
+ "made": "2026-10-21 14:43:45",
+ "placement": "2cores",
+ "args": [
+  "--nocheck",
+  "--one-to-one"
+ ],
+ "tasks": 25,
+ "flows": 19,
+ "chains": 12,
+ "jlds": 34,
+ "core_load_wcet": {
+  "es1:c1": 0.57,
+  "es1:c6": 0.01,
+  "es3:c2": 0.25
+ },
+ "max_link_load": 0.0048,
+ "rules": {
+  "cnc": 77,
+  "es2": 0,
+  "rs": 66
+ },
+ "md5": {
+  "tb.json": "3230be84495c1650eac9849e39852283",
+  "tb.csv": "f5a09271fb9644f64dea2384542bc42e",
+  "gcl.json": "8a3091c7d792bf6e171e52bd464b5736"
+ },
+ "rules_note": "INFO_DST rule refined (second submessage) 15:40",
+ "note": "big2a + map loaders local-only (make_cfg.py 10-22)"
+}

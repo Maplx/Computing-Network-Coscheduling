@@ -1,0 +1,1498 @@
+{
+ "L": {
+  "T01": 450000,
+  "T02": 550000,
+  "T03": 500000,
+  "T04": 450000,
+  "T05": 500000,
+  "T06": 400000,
+  "T07": 500000,
+  "T08": 450000,
+  "L01": 400000,
+  "L02": 500000,
+  "L03": 450000,
+  "L04": 400000,
+  "L05": 450000,
+  "L06": 350000,
+  "L07": 450000,
+  "L08": 400000,
+  "R01": 400000,
+  "R02": 500000,
+  "R03": 450000,
+  "R04": 400000,
+  "R05": 450000,
+  "R06": 350000,
+  "R07": 450000,
+  "R08": 400000,
+  "I01": 250000,
+  "I02": 350000,
+  "I03": 300000,
+  "I04": 250000,
+  "I05": 300000,
+  "I06": 250000,
+  "I07": 300000,
+  "V01": 250000,
+  "V02": 350000,
+  "V03": 300000,
+  "V04": 250000,
+  "V05": 300000,
+  "V06": 250000,
+  "V07": 300000
+ },
+ "alpha": 3.0,
+ "chains": [
+  {
+   "name": "T01",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "T02",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 550000
+  },
+  {
+   "name": "T03",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 500000
+  },
+  {
+   "name": "T04",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "T05",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 500000
+  },
+  {
+   "name": "T06",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "f_g_grid_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "T07",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "occ_out",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_occ_out",
+    "e_occ_out_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 500000
+  },
+  {
+   "name": "T08",
+   "tasks": [
+    "g_lidarpre_top",
+    "rof_top",
+    "g_grid",
+    "occ_out",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_g_lidarpre_top_rof_top",
+    "f_rof_top_g_grid",
+    "e_g_grid_occ_out",
+    "f_occ_out_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "L01",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "L02",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 500000
+  },
+  {
+   "name": "L03",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "L04",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "L05",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "L06",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "f_g_grid_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 350000
+  },
+  {
+   "name": "L07",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "occ_out",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_occ_out",
+    "e_occ_out_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "L08",
+   "tasks": [
+    "dec_left",
+    "g_lidarpost_left",
+    "g_grid",
+    "occ_out",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_left_g_lidarpost_left",
+    "e_g_lidarpost_left_g_grid",
+    "e_g_grid_occ_out",
+    "f_occ_out_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "R01",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "R02",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 500000
+  },
+  {
+   "name": "R03",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "f_sf_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "R04",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "R05",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_loc",
+    "ndt",
+    "ekf",
+    "sf",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_g_loc",
+    "e_g_loc_ndt",
+    "e_ndt_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "R06",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "f_g_grid_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 350000
+  },
+  {
+   "name": "R07",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "occ_out",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_occ_out",
+    "e_occ_out_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 450000
+  },
+  {
+   "name": "R08",
+   "tasks": [
+    "dec_right",
+    "g_lidarpost_right",
+    "g_grid",
+    "occ_out",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "f_dec_right_g_lidarpost_right",
+    "e_g_lidarpost_right_g_grid",
+    "e_g_grid_occ_out",
+    "f_occ_out_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 400000
+  },
+  {
+   "name": "I01",
+   "tasks": [
+    "imu",
+    "gyro",
+    "ekf",
+    "sf",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "f_sf_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "I02",
+   "tasks": [
+    "imu",
+    "gyro",
+    "ekf",
+    "sf",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 350000
+  },
+  {
+   "name": "I03",
+   "tasks": [
+    "imu",
+    "gyro",
+    "ekf",
+    "sf",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "f_sf_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  },
+  {
+   "name": "I04",
+   "tasks": [
+    "imu",
+    "gyro",
+    "ekf",
+    "sf",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "I05",
+   "tasks": [
+    "imu",
+    "gyro",
+    "ekf",
+    "sf",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  },
+  {
+   "name": "I06",
+   "tasks": [
+    "imu",
+    "gyro",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "I07",
+   "tasks": [
+    "imu",
+    "gyro",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_imu_gyro",
+    "e_gyro_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  },
+  {
+   "name": "V01",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "ekf",
+    "sf",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "f_sf_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "V02",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "ekf",
+    "sf",
+    "g_det",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_g_det",
+    "f_g_det_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 350000
+  },
+  {
+   "name": "V03",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "ekf",
+    "sf",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "f_sf_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  },
+  {
+   "name": "V04",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "ekf",
+    "sf",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "V05",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "ekf",
+    "sf",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_ekf",
+    "e_ekf_sf",
+    "e_sf_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  },
+  {
+   "name": "V06",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "t2a",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_t2a",
+    "f_t2a_ctrl"
+   ],
+   "L": 250000
+  },
+  {
+   "name": "V07",
+   "tasks": [
+    "vvc",
+    "gyro",
+    "t2a",
+    "g_plan",
+    "ctrl"
+   ],
+   "edges": [
+    "e_vvc_gyro",
+    "e_gyro_t2a",
+    "f_t2a_g_plan",
+    "f_g_plan_ctrl"
+   ],
+   "L": 300000
+  }
+ ],
+ "tasks": {
+  "g_lidarpre_top": {
+   "T": 100000,
+   "C": 29000,
+   "cu": "es3:c4"
+  },
+  "rof_top": {
+   "T": 100000,
+   "C": 15000,
+   "cu": "es3:c5"
+  },
+  "dec_left": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c2"
+  },
+  "dec_right": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c2"
+  },
+  "g_lidarpost_left": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es2:c4"
+  },
+  "g_lidarpost_right": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es2:c4"
+  },
+  "imu": {
+   "T": 50000,
+   "C": 1000,
+   "cu": "es2:c2"
+  },
+  "vvc": {
+   "T": 50000,
+   "C": 1000,
+   "cu": "es2:c2"
+  },
+  "gyro": {
+   "T": 50000,
+   "C": 1000,
+   "cu": "es2:c2"
+  },
+  "ekf": {
+   "T": 50000,
+   "C": 5000,
+   "cu": "es2:c2"
+  },
+  "sf": {
+   "T": 50000,
+   "C": 1000,
+   "cu": "es2:c2"
+  },
+  "t2a": {
+   "T": 50000,
+   "C": 1000,
+   "cu": "es2:c2"
+  },
+  "ndt": {
+   "T": 100000,
+   "C": 61000,
+   "cu": "es2:c3"
+  },
+  "g_loc": {
+   "T": 100000,
+   "C": 18000,
+   "cu": "es2:c4"
+  },
+  "g_grid": {
+   "T": 100000,
+   "C": 65000,
+   "cu": "es2:c1"
+  },
+  "occ_out": {
+   "T": 100000,
+   "C": 20000,
+   "cu": "es2:c5"
+  },
+  "g_det": {
+   "T": 100000,
+   "C": 62000,
+   "cu": "es2:c6"
+  },
+  "g_plan": {
+   "T": 100000,
+   "C": 46000,
+   "cu": "es1:c1"
+  },
+  "ctrl": {
+   "T": 50000,
+   "C": 4000,
+   "cu": "es3:c3"
+  }
+ },
+ "flows": {
+  "f_imu_g_lidarpre_top": {
+   "src": "imu",
+   "dst": "g_lidarpre_top",
+   "length": 5,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 300
+  },
+  "f_vvc_g_lidarpre_top": {
+   "src": "vvc",
+   "dst": "g_lidarpre_top",
+   "length": 6,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 400
+  },
+  "f_dec_left_g_lidarpost_left": {
+   "src": "dec_left",
+   "dst": "g_lidarpost_left",
+   "length": 2471,
+   "route": [
+    "es3>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 300000
+  },
+  "f_dec_right_g_lidarpost_right": {
+   "src": "dec_right",
+   "dst": "g_lidarpost_right",
+   "length": 2471,
+   "route": [
+    "es3>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 300000
+  },
+  "f_rof_top_g_grid": {
+   "src": "rof_top",
+   "dst": "g_grid",
+   "length": 24688,
+   "route": [
+    "es3>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 3000000
+  },
+  "f_g_det_g_plan": {
+   "src": "g_det",
+   "dst": "g_plan",
+   "length": 74,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_g_grid_g_plan": {
+   "src": "g_grid",
+   "dst": "g_plan",
+   "length": 760,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 92000
+  },
+  "f_occ_out_g_plan": {
+   "src": "occ_out",
+   "dst": "g_plan",
+   "length": 8642,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 1050000
+  },
+  "f_sf_g_plan": {
+   "src": "sf",
+   "dst": "g_plan",
+   "length": 9,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 804
+  },
+  "f_t2a_g_plan": {
+   "src": "t2a",
+   "dst": "g_plan",
+   "length": 6,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 400
+  },
+  "f_g_plan_ctrl": {
+   "src": "g_plan",
+   "dst": "ctrl",
+   "length": 67,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 7772
+  },
+  "f_sf_ctrl": {
+   "src": "sf",
+   "dst": "ctrl",
+   "length": 9,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 804
+  },
+  "f_t2a_ctrl": {
+   "src": "t2a",
+   "dst": "ctrl",
+   "length": 6,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 400
+  }
+ },
+ "locals": {
+  "e_g_lidarpre_top_rof_top": [
+   "g_lidarpre_top",
+   "rof_top"
+  ],
+  "e_imu_g_lidarpost_left": [
+   "imu",
+   "g_lidarpost_left"
+  ],
+  "e_vvc_g_lidarpost_left": [
+   "vvc",
+   "g_lidarpost_left"
+  ],
+  "e_imu_g_lidarpost_right": [
+   "imu",
+   "g_lidarpost_right"
+  ],
+  "e_vvc_g_lidarpost_right": [
+   "vvc",
+   "g_lidarpost_right"
+  ],
+  "e_g_lidarpost_left_g_grid": [
+   "g_lidarpost_left",
+   "g_grid"
+  ],
+  "e_g_lidarpost_right_g_grid": [
+   "g_lidarpost_right",
+   "g_grid"
+  ],
+  "e_vvc_g_grid": [
+   "vvc",
+   "g_grid"
+  ],
+  "e_imu_gyro": [
+   "imu",
+   "gyro"
+  ],
+  "e_vvc_gyro": [
+   "vvc",
+   "gyro"
+  ],
+  "e_gyro_ekf": [
+   "gyro",
+   "ekf"
+  ],
+  "e_ndt_ekf": [
+   "ndt",
+   "ekf"
+  ],
+  "e_ekf_sf": [
+   "ekf",
+   "sf"
+  ],
+  "e_gyro_t2a": [
+   "gyro",
+   "t2a"
+  ],
+  "e_sf_t2a": [
+   "sf",
+   "t2a"
+  ],
+  "e_g_grid_g_loc": [
+   "g_grid",
+   "g_loc"
+  ],
+  "e_g_loc_ndt": [
+   "g_loc",
+   "ndt"
+  ],
+  "e_g_grid_occ_out": [
+   "g_grid",
+   "occ_out"
+  ],
+  "e_occ_out_g_det": [
+   "occ_out",
+   "g_det"
+  ],
+  "e_sf_g_det": [
+   "sf",
+   "g_det"
+  ]
+ },
+ "jlds": [
+  [
+   "e_ekf_sf",
+   1,
+   1
+  ],
+  [
+   "e_g_grid_g_loc",
+   0,
+   0
+  ],
+  [
+   "e_g_lidarpost_left_g_grid",
+   0,
+   0
+  ],
+  [
+   "e_g_lidarpost_right_g_grid",
+   0,
+   0
+  ],
+  [
+   "e_g_lidarpre_top_rof_top",
+   0,
+   0
+  ],
+  [
+   "e_gyro_ekf",
+   0,
+   1
+  ],
+  [
+   "e_imu_gyro",
+   0,
+   0
+  ],
+  [
+   "e_imu_gyro",
+   1,
+   1
+  ],
+  [
+   "e_ndt_ekf",
+   0,
+   1
+  ],
+  [
+   "e_occ_out_g_det",
+   0,
+   0
+  ],
+  [
+   "e_sf_t2a",
+   1,
+   1
+  ],
+  [
+   "e_vvc_gyro",
+   0,
+   0
+  ],
+  [
+   "e_vvc_gyro",
+   1,
+   1
+  ],
+  [
+   "f_dec_left_g_lidarpost_left",
+   0,
+   0
+  ],
+  [
+   "f_dec_right_g_lidarpost_right",
+   0,
+   0
+  ],
+  [
+   "f_g_plan_ctrl",
+   0,
+   1
+  ]
+ ],
+ "sched_us": {
+  "g_lidarpre_top.0": 28000,
+  "rof_top.0": 59000,
+  "dec_left.0": 4000,
+  "dec_right.0": 7000,
+  "g_lidarpost_left.0": 10000,
+  "g_lidarpost_right.0": 13000,
+  "imu.0": 1000,
+  "imu.1": 50000,
+  "vvc.0": 0,
+  "vvc.1": 51000,
+  "gyro.0": 2000,
+  "gyro.1": 52000,
+  "ekf.0": 3000,
+  "ekf.1": 61000,
+  "sf.0": 8000,
+  "sf.1": 66000,
+  "t2a.0": 9000,
+  "t2a.1": 67000,
+  "ndt.0": 0,
+  "g_loc.0": 82000,
+  "g_grid.0": 15000,
+  "occ_out.0": 0,
+  "g_det.0": 36000,
+  "g_plan.0": 0,
+  "ctrl.0": 12000,
+  "ctrl.1": 70000,
+  "f_imu_g_lidarpre_top.0@es2>s1": 2301,
+  "f_imu_g_lidarpre_top.0@s1>s3": 2306,
+  "f_imu_g_lidarpre_top.0@s3>s5": 2311,
+  "f_imu_g_lidarpre_top.0@s5>s7": 2316,
+  "f_imu_g_lidarpre_top.0@s7>s8": 2321,
+  "f_imu_g_lidarpre_top.0@s8>es3": 2326,
+  "f_imu_g_lidarpre_top.1@es2>s1": 51300,
+  "f_imu_g_lidarpre_top.1@s1>s3": 51305,
+  "f_imu_g_lidarpre_top.1@s3>s5": 51310,
+  "f_imu_g_lidarpre_top.1@s5>s7": 51315,
+  "f_imu_g_lidarpre_top.1@s7>s8": 51320,
+  "f_imu_g_lidarpre_top.1@s8>es3": 51325,
+  "f_vvc_g_lidarpre_top.0@es2>s1": 1301,
+  "f_vvc_g_lidarpre_top.0@s1>s3": 1307,
+  "f_vvc_g_lidarpre_top.0@s3>s5": 1313,
+  "f_vvc_g_lidarpre_top.0@s5>s7": 1319,
+  "f_vvc_g_lidarpre_top.0@s7>s8": 1325,
+  "f_vvc_g_lidarpre_top.0@s8>es3": 1331,
+  "f_vvc_g_lidarpre_top.1@es2>s1": 52300,
+  "f_vvc_g_lidarpre_top.1@s1>s3": 52306,
+  "f_vvc_g_lidarpre_top.1@s3>s5": 52312,
+  "f_vvc_g_lidarpre_top.1@s5>s7": 52318,
+  "f_vvc_g_lidarpre_top.1@s7>s8": 52324,
+  "f_vvc_g_lidarpre_top.1@s8>es3": 52330,
+  "f_dec_left_g_lidarpost_left.0@es3>s8": 6300,
+  "f_dec_left_g_lidarpost_left.0@s8>s7": 6315,
+  "f_dec_left_g_lidarpost_left.0@s7>s5": 6330,
+  "f_dec_left_g_lidarpost_left.0@s5>s3": 6345,
+  "f_dec_left_g_lidarpost_left.0@s3>s1": 6360,
+  "f_dec_left_g_lidarpost_left.0@s1>es2": 6375,
+  "f_dec_right_g_lidarpost_right.0@es3>s8": 9300,
+  "f_dec_right_g_lidarpost_right.0@s8>s7": 9315,
+  "f_dec_right_g_lidarpost_right.0@s7>s5": 9330,
+  "f_dec_right_g_lidarpost_right.0@s5>s3": 9345,
+  "f_dec_right_g_lidarpost_right.0@s3>s1": 9360,
+  "f_dec_right_g_lidarpost_right.0@s1>es2": 9375,
+  "f_rof_top_g_grid.0@es3>s8": 74300,
+  "f_rof_top_g_grid.0@s8>s7": 74315,
+  "f_rof_top_g_grid.0@s7>s5": 74330,
+  "f_rof_top_g_grid.0@s5>s3": 74345,
+  "f_rof_top_g_grid.0@s3>s1": 74360,
+  "f_rof_top_g_grid.0@s1>es2": 75312,
+  "f_g_det_g_plan.0@es2>s1": 98300,
+  "f_g_det_g_plan.0@s1>s3": 98315,
+  "f_g_det_g_plan.0@s3>s5": 98330,
+  "f_g_det_g_plan.0@s5>s7": 98345,
+  "f_g_det_g_plan.0@s7>s8": 98360,
+  "f_g_det_g_plan.0@s8>s6": 98375,
+  "f_g_det_g_plan.0@s6>s4": 98390,
+  "f_g_det_g_plan.0@s4>s2": 98405,
+  "f_g_det_g_plan.0@s2>es1": 98420,
+  "f_g_grid_g_plan.0@es2>s1": 80300,
+  "f_g_grid_g_plan.0@s1>s3": 80315,
+  "f_g_grid_g_plan.0@s3>s5": 80330,
+  "f_g_grid_g_plan.0@s5>s7": 80345,
+  "f_g_grid_g_plan.0@s7>s8": 80360,
+  "f_g_grid_g_plan.0@s8>s6": 80375,
+  "f_g_grid_g_plan.0@s6>s4": 80390,
+  "f_g_grid_g_plan.0@s4>s2": 80405,
+  "f_g_grid_g_plan.0@s2>es1": 80420,
+  "f_occ_out_g_plan.0@es2>s1": 20301,
+  "f_occ_out_g_plan.0@s1>s3": 20316,
+  "f_occ_out_g_plan.0@s3>s5": 20331,
+  "f_occ_out_g_plan.0@s5>s7": 20346,
+  "f_occ_out_g_plan.0@s7>s8": 20361,
+  "f_occ_out_g_plan.0@s8>s6": 20376,
+  "f_occ_out_g_plan.0@s6>s4": 20391,
+  "f_occ_out_g_plan.0@s4>s2": 20406,
+  "f_occ_out_g_plan.0@s2>es1": 20421,
+  "f_sf_g_plan.0@es2>s1": 9301,
+  "f_sf_g_plan.0@s1>s3": 9310,
+  "f_sf_g_plan.0@s3>s5": 9319,
+  "f_sf_g_plan.0@s5>s7": 9328,
+  "f_sf_g_plan.0@s7>s8": 9337,
+  "f_sf_g_plan.0@s8>s6": 9346,
+  "f_sf_g_plan.0@s6>s4": 9355,
+  "f_sf_g_plan.0@s4>s2": 9364,
+  "f_sf_g_plan.0@s2>es1": 9373,
+  "f_sf_g_plan.1@es2>s1": 67300,
+  "f_sf_g_plan.1@s1>s3": 67309,
+  "f_sf_g_plan.1@s3>s5": 67318,
+  "f_sf_g_plan.1@s5>s7": 67327,
+  "f_sf_g_plan.1@s7>s8": 67336,
+  "f_sf_g_plan.1@s8>s6": 67345,
+  "f_sf_g_plan.1@s6>s4": 67354,
+  "f_sf_g_plan.1@s4>s2": 67363,
+  "f_sf_g_plan.1@s2>es1": 67372,
+  "f_t2a_g_plan.0@es2>s1": 10307,
+  "f_t2a_g_plan.0@s1>s3": 10313,
+  "f_t2a_g_plan.0@s3>s5": 10319,
+  "f_t2a_g_plan.0@s5>s7": 10325,
+  "f_t2a_g_plan.0@s7>s8": 10331,
+  "f_t2a_g_plan.0@s8>s6": 10337,
+  "f_t2a_g_plan.0@s6>s4": 10343,
+  "f_t2a_g_plan.0@s4>s2": 10349,
+  "f_t2a_g_plan.0@s2>es1": 10355,
+  "f_t2a_g_plan.1@es2>s1": 68300,
+  "f_t2a_g_plan.1@s1>s3": 68306,
+  "f_t2a_g_plan.1@s3>s5": 68312,
+  "f_t2a_g_plan.1@s5>s7": 68318,
+  "f_t2a_g_plan.1@s7>s8": 68324,
+  "f_t2a_g_plan.1@s8>s6": 68330,
+  "f_t2a_g_plan.1@s6>s4": 68336,
+  "f_t2a_g_plan.1@s4>s2": 68342,
+  "f_t2a_g_plan.1@s2>es1": 68348,
+  "f_g_plan_ctrl.0@es1>s2": 46300,
+  "f_g_plan_ctrl.0@s2>s4": 46315,
+  "f_g_plan_ctrl.0@s4>s6": 46330,
+  "f_g_plan_ctrl.0@s6>s8": 68270,
+  "f_g_plan_ctrl.0@s8>es3": 68342,
+  "f_sf_ctrl.0@es2>s1": 9310,
+  "f_sf_ctrl.0@s1>s3": 9319,
+  "f_sf_ctrl.0@s3>s5": 9328,
+  "f_sf_ctrl.0@s5>s7": 9337,
+  "f_sf_ctrl.0@s7>s8": 9346,
+  "f_sf_ctrl.0@s8>es3": 9355,
+  "f_sf_ctrl.1@es2>s1": 67309,
+  "f_sf_ctrl.1@s1>s3": 67318,
+  "f_sf_ctrl.1@s3>s5": 67327,
+  "f_sf_ctrl.1@s5>s7": 67336,
+  "f_sf_ctrl.1@s7>s8": 67345,
+  "f_sf_ctrl.1@s8>es3": 67354,
+  "f_t2a_ctrl.0@es2>s1": 10300,
+  "f_t2a_ctrl.0@s1>s3": 10306,
+  "f_t2a_ctrl.0@s3>s5": 10312,
+  "f_t2a_ctrl.0@s5>s7": 10318,
+  "f_t2a_ctrl.0@s7>s8": 10325,
+  "f_t2a_ctrl.0@s8>es3": 10331,
+  "f_t2a_ctrl.1@es2>s1": 68306,
+  "f_t2a_ctrl.1@s1>s3": 68312,
+  "f_t2a_ctrl.1@s3>s5": 68318,
+  "f_t2a_ctrl.1@s5>s7": 68324,
+  "f_t2a_ctrl.1@s7>s8": 68330,
+  "f_t2a_ctrl.1@s8>es3": 68336
+ },
+ "one_to_one": false,
+ "consistent_reads": "strict",
+ "wcet_estimated": [
+  "imu",
+  "vvc",
+  "gyro",
+  "ekf",
+  "t2a"
+ ]
+}

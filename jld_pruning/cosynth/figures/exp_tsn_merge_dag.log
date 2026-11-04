@@ -1,0 +1,273 @@
+﻿1200 platforms to do, 0 already in exp_tsn_merge_dag.jsonl
+    50 / 1200 platforms, 35 s
+    100 / 1200 platforms, 129 s
+    150 / 1200 platforms, 232 s
+    200 / 1200 platforms, 393 s
+    250 / 1200 platforms, 454 s
+    300 / 1200 platforms, 560 s
+    350 / 1200 platforms, 728 s
+    400 / 1200 platforms, 805 s
+    450 / 1200 platforms, 963 s
+    500 / 1200 platforms, 1210 s
+    550 / 1200 platforms, 1302 s
+    600 / 1200 platforms, 1436 s
+    650 / 1200 platforms, 1702 s
+    700 / 1200 platforms, 2035 s
+    750 / 1200 platforms, 2114 s
+    800 / 1200 platforms, 2233 s
+    850 / 1200 platforms, 2310 s
+    900 / 1200 platforms, 2582 s
+    950 / 1200 platforms, 2752 s
+    1000 / 1200 platforms, 2866 s
+    1050 / 1200 platforms, 3011 s
+    1100 / 1200 platforms, 3195 s
+    1150 / 1200 platforms, 3330 s
+    1200 / 1200 platforms, 4375 s
+
+=== shared, chains 2x4: 53 platforms (+0 dropped: not schedulable even without JLDs)
+    636 JLD sets (+0 the referee could not decide), tasks 8, flows 4.5, table rows 67, JLDs 12;  not schedulable 12 (2%), FIFO-only 1
+    (sets drawn edge by edge, independently: 340 / 636 are empty on the table before any rule)
+    two      caught   12 / 12   100.0%   FIFO-only   1 / 1     wrong 0         7 ms
+    two+in   caught   12 / 12   100.0%   FIFO-only   1 / 1     wrong 0         7 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 87 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, chains 3x5: 43 platforms (+5 dropped: not schedulable even without JLDs)
+    516 JLD sets (+0 the referee could not decide), tasks 15, flows 8.8, table rows 123, JLDs 22;  not schedulable 45 (9%), FIFO-only 0
+    (sets drawn edge by edge, independently: 366 / 516 are empty on the table before any rule)
+    two      caught   45 / 45   100.0%   FIFO-only   0 / 0     wrong 0        41 ms
+    two+in   caught   45 / 45   100.0%   FIFO-only   0 / 0     wrong 0        44 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 161 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, chains 3x8: 37 platforms (+6 dropped: not schedulable even without JLDs)
+    444 JLD sets (+0 the referee could not decide), tasks 24, flows 15.3, table rows 205, JLDs 36;  not schedulable 145 (33%), FIFO-only 1
+    (sets drawn edge by edge, independently: 374 / 444 are empty on the table before any rule)
+    two      caught  145 / 145  100.0%   FIFO-only   1 / 1     wrong 0       270 ms
+    two+in   caught  145 / 145  100.0%   FIFO-only   1 / 1     wrong 0       304 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 251 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, chains 4x8: 33 platforms (+6 dropped: not schedulable even without JLDs)
+    396 JLD sets (+0 the referee could not decide), tasks 32, flows 20.8, table rows 271, JLDs 47;  not schedulable 184 (46%), FIFO-only 2
+    (sets drawn edge by edge, independently: 348 / 396 are empty on the table before any rule)
+    two      caught  182 / 184   98.9%   FIFO-only   1 / 2     wrong 0      1516 ms
+    two+in   caught  183 / 184   99.5%   FIFO-only   2 / 2     wrong 0      1738 ms
+    missed by two+in: 1 (0 FIFO-only);  one level of trying: catches 1, does not 0, out of time 0
+    referee 435 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 3-4-3: 45 platforms (+5 dropped: not schedulable even without JLDs)
+    540 JLD sets (+0 the referee could not decide), tasks 10, flows 8.0, table rows 98, JLDs 19;  not schedulable 70 (13%), FIFO-only 0
+    (sets drawn edge by edge, independently: 312 / 540 are empty on the table before any rule)
+    two      caught   70 / 70   100.0%   FIFO-only   0 / 0     wrong 0        36 ms
+    two+in   caught   70 / 70   100.0%   FIFO-only   0 / 0     wrong 0        44 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 156 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 3-4-4-3: 43 platforms (+8 dropped: not schedulable even without JLDs)
+    516 JLD sets (+0 the referee could not decide), tasks 14, flows 11.9, table rows 156, JLDs 33;  not schedulable 171 (33%), FIFO-only 1
+    (sets drawn edge by edge, independently: 409 / 516 are empty on the table before any rule)
+    two      caught  166 / 171   97.1%   FIFO-only   1 / 1     wrong 0       170 ms
+    two+in   caught  166 / 171   97.1%   FIFO-only   1 / 1     wrong 0       221 ms
+    missed by two+in: 5 (0 FIFO-only);  one level of trying: catches 3, does not 0, out of time 2
+    referee 239 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 4-5-5-4: 35 platforms (+12 dropped: not schedulable even without JLDs)
+    420 JLD sets (+0 the referee could not decide), tasks 18, flows 16.2, table rows 186, JLDs 37;  not schedulable 190 (45%), FIFO-only 0
+    (sets drawn edge by edge, independently: 339 / 420 are empty on the table before any rule)
+    two      caught  187 / 190   98.4%   FIFO-only   0 / 0     wrong 0       476 ms
+    two+in   caught  187 / 190   98.4%   FIFO-only   0 / 0     wrong 0       571 ms
+    missed by two+in: 3 (0 FIFO-only);  one level of trying: catches 3, does not 0, out of time 0
+    referee 320 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 4-6-6-6-4: 40 platforms (+6 dropped: not schedulable even without JLDs)
+    480 JLD sets (+0 the referee could not decide), tasks 26, flows 24.5, table rows 245, JLDs 53;  not schedulable 277 (58%), FIFO-only 3
+    (sets drawn edge by edge, independently: 438 / 480 are empty on the table before any rule)
+    two      caught  271 / 277   97.8%   FIFO-only   3 / 3     wrong 0      3651 ms
+    two+in   caught  271 / 277   97.8%   FIFO-only   3 / 3     wrong 0      4175 ms
+    missed by two+in: 6 (0 FIFO-only);  one level of trying: catches 3, does not 0, out of time 3
+    referee 384 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 5-7-7-7-5: 53 platforms (+3 dropped: not schedulable even without JLDs)
+    636 JLD sets (+0 the referee could not decide), tasks 31, flows 28.0, table rows 288, JLDs 64;  not schedulable 373 (59%), FIFO-only 3
+    (sets drawn edge by edge, independently: 591 / 636 are empty on the table before any rule)
+    two      caught  362 / 373   97.1%   FIFO-only   1 / 3     wrong 0      9471 ms
+    two+in   caught  363 / 373   97.3%   FIFO-only   2 / 3     wrong 0     12302 ms
+    missed by two+in: 10 (1 FIFO-only);  one level of trying: catches 5, does not 0, out of time 5
+    referee 510 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, dag 6-8-8-8-6: 48 platforms (+3 dropped: not schedulable even without JLDs)
+    576 JLD sets (+0 the referee could not decide), tasks 36, flows 33.0, table rows 333, JLDs 72;  not schedulable 382 (66%), FIFO-only 1
+    (sets drawn edge by edge, independently: 532 / 576 are empty on the table before any rule)
+    two      caught  379 / 382   99.2%   FIFO-only   1 / 1     wrong 0     20260 ms
+    two+in   caught  380 / 382   99.5%   FIFO-only   1 / 1     wrong 0     24964 ms
+    missed by two+in: 2 (0 FIFO-only);  one level of trying: catches 1, does not 0, out of time 1
+    referee 628 ms per set;  sets where a table hit the size cap: 1
+
+=== shared, all sizes, full tight JLDs: 430 platforms (+54 dropped: not schedulable even without JLDs)
+    1290 JLD sets (+0 the referee could not decide), tasks 21, flows 17.1, table rows 196, JLDs 54;  not schedulable 820 (64%), FIFO-only 6
+    (sets drawn edge by edge, independently: 1261 / 1290 are empty on the table before any rule)
+    two      caught  813 / 820   99.1%   FIFO-only   4 / 6     wrong 0        68 ms
+    two+in   caught  814 / 820   99.3%   FIFO-only   5 / 6     wrong 0        75 ms
+    missed by two+in: 6 (1 FIFO-only);  one level of trying: catches 5, does not 0, out of time 1
+    referee 171 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, all sizes, full loose JLDs: 430 platforms (+54 dropped: not schedulable even without JLDs)
+    1290 JLD sets (+0 the referee could not decide), tasks 21, flows 17.1, table rows 196, JLDs 59;  not schedulable 580 (45%), FIFO-only 1
+    (sets drawn edge by edge, independently: 1155 / 1290 are empty on the table before any rule)
+    two      caught  572 / 580   98.6%   FIFO-only   1 / 1     wrong 0       411 ms
+    two+in   caught  572 / 580   98.6%   FIFO-only   1 / 1     wrong 0       467 ms
+    missed by two+in: 8 (0 FIFO-only);  one level of trying: catches 8, does not 0, out of time 0
+    referee 234 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, all sizes, half JLDs: 430 platforms (+54 dropped: not schedulable even without JLDs)
+    1290 JLD sets (+0 the referee could not decide), tasks 21, flows 17.1, table rows 196, JLDs 30;  not schedulable 327 (25%), FIFO-only 3
+    (sets drawn edge by edge, independently: 1020 / 1290 are empty on the table before any rule)
+    two      caught  316 / 327   96.6%   FIFO-only   3 / 3     wrong 0      3303 ms
+    two+in   caught  317 / 327   96.9%   FIFO-only   3 / 3     wrong 0      4164 ms
+    missed by two+in: 10 (0 FIFO-only);  one level of trying: catches 3, does not 0, out of time 7
+    referee 377 ms per set;  sets where a table hit the size cap: 0
+
+=== shared, all sizes, sparse JLDs: 430 platforms (+54 dropped: not schedulable even without JLDs)
+    1290 JLD sets (+0 the referee could not decide), tasks 21, flows 17.1, table rows 196, JLDs 15;  not schedulable 122 (9%), FIFO-only 2
+    (sets drawn edge by edge, independently: 613 / 1290 are empty on the table before any rule)
+    two      caught  118 / 122   96.7%   FIFO-only   1 / 2     wrong 0     12108 ms
+    two+in   caught  119 / 122   97.5%   FIFO-only   2 / 2     wrong 0     15011 ms
+    missed by two+in: 3 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 3
+    referee 485 ms per set;  sets where a table hit the size cap: 1
+
+=== shared, all sizes: 430 platforms (+54 dropped: not schedulable even without JLDs)
+    5160 JLD sets (+0 the referee could not decide), tasks 21, flows 17.1, table rows 196, JLDs 40;  not schedulable 1849 (36%), FIFO-only 12
+    (sets drawn edge by edge, independently: 4049 / 5160 are empty on the table before any rule)
+    two      caught 1819 / 1849  98.4%   FIFO-only   9 / 12    wrong 0      3973 ms
+    two+in   caught 1822 / 1849  98.5%   FIFO-only  11 / 12    wrong 0      4929 ms
+    missed by two+in: 27 (1 FIFO-only);  one level of trying: catches 16, does not 0, out of time 11
+    referee 317 ms per set;  sets where a table hit the size cap: 1
+
+=== own, chains 2x4: 37 platforms (+0 dropped: not schedulable even without JLDs)
+    444 JLD sets (+0 the referee could not decide), tasks 8, flows 4.4, table rows 60, JLDs 11;  not schedulable 35 (8%), FIFO-only 2
+    (sets drawn edge by edge, independently: 258 / 444 are empty on the table before any rule)
+    two      caught   35 / 35   100.0%   FIFO-only   2 / 2     wrong 0         3 ms
+    two+in   caught   35 / 35   100.0%   FIFO-only   2 / 2     wrong 0         4 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 44 ms per set;  sets where a table hit the size cap: 0
+
+=== own, chains 3x5: 29 platforms (+6 dropped: not schedulable even without JLDs)
+    348 JLD sets (+0 the referee could not decide), tasks 15, flows 8.8, table rows 115, JLDs 21;  not schedulable 63 (18%), FIFO-only 4
+    (sets drawn edge by edge, independently: 259 / 348 are empty on the table before any rule)
+    two      caught   63 / 63   100.0%   FIFO-only   4 / 4     wrong 0        16 ms
+    two+in   caught   63 / 63   100.0%   FIFO-only   4 / 4     wrong 0        19 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 95 ms per set;  sets where a table hit the size cap: 0
+
+=== own, chains 3x8: 13 platforms (+18 dropped: not schedulable even without JLDs)
+    156 JLD sets (+0 the referee could not decide), tasks 24, flows 13.7, table rows 189, JLDs 38;  not schedulable 80 (51%), FIFO-only 3
+    (sets drawn edge by edge, independently: 126 / 156 are empty on the table before any rule)
+    two      caught   80 / 80   100.0%   FIFO-only   3 / 3     wrong 0        72 ms
+    two+in   caught   80 / 80   100.0%   FIFO-only   3 / 3     wrong 0        95 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 141 ms per set;  sets where a table hit the size cap: 0
+
+=== own, chains 4x8: 32 platforms (+9 dropped: not schedulable even without JLDs)
+    384 JLD sets (+0 the referee could not decide), tasks 32, flows 19.4, table rows 252, JLDs 47;  not schedulable 258 (67%), FIFO-only 4
+    (sets drawn edge by edge, independently: 335 / 384 are empty on the table before any rule)
+    two      caught  254 / 258   98.4%   FIFO-only   4 / 4     wrong 0       359 ms
+    two+in   caught  254 / 258   98.4%   FIFO-only   4 / 4     wrong 0       457 ms
+    missed by two+in: 4 (0 FIFO-only);  one level of trying: catches 4, does not 0, out of time 0
+    referee 226 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 3-4-3: 42 platforms (+4 dropped: not schedulable even without JLDs)
+    504 JLD sets (+0 the referee could not decide), tasks 10, flows 7.7, table rows 91, JLDs 20;  not schedulable 123 (24%), FIFO-only 6
+    (sets drawn edge by edge, independently: 315 / 504 are empty on the table before any rule)
+    two      caught  121 / 123   98.4%   FIFO-only   5 / 6     wrong 0        17 ms
+    two+in   caught  122 / 123   99.2%   FIFO-only   6 / 6     wrong 0        21 ms
+    missed by two+in: 1 (0 FIFO-only);  one level of trying: catches 1, does not 0, out of time 0
+    referee 68 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 3-4-4-3: 28 platforms (+5 dropped: not schedulable even without JLDs)
+    336 JLD sets (+0 the referee could not decide), tasks 14, flows 11.5, table rows 129, JLDs 28;  not schedulable 131 (39%), FIFO-only 5
+    (sets drawn edge by edge, independently: 248 / 336 are empty on the table before any rule)
+    two      caught  130 / 131   99.2%   FIFO-only   4 / 5     wrong 0        65 ms
+    two+in   caught  131 / 131  100.0%   FIFO-only   5 / 5     wrong 0        80 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 132 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 4-5-5-4: 24 platforms (+14 dropped: not schedulable even without JLDs)
+    288 JLD sets (+0 the referee could not decide), tasks 18, flows 15.8, table rows 155, JLDs 34;  not schedulable 159 (55%), FIFO-only 6
+    (sets drawn edge by edge, independently: 242 / 288 are empty on the table before any rule)
+    two      caught  156 / 159   98.1%   FIFO-only   4 / 6     wrong 0        81 ms
+    two+in   caught  156 / 159   98.1%   FIFO-only   4 / 6     wrong 0        96 ms
+    missed by two+in: 3 (2 FIFO-only);  one level of trying: catches 3, does not 0, out of time 0
+    referee 137 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 4-6-6-6-4: 27 platforms (+20 dropped: not schedulable even without JLDs)
+    324 JLD sets (+0 the referee could not decide), tasks 26, flows 23.4, table rows 222, JLDs 50;  not schedulable 266 (82%), FIFO-only 1
+    (sets drawn edge by edge, independently: 293 / 324 are empty on the table before any rule)
+    two      caught  262 / 266   98.5%   FIFO-only   1 / 1     wrong 0       597 ms
+    two+in   caught  262 / 266   98.5%   FIFO-only   1 / 1     wrong 0       748 ms
+    missed by two+in: 4 (0 FIFO-only);  one level of trying: catches 2, does not 0, out of time 2
+    referee 189 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 5-7-7-7-5: 21 platforms (+4 dropped: not schedulable even without JLDs)
+    252 JLD sets (+0 the referee could not decide), tasks 31, flows 26.9, table rows 268, JLDs 62;  not schedulable 198 (79%), FIFO-only 3
+    (sets drawn edge by edge, independently: 241 / 252 are empty on the table before any rule)
+    two      caught  195 / 198   98.5%   FIFO-only   0 / 3     wrong 0      1460 ms
+    two+in   caught  196 / 198   99.0%   FIFO-only   1 / 3     wrong 0      1956 ms
+    missed by two+in: 2 (2 FIFO-only);  one level of trying: catches 0, does not 0, out of time 2
+    referee 295 ms per set;  sets where a table hit the size cap: 0
+
+=== own, dag 6-8-8-8-6: 4 platforms (+1 dropped: not schedulable even without JLDs)
+    48 JLD sets (+0 the referee could not decide), tasks 36, flows 31.8, table rows 281, JLDs 66;  not schedulable 42 (88%), FIFO-only 0
+    (sets drawn edge by edge, independently: 45 / 48 are empty on the table before any rule)
+    two      caught   42 / 42   100.0%   FIFO-only   0 / 0     wrong 0      3371 ms
+    two+in   caught   42 / 42   100.0%   FIFO-only   0 / 0     wrong 0      4643 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 251 ms per set;  sets where a table hit the size cap: 0
+
+=== own, all sizes, full tight JLDs: 257 platforms (+81 dropped: not schedulable even without JLDs)
+    771 JLD sets (+0 the referee could not decide), tasks 19, flows 13.9, table rows 156, JLDs 45;  not schedulable 509 (66%), FIFO-only 8
+    (sets drawn edge by edge, independently: 754 / 771 are empty on the table before any rule)
+    two      caught  509 / 509  100.0%   FIFO-only   8 / 8     wrong 0        17 ms
+    two+in   caught  509 / 509  100.0%   FIFO-only   8 / 8     wrong 0        19 ms
+    missed by two+in: 0 (0 FIFO-only);  one level of trying: catches 0, does not 0, out of time 0
+    referee 99 ms per set;  sets where a table hit the size cap: 0
+
+=== own, all sizes, full loose JLDs: 257 platforms (+81 dropped: not schedulable even without JLDs)
+    771 JLD sets (+0 the referee could not decide), tasks 19, flows 13.9, table rows 156, JLDs 48;  not schedulable 373 (48%), FIFO-only 10
+    (sets drawn edge by edge, independently: 708 / 771 are empty on the table before any rule)
+    two      caught  370 / 373   99.2%   FIFO-only   8 / 10    wrong 0        65 ms
+    two+in   caught  370 / 373   99.2%   FIFO-only   8 / 10    wrong 0        78 ms
+    missed by two+in: 3 (2 FIFO-only);  one level of trying: catches 2, does not 0, out of time 1
+    referee 121 ms per set;  sets where a table hit the size cap: 0
+
+=== own, all sizes, half JLDs: 257 platforms (+81 dropped: not schedulable even without JLDs)
+    771 JLD sets (+0 the referee could not decide), tasks 19, flows 13.9, table rows 156, JLDs 25;  not schedulable 306 (40%), FIFO-only 12
+    (sets drawn edge by edge, independently: 581 / 771 are empty on the table before any rule)
+    two      caught  297 / 306   97.1%   FIFO-only   8 / 12    wrong 0       188 ms
+    two+in   caught  299 / 306   97.7%   FIFO-only  10 / 12    wrong 0       232 ms
+    missed by two+in: 7 (2 FIFO-only);  one level of trying: catches 5, does not 0, out of time 2
+    referee 138 ms per set;  sets where a table hit the size cap: 0
+
+=== own, all sizes, sparse JLDs: 257 platforms (+81 dropped: not schedulable even without JLDs)
+    771 JLD sets (+0 the referee could not decide), tasks 19, flows 13.9, table rows 156, JLDs 13;  not schedulable 167 (22%), FIFO-only 4
+    (sets drawn edge by edge, independently: 319 / 771 are empty on the table before any rule)
+    two      caught  162 / 167   97.0%   FIFO-only   3 / 4     wrong 0       940 ms
+    two+in   caught  163 / 167   97.6%   FIFO-only   4 / 4     wrong 0      1256 ms
+    missed by two+in: 4 (0 FIFO-only);  one level of trying: catches 3, does not 0, out of time 1
+    referee 196 ms per set;  sets where a table hit the size cap: 0
+
+=== own, all sizes: 257 platforms (+81 dropped: not schedulable even without JLDs)
+    3084 JLD sets (+0 the referee could not decide), tasks 19, flows 13.9, table rows 156, JLDs 32;  not schedulable 1355 (44%), FIFO-only 34
+    (sets drawn edge by edge, independently: 2362 / 3084 are empty on the table before any rule)
+    two      caught 1338 / 1355  98.7%   FIFO-only  27 / 34    wrong 0       303 ms
+    two+in   caught 1341 / 1355  99.0%   FIFO-only  30 / 34    wrong 0       396 ms
+    missed by two+in: 14 (4 FIFO-only);  one level of trying: catches 10, does not 0, out of time 4
+    referee 139 ms per set;  sets where a table hit the size cap: 0
+
+=== both profiles, all sizes: 488 platforms (+135 dropped: not schedulable even without JLDs)
+    8244 JLD sets (+0 the referee could not decide), tasks 20, flows 15.9, table rows 181, JLDs 37;  not schedulable 3204 (39%), FIFO-only 46
+    (sets drawn edge by edge, independently: 6411 / 8244 are empty on the table before any rule)
+    two      caught 3157 / 3204  98.5%   FIFO-only  36 / 46    wrong 0      2600 ms
+    two+in   caught 3163 / 3204  98.7%   FIFO-only  41 / 46    wrong 0      3234 ms
+    missed by two+in: 41 (5 FIFO-only);  one level of trying: catches 26, does not 0, out of time 15
+    referee 250 ms per set;  sets where a table hit the size cap: 1

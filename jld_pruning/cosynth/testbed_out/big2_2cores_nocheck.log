@@ -1,0 +1,17 @@
+placement 2cores: 25 tasks, 20 flows, 28 local edges, 48 frames/hp, 12 chains
+core load: {'es1:c0': '1%', 'es1:c1': '60%', 'es3:c1': '26%'}
+busiest links: [('es1>s2', '0.5%'), ('s2>s4', '0.5%'), ('s4>s6', '0.5%'), ('s6>s8', '0.5%'), ('s8>es3', '0.5%')]
+  E1: L=150 ms  dag->olf->track->pred->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E2: L=175 ms  veh->sf->ctrl->gate
+  E3: L=175 ms  veh->sf->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E4: L=125 ms  veh->sd->gate
+  E5: L=150 ms  ctrl->sd->gate
+  E6: L=150 ms  pv->ctrl->cv
+  E7: L=125 ms  veh->sf->pe
+  E8: L=100 ms  pred->pe
+  E9: L=175 ms  veh->sf->soc->evls->vs->pv->ctrl->gate
+  E10: L=125 ms  veh->sf->aeb
+  E11: L=125 ms  veh->sf->ldc
+  E12: L=125 ms  veh->sf->omtm->gate
+Generate: 8 nodes, 7 checks, 0 rejected, 642 s
+no schedule within the budget

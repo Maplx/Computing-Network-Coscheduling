@@ -36,6 +36,11 @@ from ejld_core import DataEdge, EPS, build_ejld_set
 # copy is refreshed on frame arrival, so the overwrite instant carries an unknown
 # network delay. Keep the legacy candidate space so the recorded tables stay valid.
 ejld_core.FRESHNESS_POLICY = "off"
+
+# Pinned to the LEGACY data-age semantics: the recorded tables were produced under
+# it. The GCL test itself is DA-definition-independent -- only the "enh" column would
+# move -- so re-run with "sink" when the enhanced column should be refreshed.
+ejld_core.DA_SEMANTICS = "next"
 from gcl_net import ECUS, LINKS, QUEUES, ROUTES, arrival
 from singlechain_enhanced_n5_10 import seg_two, seg_one, draw_chain
 from jld_pruning_singlechain_jld import _lcm

@@ -110,6 +110,15 @@ def latest_start(e: Edge, pred: tuple, k: int) -> float:
     return min((k + 1) * e.Tp, dcons - e.Wc) - e.Wp
 
 
+# Mirrors ejld_core.DA_SEMANTICS. Default "next" = the paper as written (its
+# eqs 5-8 and the 2W/2T junction constants all assume DA runs to the NEXT sink).
+# Under "sink" the junction term of the compositional identity is the junction job's
+# own execution, i.e. the EXACT constant W, so eqs 9/10 and 14/17 subtract the same
+# thing on both sides -- and Sec 5 and Sec 5+junction collapse into each other,
+# because the per-job junction table has nothing left to sharpen.
+DA_SEMANTICS = "next"
+
+
 def pair_table(e: Edge, pred: tuple):
     """Per-consumer bound table (Sec. 5.2): rows (pred(l), DA_UB(l), DA_LB(l)).
 
@@ -117,6 +126,13 @@ def pair_table(e: Edge, pred: tuple):
     DA_LB eqs (6)-(8); the periodic extension sets pred(mc) = pred(0) + mp."""
     ls = {k: latest_start(e, pred, k) for k in set(pred)}
     rows = []
+    if DA_SEMANTICS == "sink":
+        # DA = f(C_l) - s(P_k): UB = d(C_l) - r(P_k); LB = EF(C_l; LS) - LS.
+        for l in range(e.mc):
+            k = pred[l]
+            rows.append((k, float((l + 1) * e.Tc - k * e.Tp),
+                         float(max(l * e.Tc - ls[k], e.Wp) + e.Wc)))
+        return rows
     for l in range(e.mc):
         k = pred[l]
         ub = (l + 2) * e.Tc - k * e.Tp                       # eq (5)
@@ -153,6 +169,8 @@ def junc_table(e: Edge, pred: tuple):
         span_ub(k) = d^{k+1} - ES(k),  ES = max(r^k, r_p(pred(k)) + Wp)
                                                                 (<= 2 Tc)
     The wrap row (k = mc-1) pairs with the periodic copy of job 0."""
+    if DA_SEMANTICS == "sink":
+        return [(e.Wc, e.Wc)] * e.mc        # f(C_k) - s(C_k): exact, nothing to sharpen
     rows = []
     for k in range(e.mc):
         es = max(k * e.Tc, pred[k] * e.Tp + e.Wp)
@@ -178,11 +196,21 @@ def junc_span(jrows):
 # Section 4: per-edge-summary graph bounds
 # ---------------------------------------------------------------------------------
 
+def junc_consts(per):
+    """(junc_W, junc_T) — what the UB and the LB side of eqs (9)/(10) subtract in
+    total over the chain's junctions. Under "next" they differ (2W vs 2T) and that
+    asymmetry is what kills LB-side pruning; under "sink" the junction term is each
+    junction job's own execution, so BOTH sides subtract the same exact sum."""
+    if DA_SEMANTICS == "sink":
+        c = W * (len(per) - 2)
+        return c, c
+    return 2 * W * (len(per) - 2), 2 * sum(per[1:-1])
+
+
 def sec4_bounds(per, triples):
     """(B, U) of eqs (9)-(10) for ONE graph JLD given its per-edge triples
     (list aligned with edges).  contrib: last edge DAmaxLB, earlier DAminLB."""
-    junc_T = 2 * sum(per[1:-1])
-    junc_W = 2 * W * (len(per) - 2)
+    junc_W, junc_T = junc_consts(per)
     U = sum(t[0] for t in triples) - junc_W                  # eq (9)
     B = (sum(t[2] for t in triples[:-1]) + triples[-1][1]    # eq (10)
          - junc_T)
@@ -194,7 +222,7 @@ def step_a(per, edge_sets, L):
     edge_sets: per edge, list of (pred, triple).  Returns pruned copies."""
     sets = [list(s) for s in edge_sets]
     ne = len(sets)
-    junc_T = 2 * sum(per[1:-1])
+    junc_T = junc_consts(per)[1]
 
     def contrib(q, triple):
         return triple[1] if q == ne - 1 else triple[2]
@@ -225,8 +253,11 @@ def sec5_bounds(per, tables):
     Bq = [r[2] for r in tables[0]]                           # eq (16)
     for q in range(1, len(tables)):
         Tj, Wj = per[q], W                                   # junction task
-        Uq = [r[1] + Uq[r[0]] - 2 * Wj for r in tables[q]]   # eq (14)
-        Bq = [r[2] + Bq[r[0]] - 2 * Tj for r in tables[q]]   # eq (17)
+        # "sink": the junction term is exactly Wj on BOTH sides
+        du = Wj if DA_SEMANTICS == "sink" else 2 * Wj
+        db = Wj if DA_SEMANTICS == "sink" else 2 * Tj
+        Uq = [r[1] + Uq[r[0]] - du for r in tables[q]]       # eq (14)
+        Bq = [r[2] + Bq[r[0]] - db for r in tables[q]]       # eq (17)
     return max(Bq), max(Uq)                                  # eqs (18)/(15)
 
 
@@ -249,7 +280,12 @@ def sec5_bounds_junc(tables, jtables):
 # ---------------------------------------------------------------------------------
 
 @lru_cache(maxsize=None)
-def _edge_data(Tp, Tc, H, cap):
+def _edge_data_cached(Tp, Tc, H, cap, _da_sem, _fresh):
+    """The `_da_sem` / `_fresh` arguments are NOT used in the body -- they are part
+    of the CACHE KEY. Everything computed here (the JLD set, the per-consumer rows,
+    the junction table) depends on both module switches, so leaving them out of the
+    key silently serves data built under the previous setting, which then mixes
+    semantics inside one graph JLD and breaks the Theorem 6 invariants."""
     e = Edge(Tp, Tc, H)
     out = []
     for pred in edge_jld_set(e, cap):
@@ -258,6 +294,10 @@ def _edge_data(Tp, Tc, H, cap):
         out.append((pred, tuple(rows), summaries(rows), tuple(jrows),
                     junc_span(jrows)))
     return out
+
+
+def _edge_data(Tp, Tc, H, cap):
+    return _edge_data_cached(Tp, Tc, H, cap, DA_SEMANTICS, FRESHNESS_POLICY)
 
 
 VARIANTS = ("4", "4j", "5", "5j")
@@ -291,8 +331,7 @@ def sweep_chain(per, H, L, set_cap=2000, gjld_cap=50_000):
         res["p" + v] = res["s" + v] = res["u" + v] = 0
         res["minU" + v] = float("inf")
         res["maxB" + v] = float("-inf")
-    junc_W = 2 * W * (len(per) - 2)
-    junc_T = 2 * sum(per[1:-1])
+    junc_W, junc_T = junc_consts(per)
 
     def classify(v, B, U):
         res["minU" + v] = min(res["minU" + v], U)
@@ -316,8 +355,12 @@ def sweep_chain(per, H, L, set_cap=2000, gjld_cap=50_000):
                 nB5 = [r[2] for r in rows]
                 nU5j, nB5j = list(nU5), list(nB5)
             else:
-                nU5 = [r[1] + U5[r[0]] - 2 * W for r in rows]
-                nB5 = [r[2] + B5[r[0]] - 2 * Tj for r in rows]
+                # must mirror sec5_bounds exactly: "sink" subtracts the junction
+                # job's own execution W on BOTH sides, "next" subtracts 2W / 2T
+                du = W if DA_SEMANTICS == "sink" else 2 * W
+                db = W if DA_SEMANTICS == "sink" else 2 * Tj
+                nU5 = [r[1] + U5[r[0]] - du for r in rows]
+                nB5 = [r[2] + B5[r[0]] - db for r in rows]
                 nU5j = [r[1] + U5j[r[0]] - jprev[r[0]][0] for r in rows]
                 nB5j = [r[2] + B5j[r[0]] - jprev[r[0]][1] for r in rows]
             if last:

@@ -1,0 +1,558 @@
+[A] chain N=3 w1           vacuous   per=[20, 10, 20] edges=2 chains=1 jobs=4 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[20, 10, 20] edges=2 chains=1 jobs=4 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[20, 10, 20] edges=2 chains=1 jobs=4 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[20, 10, 20] edges=2 chains=1 jobs=4 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[30, 10, 10] edges=2 chains=1 jobs=7 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[30, 10, 10] edges=2 chains=1 jobs=7 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[30, 10, 10] edges=2 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[30, 10, 10] edges=2 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[30, 10, 20] edges=2 chains=1 jobs=11 empty=0: raw=72 dead=0 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.3 ms vs 0.01 s
+[A] chain N=3 w1           unbounded per=[30, 10, 20] edges=2 chains=1 jobs=11 empty=0: raw=72 dead=0 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.7 ms vs 0.01 s
+[A] chain N=3 w4           vacuous   per=[30, 10, 20] edges=2 chains=1 jobs=11 empty=0: raw=72 dead=6 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.2 ms vs 0.01 s
+[A] chain N=3 w4           unbounded per=[30, 10, 20] edges=2 chains=1 jobs=11 empty=0: raw=72 dead=6 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.2 ms vs 0.01 s
+[A] chain N=3 w1           vacuous   per=[30, 10, 30] edges=2 chains=1 jobs=5 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[30, 10, 30] edges=2 chains=1 jobs=5 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[30, 10, 30] edges=2 chains=1 jobs=5 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[30, 10, 30] edges=2 chains=1 jobs=5 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[10, 10, 10] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.0 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[10, 10, 10] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.0 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[10, 10, 10] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.0 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[10, 10, 10] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.0 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[20, 20, 10] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[20, 20, 10] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[20, 20, 10] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[20, 20, 10] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[10, 10, 30, 20] edges=3 chains=1 jobs=17 empty=0: raw=1152 dead=512 cert=960 exact=960 | minimal bf=3 alg=3 cand=3 OK | 0.5 ms vs 0.28 s
+[A] chain N=4 w1           unbounded per=[10, 10, 30, 20] edges=3 chains=1 jobs=17 empty=0: raw=1152 dead=512 cert=960 exact=960 | minimal bf=3 alg=3 cand=3 OK | 0.4 ms vs 0.31 s
+[A] chain N=4 w4           vacuous   per=[10, 10, 30, 20] edges=3 chains=1 jobs=17 empty=0: raw=768 dead=560 cert=576 exact=576 | minimal bf=3 alg=3 cand=3 OK | 0.3 ms vs 0.19 s
+[A] chain N=4 w4           unbounded per=[10, 10, 30, 20] edges=3 chains=1 jobs=17 empty=0: raw=768 dead=560 cert=576 exact=576 | minimal bf=3 alg=3 cand=3 OK | 0.3 ms vs 0.21 s
+[A] chain N=4 w1           vacuous   per=[10, 30, 10, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[10, 30, 10, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 25.6 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[10, 30, 10, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[10, 30, 10, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[30, 30, 30, 10] edges=3 chains=1 jobs=6 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[30, 30, 30, 10] edges=3 chains=1 jobs=6 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[30, 30, 30, 10] edges=3 chains=1 jobs=6 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[30, 30, 30, 10] edges=3 chains=1 jobs=6 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[30, 30, 20, 10] edges=3 chains=1 jobs=13 empty=0: raw=54 dead=6 cert=15 exact=15 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 0.01 s
+[A] chain N=4 w1           unbounded per=[30, 30, 20, 10] edges=3 chains=1 jobs=13 empty=0: raw=54 dead=6 cert=15 exact=15 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.01 s
+[A] chain N=4 w4           vacuous   per=[30, 30, 20, 10] edges=3 chains=1 jobs=13 empty=0: raw=36 dead=36 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.01 s
+[A] chain N=4 w4           unbounded per=[30, 30, 20, 10] edges=3 chains=1 jobs=13 empty=0: raw=36 dead=36 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=4 w1           vacuous   per=[10, 10, 30, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[10, 10, 30, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[10, 10, 30, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[10, 10, 30, 10] edges=3 chains=1 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[20, 20, 10, 30] edges=3 chains=1 jobs=14 empty=0: raw=432 dead=0 cert=216 exact=216 | minimal bf=5 alg=5 cand=6 OK | 0.5 ms vs 0.08 s
+[A] chain N=4 w1           unbounded per=[20, 20, 10, 30] edges=3 chains=1 jobs=14 empty=0: raw=432 dead=0 cert=216 exact=216 | minimal bf=5 alg=5 cand=6 OK | 0.5 ms vs 0.10 s
+[A] chain N=4 w4           vacuous   per=[20, 20, 10, 30] edges=3 chains=1 jobs=14 empty=0: raw=432 dead=432 cert=216 exact=216 | minimal bf=5 alg=5 cand=6 OK | 0.5 ms vs 0.11 s
+[A] chain N=4 w4           unbounded per=[20, 20, 10, 30] edges=3 chains=1 jobs=14 empty=0: raw=432 dead=432 cert=216 exact=216 | minimal bf=5 alg=5 cand=6 OK | 0.5 ms vs 0.12 s
+[A] chain N=5 w1           vacuous   per=[10, 30, 20, 30, 30] edges=4 chains=1 jobs=15 empty=0: raw=360 dead=176 cert=272 exact=272 | minimal bf=4 alg=4 cand=8 OK | 0.7 ms vs 0.07 s
+[A] chain N=5 w1           unbounded per=[10, 30, 20, 30, 30] edges=4 chains=1 jobs=15 empty=0: raw=360 dead=176 cert=272 exact=272 | minimal bf=4 alg=4 cand=8 OK | 1.0 ms vs 0.10 s
+[A] chain N=5 w4           vacuous   per=[10, 30, 20, 30, 30] edges=4 chains=1 jobs=15 empty=0: raw=144 dead=104 cert=100 exact=100 | minimal bf=2 alg=2 cand=4 OK | 0.6 ms vs 0.03 s
+[A] chain N=5 w4           unbounded per=[10, 30, 20, 30, 30] edges=4 chains=1 jobs=15 empty=0: raw=144 dead=104 cert=100 exact=100 | minimal bf=2 alg=2 cand=4 OK | 0.4 ms vs 0.03 s
+[A] chain N=5 w1           vacuous   per=[10, 10, 30, 30, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=0 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[10, 10, 30, 30, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=0 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[10, 10, 30, 30, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[10, 10, 30, 30, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=8 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[10, 20, 10, 30, 30] edges=4 chains=1 jobs=19 empty=0: raw=3888 dead=2352 cert=2781 exact=2781 | minimal bf=5 alg=5 cand=8 OK | 1.7 ms vs 2.08 s
+[A] chain N=5 w1           unbounded per=[10, 20, 10, 30, 30] edges=4 chains=1 jobs=19 empty=0: raw=3888 dead=2352 cert=2781 exact=2781 | minimal bf=5 alg=5 cand=8 OK | 1.0 ms vs 2.09 s
+[A] chain N=5 w4           vacuous   per=[10, 20, 10, 30, 30] edges=4 chains=1 jobs=19 empty=0: raw=3888 dead=3040 cert=2781 exact=2781 | minimal bf=5 alg=5 cand=8 OK | 1.1 ms vs 2.16 s
+[A] chain N=5 w4           unbounded per=[10, 20, 10, 30, 30] edges=4 chains=1 jobs=19 empty=0: raw=3888 dead=3040 cert=2781 exact=2781 | minimal bf=5 alg=5 cand=8 OK | 1.3 ms vs 2.24 s
+[A] chain N=5 w1           vacuous   per=[10, 30, 10, 30, 10] edges=4 chains=1 jobs=11 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[10, 30, 10, 30, 10] edges=4 chains=1 jobs=11 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[10, 30, 10, 30, 10] edges=4 chains=1 jobs=11 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[10, 30, 10, 30, 10] edges=4 chains=1 jobs=11 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[20, 30, 30, 20, 20] edges=4 chains=1 jobs=13 empty=0: raw=120 dead=52 cert=60 exact=60 | minimal bf=3 alg=3 cand=6 OK | 0.6 ms vs 0.03 s
+[A] chain N=5 w1           unbounded per=[20, 30, 30, 20, 20] edges=4 chains=1 jobs=13 empty=0: raw=120 dead=52 cert=60 exact=60 | minimal bf=3 alg=3 cand=6 OK | 1.1 ms vs 0.03 s
+[A] chain N=5 w4           vacuous   per=[20, 30, 30, 20, 20] edges=4 chains=1 jobs=13 empty=0: raw=48 dead=48 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=5 w4           unbounded per=[20, 30, 30, 20, 20] edges=4 chains=1 jobs=13 empty=0: raw=48 dead=48 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=5 w1           vacuous   per=[20, 30, 20, 20, 20] edges=4 chains=1 jobs=14 empty=0: raw=240 dead=112 cert=128 exact=128 | minimal bf=4 alg=4 cand=7 OK | 0.8 ms vs 0.05 s
+[A] chain N=5 w1           unbounded per=[20, 30, 20, 20, 20] edges=4 chains=1 jobs=14 empty=0: raw=240 dead=112 cert=128 exact=128 | minimal bf=4 alg=4 cand=7 OK | 0.7 ms vs 0.05 s
+[A] chain N=5 w4           vacuous   per=[20, 30, 20, 20, 20] edges=4 chains=1 jobs=14 empty=0: raw=96 dead=96 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.03 s
+[A] chain N=5 w4           unbounded per=[20, 30, 20, 20, 20] edges=4 chains=1 jobs=14 empty=0: raw=96 dead=96 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.03 s
+[A] chain N=3 w1           vacuous   per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w1           unbounded per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=3 w4           vacuous   per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w4           unbounded per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w1           vacuous   per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.01 s
+[A] chain N=3 w1           unbounded per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w4           vacuous   per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w4           unbounded per=[10, 10, 50] edges=2 chains=1 jobs=11 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=3 w1           vacuous   per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=209 dead=118 cert=60 exact=60 | minimal bf=6 alg=6 cand=6 OK | 1.2 ms vs 0.05 s
+[A] chain N=3 w1           unbounded per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=209 dead=118 cert=60 exact=60 | minimal bf=6 alg=6 cand=6 OK | 0.5 ms vs 0.04 s
+[A] chain N=3 w4           vacuous   per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=120 dead=54 cert=18 exact=18 | minimal bf=4 alg=4 cand=4 OK | 0.5 ms vs 0.03 s
+[A] chain N=3 w4           unbounded per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=120 dead=54 cert=18 exact=18 | minimal bf=4 alg=4 cand=4 OK | 0.5 ms vs 0.03 s
+[A] chain N=3 w1           vacuous   per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=209 dead=118 cert=60 exact=60 | minimal bf=6 alg=6 cand=6 OK | 0.9 ms vs 0.04 s
+[A] chain N=3 w1           unbounded per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=209 dead=118 cert=60 exact=60 | minimal bf=6 alg=6 cand=6 OK | 0.6 ms vs 0.05 s
+[A] chain N=3 w4           vacuous   per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=120 dead=54 cert=18 exact=18 | minimal bf=4 alg=4 cand=4 OK | 0.5 ms vs 0.02 s
+[A] chain N=3 w4           unbounded per=[30, 50, 30] edges=2 chains=1 jobs=13 empty=0: raw=120 dead=54 cert=18 exact=18 | minimal bf=4 alg=4 cand=4 OK | 0.4 ms vs 0.02 s
+[A] chain N=3 w1           vacuous   per=[30, 50, 10] edges=2 chains=1 jobs=23 empty=0: raw=684 dead=392 cert=260 exact=260 | minimal bf=6 alg=6 cand=6 OK | 0.7 ms vs 0.41 s
+[A] chain N=3 w1           unbounded per=[30, 50, 10] edges=2 chains=1 jobs=23 empty=0: raw=684 dead=392 cert=260 exact=260 | minimal bf=6 alg=6 cand=6 OK | 0.7 ms vs 0.44 s
+[A] chain N=3 w4           vacuous   per=[30, 50, 10] edges=2 chains=1 jobs=23 empty=1: raw=375 dead=375 cert=80 exact=80 | minimal bf=4 alg=4 cand=4 OK | 0.7 ms vs 0.19 s
+[A] chain N=3 w4           unbounded per=[30, 50, 10] edges=2 chains=1 jobs=23 empty=1: raw=375 dead=375 cert=80 exact=80 | minimal bf=4 alg=4 cand=4 OK | 0.6 ms vs 0.21 s
+[A] chain N=3 w1           vacuous   per=[10, 50, 30] edges=2 chains=1 jobs=23 empty=0: raw=1980 dead=1179 cert=1314 exact=1314 | minimal bf=6 alg=6 cand=6 OK | 0.8 ms vs 0.73 s
+[A] chain N=3 w1           unbounded per=[10, 50, 30] edges=2 chains=1 jobs=23 empty=0: raw=1980 dead=1179 cert=1314 exact=1314 | minimal bf=6 alg=6 cand=6 OK | 0.5 ms vs 0.74 s
+[A] chain N=3 w4           vacuous   per=[10, 50, 30] edges=2 chains=1 jobs=23 empty=0: raw=800 dead=675 cert=420 exact=420 | minimal bf=4 alg=4 cand=4 OK | 0.4 ms vs 0.30 s
+[A] chain N=3 w4           unbounded per=[10, 50, 30] edges=2 chains=1 jobs=23 empty=0: raw=800 dead=675 cert=420 exact=420 | minimal bf=4 alg=4 cand=4 OK | 0.4 ms vs 0.29 s
+[A] chain N=4 w1           vacuous   per=[10, 30, 10, 30] edges=3 chains=1 jobs=8 empty=0: raw=9 dead=6 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[10, 30, 10, 30] edges=3 chains=1 jobs=8 empty=0: raw=9 dead=6 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[10, 30, 10, 30] edges=3 chains=1 jobs=8 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[10, 30, 10, 30] edges=3 chains=1 jobs=8 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[50, 50, 30, 30] edges=3 chains=1 jobs=16 empty=0: raw=704 dead=0 cert=36 exact=36 | minimal bf=4 alg=4 cand=4 OK | 0.5 ms vs 0.15 s
+[A] chain N=4 w1           unbounded per=[50, 50, 30, 30] edges=3 chains=1 jobs=16 empty=0: raw=704 dead=0 cert=36 exact=36 | minimal bf=4 alg=4 cand=4 OK | 0.5 ms vs 0.16 s
+[A] chain N=4 w4           vacuous   per=[50, 50, 30, 30] edges=3 chains=1 jobs=16 empty=0: raw=512 dead=512 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 0.16 s
+[A] chain N=4 w4           unbounded per=[50, 50, 30, 30] edges=3 chains=1 jobs=16 empty=0: raw=512 dead=512 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.15 s
+[A] chain N=4 w1           vacuous   per=[50, 30, 50, 30] edges=3 chains=1 jobs=16 empty=0: raw=2299 dead=1325 cert=199 exact=199 | minimal bf=9 alg=9 cand=10 OK | 1.2 ms vs 0.55 s
+[A] chain N=4 w1           unbounded per=[50, 30, 50, 30] edges=3 chains=1 jobs=16 empty=0: raw=2299 dead=1325 cert=199 exact=199 | minimal bf=9 alg=9 cand=10 OK | 0.9 ms vs 0.55 s
+[A] chain N=4 w4           vacuous   per=[50, 30, 50, 30] edges=3 chains=1 jobs=16 empty=0: raw=960 dead=960 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.24 s
+[A] chain N=4 w4           unbounded per=[50, 30, 50, 30] edges=3 chains=1 jobs=16 empty=0: raw=960 dead=960 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.24 s
+[A] chain N=4 w1           vacuous   per=[30, 30, 50, 50] edges=3 chains=1 jobs=16 empty=0: raw=1216 dead=0 cert=196 exact=196 | minimal bf=8 alg=8 cand=8 OK | 0.8 ms vs 0.20 s
+[A] chain N=4 w1           unbounded per=[30, 30, 50, 50] edges=3 chains=1 jobs=16 empty=0: raw=1216 dead=0 cert=196 exact=196 | minimal bf=8 alg=8 cand=8 OK | 0.7 ms vs 0.24 s
+[A] chain N=4 w4           vacuous   per=[30, 30, 50, 50] edges=3 chains=1 jobs=16 empty=0: raw=960 dead=480 cert=96 exact=96 | minimal bf=6 alg=6 cand=6 OK | 0.6 ms vs 0.19 s
+[A] chain N=4 w4           unbounded per=[30, 30, 50, 50] edges=3 chains=1 jobs=16 empty=0: raw=960 dead=480 cert=96 exact=96 | minimal bf=6 alg=6 cand=6 OK | 0.8 ms vs 0.21 s
+[A] chain N=4 w1           vacuous   per=[10, 10, 50, 50] edges=3 chains=1 jobs=12 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=4 w1           unbounded per=[10, 10, 50, 50] edges=3 chains=1 jobs=12 empty=0: raw=80 dead=0 cert=80 exact=80 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.01 s
+[A] chain N=4 w4           vacuous   per=[10, 10, 50, 50] edges=3 chains=1 jobs=12 empty=0: raw=64 dead=16 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=4 w4           unbounded per=[10, 10, 50, 50] edges=3 chains=1 jobs=12 empty=0: raw=64 dead=16 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.01 s
+[A] chain N=4 w1           vacuous   per=[30, 50, 50, 50] edges=3 chains=1 jobs=14 empty=0: raw=304 dead=0 cert=52 exact=52 | minimal bf=5 alg=5 cand=8 OK | 0.9 ms vs 0.05 s
+[A] chain N=4 w1           unbounded per=[30, 50, 50, 50] edges=3 chains=1 jobs=14 empty=0: raw=304 dead=0 cert=52 exact=52 | minimal bf=5 alg=5 cand=8 OK | 0.9 ms vs 0.05 s
+[A] chain N=4 w4           vacuous   per=[30, 50, 50, 50] edges=3 chains=1 jobs=14 empty=0: raw=240 dead=130 cert=20 exact=20 | minimal bf=2 alg=2 cand=3 OK | 0.3 ms vs 0.05 s
+[A] chain N=4 w4           unbounded per=[30, 50, 50, 50] edges=3 chains=1 jobs=14 empty=0: raw=240 dead=130 cert=20 exact=20 | minimal bf=2 alg=2 cand=3 OK | 0.3 ms vs 0.05 s
+[A] chain N=5 w4           vacuous   per=[30, 30, 50, 30, 50] edges=4 chains=1 jobs=21 empty=0: raw=28800 dead=28800 cert=1128 exact=1128 | minimal bf=12 alg=12 cand=16 OK | 1.9 ms vs 10.85 s
+[A] chain N=5 w4           unbounded per=[30, 30, 50, 30, 50] edges=4 chains=1 jobs=21 empty=0: raw=28800 dead=28800 cert=1128 exact=1128 | minimal bf=12 alg=12 cand=16 OK | 1.8 ms vs 10.96 s
+[A] chain N=5 w1           vacuous   per=[30, 10, 30, 30, 10] edges=4 chains=1 jobs=9 empty=0: raw=3 dead=2 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[30, 10, 30, 30, 10] edges=4 chains=1 jobs=9 empty=0: raw=3 dead=2 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[30, 10, 30, 30, 10] edges=4 chains=1 jobs=9 empty=0: raw=3 dead=3 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[30, 10, 30, 30, 10] edges=4 chains=1 jobs=9 empty=0: raw=3 dead=3 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[30, 30, 10, 10, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=0 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[30, 30, 10, 10, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=0 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[30, 30, 10, 10, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[30, 30, 10, 10, 30] edges=4 chains=1 jobs=9 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[50, 30, 50, 30, 30] edges=4 chains=1 jobs=21 empty=0: raw=36784 dead=21200 cert=2212 exact=2212 | minimal bf=28 alg=28 cand=40 OK | 4.8 ms vs 15.43 s
+[A] chain N=5 w1           unbounded per=[50, 30, 50, 30, 30] edges=4 chains=1 jobs=21 empty=0: raw=36784 dead=21200 cert=2212 exact=2212 | minimal bf=28 alg=28 cand=40 OK | 4.2 ms vs 14.95 s
+[A] chain N=5 w4           vacuous   per=[50, 30, 50, 30, 30] edges=4 chains=1 jobs=21 empty=0: raw=15360 dead=15360 cert=72 exact=72 | minimal bf=4 alg=4 cand=4 OK | 0.6 ms vs 6.42 s
+[A] chain N=5 w4           unbounded per=[50, 30, 50, 30, 30] edges=4 chains=1 jobs=21 empty=0: raw=15360 dead=15360 cert=72 exact=72 | minimal bf=4 alg=4 cand=4 OK | 0.6 ms vs 6.36 s
+[A] chain N=5 w1           vacuous   per=[10, 10, 10, 50, 10] edges=4 chains=1 jobs=21 empty=0: raw=1280 dead=1024 cert=1280 exact=1280 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.41 s
+[A] chain N=5 w1           unbounded per=[10, 10, 10, 50, 10] edges=4 chains=1 jobs=21 empty=0: raw=1280 dead=1024 cert=1280 exact=1280 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.40 s
+[A] chain N=5 w4           vacuous   per=[10, 10, 10, 50, 10] edges=4 chains=1 jobs=21 empty=1: raw=1024 dead=768 cert=1024 exact=1024 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.30 s
+[A] chain N=5 w4           unbounded per=[10, 10, 10, 50, 10] edges=4 chains=1 jobs=21 empty=1: raw=1024 dead=768 cert=1024 exact=1024 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.36 s
+[A] chain N=5 w1           vacuous   per=[50, 50, 50, 50, 50] edges=4 chains=1 jobs=5 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[50, 50, 50, 50, 50] edges=4 chains=1 jobs=5 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[50, 50, 50, 50, 50] edges=4 chains=1 jobs=5 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[50, 50, 50, 50, 50] edges=4 chains=1 jobs=5 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[60, 20, 30] edges=2 chains=1 jobs=6 empty=0: raw=5 dead=0 cert=5 exact=5 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[60, 20, 30] edges=2 chains=1 jobs=6 empty=0: raw=5 dead=0 cert=5 exact=5 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[60, 20, 30] edges=2 chains=1 jobs=6 empty=1: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[60, 20, 30] edges=2 chains=1 jobs=6 empty=1: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[60, 60, 30] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[60, 60, 30] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[60, 60, 30] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[60, 60, 30] edges=2 chains=1 jobs=4 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[30, 30, 30] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[30, 30, 30] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[30, 30, 30] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[30, 30, 30] edges=2 chains=1 jobs=3 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[20, 30, 60] edges=2 chains=1 jobs=6 empty=0: raw=10 dead=0 cert=10 exact=10 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[20, 30, 60] edges=2 chains=1 jobs=6 empty=0: raw=10 dead=0 cert=10 exact=10 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[20, 30, 60] edges=2 chains=1 jobs=6 empty=0: raw=6 dead=1 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[20, 30, 60] edges=2 chains=1 jobs=6 empty=0: raw=6 dead=1 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[30, 20, 20] edges=2 chains=1 jobs=8 empty=0: raw=12 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[30, 20, 20] edges=2 chains=1 jobs=8 empty=0: raw=12 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[30, 20, 20] edges=2 chains=1 jobs=8 empty=0: raw=8 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[30, 20, 20] edges=2 chains=1 jobs=8 empty=0: raw=8 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=3 w1           vacuous   per=[20, 20, 30] edges=2 chains=1 jobs=8 empty=0: raw=20 dead=0 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w1           unbounded per=[20, 20, 30] edges=2 chains=1 jobs=8 empty=0: raw=20 dead=0 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w4           vacuous   per=[20, 20, 30] edges=2 chains=1 jobs=8 empty=0: raw=12 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.00 s
+[A] chain N=3 w4           unbounded per=[20, 20, 30] edges=2 chains=1 jobs=8 empty=0: raw=12 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.2 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[20, 20, 30, 60] edges=3 chains=1 jobs=9 empty=0: raw=40 dead=0 cert=40 exact=40 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[20, 20, 30, 60] edges=3 chains=1 jobs=9 empty=0: raw=40 dead=0 cert=40 exact=40 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[20, 20, 30, 60] edges=3 chains=1 jobs=9 empty=0: raw=24 dead=4 cert=24 exact=24 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[20, 20, 30, 60] edges=3 chains=1 jobs=9 empty=0: raw=24 dead=4 cert=24 exact=24 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[20, 20, 20, 60] edges=3 chains=1 jobs=10 empty=0: raw=48 dead=0 cert=48 exact=48 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[20, 20, 20, 60] edges=3 chains=1 jobs=10 empty=0: raw=48 dead=0 cert=48 exact=48 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[20, 20, 20, 60] edges=3 chains=1 jobs=10 empty=0: raw=32 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[20, 20, 20, 60] edges=3 chains=1 jobs=10 empty=0: raw=32 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[20, 60, 20, 30] edges=3 chains=1 jobs=9 empty=0: raw=15 dead=10 cert=15 exact=15 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[20, 60, 20, 30] edges=3 chains=1 jobs=9 empty=0: raw=15 dead=10 cert=15 exact=15 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[20, 60, 20, 30] edges=3 chains=1 jobs=9 empty=1: raw=6 dead=2 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[20, 60, 20, 30] edges=3 chains=1 jobs=9 empty=1: raw=6 dead=2 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[60, 20, 20, 20] edges=3 chains=1 jobs=10 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[60, 20, 20, 20] edges=3 chains=1 jobs=10 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[60, 20, 20, 20] edges=3 chains=1 jobs=10 empty=1: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[60, 20, 20, 20] edges=3 chains=1 jobs=10 empty=1: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[60, 30, 20, 60] edges=3 chains=1 jobs=7 empty=0: raw=9 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[60, 30, 20, 60] edges=3 chains=1 jobs=7 empty=0: raw=9 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[60, 30, 20, 60] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[60, 30, 20, 60] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           vacuous   per=[30, 30, 60, 30] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w1           unbounded per=[30, 30, 60, 30] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           vacuous   per=[30, 30, 60, 30] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=4 w4           unbounded per=[30, 30, 60, 30] edges=3 chains=1 jobs=7 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[30, 20, 20, 30, 30] edges=4 chains=1 jobs=12 empty=0: raw=120 dead=8 cert=20 exact=20 | minimal bf=4 alg=4 cand=4 OK | 0.4 ms vs 0.02 s
+[A] chain N=5 w1           unbounded per=[30, 20, 20, 30, 30] edges=4 chains=1 jobs=12 empty=0: raw=120 dead=8 cert=20 exact=20 | minimal bf=4 alg=4 cand=4 OK | 0.8 ms vs 0.02 s
+[A] chain N=5 w4           vacuous   per=[30, 20, 20, 30, 30] edges=4 chains=1 jobs=12 empty=0: raw=48 dead=48 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=5 w4           unbounded per=[30, 20, 20, 30, 30] edges=4 chains=1 jobs=12 empty=0: raw=48 dead=48 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=5 w1           vacuous   per=[30, 30, 30, 20, 20] edges=4 chains=1 jobs=12 empty=0: raw=48 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.01 s
+[A] chain N=5 w1           unbounded per=[30, 30, 30, 20, 20] edges=4 chains=1 jobs=12 empty=0: raw=48 dead=0 cert=6 exact=6 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.01 s
+[A] chain N=5 w4           vacuous   per=[30, 30, 30, 20, 20] edges=4 chains=1 jobs=12 empty=0: raw=32 dead=32 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.01 s
+[A] chain N=5 w4           unbounded per=[30, 30, 30, 20, 20] edges=4 chains=1 jobs=12 empty=0: raw=32 dead=32 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] chain N=5 w1           vacuous   per=[20, 60, 30, 60, 30] edges=4 chains=1 jobs=9 empty=0: raw=6 dead=4 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[20, 60, 30, 60, 30] edges=4 chains=1 jobs=9 empty=0: raw=6 dead=4 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[20, 60, 30, 60, 30] edges=4 chains=1 jobs=9 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[20, 60, 30, 60, 30] edges=4 chains=1 jobs=9 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[30, 60, 20, 60, 20] edges=4 chains=1 jobs=10 empty=0: raw=6 dead=5 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[30, 60, 20, 60, 20] edges=4 chains=1 jobs=10 empty=0: raw=6 dead=5 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[30, 60, 20, 60, 20] edges=4 chains=1 jobs=10 empty=2: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[30, 60, 20, 60, 20] edges=4 chains=1 jobs=10 empty=2: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[20, 60, 30, 20, 60] edges=4 chains=1 jobs=10 empty=0: raw=27 dead=18 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[20, 60, 30, 20, 60] edges=4 chains=1 jobs=10 empty=0: raw=27 dead=18 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[20, 60, 30, 20, 60] edges=4 chains=1 jobs=10 empty=0: raw=8 dead=8 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[20, 60, 30, 20, 60] edges=4 chains=1 jobs=10 empty=0: raw=8 dead=8 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] chain N=5 w1           vacuous   per=[60, 20, 60, 30, 60] edges=4 chains=1 jobs=8 empty=0: raw=6 dead=2 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w1           unbounded per=[60, 20, 60, 30, 60] edges=4 chains=1 jobs=8 empty=0: raw=6 dead=2 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           vacuous   per=[60, 20, 60, 30, 60] edges=4 chains=1 jobs=8 empty=1: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] chain N=5 w4           unbounded per=[60, 20, 60, 30, 60] edges=4 chains=1 jobs=8 empty=1: raw=4 dead=2 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 30, 20, 30] edges=4 chains=2 jobs=13 empty=0: raw=2160 dead=288 cert=729 exact=729 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 0.37 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 30, 20, 30] edges=4 chains=2 jobs=13 empty=0: raw=2160 dead=288 cert=729 exact=729 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.39 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 20, 30, 30] edges=4 chains=2 jobs=13 empty=0: raw=1296 dead=624 cert=405 exact=405 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 0.24 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 20, 30, 30] edges=4 chains=2 jobs=13 empty=0: raw=1296 dead=624 cert=405 exact=405 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.30 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 20, 30, 30] edges=4 chains=2 jobs=13 empty=0: raw=1296 dead=624 cert=405 exact=405 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 0.30 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 20, 30, 30] edges=4 chains=2 jobs=13 empty=0: raw=1296 dead=624 cert=405 exact=405 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.25 s
+[A] dag (1, 2, 1) w1       vacuous   per=[30, 20, 10, 10] edges=4 chains=2 jobs=17 empty=0: raw=3456 dead=384 cert=240 exact=240 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 1.15 s
+[A] dag (1, 2, 1) w1       unbounded per=[30, 20, 10, 10] edges=4 chains=2 jobs=17 empty=0: raw=3456 dead=384 cert=240 exact=240 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 1.25 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 10, 10, 10] edges=4 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 10, 10, 10] edges=4 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[20, 20, 30, 10] edges=4 chains=2 jobs=14 empty=0: raw=720 dead=324 cert=14 exact=14 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 0.24 s
+[A] dag (1, 2, 1) w1       unbounded per=[20, 20, 30, 10] edges=4 chains=2 jobs=14 empty=0: raw=720 dead=324 cert=14 exact=14 | minimal bf=2 alg=2 cand=2 OK | 0.3 ms vs 0.23 s
+[A] dag (1, 2, 1) w4       vacuous   per=[30, 20, 30, 10] edges=4 chains=2 jobs=13 empty=0: raw=144 dead=144 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.04 s
+[A] dag (1, 2, 1) w4       unbounded per=[30, 20, 30, 10] edges=4 chains=2 jobs=13 empty=0: raw=144 dead=144 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.05 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 20, 10, 20] edges=4 chains=2 jobs=6 empty=0: raw=8 dead=0 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 20, 10, 20] edges=4 chains=2 jobs=6 empty=0: raw=8 dead=0 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[30, 30, 30, 10] edges=4 chains=2 jobs=6 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[30, 30, 30, 10] edges=4 chains=2 jobs=6 empty=0: raw=1 dead=1 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[30, 30, 30, 10] edges=4 chains=2 jobs=6 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[30, 30, 30, 10] edges=4 chains=2 jobs=6 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 10, 30, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=48 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 10, 30, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=48 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 30, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 30, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[30, 30, 30, 30] edges=4 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[30, 30, 30, 30] edges=4 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[30, 10, 30, 30] edges=4 chains=2 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[30, 10, 30, 30] edges=4 chains=2 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 10, 30, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=48 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 10, 30, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=48 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 0.01 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 30, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 30, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=16 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=16 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[30, 30, 10, 10] edges=4 chains=2 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[30, 30, 10, 10] edges=4 chains=2 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 30, 10, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 30, 10, 10] edges=4 chains=2 jobs=10 empty=0: raw=48 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.02 s
+[A] dag (1, 2, 1) w4       vacuous   per=[10, 10, 10, 30] edges=4 chains=2 jobs=10 empty=0: raw=144 dead=44 cert=144 exact=144 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.03 s
+[A] dag (1, 2, 1) w4       unbounded per=[10, 10, 10, 30] edges=4 chains=2 jobs=10 empty=0: raw=144 dead=44 cert=144 exact=144 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.02 s
+[A] dag (1, 2, 1) w1       vacuous   per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 2, 1) w1       unbounded per=[10, 10, 30, 30] edges=4 chains=2 jobs=8 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       vacuous   per=[30, 10, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 2, 1) w4       unbounded per=[30, 10, 30, 10] edges=4 chains=2 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[30, 10, 30, 10] edges=2 chains=2 jobs=8 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 10, 30, 10] edges=2 chains=2 jobs=8 empty=0: raw=3 dead=0 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[20, 30, 20, 10] edges=3 chains=3 jobs=14 empty=0: raw=144 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.04 s
+[A] dag (2, 2) w4          unbounded per=[20, 30, 20, 10] edges=3 chains=3 jobs=14 empty=0: raw=144 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.05 s
+[A] dag (2, 2) w1          vacuous   per=[10, 30, 30, 30] edges=3 chains=3 jobs=6 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[10, 30, 30, 30] edges=3 chains=3 jobs=6 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[10, 20, 10, 30] edges=4 chains=4 jobs=17 empty=0: raw=10368 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 3.52 s
+[A] dag (2, 2) w4          unbounded per=[10, 20, 10, 30] edges=4 chains=4 jobs=17 empty=0: raw=10368 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 3.78 s
+[A] dag (2, 2) w1          vacuous   per=[30, 10, 30, 10] edges=3 chains=3 jobs=8 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 10, 30, 10] edges=3 chains=3 jobs=8 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[10, 10, 10, 30] edges=2 chains=2 jobs=10 empty=0: raw=12 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[10, 10, 10, 30] edges=2 chains=2 jobs=10 empty=0: raw=12 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[10, 20, 10, 30] edges=2 chains=2 jobs=17 empty=0: raw=108 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.02 s
+[A] dag (2, 2) w1          unbounded per=[10, 20, 10, 30] edges=2 chains=2 jobs=17 empty=0: raw=108 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.03 s
+[A] dag (2, 2) w4          vacuous   per=[20, 20, 30, 10] edges=3 chains=3 jobs=14 empty=0: raw=81 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.8 ms vs 0.02 s
+[A] dag (2, 2) w4          unbounded per=[20, 20, 30, 10] edges=3 chains=3 jobs=14 empty=0: raw=81 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.02 s
+[A] dag (2, 2) w1          vacuous   per=[10, 10, 30, 10] edges=2 chains=2 jobs=10 empty=0: raw=12 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[10, 10, 30, 10] edges=2 chains=2 jobs=10 empty=0: raw=12 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[20, 20, 20, 20] edges=2 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[20, 20, 20, 20] edges=2 chains=2 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.0 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[20, 10, 10, 20] edges=2 chains=2 jobs=6 empty=0: raw=2 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[20, 10, 10, 20] edges=2 chains=2 jobs=6 empty=0: raw=2 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[10, 20, 20, 20] edges=2 chains=2 jobs=5 empty=0: raw=2 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[10, 20, 20, 20] edges=2 chains=2 jobs=5 empty=0: raw=2 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[10, 10, 10, 30] edges=3 chains=3 jobs=10 empty=0: raw=48 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (2, 2) w1          unbounded per=[10, 10, 10, 30] edges=3 chains=3 jobs=10 empty=0: raw=48 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.01 s
+[A] dag (2, 2) w4          vacuous   per=[30, 30, 10, 10] edges=3 chains=3 jobs=8 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[30, 30, 10, 10] edges=3 chains=3 jobs=8 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[30, 10, 30, 30] edges=3 chains=3 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 10, 30, 30] edges=3 chains=3 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[10, 10, 30, 30] edges=3 chains=3 jobs=8 empty=0: raw=27 dead=0 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[10, 10, 30, 30] edges=3 chains=3 jobs=8 empty=0: raw=27 dead=0 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[30, 10, 30, 30] edges=2 chains=2 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 10, 30, 30] edges=2 chains=2 jobs=6 empty=0: raw=3 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[10, 30, 10, 10] edges=2 chains=2 jobs=10 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[10, 30, 10, 10] edges=2 chains=2 jobs=10 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[30, 30, 30, 30] edges=3 chains=3 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 30, 30, 30] edges=3 chains=3 jobs=4 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[30, 30, 10, 30] edges=3 chains=3 jobs=6 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[30, 30, 10, 30] edges=3 chains=3 jobs=6 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[10, 30, 10, 10] edges=3 chains=3 jobs=10 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[10, 30, 10, 10] edges=3 chains=3 jobs=10 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[30, 30, 10, 10] edges=2 chains=2 jobs=8 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[30, 30, 10, 10] edges=2 chains=2 jobs=8 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w1          vacuous   per=[30, 30, 30, 10] edges=4 chains=4 jobs=6 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2) w1          unbounded per=[30, 30, 30, 10] edges=4 chains=4 jobs=6 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          vacuous   per=[30, 10, 10, 30] edges=2 chains=2 jobs=8 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2) w4          unbounded per=[30, 10, 10, 30] edges=2 chains=2 jobs=8 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[30, 20, 30, 10, 20] edges=6 chains=3 jobs=16 empty=0: raw=2304 dead=192 cert=72 exact=72 | minimal bf=3 alg=3 cand=3 OK | 0.7 ms vs 0.65 s
+[A] dag (1, 3, 1) w4       unbounded per=[30, 20, 30, 10, 20] edges=6 chains=3 jobs=16 empty=0: raw=2304 dead=192 cert=72 exact=72 | minimal bf=3 alg=3 cand=3 OK | 0.9 ms vs 0.67 s
+[A] dag (1, 3, 1) w1       vacuous   per=[20, 20, 10, 20, 10] edges=6 chains=3 jobs=7 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       unbounded per=[20, 20, 10, 20, 10] edges=6 chains=3 jobs=7 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[10, 10, 10, 30, 30] edges=6 chains=3 jobs=11 empty=0: raw=432 dead=232 cert=432 exact=432 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.07 s
+[A] dag (1, 3, 1) w4       unbounded per=[10, 10, 10, 30, 30] edges=6 chains=3 jobs=11 empty=0: raw=432 dead=232 cert=432 exact=432 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.08 s
+[A] dag (1, 3, 1) w1       vacuous   per=[10, 30, 30, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=128 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.03 s
+[A] dag (1, 3, 1) w1       unbounded per=[10, 30, 30, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=128 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.03 s
+[A] dag (1, 3, 1) w1       vacuous   per=[30, 30, 20, 30, 30] edges=6 chains=3 jobs=11 empty=0: raw=240 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.04 s
+[A] dag (1, 3, 1) w1       unbounded per=[30, 30, 20, 30, 30] edges=6 chains=3 jobs=11 empty=0: raw=240 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.05 s
+[A] dag (1, 3, 1) w4       vacuous   per=[20, 10, 10, 20, 10] edges=6 chains=3 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       unbounded per=[20, 10, 10, 20, 10] edges=6 chains=3 jobs=8 empty=0: raw=4 dead=4 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[30, 10, 30, 30, 20] edges=6 chains=3 jobs=15 empty=0: raw=1152 dead=96 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.7 ms vs 0.29 s
+[A] dag (1, 3, 1) w4       unbounded per=[30, 10, 30, 30, 20] edges=6 chains=3 jobs=15 empty=0: raw=1152 dead=96 cert=36 exact=36 | minimal bf=3 alg=3 cand=3 OK | 0.8 ms vs 0.32 s
+[A] dag (1, 3, 1) w1       vacuous   per=[10, 10, 10, 10, 20] edges=6 chains=3 jobs=9 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] dag (1, 3, 1) w1       unbounded per=[10, 10, 10, 10, 20] edges=6 chains=3 jobs=9 empty=0: raw=64 dead=0 cert=64 exact=64 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] dag (1, 3, 1) w4       vacuous   per=[20, 30, 20, 20, 10] edges=6 chains=3 jobs=17 empty=0: raw=15552 dead=15552 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 6.74 s
+[A] dag (1, 3, 1) w4       unbounded per=[20, 30, 20, 20, 10] edges=6 chains=3 jobs=17 empty=0: raw=15552 dead=15552 cert=6 exact=6 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 6.73 s
+[A] dag (1, 3, 1) w1       vacuous   per=[20, 20, 20, 10, 10] edges=6 chains=3 jobs=7 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       unbounded per=[20, 20, 20, 10, 10] edges=6 chains=3 jobs=7 empty=0: raw=2 dead=0 cert=2 exact=2 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       vacuous   per=[20, 10, 10, 20, 10] edges=6 chains=3 jobs=8 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       unbounded per=[20, 10, 10, 20, 10] edges=6 chains=3 jobs=8 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[20, 10, 30, 20, 30] edges=6 chains=3 jobs=16 empty=0: raw=7776 dead=864 cert=972 exact=972 | minimal bf=6 alg=6 cand=6 OK | 2.0 ms vs 2.10 s
+[A] dag (1, 3, 1) w4       unbounded per=[20, 10, 30, 20, 30] edges=6 chains=3 jobs=16 empty=0: raw=7776 dead=864 cert=972 exact=972 | minimal bf=6 alg=6 cand=6 OK | 1.1 ms vs 2.31 s
+[A] dag (1, 3, 1) w1       vacuous   per=[30, 30, 10, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.01 s
+[A] dag (1, 3, 1) w1       unbounded per=[30, 30, 10, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[10, 10, 30, 30, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=144 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.04 s
+[A] dag (1, 3, 1) w4       unbounded per=[10, 10, 30, 30, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=144 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.04 s
+[A] dag (1, 3, 1) w1       vacuous   per=[10, 30, 30, 10, 30] edges=6 chains=3 jobs=9 empty=0: raw=108 dead=0 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.02 s
+[A] dag (1, 3, 1) w1       unbounded per=[10, 30, 30, 10, 30] edges=6 chains=3 jobs=9 empty=0: raw=108 dead=0 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.02 s
+[A] dag (1, 3, 1) w4       vacuous   per=[10, 10, 10, 30, 10] edges=6 chains=3 jobs=13 empty=0: raw=768 dead=768 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.20 s
+[A] dag (1, 3, 1) w4       unbounded per=[10, 10, 10, 30, 10] edges=6 chains=3 jobs=13 empty=0: raw=768 dead=768 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.20 s
+[A] dag (1, 3, 1) w1       vacuous   per=[30, 30, 30, 30, 30] edges=6 chains=3 jobs=5 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.5 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       unbounded per=[30, 30, 30, 30, 30] edges=6 chains=3 jobs=5 empty=0: raw=1 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[30, 10, 10, 30, 30] edges=6 chains=3 jobs=9 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       unbounded per=[30, 10, 10, 30, 30] edges=6 chains=3 jobs=9 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       vacuous   per=[10, 10, 10, 10, 30] edges=6 chains=3 jobs=13 empty=0: raw=1728 dead=0 cert=1728 exact=1728 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.31 s
+[A] dag (1, 3, 1) w1       unbounded per=[10, 10, 10, 10, 30] edges=6 chains=3 jobs=13 empty=0: raw=1728 dead=0 cert=1728 exact=1728 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.32 s
+[A] dag (1, 3, 1) w4       vacuous   per=[10, 10, 30, 10, 10] edges=6 chains=3 jobs=13 empty=0: raw=768 dead=768 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.21 s
+[A] dag (1, 3, 1) w4       unbounded per=[10, 10, 30, 10, 10] edges=6 chains=3 jobs=13 empty=0: raw=768 dead=768 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.22 s
+[A] dag (1, 3, 1) w1       vacuous   per=[10, 10, 30, 30, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=128 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.03 s
+[A] dag (1, 3, 1) w1       unbounded per=[10, 10, 30, 30, 10] edges=6 chains=3 jobs=11 empty=0: raw=144 dead=128 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.03 s
+[A] dag (1, 3, 1) w4       vacuous   per=[10, 30, 10, 10, 30] edges=6 chains=3 jobs=11 empty=0: raw=432 dead=232 cert=432 exact=432 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.08 s
+[A] dag (1, 3, 1) w4       unbounded per=[10, 30, 10, 10, 30] edges=6 chains=3 jobs=11 empty=0: raw=432 dead=232 cert=432 exact=432 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.09 s
+[A] dag (1, 3, 1) w1       vacuous   per=[30, 30, 10, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (1, 3, 1) w1       unbounded per=[30, 30, 10, 10, 10] edges=6 chains=3 jobs=11 empty=0: raw=16 dead=0 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       vacuous   per=[30, 10, 10, 30, 30] edges=6 chains=3 jobs=9 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (1, 3, 1) w4       unbounded per=[30, 10, 10, 30, 30] edges=6 chains=3 jobs=9 empty=0: raw=9 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 10, 20, 30, 30, 10] edges=5 chains=3 jobs=21 empty=0: raw=12960 dead=10230 cert=1944 exact=1944 | minimal bf=6 alg=6 cand=6 OK | 1.0 ms vs 5.58 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 10, 20, 30, 30, 10] edges=5 chains=3 jobs=21 empty=0: raw=12960 dead=10230 cert=1944 exact=1944 | minimal bf=6 alg=6 cand=6 OK | 0.9 ms vs 5.72 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 30, 10, 30, 30, 10] edges=6 chains=5 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 30, 10, 30, 30, 10] edges=6 chains=5 jobs=10 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[10, 30, 20, 30, 10, 10] edges=5 chains=3 jobs=25 empty=0: raw=11664 dead=9090 cert=2106 exact=2106 | minimal bf=6 alg=6 cand=12 OK | 2.0 ms vs 6.81 s
+[A] dag (2, 2, 2) w1       unbounded per=[10, 30, 20, 30, 10, 10] edges=5 chains=3 jobs=25 empty=0: raw=11664 dead=9090 cert=2106 exact=2106 | minimal bf=6 alg=6 cand=12 OK | 1.7 ms vs 7.00 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 30, 20, 20, 20, 10] edges=5 chains=3 jobs=19 empty=0: raw=576 dead=576 cert=24 exact=24 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.21 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 30, 20, 20, 20, 10] edges=5 chains=3 jobs=19 empty=0: raw=576 dead=576 cert=24 exact=24 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.21 s
+[A] dag (2, 2, 2) w1       vacuous   per=[10, 20, 30, 20, 20, 20] edges=6 chains=4 jobs=20 empty=0: raw=12960 dead=6624 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 4.82 s
+[A] dag (2, 2, 2) w1       unbounded per=[10, 20, 30, 20, 20, 20] edges=6 chains=4 jobs=20 empty=0: raw=12960 dead=6624 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 5.04 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 20, 20, 10, 10, 20] edges=6 chains=5 jobs=9 empty=0: raw=8 dead=8 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 20, 20, 10, 10, 20] edges=6 chains=5 jobs=9 empty=0: raw=8 dead=8 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       vacuous   per=[20, 20, 30, 20, 20, 20] edges=6 chains=5 jobs=17 empty=0: raw=1536 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.53 s
+[A] dag (2, 2, 2) w4       unbounded per=[20, 20, 30, 20, 20, 20] edges=6 chains=5 jobs=17 empty=0: raw=1536 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.59 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 20, 30, 20, 10, 30] edges=6 chains=4 jobs=18 empty=0: raw=1296 dead=1296 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.53 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 20, 30, 20, 10, 30] edges=6 chains=4 jobs=18 empty=0: raw=1296 dead=1296 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.55 s
+[A] dag (2, 2, 2) w1       vacuous   per=[10, 20, 10, 10, 20, 20] edges=6 chains=4 jobs=9 empty=0: raw=32 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.01 s
+[A] dag (2, 2, 2) w1       unbounded per=[10, 20, 10, 10, 20, 20] edges=6 chains=4 jobs=9 empty=0: raw=32 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 10, 20, 20, 10, 10] edges=6 chains=5 jobs=10 empty=0: raw=8 dead=7 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 10, 20, 20, 10, 10] edges=6 chains=5 jobs=10 empty=0: raw=8 dead=7 cert=8 exact=8 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[20, 20, 10, 10, 20, 10] edges=5 chains=3 jobs=9 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       unbounded per=[20, 20, 10, 10, 20, 10] edges=5 chains=3 jobs=9 empty=0: raw=4 dead=0 cert=4 exact=4 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       vacuous   per=[20, 20, 20, 20, 20, 10] edges=6 chains=4 jobs=7 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[20, 20, 20, 20, 20, 10] edges=6 chains=4 jobs=7 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 10, 20, 10, 30, 20] edges=5 chains=3 jobs=22 empty=0: raw=17280 dead=2304 cert=648 exact=648 | minimal bf=6 alg=6 cand=6 OK | 1.0 ms vs 5.25 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 10, 20, 10, 30, 20] edges=5 chains=3 jobs=22 empty=0: raw=17280 dead=2304 cert=648 exact=648 | minimal bf=6 alg=6 cand=6 OK | 1.1 ms vs 5.74 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 30, 30, 30, 30, 10] edges=7 chains=6 jobs=8 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 30, 30, 30, 30, 10] edges=7 chains=6 jobs=8 empty=0: raw=1 dead=1 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[10, 10, 10, 30, 10, 10] edges=7 chains=6 jobs=16 empty=0: raw=576 dead=512 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.22 s
+[A] dag (2, 2, 2) w1       unbounded per=[10, 10, 10, 30, 10, 10] edges=7 chains=6 jobs=16 empty=0: raw=576 dead=512 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.27 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 30, 10, 30, 10, 30] edges=6 chains=5 jobs=10 empty=0: raw=3 dead=3 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 30, 10, 30, 10, 30] edges=6 chains=5 jobs=10 empty=0: raw=3 dead=3 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 30, 10, 10, 10, 30] edges=6 chains=5 jobs=12 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.01 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 30, 10, 10, 10, 30] edges=6 chains=5 jobs=12 empty=0: raw=36 dead=0 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.01 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 30, 10, 30, 30, 30] edges=6 chains=4 jobs=10 empty=0: raw=108 dead=56 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.02 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 30, 10, 30, 30, 30] edges=6 chains=4 jobs=10 empty=0: raw=108 dead=56 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.02 s
+[A] dag (2, 2, 2) w1       vacuous   per=[10, 10, 30, 10, 10, 30] edges=7 chains=6 jobs=14 empty=0: raw=1728 dead=1536 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.55 s
+[A] dag (2, 2, 2) w1       unbounded per=[10, 10, 30, 10, 10, 30] edges=7 chains=6 jobs=14 empty=0: raw=1728 dead=1536 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.55 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 10, 30, 30, 30, 30] edges=5 chains=3 jobs=10 empty=0: raw=27 dead=19 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 10, 30, 30, 30, 30] edges=5 chains=3 jobs=10 empty=0: raw=27 dead=19 cert=27 exact=27 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 30, 10, 10, 10, 10] edges=7 chains=6 jobs=14 empty=0: raw=256 dead=0 cert=256 exact=256 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.10 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 30, 10, 10, 10, 10] edges=7 chains=6 jobs=14 empty=0: raw=256 dead=0 cert=256 exact=256 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.11 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 10, 30, 10, 30, 10] edges=7 chains=6 jobs=14 empty=0: raw=432 dead=432 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.13 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 10, 30, 10, 30, 10] edges=7 chains=6 jobs=14 empty=0: raw=432 dead=432 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.13 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 10, 30, 10, 30, 10] edges=6 chains=4 jobs=12 empty=0: raw=36 dead=24 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.01 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 10, 30, 10, 30, 10] edges=6 chains=4 jobs=12 empty=0: raw=36 dead=24 cert=36 exact=36 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.01 s
+[A] dag (2, 2, 2) w4       vacuous   per=[10, 30, 10, 10, 10, 30] edges=6 chains=5 jobs=14 empty=0: raw=576 dead=576 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.18 s
+[A] dag (2, 2, 2) w4       unbounded per=[10, 30, 10, 10, 10, 30] edges=6 chains=5 jobs=14 empty=0: raw=576 dead=576 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.21 s
+[A] dag (2, 2, 2) w1       vacuous   per=[30, 10, 10, 10, 30, 10] edges=5 chains=3 jobs=14 empty=0: raw=192 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.05 s
+[A] dag (2, 2, 2) w1       unbounded per=[30, 10, 10, 10, 30, 10] edges=5 chains=3 jobs=14 empty=0: raw=192 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.05 s
+[A] dag (2, 2, 2) w4       vacuous   per=[30, 10, 30, 30, 10, 10] edges=7 chains=6 jobs=12 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.00 s
+[A] dag (2, 2, 2) w4       unbounded per=[30, 10, 30, 30, 10, 10] edges=7 chains=6 jobs=12 empty=0: raw=9 dead=9 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       vacuous   per=[20, 10, 20, 20, 20, 20, 20] edges=7 chains=4 jobs=8 empty=0: raw=8 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       unbounded per=[20, 10, 20, 20, 20, 20, 20] edges=7 chains=4 jobs=8 empty=0: raw=8 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w4       vacuous   per=[30, 20, 20, 30, 30, 20, 30] edges=7 chains=4 jobs=17 empty=0: raw=576 dead=0 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 0.19 s
+[A] dag (2, 3, 2) w4       unbounded per=[30, 20, 20, 30, 30, 20, 30] edges=7 chains=4 jobs=17 empty=0: raw=576 dead=0 cert=12 exact=12 | minimal bf=2 alg=2 cand=2 OK | 0.4 ms vs 0.18 s
+[A] dag (2, 3, 2) w1       vacuous   per=[10, 30, 30, 30, 30, 10, 20] edges=8 chains=5 jobs=23 empty=0: raw=20736 dead=15840 cert=204 exact=204 | minimal bf=3 alg=3 cand=6 OK | 1.5 ms vs 11.36 s
+[A] dag (2, 3, 2) w1       unbounded per=[10, 30, 30, 30, 30, 10, 20] edges=8 chains=5 jobs=23 empty=0: raw=20736 dead=15840 cert=204 exact=204 | minimal bf=3 alg=3 cand=6 OK | 1.5 ms vs 11.24 s
+[A] dag (2, 3, 2) w4       vacuous   per=[30, 30, 10, 30, 20, 20, 20] edges=7 chains=4 jobs=21 empty=0: raw=4608 dead=384 cert=72 exact=72 | minimal bf=3 alg=3 cand=3 OK | 1.2 ms vs 1.82 s
+[A] dag (2, 3, 2) w4       unbounded per=[30, 30, 10, 30, 20, 20, 20] edges=7 chains=4 jobs=21 empty=0: raw=4608 dead=384 cert=72 exact=72 | minimal bf=3 alg=3 cand=3 OK | 0.9 ms vs 1.90 s
+[A] dag (2, 3, 2) w1       vacuous   per=[20, 10, 10, 10, 20, 20, 10] edges=7 chains=4 jobs=11 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       unbounded per=[20, 10, 10, 10, 20, 20, 10] edges=7 chains=4 jobs=11 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       vacuous   per=[20, 20, 30, 30, 10, 30, 20] edges=7 chains=4 jobs=21 empty=0: raw=48600 dead=22680 cert=1728 exact=1728 | minimal bf=16 alg=16 cand=32 OK | 5.1 ms vs 19.88 s
+[A] dag (2, 3, 2) w1       unbounded per=[20, 20, 30, 30, 10, 30, 20] edges=7 chains=4 jobs=21 empty=0: raw=48600 dead=22680 cert=1728 exact=1728 | minimal bf=16 alg=16 cand=32 OK | 5.0 ms vs 21.75 s
+[A] dag (2, 3, 2) w1       vacuous   per=[30, 10, 10, 30, 10, 30, 30] edges=10 chains=8 jobs=13 empty=0: raw=432 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.12 s
+[A] dag (2, 3, 2) w1       unbounded per=[30, 10, 10, 30, 10, 30, 30] edges=10 chains=8 jobs=13 empty=0: raw=432 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 0.14 s
+[A] dag (2, 3, 2) w1       vacuous   per=[10, 10, 10, 20, 10, 10, 20] edges=8 chains=5 jobs=12 empty=0: raw=64 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.01 s
+[A] dag (2, 3, 2) w1       unbounded per=[10, 10, 10, 20, 10, 10, 20] edges=8 chains=5 jobs=12 empty=0: raw=64 dead=32 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.02 s
+[A] dag (2, 3, 2) w4       vacuous   per=[20, 30, 20, 20, 30, 20, 30] edges=9 chains=6 jobs=18 empty=0: raw=6912 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 2.75 s
+[A] dag (2, 3, 2) w4       unbounded per=[20, 30, 20, 20, 30, 20, 30] edges=9 chains=6 jobs=18 empty=0: raw=6912 dead=0 cert=32 exact=32 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 2.97 s
+[A] dag (2, 3, 2) w1       vacuous   per=[10, 30, 30, 30, 10, 30, 10] edges=6 chains=3 jobs=13 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       unbounded per=[10, 30, 30, 30, 10, 30, 10] edges=6 chains=3 jobs=13 empty=0: raw=16 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w4       vacuous   per=[30, 30, 10, 10, 10, 10, 10] edges=8 chains=6 jobs=17 empty=0: raw=256 dead=256 cert=256 exact=256 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.14 s
+[A] dag (2, 3, 2) w4       unbounded per=[30, 30, 10, 10, 10, 10, 10] edges=8 chains=6 jobs=17 empty=0: raw=256 dead=256 cert=256 exact=256 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.15 s
+[A] dag (2, 3, 2) w1       vacuous   per=[30, 30, 10, 10, 10, 30, 30] edges=9 chains=7 jobs=13 empty=0: raw=243 dead=0 cert=243 exact=243 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.06 s
+[A] dag (2, 3, 2) w1       unbounded per=[30, 30, 10, 10, 10, 30, 30] edges=9 chains=7 jobs=13 empty=0: raw=243 dead=0 cert=243 exact=243 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.07 s
+[A] dag (2, 3, 2) w4       vacuous   per=[10, 30, 10, 30, 10, 30, 30] edges=7 chains=4 jobs=13 empty=0: raw=108 dead=48 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 0.02 s
+[A] dag (2, 3, 2) w4       unbounded per=[10, 30, 10, 30, 10, 30, 30] edges=7 chains=4 jobs=13 empty=0: raw=108 dead=48 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.03 s
+[A] dag (2, 3, 2) w1       vacuous   per=[30, 10, 10, 30, 30, 10, 30] edges=9 chains=6 jobs=13 empty=0: raw=36 dead=24 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.01 s
+[A] dag (2, 3, 2) w1       unbounded per=[30, 10, 10, 30, 30, 10, 30] edges=9 chains=6 jobs=13 empty=0: raw=36 dead=24 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 0.01 s
+[A] dag (2, 3, 2) w4       vacuous   per=[10, 10, 10, 30, 30, 30, 30] edges=8 chains=5 jobs=13 empty=0: raw=1296 dead=1008 cert=1296 exact=1296 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.36 s
+[A] dag (2, 3, 2) w4       unbounded per=[10, 10, 10, 30, 30, 30, 30] edges=8 chains=5 jobs=13 empty=0: raw=1296 dead=1008 cert=1296 exact=1296 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.34 s
+[A] dag (2, 3, 2) w1       vacuous   per=[10, 10, 10, 30, 10, 10, 10] edges=7 chains=4 jobs=19 empty=0: raw=3072 dead=2048 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 1.09 s
+[A] dag (2, 3, 2) w1       unbounded per=[10, 10, 10, 30, 10, 10, 10] edges=7 chains=4 jobs=19 empty=0: raw=3072 dead=2048 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 1.13 s
+[A] dag (2, 3, 2) w4       vacuous   per=[30, 10, 30, 30, 30, 10, 10] edges=7 chains=4 jobs=13 empty=0: raw=3 dead=3 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 3, 2) w4       unbounded per=[30, 10, 30, 30, 30, 10, 10] edges=7 chains=4 jobs=13 empty=0: raw=3 dead=3 cert=3 exact=3 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       vacuous   per=[30, 10, 10, 30, 30, 10, 30] edges=8 chains=6 jobs=13 empty=0: raw=9 dead=6 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 3, 2) w1       unbounded per=[30, 10, 10, 30, 30, 10, 30] edges=8 chains=6 jobs=13 empty=0: raw=9 dead=6 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.00 s
+[A] dag (2, 3, 2) w4       vacuous   per=[30, 10, 10, 30, 10, 10, 10] edges=11 chains=10 jobs=17 empty=0: raw=3072 dead=3072 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 1.74 s
+[A] dag (2, 3, 2) w4       unbounded per=[30, 10, 10, 30, 10, 10, 10] edges=11 chains=10 jobs=17 empty=0: raw=3072 dead=3072 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.5 ms vs 1.77 s
+[A] dag (2, 3, 2) w1       vacuous   per=[10, 10, 10, 30, 30, 10, 30] edges=10 chains=8 jobs=15 empty=0: raw=3888 dead=3456 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 1.45 s
+[A] dag (2, 3, 2) w1       unbounded per=[10, 10, 10, 30, 30, 10, 30] edges=10 chains=8 jobs=15 empty=0: raw=3888 dead=3456 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 1.55 s
+[A] dag (2, 3, 2) w4       vacuous   per=[10, 10, 10, 30, 30, 30, 10] edges=7 chains=4 jobs=15 empty=0: raw=144 dead=144 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.07 s
+[A] dag (2, 3, 2) w4       unbounded per=[10, 10, 10, 30, 30, 30, 10] edges=7 chains=4 jobs=15 empty=0: raw=144 dead=144 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.04 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[20, 20, 10, 10, 20, 10, 20, 10] edges=8 chains=5 jobs=12 empty=0: raw=16 dead=8 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.9 ms vs 0.01 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[20, 20, 10, 10, 20, 10, 20, 10] edges=8 chains=5 jobs=12 empty=0: raw=16 dead=8 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 0.7 ms vs 0.01 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[20, 20, 10, 20, 10, 20, 20, 10] edges=11 chains=12 jobs=11 empty=0: raw=16 dead=16 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 1.1 ms vs 0.02 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[20, 20, 10, 20, 10, 20, 20, 10] edges=11 chains=12 jobs=11 empty=0: raw=16 dead=16 cert=16 exact=16 | minimal bf=1 alg=1 cand=1 OK | 1.1 ms vs 0.02 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 10, 30, 30, 10, 30, 10, 10] edges=9 chains=7 jobs=16 empty=0: raw=48 dead=48 cert=48 exact=48 | minimal bf=1 alg=1 cand=1 OK | 1.0 ms vs 0.04 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 10, 30, 30, 10, 30, 10, 10] edges=9 chains=7 jobs=16 empty=0: raw=48 dead=48 cert=48 exact=48 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.02 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[10, 30, 10, 10, 10, 30, 10, 10] edges=6 chains=2 jobs=20 empty=0: raw=192 dead=128 cert=192 exact=192 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.07 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[10, 30, 10, 10, 10, 30, 10, 10] edges=6 chains=2 jobs=20 empty=0: raw=192 dead=128 cert=192 exact=192 | minimal bf=1 alg=1 cand=1 OK | 0.2 ms vs 0.06 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[10, 30, 30, 10, 30, 30, 20, 20] edges=8 chains=5 jobs=26 empty=0: raw=18432 dead=18432 cert=216 exact=216 | minimal bf=3 alg=3 cand=3 OK | 0.9 ms vs 11.63 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[10, 30, 30, 10, 30, 30, 20, 20] edges=8 chains=5 jobs=26 empty=0: raw=18432 dead=18432 cert=216 exact=216 | minimal bf=3 alg=3 cand=3 OK | 0.8 ms vs 11.48 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[20, 20, 20, 10, 10, 20, 10, 20] edges=7 chains=3 jobs=11 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[20, 20, 20, 10, 10, 20, 10, 20] edges=7 chains=3 jobs=11 empty=0: raw=4 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.1 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 20, 10, 20, 30, 20, 30, 20] edges=8 chains=5 jobs=24 empty=0: raw=41472 dead=41472 cert=306 exact=306 | minimal bf=3 alg=3 cand=3 OK | 1.1 ms vs 27.41 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 20, 10, 20, 30, 20, 30, 20] edges=8 chains=5 jobs=24 empty=0: raw=41472 dead=41472 cert=306 exact=306 | minimal bf=3 alg=3 cand=3 OK | 2.2 ms vs 27.18 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[10, 30, 20, 20, 20, 30, 30, 20] edges=9 chains=5 jobs=24 empty=0: raw=41472 dead=41472 cert=72 exact=72 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 26.63 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[10, 30, 20, 20, 20, 30, 30, 20] edges=9 chains=5 jobs=24 empty=0: raw=41472 dead=41472 cert=72 exact=72 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 26.45 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[10, 30, 30, 20, 20, 20, 20, 30] edges=7 chains=3 jobs=24 empty=0: raw=9216 dead=9216 cert=160 exact=160 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 4.94 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[10, 30, 30, 20, 20, 20, 20, 30] edges=7 chains=3 jobs=24 empty=0: raw=9216 dead=9216 cert=160 exact=160 | minimal bf=2 alg=2 cand=2 OK | 0.5 ms vs 4.89 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[10, 20, 10, 10, 10, 20, 10, 20] edges=10 chains=10 jobs=13 empty=0: raw=128 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.06 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[10, 20, 10, 10, 10, 20, 10, 20] edges=10 chains=10 jobs=13 empty=0: raw=128 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.07 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[30, 30, 30, 10, 30, 20, 30, 20] edges=8 chains=5 jobs=22 empty=0: raw=34560 dead=17920 cert=504 exact=504 | minimal bf=6 alg=6 cand=6 OK | 1.7 ms vs 17.43 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[30, 30, 30, 10, 30, 20, 30, 20] edges=8 chains=5 jobs=22 empty=0: raw=34560 dead=17920 cert=504 exact=504 | minimal bf=6 alg=6 cand=6 OK | 1.6 ms vs 19.22 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[20, 20, 20, 30, 30, 30, 30, 20] edges=10 chains=8 jobs=20 empty=0: raw=10368 dead=10368 cert=40 exact=40 | minimal bf=2 alg=2 cand=4 OK | 1.7 ms vs 7.63 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[20, 20, 20, 30, 30, 30, 30, 20] edges=10 chains=8 jobs=20 empty=0: raw=10368 dead=10368 cert=40 exact=40 | minimal bf=2 alg=2 cand=4 OK | 1.3 ms vs 7.66 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[30, 30, 20, 30, 30, 30, 20, 10] edges=9 chains=7 jobs=22 empty=0: raw=21600 dead=15840 cert=96 exact=96 | minimal bf=3 alg=3 cand=6 OK | 2.0 ms vs 18.00 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[30, 30, 20, 30, 30, 30, 20, 10] edges=9 chains=7 jobs=22 empty=0: raw=21600 dead=15840 cert=96 exact=96 | minimal bf=3 alg=3 cand=6 OK | 2.0 ms vs 17.99 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[10, 30, 10, 30, 10, 10, 10, 30] edges=8 chains=5 jobs=18 empty=0: raw=576 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.19 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[10, 30, 10, 30, 10, 10, 10, 30] edges=8 chains=5 jobs=18 empty=0: raw=576 dead=0 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.2 ms vs 0.21 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 30, 30, 10, 10, 30, 30, 30] edges=11 chains=12 jobs=12 empty=0: raw=108 dead=108 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.04 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 30, 30, 10, 10, 30, 30, 30] edges=11 chains=12 jobs=12 empty=0: raw=108 dead=108 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.05 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[10, 30, 30, 10, 10, 10, 30, 10] edges=10 chains=8 jobs=18 empty=0: raw=1728 dead=1152 cert=1728 exact=1728 | minimal bf=1 alg=1 cand=1 OK | 0.7 ms vs 0.87 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[10, 30, 30, 10, 10, 10, 30, 10] edges=10 chains=8 jobs=18 empty=0: raw=1728 dead=1152 cert=1728 exact=1728 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.91 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 10, 30, 10, 30, 10, 10, 10] edges=9 chains=6 jobs=18 empty=0: raw=576 dead=576 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 0.34 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 10, 30, 10, 30, 10, 10, 10] edges=9 chains=6 jobs=18 empty=0: raw=576 dead=576 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.4 ms vs 0.38 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[30, 10, 30, 10, 30, 30, 10, 10] edges=9 chains=8 jobs=16 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.7 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[30, 10, 30, 10, 30, 30, 10, 10] edges=9 chains=8 jobs=16 empty=0: raw=9 dead=8 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 30, 30, 30, 30, 10, 10, 30] edges=8 chains=5 jobs=12 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 30, 30, 30, 30, 10, 10, 30] edges=8 chains=5 jobs=12 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 10, 30, 30, 10, 10, 10, 10] edges=9 chains=8 jobs=18 empty=0: raw=576 dead=576 cert=576 exact=576 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.35 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 10, 30, 30, 10, 10, 10, 10] edges=9 chains=8 jobs=18 empty=0: raw=576 dead=576 cert=576 exact=576 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.33 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[30, 10, 30, 30, 10, 30, 10, 30] edges=10 chains=10 jobs=14 empty=0: raw=36 dead=24 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.02 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[30, 10, 30, 30, 10, 30, 10, 30] edges=10 chains=10 jobs=14 empty=0: raw=36 dead=24 cert=0 exact=0 | minimal bf=0 alg=0 cand=0 OK | 0.3 ms vs 0.02 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 10, 10, 10, 30, 30, 10, 10] edges=9 chains=7 jobs=18 empty=0: raw=108 dead=108 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.7 ms vs 0.05 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 10, 10, 10, 30, 30, 10, 10] edges=9 chains=7 jobs=18 empty=0: raw=108 dead=108 cert=108 exact=108 | minimal bf=1 alg=1 cand=1 OK | 0.6 ms vs 0.06 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[30, 30, 30, 30, 30, 30, 10, 10] edges=11 chains=12 jobs=12 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 1.1 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[30, 30, 30, 30, 30, 30, 10, 10] edges=11 chains=12 jobs=12 empty=0: raw=1 dead=0 cert=1 exact=1 | minimal bf=1 alg=1 cand=1 OK | 0.9 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[10, 30, 30, 30, 30, 10, 10, 10] edges=9 chains=6 jobs=16 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.01 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[10, 30, 30, 30, 30, 10, 10, 10] edges=9 chains=6 jobs=16 empty=0: raw=12 dead=12 cert=12 exact=12 | minimal bf=1 alg=1 cand=1 OK | 0.5 ms vs 0.01 s
+[A] dag (2, 2, 2, 2) w1    vacuous   per=[10, 30, 30, 10, 30, 30, 30, 30] edges=8 chains=4 jobs=12 empty=0: raw=9 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w1    unbounded per=[10, 30, 30, 10, 30, 30, 30, 30] edges=8 chains=4 jobs=12 empty=0: raw=9 dead=0 cert=9 exact=9 | minimal bf=1 alg=1 cand=1 OK | 0.3 ms vs 0.00 s
+[A] dag (2, 2, 2, 2) w4    vacuous   per=[30, 10, 10, 10, 10, 10, 30, 30] edges=9 chains=7 jobs=18 empty=0: raw=27648 dead=27648 cert=27648 exact=27648 | minimal bf=1 alg=1 cand=1 OK | 0.8 ms vs 13.65 s
+[A] dag (2, 2, 2, 2) w4    unbounded per=[30, 10, 10, 10, 10, 10, 30, 30] edges=9 chains=7 jobs=18 empty=0: raw=27648 dead=27648 cert=27648 exact=27648 | minimal bf=1 alg=1 cand=1 OK | 0.4 ms vs 14.75 s
+
+Part A: 504 validations, mismatches = 0, instances with cert_exact > cert = 0
+[B] chain N=5 per=[100, 100, 100, 30, 30] L=130 hp=300 jobs=29: raw=1e5.3 minimal=4 cand=4 0.00s
+[B] chain N=5 per=[10, 50, 10, 50, 100] L=160 hp=100 jobs=25: raw=1e4.0 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[100, 100, 100, 100, 30] L=130 hp=300 jobs=22: raw=1e3.2 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[30, 50, 100, 50, 100] L=180 hp=300 jobs=28: raw=1e6.2 minimal=30 cand=62 0.01s
+[B] chain N=5 per=[100, 50, 100, 30, 50] L=180 hp=300 jobs=28: raw=1e6.3 minimal=38 cand=42 0.01s
+[B] chain N=5 per=[10, 50, 30, 50, 10] L=90 hp=150 jobs=41: raw=1e6.1 minimal=80 cand=641 0.08s
+[B] chain N=5 per=[100, 100, 10, 50, 10] L=160 hp=100 jobs=24: raw=1e2.3 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[100, 10, 10, 10, 100] L=110 hp=100 jobs=32: raw=1e6.4 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[50, 50, 30, 10, 50] L=90 hp=150 jobs=29: raw=1e6.3 minimal=52 cand=92 0.02s
+[B] chain N=5 per=[10, 10, 10, 10, 30] L=40 hp=30 jobs=13: raw=1e2.3 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[50, 50, 30, 100, 100, 100] L=180 hp=300 jobs=31: raw=1e7.2 minimal=96 cand=154 0.02s
+[B] chain N=6 per=[100, 50, 50, 50, 10, 100] L=160 hp=100 jobs=18: raw=1e2.4 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[100, 50, 50, 50, 100, 10] L=160 hp=100 jobs=18: raw=1e0.9 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[10, 10, 50, 50, 100, 50] L=160 hp=100 jobs=27: raw=1e4.8 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[50, 30, 50, 30, 50, 50] L=80 hp=150 jobs=22: raw=1e5.2 minimal=58 cand=117 0.02s
+[B] chain N=6 per=[50, 30, 50, 30, 50, 30] L=80 hp=150 jobs=24: raw=1e5.7 minimal=58 cand=117 0.02s
+[B] chain N=6 per=[30, 50, 50, 10, 50, 30] L=90 hp=150 jobs=34: raw=1e6.7 minimal=97 cand=411 0.07s
+[B] chain N=6 per=[100, 50, 50, 100, 50, 100] L=150 hp=100 jobs=9: raw=1e0.9 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[10, 10, 30, 10, 10, 10] L=40 hp=30 jobs=16: raw=1e2.3 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[10, 100, 10, 10, 100, 50] L=160 hp=100 jobs=34: raw=1e4.7 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[100, 10, 100, 10, 50, 100, 50] L=160 hp=100 jobs=27: raw=1e2.8 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[50, 50, 10, 100, 10, 100, 10] L=160 hp=100 jobs=36: raw=1e3.1 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[50, 100, 50, 100, 10, 100, 30] L=190 hp=300 jobs=61: raw=1e10.0 minimal=1328 cand=6034 1.20s
+[B] chain N=7 per=[100, 30, 100, 100, 30, 100, 30] L=130 hp=300 jobs=42: raw=1e8.7 minimal=342 cand=681 0.12s
+[B] chain N=7 per=[50, 30, 30, 50, 30, 30, 10] L=90 hp=150 jobs=41: raw=1e8.2 minimal=124 cand=189 0.06s
+[B] chain N=7 per=[10, 10, 10, 50, 50, 10, 50] L=60 hp=50 jobs=23: raw=1e3.8 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[100, 50, 10, 10, 50, 50, 100] L=160 hp=100 jobs=28: raw=1e5.6 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[50, 10, 50, 10, 100, 10, 100] L=160 hp=100 jobs=36: raw=1e5.0 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[50, 10, 50, 50, 100, 50, 50] L=160 hp=100 jobs=21: raw=1e3.2 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[10, 50, 10, 100, 50, 10, 50] L=160 hp=100 jobs=37: raw=1e5.5 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[50, 100, 50, 30, 100, 100, 50, 30] L=180 hp=300 jobs=47: raw=1e10.8 minimal=353 cand=4634 0.81s
+[B] chain N=8 per=[50, 50, 10, 100, 100, 100, 50, 50] L=160 hp=100 jobs=21: raw=1e2.4 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[50, 50, 50, 10, 10, 100, 10, 10] L=160 hp=100 jobs=47: raw=1e7.8 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[100, 50, 100, 30, 100, 50, 30, 50] L=180 hp=300 jobs=47: raw=1e11.8 minimal=1434 cand=2588 0.47s
+[B] chain N=8 per=[100, 100, 30, 100, 100, 50, 50, 30] L=180 hp=300 jobs=44: raw=1e9.5 minimal=156 cand=312 0.07s
+[B] chain N=8 per=[100, 50, 100, 100, 10, 50, 100, 100] L=160 hp=100 jobs=19: raw=1e2.1 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[100, 50, 100, 100, 30, 50, 50, 50] L=180 hp=300 jobs=43: raw=1e10.0 minimal=302 cand=320 0.05s
+[B] chain N=8 per=[100, 100, 50, 50, 10, 10, 100, 10] L=160 hp=100 jobs=37: raw=1e4.8 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[50, 100, 100, 50, 50, 100, 50, 30] L=180 hp=300 jobs=43: raw=1e9.0 minimal=104 cand=854 0.13s
+[B] chain N=8 per=[10, 10, 50, 10, 100, 50, 100, 100] L=160 hp=100 jobs=37: raw=1e6.3 minimal=1 cand=1 0.00s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=32 hp=300: raw=1e8.9 components=3 factor sizes=[4, 16, 16] product=1.02e+03 cand=36 0.00s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=79 hp=300: raw=1e25.0 components=3 factor sizes=[3125, 100, 19683] product=6.15e+09 cand=22908 3.93s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=35 hp=300: raw=1e12.6 components=3 factor sizes=[32, 16, 6] product=3.07e+03 cand=54 0.01s
+[B] dag (2, 2, 2) tasks=6 edges=6 chains=4 jobs=41 hp=300: raw=1e11.4 components=2 factor sizes=[19, 72] product=1.37e+03 cand=1747 0.23s
+[B] dag (2, 2, 2) tasks=6 edges=5 chains=3 jobs=89 hp=300: raw=1e15.0 components=2 factor sizes=[100, 1] product=100 cand=101 0.02s
+[B] dag (2, 2, 2) tasks=6 edges=6 chains=4 jobs=109 hp=300: raw=1e28.0 components=2 factor sizes=[200, 16] product=3.2e+03 cand=776 0.19s
+[B] dag (2, 3, 3, 2) tasks=10 edges=13 chains=7 jobs=131 hp=300: raw=1e35.4 components=1 factor sizes=[5896] product=5.9e+03 cand=50001 TRUNC 33.57s
+[B] dag (2, 3, 3, 2) tasks=10 edges=12 chains=6 jobs=98 hp=300: raw=1e30.6 components=1 factor sizes=[176] product=176 cand=50001 TRUNC 24.25s
+[B] dag (2, 3, 3, 2) tasks=10 edges=12 chains=6 jobs=81 hp=300: raw=1e18.6 components=1 factor sizes=[256] product=256 cand=256 0.24s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=15 jobs=116 hp=300: raw=1e44.0 components=1 factor sizes=[296] product=296 cand=50001 TRUNC 42.48s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=15 jobs=151 hp=300: raw=1e52.3 components=1 factor sizes=[22] product=22 cand=50001 TRUNC 52.29s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=14 jobs=131 hp=300: raw=1e42.2 components=2 factor sizes=[13, 54] product=702 cand=77437 TRUNC 50.54s

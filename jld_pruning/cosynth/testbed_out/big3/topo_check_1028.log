@@ -1,0 +1,392 @@
+
+##### clean leftovers (tb3.py clean)  (10:34:08)
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 5, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3342, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 24, host run scripts/probes/tcpdump 0
+
+
+##### bag /clock rate (ES3)  (10:34:29)
+sample-map-rosbag
+sample-rosbag-1200s
+sample-rosbag-300s
+== /exp/sample/sample-rosbag-1200s
+Duration:          1198.873009240s
+Messages:          330480
+                   Topic: /sensing/lidar/top/velodyne_packets | Type: velodyne_msgs/msg/VelodyneScan | Count: 11520 | Serialization Format: cdr
+                   Topic: /vehicle/status/velocity_status | Type: autoware_vehicle_msgs/msg/VelocityReport | Count: 34920 | Serialization Format: cdr
+                   Topic: /sensing/imu/tamagawa/imu_raw | Type: sensor_msgs/msg/Imu | Count: 34120 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 117640 | Serialization Format: cdr
+== /exp/sample/sample-rosbag
+players: 0
+
+
+##### measured paths, 6 directions  (10:34:31)
+counter names seen: ['Q DROP', 'RX UNICAST', 'TX UNICAST']
+--- es2>es1: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 28.3 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p2 rx', 714), ('s1:sw0p5 tx', 917), ('s2:sw0p2 tx', 947), ('s2:sw0p5 rx', 917)]
+    queue drops changed: none
+--- es1>es2: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 30.2 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p2 tx', 716), ('s1:sw0p5 rx', 864), ('s2:sw0p2 rx', 888), ('s2:sw0p5 tx', 865)]
+    queue drops changed: none
+--- es1>es3: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 29.3 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p4 tx', 811), ('s1:sw0p5 rx', 832), ('s2:sw0p2 rx', 883), ('s2:sw0p5 tx', 832), ('s5:sw0p2 tx', 749), ('s5:sw0p4 rx', 814), ('s6:sw0p2 rx', 749), ('s6:sw0p4 tx', 707), ('s8:sw0p2 tx', 685), ('s8:sw0p4 rx', 707)]
+    queue drops changed: [('2:sw0p5', 31)]
+--- es3>es1: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 31.5 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p4 rx', 894), ('s1:sw0p5 tx', 922), ('s2:sw0p2 tx', 950), ('s2:sw0p5 rx', 921), ('s5:sw0p2 rx', 803), ('s5:sw0p4 tx', 889), ('s6:sw0p2 tx', 804), ('s6:sw0p4 rx', 747), ('s8:sw0p2 rx', 719), ('s8:sw0p4 tx', 747)]
+    queue drops changed: none
+--- es3>es2: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 30.3 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p2 tx', 714), ('s1:sw0p4 rx', 880), ('s5:sw0p2 rx', 800), ('s5:sw0p4 tx', 882), ('s6:sw0p2 tx', 799), ('s6:sw0p4 rx', 743), ('s8:sw0p2 rx', 716), ('s8:sw0p4 tx', 743)]
+    queue drops changed: none
+--- es2>es3: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 28.2 ms
+    ports with >= 600 new unicast frames (s<switch>:<port> rx/tx): [('s1:sw0p2 rx', 716), ('s1:sw0p4 tx', 798), ('s5:sw0p2 tx', 731), ('s5:sw0p4 rx', 795), ('s6:sw0p2 rx', 732), ('s6:sw0p4 tx', 688), ('s8:sw0p2 tx', 666), ('s8:sw0p4 rx', 688)]
+    queue drops changed: [('1:sw0p4', 48)]
+
+
+##### switch fdb + gate state  (10:38:18)
+=== 192.168.0.1
+  fdb ES2: 6c:b3:11:52:a2:ff dev sw0p2 vlan 1 master br0
+  fdb ES1: 6c:b3:11:52:a8:c4 dev sw0p5 vlan 1 master br0
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:58.698000000
+  Q DROP: 72634
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 5 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:36.022000000
+  Q DROP: 1205409
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:09:01.910000000
+  Q DROP: 12054822
+=== 192.168.0.2
+  fdb ES1: 6c:b3:11:52:a8:c4 dev sw0p2 vlan 1 master br0
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:09:05.152000000
+  Q DROP: 21485
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 15 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.346400000
+  Q DROP: 732475
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 3 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:09:08.373000000
+  Q DROP: 399590
+=== 192.168.0.3
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.644800000
+  Q DROP: 6
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.703999751
+  Q DROP: 0
+=== 192.168.0.4
+  fdb ES2: 6c:b3:11:52:a2:ff dev sw0p4 vlan 1 master br0
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 13 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.518399751
+  Q DROP: 57442
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 24 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.596000000
+  Q DROP: 57099
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.626400000
+  Q DROP: 9481
+=== 192.168.0.5
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 5 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:39.314000000
+  Q DROP: 1240930
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:55.494000000
+  Q DROP: 75753
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.500799751
+  Q DROP: 4962
+=== 192.168.0.6
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:52.277000000
+  Q DROP: 49707
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 5 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:42.598999815
+  Q DROP: 57225
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.813600000
+  Q DROP: 9917
+=== 192.168.0.7
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 24 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.832800000
+  Q DROP: 54321
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 18 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.892800000
+  Q DROP: 42314
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 16 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:50.910400000
+  Q DROP: 59518
+=== 192.168.0.8
+  fdb ES3: 6c:b3:11:52:a2:e6 dev sw0p2 vlan 1 master br0
+  PORT sw0p1
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p2
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 5 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:45.853000000
+  Q DROP: 361950
+  PORT sw0p3
+  GatesEnabled: NO
+  OperCycleTime: n/a
+  OperControlListLength: 0 entries
+  ConfigChangeTime (TAI): 1970-01-01 00:00:00.000000000
+  Q DROP: 0
+  PORT sw0p4
+  GatesEnabled: YES
+  OperCycleTime: 1/1000 sec
+  OperControlListLength: 1 entries
+  ConfigChangeTime (TAI): 2026-10-28 14:08:49.058000000
+  Q DROP: 1098957
+  PORT sw0p5
+  GatesEnabled: YES
+  OperCycleTime: 1/1250 sec
+  OperControlListLength: 27 entries
+  ConfigChangeTime (TAI): 2026-10-28 08:08:51.008000000
+  Q DROP: 771637
+
+
+##### STP port states (bridge link show), all 8 switches  (10:38:47)
+=== s1 (192.168.0.1)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s2 (192.168.0.2)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state blocking
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s3 (192.168.0.3)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 DOWN
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s4 (192.168.0.4)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state blocking
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s5 (192.168.0.5)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s6 (192.168.0.6)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s7 (192.168.0.7)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state blocking
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+=== s8 (192.168.0.8)
+  sw0p1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state disabled
+  sw0p4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state forwarding
+  sw0p1 UNKNOWN
+  sw0p2 UP
+  sw0p3 DOWN
+  sw0p4 UP
+  sw0p5 UP
+
+##### done 10:39:18
+exit 0

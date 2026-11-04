@@ -1,0 +1,26 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  es/.style={draw, rounded corners=2pt, fill=orange!15, minimum width=2.0cm, minimum height=0.8cm, align=center, inner sep=2pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!15, minimum width=0.95cm, minimum height=0.5cm},
+  lk/.style={thick}]
+\node[sw] (s1) at (0,0)    {SW .1};
+\node[sw] (s3) at (1.55,0) {SW .3};
+\node[sw] (s5) at (3.1,0)  {SW .5};
+\node[sw] (s7) at (4.65,0) {SW .7};
+\node[sw] (s8) at (6.2,0)  {SW .8};
+\node[sw] (s6) at (7.75,0) {SW .6};
+\node[sw] (s4) at (9.3,0)  {SW .4};
+\node[sw] (s2) at (10.85,0){SW .2};
+\foreach \a/\b in {s1/s3, s3/s5, s5/s7, s7/s8, s8/s6, s6/s4, s4/s2} \draw[lk] (\a) -- (\b);
+\node[es] (es2) at (0,1.5)     {ES2 (perception)\\track, pred, cv};
+\node[es] (es1) at (10.85,1.5) {ES1 (planning, localization)\\harness, cruise, vs, pv, sf, sd};
+\node[es] (es3) at (6.2,-1.5)  {ES3 (vehicle, control)\\veh, olf, ctrl, gate, pe};
+\draw[lk] (es2) -- (s1); \draw[lk] (es1) -- (s2); \draw[lk] (es3) -- (s8);
+% paths
+\draw[<->, red!70!black, thick] (0,-0.55) -- node[below, text=red!70!black] {ES2 $\leftrightarrow$ ES1: 8 switches (f\_pred, f\_traj\_cv, f\_sf\_cv)} (10.85,-0.55);
+\draw[<->, green!50!black, thick] (6.2,0.6) -- node[above, text=green!50!black] {ES3 $\leftrightarrow$ ES1: 4 switches (10 flows)} (10.85,0.6);
+\draw[<->, blue!70!black, thick] (0,0.6) -- node[above, text=blue!70!black] {ES2 $\leftrightarrow$ ES3: 5 switches (f\_olf, f\_ptraj, f\_pred\_pe)} (6.2,0.6);
+\node[anchor=north west, align=left, text=gray!50!black] at (-1.0,-2.2)
+  {Hosts: Intel i7-7700 / i5-8500, Intel I210 1\,Gbit/s NIC, gPTP-synchronized (offset $<1\,\mu$s), Ubuntu, ROS\,2 Humble + Cyclone DDS (unicast).\\
+   Switches: DE-IP TSN switches, 8 traffic classes, 802.1Qbv gate lists (cycle $\le 16$\,ms, 320\,ns tick), application traffic in classes 7 and 6 (VLAN PCP).};
+\end{tikzpicture}}

@@ -1,0 +1,40 @@
+/sensing/lidar/top/crop_box_filter_mirror:
+  ros__parameters:
+    approximate_sync: false
+    input_frame: base_link
+    latched_indices: false
+    max_queue_size: 5
+    max_x: 3.2
+    max_y: 1.4
+    max_z: 1.5
+    min_x: 1.8
+    min_y: -1.4
+    min_z: 0.8
+    negative: true
+    output_frame: base_link
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+      /sensing/lidar/top/crop_box_filter_mirror/crop_box_polygon:
+        publisher:
+          depth: 10
+          history: keep_last
+          reliability: reliable
+      /sensing/lidar/top/mirror_cropped/pointcloud_ex:
+        publisher:
+          depth: 5
+          history: keep_last
+          reliability: best_effort
+    use_indices: false
+    use_sim_time: true
+

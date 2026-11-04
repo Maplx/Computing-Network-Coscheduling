@@ -1,0 +1,28 @@
+/perception/obstacle_segmentation/occupancy_grid_based_outlier_filter:
+  ros__parameters:
+    base_link_frame: base_link
+    cost_threshold: 45
+    enable_debugger: false
+    map_frame: map
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    radius_search_2d_filter:
+      max_filter_points_nb: 15000
+      max_points: 70
+      min_points: 4
+      min_points_and_distance_ratio: 400.0
+      search_radius: 1.0
+    use_radius_search_2d_filter: true
+    use_sim_time: true
+

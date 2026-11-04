@@ -1,0 +1,880 @@
+{
+ "L": [
+  150000,
+  175000,
+  175000,
+  175000,
+  150000,
+  150000,
+  125000,
+  100000,
+  175000
+ ],
+ "chains": [
+  {
+   "name": "E1",
+   "tasks": [
+    "dag",
+    "olf",
+    "track",
+    "pred",
+    "cruise",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_obj",
+    "f_olf",
+    "e_tp",
+    "f_pred",
+    "e_cv",
+    "e_vp",
+    "f_traj",
+    "e_cg"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E2",
+   "tasks": [
+    "veh",
+    "sf",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_odom",
+    "f_sf_ctrl",
+    "e_cg"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E3",
+   "tasks": [
+    "veh",
+    "sf",
+    "cruise",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_odom",
+    "e_sfc",
+    "e_cv",
+    "e_vp",
+    "f_traj",
+    "e_cg"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E4",
+   "tasks": [
+    "veh",
+    "sd",
+    "gate"
+   ],
+   "edges": [
+    "f_gear",
+    "f_sd"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E5",
+   "tasks": [
+    "ctrl",
+    "sd",
+    "gate"
+   ],
+   "edges": [
+    "f_ctrl",
+    "f_sd"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E6",
+   "tasks": [
+    "pv",
+    "ctrl",
+    "cv"
+   ],
+   "edges": [
+    "f_traj",
+    "f_ptraj"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E7",
+   "tasks": [
+    "veh",
+    "sf",
+    "pe"
+   ],
+   "edges": [
+    "f_odom",
+    "f_sf_pe"
+   ],
+   "L": 125000
+  },
+  {
+   "name": "E8",
+   "tasks": [
+    "pred",
+    "pe"
+   ],
+   "edges": [
+    "f_pred_pe"
+   ],
+   "L": 100000
+  },
+  {
+   "name": "E9",
+   "tasks": [
+    "veh",
+    "cruise",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_accel",
+    "e_cv",
+    "e_vp",
+    "f_traj",
+    "e_cg"
+   ],
+   "L": 175000
+  }
+ ],
+ "tasks": {
+  "dag": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c0"
+  },
+  "olf": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c3"
+  },
+  "track": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es2:c2"
+  },
+  "pred": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es2:c3"
+  },
+  "cruise": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es1:c3"
+  },
+  "vs": {
+   "T": 100000,
+   "C": 6000,
+   "cu": "es1:c2"
+  },
+  "pv": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es1:c1"
+  },
+  "ctrl": {
+   "T": 50000,
+   "C": 4000,
+   "cu": "es3:c2"
+  },
+  "gate": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c3"
+  },
+  "veh": {
+   "T": 25000,
+   "C": 1000,
+   "cu": "es3:c4"
+  },
+  "sf": {
+   "T": 25000,
+   "C": 1000,
+   "cu": "es1:c3"
+  },
+  "sd": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c1"
+  },
+  "cv": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es2:c3"
+  },
+  "pe": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c4"
+  }
+ },
+ "flows": {
+  "f_obj": {
+   "src": "dag",
+   "dst": "olf",
+   "length": 16,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 1588
+  },
+  "f_ref": {
+   "src": "dag",
+   "dst": "pe",
+   "length": 79,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 9268
+  },
+  "f_olf": {
+   "src": "olf",
+   "dst": "track",
+   "length": 16,
+   "route": [
+    "es3>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 1588
+  },
+  "f_pred": {
+   "src": "pred",
+   "dst": "cruise",
+   "length": 74,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_traj": {
+   "src": "pv",
+   "dst": "ctrl",
+   "length": 124,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 14712
+  },
+  "f_traj_pe": {
+   "src": "pv",
+   "dst": "pe",
+   "length": 124,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 14712
+  },
+  "f_traj_cv": {
+   "src": "pv",
+   "dst": "cv",
+   "length": 124,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 14712
+  },
+  "f_odom": {
+   "src": "veh",
+   "dst": "sf",
+   "length": 9,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 804
+  },
+  "f_accel": {
+   "src": "veh",
+   "dst": "cruise",
+   "length": 6,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 452
+  },
+  "f_gear": {
+   "src": "veh",
+   "dst": "sd",
+   "length": 4,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 104
+  },
+  "f_ctrl": {
+   "src": "ctrl",
+   "dst": "sd",
+   "length": 4,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 168
+  },
+  "f_sd": {
+   "src": "sd",
+   "dst": "gate",
+   "length": 4,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 104
+  },
+  "f_sf_ctrl": {
+   "src": "sf",
+   "dst": "ctrl",
+   "length": 10,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 836
+  },
+  "f_sf_pe": {
+   "src": "sf",
+   "dst": "pe",
+   "length": 10,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 836
+  },
+  "f_sf_cv": {
+   "src": "sf",
+   "dst": "cv",
+   "length": 10,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 836
+  },
+  "f_ptraj": {
+   "src": "ctrl",
+   "dst": "cv",
+   "length": 40,
+   "route": [
+    "es3>s8",
+    "s8>s7",
+    "s7>s5",
+    "s5>s3",
+    "s3>s1",
+    "s1>es2"
+   ],
+   "queue": 6,
+   "bytes": 4516
+  },
+  "f_pred_pe": {
+   "src": "pred",
+   "dst": "pe",
+   "length": 74,
+   "route": [
+    "es2>s1",
+    "s1>s3",
+    "s3>s5",
+    "s5>s7",
+    "s7>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  }
+ },
+ "participant_index": {
+  "cnc": {
+   "cruise": 20,
+   "vs": 21,
+   "pv": 22,
+   "sf": 23,
+   "sd": 24,
+   "dag": 25
+  },
+  "es2": {
+   "track": 20,
+   "pred": 21,
+   "cv": 22,
+   "obs": 23
+  },
+  "rs": {
+   "olf": 20,
+   "ctrl": 21,
+   "gate2": 22,
+   "sim": 23,
+   "pe": 24,
+   "obs": 25
+  }
+ },
+ "locals": {
+  "e_tp": [
+   "track",
+   "pred"
+  ],
+  "e_cv": [
+   "cruise",
+   "vs"
+  ],
+  "e_vp": [
+   "vs",
+   "pv"
+  ],
+  "e_cg": [
+   "ctrl",
+   "gate"
+  ],
+  "e_sfc": [
+   "sf",
+   "cruise"
+  ],
+  "e_sfv": [
+   "sf",
+   "vs"
+  ],
+  "e_vc": [
+   "veh",
+   "ctrl"
+  ],
+  "e_dc": [
+   "dag",
+   "cruise"
+  ],
+  "e_vpe": [
+   "veh",
+   "pe"
+  ]
+ },
+ "jlds": [
+  [
+   "e_cg",
+   0,
+   0
+  ],
+  [
+   "e_cv",
+   0,
+   0
+  ],
+  [
+   "e_tp",
+   0,
+   0
+  ],
+  [
+   "e_vp",
+   0,
+   0
+  ],
+  [
+   "f_ctrl",
+   1,
+   0
+  ],
+  [
+   "f_gear",
+   1,
+   0
+  ],
+  [
+   "f_obj",
+   0,
+   0
+  ],
+  [
+   "f_odom",
+   3,
+   3
+  ],
+  [
+   "f_olf",
+   0,
+   0
+  ],
+  [
+   "f_pred",
+   0,
+   0
+  ],
+  [
+   "f_pred_pe",
+   0,
+   0
+  ],
+  [
+   "f_ptraj",
+   0,
+   0
+  ],
+  [
+   "f_traj",
+   0,
+   0
+  ],
+  [
+   "f_traj",
+   0,
+   1
+  ]
+ ],
+ "sched_us": {
+  "dag.0": 0,
+  "olf.0": 3000,
+  "track.0": 7000,
+  "pred.0": 10000,
+  "cruise.0": 13000,
+  "vs.0": 16000,
+  "pv.0": 22000,
+  "ctrl.0": 27000,
+  "ctrl.1": 50000,
+  "gate.0": 31000,
+  "veh.0": 0,
+  "veh.1": 25000,
+  "veh.2": 50000,
+  "veh.3": 75000,
+  "sf.0": 0,
+  "sf.1": 25000,
+  "sf.2": 50000,
+  "sf.3": 78000,
+  "sd.0": 56000,
+  "cv.0": 33000,
+  "pe.0": 13000,
+  "f_obj.0@es1>s2": 1330,
+  "f_obj.0@s2>s4": 1346,
+  "f_obj.0@s4>s6": 1362,
+  "f_obj.0@s6>s8": 1378,
+  "f_obj.0@s8>es3": 1394,
+  "f_ref.0@es1>s2": 1346,
+  "f_ref.0@s2>s4": 1425,
+  "f_ref.0@s4>s6": 1504,
+  "f_ref.0@s6>s8": 1583,
+  "f_ref.0@s8>es3": 1662,
+  "f_olf.0@es3>s8": 5300,
+  "f_olf.0@s8>s7": 5316,
+  "f_olf.0@s7>s5": 5332,
+  "f_olf.0@s5>s3": 5348,
+  "f_olf.0@s3>s1": 5364,
+  "f_olf.0@s1>es2": 5380,
+  "f_pred.0@es2>s1": 11300,
+  "f_pred.0@s1>s3": 11374,
+  "f_pred.0@s3>s5": 11448,
+  "f_pred.0@s5>s7": 11522,
+  "f_pred.0@s7>s8": 11596,
+  "f_pred.0@s8>s6": 11670,
+  "f_pred.0@s6>s4": 11744,
+  "f_pred.0@s4>s2": 11818,
+  "f_pred.0@s2>es1": 11892,
+  "f_traj.0@es1>s2": 25300,
+  "f_traj.0@s2>s4": 25424,
+  "f_traj.0@s4>s6": 25548,
+  "f_traj.0@s6>s8": 25672,
+  "f_traj.0@s8>es3": 25796,
+  "f_traj_pe.0@es1>s2": 25548,
+  "f_traj_pe.0@s2>s4": 25672,
+  "f_traj_pe.0@s4>s6": 25796,
+  "f_traj_pe.0@s6>s8": 25920,
+  "f_traj_pe.0@s8>es3": 26044,
+  "f_traj_cv.0@es1>s2": 25424,
+  "f_traj_cv.0@s2>s4": 25548,
+  "f_traj_cv.0@s4>s6": 25672,
+  "f_traj_cv.0@s6>s8": 25796,
+  "f_traj_cv.0@s8>s7": 25920,
+  "f_traj_cv.0@s7>s5": 26044,
+  "f_traj_cv.0@s5>s3": 26168,
+  "f_traj_cv.0@s3>s1": 26292,
+  "f_traj_cv.0@s1>es2": 26416,
+  "f_odom.0@es3>s8": 1310,
+  "f_odom.0@s8>s6": 1319,
+  "f_odom.0@s6>s4": 1328,
+  "f_odom.0@s4>s2": 1337,
+  "f_odom.0@s2>es1": 1346,
+  "f_odom.1@es3>s8": 26310,
+  "f_odom.1@s8>s6": 26319,
+  "f_odom.1@s6>s4": 26328,
+  "f_odom.1@s4>s2": 26337,
+  "f_odom.1@s2>es1": 26346,
+  "f_odom.2@es3>s8": 51310,
+  "f_odom.2@s8>s6": 51319,
+  "f_odom.2@s6>s4": 51328,
+  "f_odom.2@s4>s2": 51337,
+  "f_odom.2@s2>es1": 51346,
+  "f_odom.3@es3>s8": 76310,
+  "f_odom.3@s8>s6": 76319,
+  "f_odom.3@s6>s4": 76328,
+  "f_odom.3@s4>s2": 76337,
+  "f_odom.3@s2>es1": 76346,
+  "f_accel.0@es3>s8": 1304,
+  "f_accel.0@s8>s6": 1310,
+  "f_accel.0@s6>s4": 1316,
+  "f_accel.0@s4>s2": 1322,
+  "f_accel.0@s2>es1": 1328,
+  "f_accel.1@es3>s8": 26304,
+  "f_accel.1@s8>s6": 26310,
+  "f_accel.1@s6>s4": 26316,
+  "f_accel.1@s4>s2": 26322,
+  "f_accel.1@s2>es1": 26328,
+  "f_accel.2@es3>s8": 51304,
+  "f_accel.2@s8>s6": 51310,
+  "f_accel.2@s6>s4": 51316,
+  "f_accel.2@s4>s2": 51322,
+  "f_accel.2@s2>es1": 51328,
+  "f_accel.3@es3>s8": 76304,
+  "f_accel.3@s8>s6": 76310,
+  "f_accel.3@s6>s4": 76316,
+  "f_accel.3@s4>s2": 76322,
+  "f_accel.3@s2>es1": 76328,
+  "f_gear.0@es3>s8": 1300,
+  "f_gear.0@s8>s6": 1304,
+  "f_gear.0@s6>s4": 1308,
+  "f_gear.0@s4>s2": 1312,
+  "f_gear.0@s2>es1": 1316,
+  "f_gear.1@es3>s8": 26300,
+  "f_gear.1@s8>s6": 26304,
+  "f_gear.1@s6>s4": 26308,
+  "f_gear.1@s4>s2": 26312,
+  "f_gear.1@s2>es1": 26316,
+  "f_gear.2@es3>s8": 51300,
+  "f_gear.2@s8>s6": 51304,
+  "f_gear.2@s6>s4": 51308,
+  "f_gear.2@s4>s2": 51312,
+  "f_gear.2@s2>es1": 51316,
+  "f_gear.3@es3>s8": 76300,
+  "f_gear.3@s8>s6": 76304,
+  "f_gear.3@s6>s4": 76308,
+  "f_gear.3@s4>s2": 76312,
+  "f_gear.3@s2>es1": 76316,
+  "f_ctrl.0@es3>s8": 31300,
+  "f_ctrl.0@s8>s6": 31304,
+  "f_ctrl.0@s6>s4": 31308,
+  "f_ctrl.0@s4>s2": 31312,
+  "f_ctrl.0@s2>es1": 31316,
+  "f_ctrl.1@es3>s8": 54300,
+  "f_ctrl.1@s8>s6": 54304,
+  "f_ctrl.1@s6>s4": 54308,
+  "f_ctrl.1@s4>s2": 54312,
+  "f_ctrl.1@s2>es1": 54316,
+  "f_sd.0@es1>s2": 57300,
+  "f_sd.0@s2>s4": 57304,
+  "f_sd.0@s4>s6": 57308,
+  "f_sd.0@s6>s8": 57312,
+  "f_sd.0@s8>es3": 57316,
+  "f_sf_ctrl.0@es1>s2": 1300,
+  "f_sf_ctrl.0@s2>s4": 1310,
+  "f_sf_ctrl.0@s4>s6": 1320,
+  "f_sf_ctrl.0@s6>s8": 1330,
+  "f_sf_ctrl.0@s8>es3": 1340,
+  "f_sf_ctrl.1@es1>s2": 26320,
+  "f_sf_ctrl.1@s2>s4": 26330,
+  "f_sf_ctrl.1@s4>s6": 26340,
+  "f_sf_ctrl.1@s6>s8": 26350,
+  "f_sf_ctrl.1@s8>es3": 26360,
+  "f_sf_ctrl.2@es1>s2": 51320,
+  "f_sf_ctrl.2@s2>s4": 51330,
+  "f_sf_ctrl.2@s4>s6": 51340,
+  "f_sf_ctrl.2@s6>s8": 51350,
+  "f_sf_ctrl.2@s8>es3": 51360,
+  "f_sf_ctrl.3@es1>s2": 79320,
+  "f_sf_ctrl.3@s2>s4": 79330,
+  "f_sf_ctrl.3@s4>s6": 79340,
+  "f_sf_ctrl.3@s6>s8": 79350,
+  "f_sf_ctrl.3@s8>es3": 79360,
+  "f_sf_pe.0@es1>s2": 1320,
+  "f_sf_pe.0@s2>s4": 1330,
+  "f_sf_pe.0@s4>s6": 1340,
+  "f_sf_pe.0@s6>s8": 1350,
+  "f_sf_pe.0@s8>es3": 1360,
+  "f_sf_pe.1@es1>s2": 26300,
+  "f_sf_pe.1@s2>s4": 26310,
+  "f_sf_pe.1@s4>s6": 26320,
+  "f_sf_pe.1@s6>s8": 26330,
+  "f_sf_pe.1@s8>es3": 26340,
+  "f_sf_pe.2@es1>s2": 51310,
+  "f_sf_pe.2@s2>s4": 51320,
+  "f_sf_pe.2@s4>s6": 51330,
+  "f_sf_pe.2@s6>s8": 51340,
+  "f_sf_pe.2@s8>es3": 51350,
+  "f_sf_pe.3@es1>s2": 79300,
+  "f_sf_pe.3@s2>s4": 79310,
+  "f_sf_pe.3@s4>s6": 79320,
+  "f_sf_pe.3@s6>s8": 79330,
+  "f_sf_pe.3@s8>es3": 79340,
+  "f_sf_cv.0@es1>s2": 1310,
+  "f_sf_cv.0@s2>s4": 1320,
+  "f_sf_cv.0@s4>s6": 1330,
+  "f_sf_cv.0@s6>s8": 1340,
+  "f_sf_cv.0@s8>s7": 1350,
+  "f_sf_cv.0@s7>s5": 1360,
+  "f_sf_cv.0@s5>s3": 1370,
+  "f_sf_cv.0@s3>s1": 1380,
+  "f_sf_cv.0@s1>es2": 1390,
+  "f_sf_cv.1@es1>s2": 26310,
+  "f_sf_cv.1@s2>s4": 26320,
+  "f_sf_cv.1@s4>s6": 26330,
+  "f_sf_cv.1@s6>s8": 26340,
+  "f_sf_cv.1@s8>s7": 26350,
+  "f_sf_cv.1@s7>s5": 26360,
+  "f_sf_cv.1@s5>s3": 26370,
+  "f_sf_cv.1@s3>s1": 26416,
+  "f_sf_cv.1@s1>es2": 26540,
+  "f_sf_cv.2@es1>s2": 51300,
+  "f_sf_cv.2@s2>s4": 51310,
+  "f_sf_cv.2@s4>s6": 51320,
+  "f_sf_cv.2@s6>s8": 51330,
+  "f_sf_cv.2@s8>s7": 51340,
+  "f_sf_cv.2@s7>s5": 51350,
+  "f_sf_cv.2@s5>s3": 51360,
+  "f_sf_cv.2@s3>s1": 51370,
+  "f_sf_cv.2@s1>es2": 51380,
+  "f_sf_cv.3@es1>s2": 79310,
+  "f_sf_cv.3@s2>s4": 79320,
+  "f_sf_cv.3@s4>s6": 79330,
+  "f_sf_cv.3@s6>s8": 79340,
+  "f_sf_cv.3@s8>s7": 79350,
+  "f_sf_cv.3@s7>s5": 79360,
+  "f_sf_cv.3@s5>s3": 79370,
+  "f_sf_cv.3@s3>s1": 79380,
+  "f_sf_cv.3@s1>es2": 79390,
+  "f_ptraj.0@es3>s8": 31304,
+  "f_ptraj.0@s8>s7": 31344,
+  "f_ptraj.0@s7>s5": 31384,
+  "f_ptraj.0@s5>s3": 31424,
+  "f_ptraj.0@s3>s1": 31464,
+  "f_ptraj.0@s1>es2": 31504,
+  "f_ptraj.1@es3>s8": 54304,
+  "f_ptraj.1@s8>s7": 54344,
+  "f_ptraj.1@s7>s5": 54384,
+  "f_ptraj.1@s5>s3": 54424,
+  "f_ptraj.1@s3>s1": 54464,
+  "f_ptraj.1@s1>es2": 54504,
+  "f_pred_pe.0@es2>s1": 11374,
+  "f_pred_pe.0@s1>s3": 11448,
+  "f_pred_pe.0@s3>s5": 11522,
+  "f_pred_pe.0@s5>s7": 11596,
+  "f_pred_pe.0@s7>s8": 11670,
+  "f_pred_pe.0@s8>es3": 11744
+ },
+ "entries": {
+  "e_cg|0": 0,
+  "f_traj|0": 0,
+  "f_traj|1": 0,
+  "e_vp|0": 0,
+  "e_cv|0": 0,
+  "f_pred|0": 0,
+  "e_tp|0": 0,
+  "f_olf|0": 0,
+  "f_obj|0": 0,
+  "f_sf_ctrl|0": -1,
+  "f_sf_ctrl|1": -1,
+  "f_odom|0": -1,
+  "f_odom|1": -1,
+  "f_odom|2": -1,
+  "f_odom|3": 3,
+  "e_sfc|0": -1,
+  "f_sd|0": -1,
+  "f_gear|0": 1,
+  "f_ctrl|0": 1,
+  "f_ptraj|0": 0,
+  "f_sf_pe|0": -1,
+  "f_pred_pe|0": 0,
+  "f_accel|0": -1
+ }
+}

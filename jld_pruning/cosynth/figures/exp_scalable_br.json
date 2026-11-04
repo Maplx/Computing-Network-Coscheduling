@@ -1,0 +1,746 @@
+[
+ {
+  "widths": [
+   3,
+   4,
+   4,
+   3
+  ],
+  "k": 0,
+  "tasks": 14,
+  "edges": 19,
+  "chains": 16,
+  "jobs": 136,
+  "remote": 13,
+  "util": 0.19666666666666666,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 0.9684303000103682,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 1.006209199957084,
+   "verified": true,
+   "note": "hints=360 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 0.9684800999821164,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 1.1625599000253715,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   3,
+   4,
+   4,
+   3
+  ],
+  "k": 1,
+  "tasks": 14,
+  "edges": 23,
+  "chains": 26,
+  "jobs": 202,
+  "remote": 17,
+  "util": 0.31,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 7.16880260000471,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 5.730333200015593,
+   "verified": true,
+   "note": "hints=580 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 7.048594299994875,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 11.172460399975535,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   3,
+   4,
+   4,
+   3
+  ],
+  "k": 2,
+  "tasks": 14,
+  "edges": 25,
+  "chains": 34,
+  "jobs": 194,
+  "remote": 17,
+  "util": 0.2866666666666667,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 2.5963882000069134,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 2.2478787999716587,
+   "verified": true,
+   "note": "hints=533 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 2.5050785999628715,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 2.4748047000030056,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   4
+  ],
+  "k": 0,
+  "tasks": 18,
+  "edges": 33,
+  "chains": 50,
+  "jobs": 216,
+  "remote": 22,
+  "util": 0.36333333333333334,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 3.518034100008663,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 3.381853500031866,
+   "verified": true,
+   "note": "hints=510 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 3.365826199995354,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 6.650628899980802,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   4
+  ],
+  "k": 1,
+  "tasks": 18,
+  "edges": 32,
+  "chains": 50,
+  "jobs": 236,
+  "remote": 21,
+  "util": 0.3966666666666667,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "INFEASIBLE",
+   "secs": 12.837683200021274,
+   "verified": null,
+   "note": ""
+  },
+  "hint": {
+   "status": "INFEASIBLE",
+   "secs": 13.388528499985114,
+   "verified": null,
+   "note": "hints=657 heur_feasible=True"
+  },
+  "prune": {
+   "status": "INFEASIBLE",
+   "secs": 20.252565999981016,
+   "verified": null,
+   "note": ""
+  },
+  "twophase": {
+   "status": "INFEASIBLE",
+   "secs": 24.341747400001623,
+   "verified": null,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=INFEASIBLE"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   4
+  ],
+  "k": 2,
+  "tasks": 18,
+  "edges": 40,
+  "chains": 60,
+  "jobs": 237,
+  "remote": 24,
+  "util": 0.2833333333333334,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 15.987274300015997,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 14.283390500000678,
+   "verified": true,
+   "note": "hints=698 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 12.70830900000874,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 14.725405499979388,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   5,
+   4
+  ],
+  "k": 0,
+  "tasks": 23,
+  "edges": 44,
+  "chains": 60,
+  "jobs": 314,
+  "remote": 25,
+  "util": 0.42666666666666675,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 8.510302499984391,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 8.966475399967749,
+   "verified": true,
+   "note": "hints=861 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 8.902318199980073,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 20.67673270002706,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   5,
+   4
+  ],
+  "k": 1,
+  "tasks": 23,
+  "edges": 45,
+  "chains": 60,
+  "jobs": 318,
+  "remote": 27,
+  "util": 0.4966666666666667,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "INFEASIBLE",
+   "secs": 6.790451499982737,
+   "verified": null,
+   "note": ""
+  },
+  "hint": {
+   "status": "INFEASIBLE",
+   "secs": 6.735087799956091,
+   "verified": null,
+   "note": "hints=987 heur_feasible=True"
+  },
+  "prune": {
+   "status": "INFEASIBLE",
+   "secs": 6.345659399987198,
+   "verified": null,
+   "note": ""
+  },
+  "twophase": {
+   "status": "INFEASIBLE",
+   "secs": 5.8666627000202425,
+   "verified": null,
+   "note": "phase1=INFEASIBLE"
+  }
+ },
+ {
+  "widths": [
+   4,
+   5,
+   5,
+   5,
+   4
+  ],
+  "k": 2,
+  "tasks": 23,
+  "edges": 51,
+  "chains": 60,
+  "jobs": 213,
+  "remote": 39,
+  "util": 0.31666666666666665,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "INFEASIBLE",
+   "secs": 8.567989599949215,
+   "verified": null,
+   "note": ""
+  },
+  "hint": {
+   "status": "INFEASIBLE",
+   "secs": 8.65807180001866,
+   "verified": null,
+   "note": "hints=611 heur_feasible=True"
+  },
+  "prune": {
+   "status": "INFEASIBLE",
+   "secs": 8.214906200009864,
+   "verified": null,
+   "note": ""
+  },
+  "twophase": {
+   "status": "INFEASIBLE",
+   "secs": 5.470440000004601,
+   "verified": null,
+   "note": "phase1=INFEASIBLE"
+  }
+ },
+ {
+  "widths": [
+   5,
+   6,
+   6,
+   5
+  ],
+  "k": 0,
+  "tasks": 22,
+  "edges": 41,
+  "chains": 53,
+  "jobs": 220,
+  "remote": 31,
+  "util": 0.32333333333333336,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 5.593779499991797,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 6.932313799974509,
+   "verified": true,
+   "note": "hints=572 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 7.7044185000122525,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 14.605314499989618,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   5,
+   6,
+   6,
+   5
+  ],
+  "k": 1,
+  "tasks": 22,
+  "edges": 46,
+  "chains": 60,
+  "jobs": 246,
+  "remote": 29,
+  "util": 0.37,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 10.931726999988314,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 10.094597199989948,
+   "verified": true,
+   "note": "hints=800 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 8.969759599945974,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 13.827710699988529,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   5,
+   6,
+   6,
+   5
+  ],
+  "k": 2,
+  "tasks": 22,
+  "edges": 45,
+  "chains": 60,
+  "jobs": 200,
+  "remote": 31,
+  "util": 0.26666666666666666,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 5.964750100043602,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 6.982644199975766,
+   "verified": true,
+   "note": "hints=554 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 7.030694100016262,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 10.53391160001047,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "k": 0,
+  "tasks": 30,
+  "edges": 73,
+  "chains": 60,
+  "jobs": 386,
+  "remote": 44,
+  "util": 0.55,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 20.25951189995976,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 31.110575300001074,
+   "verified": true,
+   "note": "hints=1152 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 36.96849200001452,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 28.87760619999608,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "k": 1,
+  "tasks": 30,
+  "edges": 59,
+  "chains": 60,
+  "jobs": 370,
+  "remote": 37,
+  "util": 0.5433333333333334,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 11.200731199991424,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 9.807401500002015,
+   "verified": true,
+   "note": "hints=847 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 9.512115499994252,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 20.40788730001077,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "k": 2,
+  "tasks": 30,
+  "edges": 66,
+  "chains": 60,
+  "jobs": 337,
+  "remote": 43,
+  "util": 0.6066666666666667,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 10.16507690004073,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 15.07861770002637,
+   "verified": true,
+   "note": "hints=956 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 20.39152110001305,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 31.588322600000538,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   6,
+   8,
+   8,
+   6
+  ],
+  "k": 0,
+  "tasks": 28,
+  "edges": 63,
+  "chains": 60,
+  "jobs": 399,
+  "remote": 46,
+  "util": 0.6033333333333333,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 16.415481400035787,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 15.615699200017843,
+   "verified": true,
+   "note": "hints=1070 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 27.873284799978137,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 49.093275899998844,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=INFEASIBLE fallback=OPTIMAL"
+  }
+ },
+ {
+  "widths": [
+   6,
+   8,
+   8,
+   6
+  ],
+  "k": 1,
+  "tasks": 28,
+  "edges": 62,
+  "chains": 60,
+  "jobs": 349,
+  "remote": 38,
+  "util": 0.6766666666666666,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "INFEASIBLE",
+   "secs": 17.038512099999934,
+   "verified": null,
+   "note": ""
+  },
+  "hint": {
+   "status": "INFEASIBLE",
+   "secs": 11.675504199927673,
+   "verified": null,
+   "note": "hints=1197 heur_feasible=True"
+  },
+  "prune": {
+   "status": "INFEASIBLE",
+   "secs": 11.472914300044067,
+   "verified": null,
+   "note": ""
+  },
+  "twophase": {
+   "status": "INFEASIBLE",
+   "secs": 7.895214800024405,
+   "verified": null,
+   "note": "phase1=INFEASIBLE"
+  }
+ },
+ {
+  "widths": [
+   6,
+   8,
+   8,
+   6
+  ],
+  "k": 2,
+  "tasks": 28,
+  "edges": 67,
+  "chains": 60,
+  "jobs": 319,
+  "remote": 44,
+  "util": 0.44333333333333347,
+  "precheck_infeasible": false,
+  "precheck_reason": null,
+  "full": {
+   "status": "OPTIMAL",
+   "secs": 16.071138600003906,
+   "verified": true,
+   "note": ""
+  },
+  "hint": {
+   "status": "OPTIMAL",
+   "secs": 22.668084700009786,
+   "verified": true,
+   "note": "hints=1082 heur_feasible=True"
+  },
+  "prune": {
+   "status": "OPTIMAL",
+   "secs": 21.57545800000662,
+   "verified": true,
+   "note": ""
+  },
+  "twophase": {
+   "status": "OPTIMAL",
+   "secs": 14.454487000009976,
+   "verified": true,
+   "note": "phase1=OPTIMAL phase2=OPTIMAL"
+  }
+ }
+]

@@ -1,0 +1,20 @@
+[WARN] [1792513107.803761318] [rcl]: Found remap rule '/planning_validator/input/trajectory:=/tt/traj_mid'. This syntax is deprecated. Use '--ros-args --remap /planning_validator/input/trajectory:=/tt/traj_mid' instead.
+[WARN] [1792513107.803803261] [rcl]: Found remap rule '/planning_validator/input/kinematics:=/localization/kinematic_state'. This syntax is deprecated. Use '--ros-args --remap /planning_validator/input/kinematics:=/localization/kinematic_state' instead.
+[WARN] [1792513107.803813643] [rcl]: Found remap rule '/planning_validator/output/trajectory:=/tt/traj_out'. This syntax is deprecated. Use '--ros-args --remap /planning_validator/output/trajectory:=/tt/traj_out' instead.
+mlockall: Cannot allocate memory
+loaded rclcpp_components::NodeFactoryTemplate<autoware::planning_validator::PlanningValidator>
+  node: /planning_validator
+  SUB /localization/kinematic_state [nav_msgs/msg/Odometry]
+  SUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  SUB /tt/traj_mid [autoware_planning_msgs/msg/Trajectory]
+  PUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  PUB /planning_validator/debug/marker [visualization_msgs/msg/MarkerArray]
+  PUB /planning_validator/debug/processing_time_ms [tier4_debug_msgs/msg/Float64Stamped]
+  PUB /planning_validator/output/markers [visualization_msgs/msg/MarkerArray]
+  PUB /planning_validator/output/validation_status [autoware_planning_validator/msg/PlanningValidatorStatus]
+  PUB /planning_validator/virtual_wall [visualization_msgs/msg/MarkerArray]
+  PUB /rosout [rcl_interfaces/msg/Log]
+  PUB /tt/traj_out [autoware_planning_msgs/msg/Trajectory]
+  table: hyperperiod 100 ms, releases at 22 ms
+warm-up done, schedule starts at 1792513112600000000
+tt_load SUMMARY releases=700 worst_late_us=6 worst_exec_us=1902

@@ -1,0 +1,16 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1648, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 2328, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 1585, host run scripts/probes/tcpdump 0
+[PASS] one claude.exe on this machine  found 1
+[PASS] no run script / live node on ES1  0 0
+[PASS] table md5 identical on 3 hosts  22fa5ae0 22fa5ae0 22fa5ae0 local 22fa5ae0
+[PASS] cnc shaper + rules  qdisc taprio 100: root refcnt 9 tc 3 map 2 2 2 1 2 2 2 0 2 2 2 2 2 2 2 2 flow rules: 33  PCP-5 rules: 189 taprio
+[PASS] es2 shaper + rules  qdisc taprio 100: root refcnt 9 tc 3 map 2 2 2 1 2 2 2 0 2 2 2 2 2 2 2 2 flow rules: 176  PCP-5 rules: 312 taprio
+[PASS] rs shaper + rules  unchanged since last install, skipped
+   waiting 50 s for PTP to settle
+[PASS] PTP cnc  RESULT: PASS (sub-microsecond)
+[PASS] PTP es2  RESULT: PASS (sub-microsecond)
+[PASS] PTP rs  RESULT: PASS (sub-microsecond)
+[PASS] GCL install (attempt 1)  rc0 17 enabled 17 diffs 0
+[PASS] ES3->ES1 class-7 phase probe  arrival-send us: 0
+DEPLOY PASS big3w

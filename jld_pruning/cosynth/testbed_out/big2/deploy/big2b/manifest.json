@@ -1,0 +1,30 @@
+{
+ "tag": "big2b",
+ "made": "2026-10-21 18:50:14",
+ "placement": "2cores",
+ "args": [
+  "--nocheck",
+  "--one-to-one"
+ ],
+ "guard_us": 4000,
+ "tasks": 25,
+ "flows": 19,
+ "chains": 12,
+ "jlds": 34,
+ "core_load_wcet": {
+  "es1:c1": 0.57,
+  "es1:c6": 0.01,
+  "es3:c2": 0.25
+ },
+ "max_link_load": 0.0048,
+ "rules": {
+  "cnc": 77,
+  "es2": 0,
+  "rs": 66
+ },
+ "md5": {
+  "tb.json": "a2f2fbe685c953d819fcc0fe0f09cba7",
+  "tb.csv": "ff5a927426f379adc0f1950b73773dc4",
+  "gcl.json": "8529ec6b508230caa23a4f86a33bddb6"
+ }
+}

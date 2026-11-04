@@ -1,0 +1,287 @@
+% ============================================================================
+\section{JLD Sets}
+\label{sec:jld}
+
+This section defines JLDs and JLD sets (Section~\ref{subsec:jldset}),
+defines when a JLD set is schedulable and when it is DA-guaranteed
+(Sections~\ref{subsec:jldset} and~\ref{subsec:daguar}), and shows that
+only the minimal DA-guaranteed sets have to be examined for
+schedulability (Section~\ref{subsec:minimal}).
+
+\subsection{JLDs and JLD Sets}
+\label{subsec:jldset}
+
+\begin{definition}[JLD]
+\label{def:jld}
+A job-level dependency (JLD) on edge $e=(\tau_i,\tau_j)$ is written
+$\jld{\tau_i}{\tau_j}{k}{l}$, with $-1\le k<n_i$ and $0\le l<n_j$. A
+schedule \emph{realizes} it if consumer job $\tau_{j,l}$ does not start
+before the output of producer job $\tau_{i,k}$ is available to it,
+\[
+    \alpha_{e,k}\le s_{j,l},
+\]
+that is, if $\rd_{\mathcal{S}}(e,l)\ge k$.
+\end{definition}
+
+A JLD thus states that $\tau_{j,l}$ uses the output of $\tau_{i,k}$ or of
+a later job of $\tau_i$ (Figure~\ref{fig:jld}). It is enforced as a
+precedence constraint: on a local edge between the two jobs, on a remote
+edge between the transmission of frame $\phi_{e,k}$ on the last link of
+its route and $\tau_{j,l}$. The value $k=-1$ denotes the last job of
+$\tau_i$ of the preceding hyperperiod; its output is available by time
+$0$ in every feasible schedule, so that a JLD with $k=-1$ is always
+realized and imposes no constraint.
+
+\begin{figure}[t]
+    \centering
+    \input{figures/fig_jld.tex}
+    \caption{A JLD on a remote edge $e=(A,B)$: $A$ ($T_A=10$, $C_A=2$)
+    on ECU1, $B$ ($T_B=20$, $C_B=2$) on ECU2, route
+    $\rho_e=(\lambda_1,\lambda_2)$ through one switch, $c_e=2$; every job
+    of $A$ sends one frame. Both placements of $B_0$ meet its deadline; the
+    JLD determines which producer job it reads. Dashed: without a JLD,
+    $B_0$ may read $A_0$; its data age can then reach $d_{B,0}-r_{A,0}=20$.
+    Solid: with $\jld{A}{B}{1}{0}$, $B_0$ starts only after $\phi_{e,1}$
+    has been transmitted on the last link $\lambda_2$ and reads $A_1$; its
+    data age is at most $d_{B,0}-r_{A,1}=10$.}
+    \label{fig:jld}
+\end{figure}
+
+Not every JLD can be realized. The output of $\tau_{i,k}$ is available at
+the earliest when the producer job starts at its release and, on a remote
+edge, its frame is forwarded on every link of the route without waiting,
+\[
+    \underline{\alpha}_{e,k}=
+    \begin{cases}
+        r_{i,k}+C_i & \text{if $e$ is local,}\\
+        r_{i,k}+C_i+h_e c_e & \text{if $e$ is remote,}
+    \end{cases}
+\]
+and $\tau_{j,l}$ starts at the latest at $d_{j,l}-C_j$. The set
+\begin{equation}
+\label{eq:follows}
+    \Follows(e,l)=\{\,k \mid -1\le k<n_i,\
+    \underline{\alpha}_{e,k}\le d_{j,l}-C_j\,\}
+\end{equation}
+therefore contains the producer jobs whose output can be available before
+$\tau_{j,l}$ must start. A JLD with $k\notin\Follows(e,l)$ is realized by
+no feasible schedule, and we consider only JLDs with $k\in\Follows(e,l)$.
+Since $\underline{\alpha}_{e,k}$ increases with $k$ and
+$\underline{\alpha}_{e,-1}\le 0$, $\Follows(e,l)$ is of the form
+$\{-1,0,\ldots,m\}$ for some $m\ge-1$, and it grows with $l$. The
+$\Follows$ relation of Becker et al.~\cite{becker2016rtcsa} also requires
+that the output of $\tau_{i,k}$ is not overwritten before $\tau_{j,l}$ can
+start. This is not needed here: a JLD only demands that the job read is
+not older than $\tau_{i,k}$, and a schedule in which $\tau_{j,l}$ reads a
+later job realizes it as well.
+
+\begin{definition}[JLD set]
+\label{def:jldset}
+A \emph{JLD set} $\Psi$ contains, for every edge $e=(\tau_i,\tau_j)$ and
+every consumer job $\tau_{j,l}$, exactly one JLD
+$\jld{\tau_i}{\tau_j}{k}{l}$, with $k\in\Follows(e,l)$. We write
+$\Psi(e,l)=k$ for the producer job that it designates for $\tau_{j,l}$,
+and we require $\Psi(e,l)\le\Psi(e,l+1)$.
+\end{definition}
+
+The requirement $\Psi(e,l)\le\Psi(e,l+1)$ loses nothing. Since
+$D_j\le T_j$, $\tau_{j,l+1}$ starts after $\tau_{j,l}$ has finished, so
+every output
+that is available to $\tau_{j,l}$ is available to $\tau_{j,l+1}$: a JLD on
+$\tau_{j,l}$ is realized for $\tau_{j,l+1}$ as well, and designating an
+older producer job for $\tau_{j,l+1}$ adds nothing. We therefore write
+every JLD set in this form.
+
+\begin{definition}[Schedulable]
+\label{def:schedulable}
+A schedule \emph{realizes} a JLD set $\Psi$ if it is feasible and
+realizes every JLD in $\Psi$. $\Psi$ is \emph{schedulable} if some
+schedule realizes it.
+\end{definition}
+
+By Definitions~\ref{def:jld} and~\ref{def:schedulable}, every schedule
+$\mathcal{S}$ that realizes $\Psi$ satisfies, for every edge $e$ and
+consumer job $\tau_{j,l}$,
+\begin{equation}
+\label{eq:rd-lb}
+    \rd_{\mathcal{S}}(e,l)\ \ge\ \Psi(e,l),
+\end{equation}
+trivially so where $\Psi(e,l)=-1$.
+
+\subsection{Data-Age Upper Bound}
+\label{subsec:daguar}
+
+A JLD set does not determine which producer job a consumer job reads; the
+schedule does. It determines the lower bound~\eqref{eq:rd-lb}, and
+following these bounds backward along a chain bounds the data age of every
+sink job before any schedule is known.
+
+Let $E=(\tau_1\to\cdots\to\tau_n)$ be a chain and $\tau_{n,l}$ a sink
+job, and let
+\[
+    k_n=l,\qquad k_q=\Psi(e_q,k_{q+1})\quad(q=n-1,\ldots,1),
+\]
+so that $\tau_{q,k_q}$ is the producer job that $\Psi$ designates on
+$e_q$ for $\tau_{q+1,k_{q+1}}$. The \emph{guaranteed source} of
+$\tau_{n,l}$ under $\Psi$ is $\gamma_\Psi(E,l)=k_1$. An index that
+becomes negative denotes a job of the preceding hyperperiod, with
+$\Psi(e,l-n_j)=\Psi(e,l)-n_i$ as for every quantity indexed by jobs.
+
+\begin{lemma}[Schedule-independent bound on data age]
+\label{lem:bound}
+If $\mathcal{S}$ realizes $\Psi$, then the job chain of $\tau_{n,l}$ ends
+at the source job $\tau_{1,\gamma_\Psi(E,l)}$ or at a later one, and
+\[
+    \DA_{\mathcal{S}}(E,l)\le d_{n,l}-r_{1,\gamma_\Psi(E,l)},
+\]
+where $r_{1,k}=kT_1$ also for $k<0$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau_{1,m_1}\to\cdots\to\tau_{n,m_n}$ be the job chain of
+$\tau_{n,l}$ in $\mathcal{S}$, and $k_n=l$, $k_q=\Psi(e_q,k_{q+1})$ the
+indices in the definition of $\gamma_\Psi(E,l)=k_1$. By~\eqref{eq:rd-lb}
+and the monotonicity of $\Psi(e_q,\cdot)$, $m_{q+1}\ge k_{q+1}$ implies
+$m_q=\rd_{\mathcal{S}}(e_q,m_{q+1})\ge\Psi(e_q,m_{q+1})\ge\Psi(e_q,k_{q+1})=k_q$;
+with $m_n=k_n=l$ this gives $m_1\ge\gamma_\Psi(E,l)$. Since
+$\mathcal{S}$ is feasible,
+$\DA_{\mathcal{S}}(E,l)=f_{n,l}-s_{1,m_1}\le d_{n,l}-r_{1,m_1}\le
+d_{n,l}-r_{1,\gamma_\Psi(E,l)}$.
+\end{proof}
+
+The bound depends only on release times and deadlines. Network delays are
+covered, because they lie within the interval between the release of the
+source job and the deadline of the sink job.
+
+\begin{definition}[DA-guaranteed]
+\label{def:dag}
+A JLD set $\Psi$ is \emph{DA-guaranteed} if, for every chain $E$ and every
+sink job $\tau_{n,l}$,
+\[
+    d_{n,l}-r_{1,\gamma_\Psi(E,l)}\le L_E .
+\]
+\end{definition}
+
+By Lemma~\ref{lem:bound}, every schedule that realizes a DA-guaranteed JLD
+set meets every data-age bound.
+
+The condition of Definition~\ref{def:dag} prescribes, for each sink job,
+how recent its guaranteed source must be. With $r_{1,k}=kT_1$ it reads
+$d_{n,l}-\gamma_\Psi(E,l)\,T_1\le L_E$, and since $\gamma_\Psi(E,l)$ is
+an integer it is equivalent to
+\begin{equation}
+\label{eq:threshold}
+    \gamma_\Psi(E,l)\ \ge\ \theta_E(l)
+    :=\left\lceil\frac{d_{n,l}-L_E}{T_1}\right\rceil .
+\end{equation}
+The threshold $\theta_E(l)$ depends on the chain, its bound and the sink
+job, not on $\Psi$: a JLD set is DA-guaranteed if and only
+if~\eqref{eq:threshold} holds for every chain and every sink job. The
+threshold may be negative. Let $\Psi_0$ be the JLD set without JLDs
+(every value $-1$). If $\gamma_{\Psi_0}(E,l)\ge\theta_E(l)$, the bound of
+$\tau_{n,l}$ holds in every feasible schedule and no JLD is needed for
+it; for a chain of two tasks $\gamma_{\Psi_0}(E,l)=-1$, so this is the
+case if and only if $\theta_E(l)\le-1$.
+
+\subsection{Minimal DA-Guaranteed JLD Sets}
+\label{subsec:minimal}
+
+Of the two properties of a JLD set, the data-age guarantee is cheap: it is
+decided by evaluating~\eqref{eq:threshold} for every sink job.
+Schedulability is expensive: in general it is decided only by constructing
+a schedule, a feasibility problem under precedence constraints that is
+NP-hard. The DA-guaranteed sets are many, and examining each of them for
+schedulability is out of the question. This section shows that it is not
+necessary. JLD sets can be compared by strength, the two properties are
+monotone in opposite directions of this comparison, and therefore only the
+weakest DA-guaranteed sets have to be examined.
+
+\begin{definition}[Order on JLD sets]
+For JLD sets $\Psi$ and $\Psi'$, we write $\Psi\preceq\Psi'$, and call
+$\Psi'$ \emph{at least as strong} as $\Psi$, if $\Psi(e,l)\le\Psi'(e,l)$
+for every edge $e$ and every consumer job $\tau_{j,l}$ of $e$. The relation
+$\preceq$ is a partial order on JLD sets.
+\end{definition}
+
+\begin{lemma}[Monotonicity of the DA guarantee]
+\label{lem:up}
+Let $\Psi\preceq\Psi'$. If $\Psi$ is DA-guaranteed, then $\Psi'$ is
+DA-guaranteed.
+\end{lemma}
+
+\begin{proof}
+Let $E=(\tau_1\to\cdots\to\tau_n)$ be a chain and $\tau_{n,l}$ a sink job.
+The guaranteed source $\gamma_\Psi(E,l)$ is obtained by applying the
+functions $\Psi(e_{n-1},\cdot),\ldots,\Psi(e_1,\cdot)$ in turn, starting
+from $l$; under $\Psi'$, the functions $\Psi'(e_q,\cdot)$ are applied
+instead. Let $k_q$ and $k'_q$ denote the index obtained after the step for
+edge $e_q$ under $\Psi$ and under $\Psi'$, respectively, with
+$k_n=k'_n=l$. We show $k'_q\ge k_q$ by induction from $q=n-1$ down to
+$1$. If $k'_{q+1}\ge k_{q+1}$, then
+\[
+    k'_q=\Psi'(e_q,k'_{q+1})\ \ge\ \Psi'(e_q,k_{q+1})\ \ge\ \Psi(e_q,k_{q+1})=k_q,
+\]
+where the first inequality holds because $\Psi'(e_q,\cdot)$ is
+non-decreasing and $k'_{q+1}\ge k_{q+1}$, and the second because
+$\Psi\preceq\Psi'$. For $q=1$ this yields
+$\gamma_{\Psi'}(E,l)=k'_1\ge k_1=\gamma_\Psi(E,l)\ge\theta_E(l)$,
+so that $\Psi'$ satisfies~\eqref{eq:threshold} for every chain and every
+sink job.
+\end{proof}
+
+\begin{lemma}[Monotonicity of schedulability]
+\label{lem:down}
+Let $\Psi\preceq\Psi'$. Every schedule that realizes $\Psi'$ also realizes
+$\Psi$. In particular, if $\Psi'$ is schedulable, then $\Psi$ is
+schedulable.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{S}$ realize $\Psi'$. By~\eqref{eq:rd-lb} and
+$\Psi\preceq\Psi'$, $\rd_{\mathcal{S}}(e,l)\ge\Psi'(e,l)\ge\Psi(e,l)$ for
+every edge $e$ and every consumer job $\tau_{j,l}$. Hence for every JLD
+$\jld{\tau_i}{\tau_j}{k}{l}\in\Psi$, $\rd_{\mathcal{S}}(e,l)\ge k$, that
+is, $\mathcal{S}$ realizes it. Hence $\mathcal{S}$ realizes $\Psi$.
+\end{proof}
+
+\begin{definition}[Minimal DA-guaranteed JLD set]
+\label{def:minimal}
+A DA-guaranteed JLD set $\Psi$ is \emph{minimal} if there is no
+DA-guaranteed JLD set $\Psi'\ne\Psi$ with $\Psi'\preceq\Psi$.
+\end{definition}
+
+\begin{theorem}[Minimal DA-guaranteed sets suffice]
+\label{thm:minimal}
+There exists a JLD set that is DA-guaranteed and schedulable if and only
+if there exists a minimal DA-guaranteed JLD set that is schedulable.
+\end{theorem}
+
+\begin{proof}
+A minimal DA-guaranteed JLD set that is schedulable is in particular a
+DA-guaranteed and schedulable JLD set. Conversely, let $\Psi'$ be
+DA-guaranteed and schedulable. Since the JLD sets are finitely many and
+$\preceq$ is a partial order, there exists a minimal DA-guaranteed JLD set
+$\Psi$ with $\Psi\preceq\Psi'$, and $\Psi$ is schedulable by
+Lemma~\ref{lem:down}.
+\end{proof}
+
+\begin{corollary}[Rejection propagates upward]
+\label{cor:reject}
+If a JLD set $\Psi$ is not schedulable, then no JLD set $\Psi'$ with
+$\Psi\preceq\Psi'$ is schedulable. In particular, if no minimal
+DA-guaranteed JLD set is schedulable, then no DA-guaranteed JLD set is
+schedulable.
+\end{corollary}
+
+\begin{proof}
+The first statement is the contrapositive of Lemma~\ref{lem:down}; the
+second follows from Theorem~\ref{thm:minimal}.
+\end{proof}
+
+\paragraph{Scope}
+Restricting the search to DA-guaranteed JLD sets is conservative: a JLD
+set that is not DA-guaranteed may nevertheless meet every data-age bound
+under some particular schedule. Such solutions are outside the scope of
+the method. In return, a JLD set that the method returns meets the
+data-age bounds under every schedule that realizes it, not only under the
+one that the method constructs.

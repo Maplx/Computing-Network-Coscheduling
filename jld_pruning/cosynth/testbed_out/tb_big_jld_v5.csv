@@ -1,0 +1,19 @@
+host,role,table,jld_offset,extra
+es2,maps,-,,MAP=/ws/map
+rs,maps,-,,MAP=/ws/map
+rs,olf,100:2,,"CYCLONEDDS_URI=file:///ws/cfg/olf.xml RT=""chrt -f 80 taskset -c 3"""
+es2,track,100:5,,"CYCLONEDDS_URI=file:///ws/cfg/track.xml TRACK_IN=/tt/objects_filtered RT=""chrt -f 80 taskset -c 2"""
+es2,pred,100:7,,"CYCLONEDDS_URI=file:///ws/cfg/pred.xml RT=""chrt -f 80 taskset -c 3"""
+cnc,cruise,100:10,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/cruise.xml RT=""chrt -f 80 taskset -c 3"""
+cnc,vs,100:12,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/vs.xml VS_IN=/tt/traj_cruise RT=""chrt -f 80 taskset -c 2"""
+cnc,pv,100:17,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/pv.xml RT=""chrt -f 80 taskset -c 1"""
+rs,ctrl,"100:20,50",,"CYCLONEDDS_URI=file:///ws/cfg/ctrl.xml RT=""chrt -f 80 taskset -c 2"""
+rs,gate2,100:23,,"CYCLONEDDS_URI=file:///ws/cfg/gate2.xml RT=""chrt -f 80 taskset -c 3"""
+rs,sim,"100:0,25,50,75",,"CYCLONEDDS_URI=file:///ws/cfg/sim.xml SIM_ODOM=/tt/odom_raw RT=""chrt -f 80 taskset -c 4"""
+cnc,sf,"100:0,25,50,77",,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sf.xml RT=""chrt -f 80 taskset -c 5"""
+cnc,sd,100:54,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sd.xml RT=""chrt -f 80 taskset -c 7"""
+es2,cv,100:24,,"CYCLONEDDS_URI=file:///ws/cfg/cv.xml RT=""chrt -f 80 taskset -c 4"""
+rs,pe,100:9,,"CYCLONEDDS_URI=file:///ws/cfg/pe.xml RT=""chrt -f 80 taskset -c 5"""
+rs,obs,-,,"CYCLONEDDS_URI=file:///ws/cfg/obs.xml OBS_TOPICS=""olf=/tt/objects_filtered=autoware_perception_msgs/msg/DetectedObjects;objs=/tt/objects_detected=autoware_perception_msgs/msg/DetectedObjects;veh=/tt/odom_raw=nav_msgs/msg/Odometry;accel=/localization/acceleration=geometry_msgs/msg/AccelWithCovarianceStamped;gearrep=/output/gear_report=autoware_vehicle_msgs/msg/GearReport;sd=/control/command/gear_cmd=autoware_vehicle_msgs/msg/GearCommand;predtraj=/controller/output/predicted_trajectory=autoware_planning_msgs/msg/Trajectory;cv=/tt/cv_status=autoware_control_validator/msg/ControlValidatorStatus;pe=/tt/pe_metrics=diagnostic_msgs/msg/DiagnosticArray"" RT=""chrt -f 80 taskset -c 1"""
+es2,obs,-,,"CYCLONEDDS_URI=file:///ws/cfg/obs.xml OBS_TOPICS=""olf=/tt/objects_filtered=autoware_perception_msgs/msg/DetectedObjects;objs=/tt/objects_detected=autoware_perception_msgs/msg/DetectedObjects;veh=/tt/odom_raw=nav_msgs/msg/Odometry;accel=/localization/acceleration=geometry_msgs/msg/AccelWithCovarianceStamped;gearrep=/output/gear_report=autoware_vehicle_msgs/msg/GearReport;sd=/control/command/gear_cmd=autoware_vehicle_msgs/msg/GearCommand;predtraj=/controller/output/predicted_trajectory=autoware_planning_msgs/msg/Trajectory;cv=/tt/cv_status=autoware_control_validator/msg/ControlValidatorStatus;pe=/tt/pe_metrics=diagnostic_msgs/msg/DiagnosticArray"" RT=""chrt -f 80 taskset -c 6"""
+cnc,dag,-,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/dag.xml DAG_ROUTE=/exp/distributed_tt/map/route_real.csv DAG_FLAGS=--no-gear OBS_TOPICS=""olf=/tt/objects_filtered=autoware_perception_msgs/msg/DetectedObjects;objs=/tt/objects_detected=autoware_perception_msgs/msg/DetectedObjects;veh=/tt/odom_raw=nav_msgs/msg/Odometry;accel=/localization/acceleration=geometry_msgs/msg/AccelWithCovarianceStamped;gearrep=/output/gear_report=autoware_vehicle_msgs/msg/GearReport;sd=/control/command/gear_cmd=autoware_vehicle_msgs/msg/GearCommand;predtraj=/controller/output/predicted_trajectory=autoware_planning_msgs/msg/Trajectory;cv=/tt/cv_status=autoware_control_validator/msg/ControlValidatorStatus;pe=/tt/pe_metrics=diagnostic_msgs/msg/DiagnosticArray"""

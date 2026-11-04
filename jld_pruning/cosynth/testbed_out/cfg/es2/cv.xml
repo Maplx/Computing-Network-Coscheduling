@@ -1,0 +1,32 @@
+<CycloneDDS xmlns="https://cdds.io/config"><Domain id="any">
+  <General><Interfaces><NetworkInterface address="192.168.0.12"/></Interfaces><AllowMulticast>false</AllowMulticast>
+    <MaxMessageSize>1450B</MaxMessageSize><FragmentSize>1344B</FragmentSize></General>
+  <Discovery><ParticipantIndex>22</ParticipantIndex><MaxAutoParticipantIndex>32</MaxAutoParticipantIndex>
+    <SPDPInterval>5s</SPDPInterval>
+    <Peers>
+      <Peer address="192.168.0.10:7450"/>
+      <Peer address="192.168.0.10:7452"/>
+      <Peer address="192.168.0.10:7454"/>
+      <Peer address="192.168.0.10:7456"/>
+      <Peer address="192.168.0.10:7458"/>
+      <Peer address="192.168.0.10:7460"/>
+      <Peer address="192.168.0.10:7470"/>
+      <Peer address="192.168.0.12:7410"/>
+      <Peer address="192.168.0.12:7412"/>
+      <Peer address="192.168.0.12:7450"/>
+      <Peer address="192.168.0.12:7452"/>
+      <Peer address="192.168.0.12:7454"/>
+      <Peer address="192.168.0.12:7456"/>
+      <Peer address="192.168.0.12:7470"/>
+      <Peer address="192.168.0.11:7410"/>
+      <Peer address="192.168.0.11:7412"/>
+      <Peer address="192.168.0.11:7450"/>
+      <Peer address="192.168.0.11:7452"/>
+      <Peer address="192.168.0.11:7454"/>
+      <Peer address="192.168.0.11:7456"/>
+      <Peer address="192.168.0.11:7458"/>
+      <Peer address="192.168.0.11:7460"/>
+      <Peer address="192.168.0.11:7470"/>
+    </Peers></Discovery>
+  <Internal><HeartbeatInterval>10ms</HeartbeatInterval><AckDelay>0ms</AckDelay><NackDelay>0ms</NackDelay></Internal>
+</Domain></CycloneDDS>

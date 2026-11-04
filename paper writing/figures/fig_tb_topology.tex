@@ -1,0 +1,37 @@
+% Topology of the big3i deployment (10-26): 3 end stations; of the 8 DE-IP switches, 5 are on the paths the
+% application uses (measured 10-26 with per-port frame counters, big3/path_probe.py); s3, s4, s7 carry none of it
+% (spanning tree).  Link loads = planned transmission time of the 13 flows per 100-ms hyperperiod (deploy/big3i/tb.json).
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  es/.style={draw, rounded corners=2pt, fill=orange!12, minimum width=3.4cm, minimum height=1.05cm, align=center, inner sep=3pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!15, minimum width=0.95cm, minimum height=0.5cm},
+  swoff/.style={draw=gray!60, dashed, rounded corners=2pt, fill=gray!5, text=gray!70, minimum width=0.95cm, minimum height=0.5cm},
+  lk/.style={thick}, pt/.style={font=\tiny, text=gray!60!black, inner sep=1pt}]
+% switches on the application's paths
+\node[sw] (s2) at (-2.4,0)  {SW .2};
+\node[sw] (s1) at (0,0)     {SW .1};
+\node[sw] (s5) at (2.4,0)   {SW .5};
+\node[sw] (s6) at (4.8,0)   {SW .6};
+\node[sw] (s8) at (7.2,0)   {SW .8};
+\draw[lk] (s2) -- node[pt, below] {p5\,--\,p5} (s1);
+\draw[lk] (s1) -- node[pt, below] {p4\,--\,p4} (s5);
+\draw[lk] (s5) -- node[pt, below] {p2\,--\,p2} (s6);
+\draw[lk] (s6) -- node[pt, below] {p4\,--\,p4} (s8);
+% switches not on any path
+\node[swoff] (s3) at (-5.6,-1.1) {SW .3};
+\node[swoff] (s4) at (-4.4,-1.1) {SW .4};
+\node[swoff] (s7) at (-3.2,-1.1) {SW .7};
+\node[text=gray!70, align=center, anchor=north, font=\tiny] at (-4.4,-1.45) {on none of the application's paths\\(their links are blocked by the spanning tree)};
+% end stations
+\node[es] (es1) at (-4.6,2.3)  {\textbf{ES1}\ \ Intel i7-7700, 4 cores\\planning\\1 task (g\_plan) on core 1};
+\node[es] (es2) at (1.7,2.3)   {\textbf{ES2}\ \ Intel i7-11700, 8 cores\\perception, localization, vehicle state\\13 tasks on cores 1--6};
+\node[es] (es3) at (7.2,-1.9)  {\textbf{ES3}\ \ Intel i5-8500, 6 cores\\lidar drivers and filters, control\\5 tasks on cores 2--5};
+\draw[lk] (es1) -- node[pt, left=1pt] {p2} (s2); \draw[lk] (es2) -- node[pt, right=1pt] {p2} (s1); \draw[lk] (es3) -- node[pt, right=1pt] {p2} (s8);
+% directed paths and their planned utilization (every link of the path carries the same flows)
+\draw[->, blue!70!black, very thick] (6.9,-0.6) -- (0.3,-0.6);
+\node[text=blue!70!black, align=center, anchor=north] at (3.6,-0.75) {ES3 $\to$ ES2: 4 switches, \textbf{29.6\,\%} on each of the 5 links\\3 point clouds per 100 ms: 3\,MB + 2 $\times$ 300\,KB (24.7 + 2 $\times$ 2.5 ms)};
+\draw[->, red!70!black, very thick] (-0.3,0.5) -- (-2.1,0.5);
+\node[text=red!70!black, align=center, anchor=south] at (-1.4,0.62) {ES2 $\to$ ES1: 2 switches, \textbf{9.6\,\%}\\obstacle cloud 1\,MB, grid 92\,KB,\\objects, pose, acceleration};
+\draw[->, green!45!black, very thick] (2.7,0.5) -- (6.9,0.5);
+\node[text=green!45!black, align=center, anchor=south] at (4.8,0.62) {ES1 $\to$ ES3 (5 switches) and ES2 $\to$ ES3 (4 switches): \textbf{0.12\,\%}\\trajectory 7.8\,KB; pose, acceleration, IMU, wheel speed (300--800\,B)};
+\end{tikzpicture}}

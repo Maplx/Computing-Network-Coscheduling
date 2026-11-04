@@ -1,0 +1,8 @@
+Starting >>> dist_tt
+Finished <<< dist_tt [6.47s]
+
+Summary: 1 package finished [7.06s]
+-rwxr-xr-x 1 root root 257200 Oct 28 16:52 /ws/install/dist_tt/lib/dist_tt/tt_load
+mlockall: Cannot allocate memory
+usage: tt_load <lib.so> <class-substr> <H:o1,o2,...> <run_s> [--params-file=f] [-p=k:=v] [--log=csv] [remap...]
+exit 0

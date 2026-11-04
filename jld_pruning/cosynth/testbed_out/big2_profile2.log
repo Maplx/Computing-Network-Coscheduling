@@ -1,0 +1,23 @@
+Generator init 0.0 s
+Checker init 0.0 s
+         18590 function calls in 0.019 seconds
+
+   Ordered by: internal time
+   List reduced from 41 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        2    0.011    0.005    0.012    0.006 tsn_merge.py:88(_relax)
+        2    0.002    0.001    0.017    0.008 tsn_merge.py:149(build)
+     2209    0.001    0.000    0.001    0.000 tsn_merge.py:69(hop)
+      774    0.001    0.000    0.001    0.000 tsn_merge.py:84(arc)
+     4248    0.001    0.000    0.001    0.000 {method 'get' of 'dict' objects}
+      544    0.001    0.000    0.001    0.000 tsn_merge.py:80(add)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+     2124    0.000    0.000    0.000    0.000 {method 'discard' of 'set' objects}
+     1580    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+        1    0.000    0.000    0.001    0.001 tsn_merge.py:187(resources)
+     2124    0.000    0.000    0.000    0.000 {method 'popleft' of 'collections.deque' objects}
+        1    0.000    0.000    0.000    0.000 tsn_merge.py:198(coupled)
+
+
+

@@ -1,0 +1,535 @@
+% 10-14 group meeting: the paper from the system model to the method.
+% Compile: pdflatex slides.tex (twice).  Figures: ./figures (TikZ from the paper + PNGs from 10-07).
+% Comments "% say:" are speaking cues; delete or keep.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded]
+\setbeamercolor{frametitle}{fg=blue!40!black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamercolor{block title}{bg=blue!10,fg=blue!40!black}
+\setbeamercolor{block body}{bg=blue!3}
+\newtheorem{proposition}{Proposition}
+
+% macros of the paper
+\newcommand{\jld}[4]{#1\xrightarrow{(#3,#4)}#2}
+\DeclareMathOperator{\est}{est}
+\DeclareMathOperator{\lst}{lst}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\Follows}{Follows}
+\DeclareMathOperator{\DA}{DA}
+
+\title{Compute--Network Co-Scheduling with Job-Level Dependencies on TSN-Based Platforms}
+\subtitle{From the system model to the method}
+\author{Kefan}
+\date{October 14, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- 0. opening
+\begin{frame}{The problem}
+  % say: input, output, then the three contributions; come back to this page at the end.
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Input}
+      \begin{itemize}
+        \item Platform: ECUs with computing units, TSN switches, links.
+        \item Application: periodic tasks (period, WCET, computing unit); data edges, local or
+              remote; for a remote edge the frame size, route and queue.
+        \item Cause-effect chains, each with a data-age bound $L_E$.
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Output}
+      \begin{itemize}
+        \item A set of job-level dependencies (JLDs), and
+        \item a schedule: the start time of every job and of every frame on every link;
+              the gate control lists follow from it,
+        \item such that every deadline and every data-age bound are met;
+        \item or the statement that no such JLD set and schedule exist.
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \textbf{Three contributions}
+  \begin{enumerate}
+    \item Only the \emph{minimal} DA-guaranteed JLD sets have to be examined (Theorem, Corollary).
+    \item A direct construction of the minimal sets, one JLD at a time (\textsc{Generate}).
+    \item A schedulability check for JLD sets on TSN that accounts for the FIFO queues
+          (\textsc{Check}); a rejection is always correct.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 1. system model
+\section{System model}
+
+\begin{frame}{Platform}
+  \begin{itemize}
+    \item ECUs with computing units (CUs); one job at a time per CU, no preemption,
+          time-triggered table.
+    \item TSN switches, full-duplex links, one frame at a time per directed link,
+          store-and-forward.
+    \item Every egress port of a switch: one FIFO queue per priority value, each guarded
+          by a gate; the gate control list (GCL) of the port opens and closes the gates
+          on a cyclic schedule.
+    \item Routes and queues of the flows are given; clocks are synchronized.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Application and the periodic model}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{Application}
+    \begin{itemize}
+      \item DAG $G=(\mathcal{T},\mathcal{E})$ of periodic tasks $\tau_i$: period $T_i$,
+            WCET $C_i$, implicit deadline, one CU each.
+      \item Edge $e=(\tau_i,\tau_j)$: local (same ECU, shared register) or remote
+            (frame $\phi_{e,k}$ of every producer job, transmission time $c_e$,
+            route $\rho_e$, queue $q_e$).
+      \item Chains $E=(\tau_1\to\cdots\to\tau_n)$ with data-age bound $L_E$.
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Jobs over one hyperperiod $H$}
+    \begin{itemize}
+      \item $\tau_{i,k}$: release $r_{i,k}=kT_i$, deadline $d_{i,k}=(k+1)T_i$,
+            $n_i=H/T_i$ jobs in $[0,H)$.
+      \item Negative index: $\tau_{i,k-n_i}$ is the job $\tau_{i,k}$ of the preceding
+            hyperperiod, released at $r_{i,k}-H$.
+      \item Every producer job of a remote edge sends one frame $\phi_{e,k}$.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The running example}
+  \centering
+  \resizebox{!}{0.86\textheight}{\input{figures/fig_system.tex}}
+\end{frame}
+
+\begin{frame}{Schedule}
+  \begin{itemize}
+    \item A \textbf{schedule} $\mathcal{S}$: start time of every job and of every frame on
+          every link. The same schedule repeats every hyperperiod, so a read may refer to a
+          job of the preceding hyperperiod.
+    \item $\mathcal{S}$ is \textbf{feasible} if
+    \begin{itemize}
+      \item[(S1)] every job starts after its release and finishes by its deadline; every frame
+            is transmitted within the hyperperiod;
+      \item[(S2)] one job at a time per CU, one frame at a time per link;
+      \item[(S3)] a frame leaves after its producer job finishes, hop after hop; frames of a
+            flow in index order;
+      \item[(S4)] frames of one queue are transmitted in arrival order.
+    \end{itemize}
+    \item In a schedule $\mathcal{S}$, the output of $\tau_{i,k}$ becomes available to the
+          consumer of $e$ at $\alpha_{e,k}$: the finish time $s_{i,k}+C_i$ of the job (local),
+          the arrival time of its frame on the last link of the route (remote).
+    \item $\rd_{\mathcal{S}}(e,l)$: index of the producer job whose output $\tau_{j,l}$ reads
+          on $e$, the latest one available at its start.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Job chain, data age, problem}
+  \begin{itemize}
+    \item \textbf{Job chain} of a sink job $\tau_{n,l}$: follow $\rd$ backward to a source job.
+          \textbf{Data age} $\DA_{\mathcal{S}}(E,l)$ = finish of the sink job $-$ start of its
+          source job.
+  \end{itemize}
+  \begin{block}{Problem}
+    \textbf{Input:} application, platform, chains with bounds $L_E$.\\
+    \textbf{Output:} a JLD set $\Psi$ and a feasible schedule that realizes it,
+    such that $\DA_{\mathcal{S}}(E,l)\le L_E$ for every chain and every sink job; or the
+    statement that no DA-guaranteed JLD set is schedulable.
+  \end{block}
+  % say: the JLD set decouples the two requirements; next section.
+  Two requirements on $\Psi$: \emph{DA-guaranteed} (every schedule that realizes it meets
+  the bounds) and \emph{schedulable} (some feasible schedule realizes it).
+\end{frame}
+
+% ---------------------------------------------------------------- 2. JLDs
+\section{Job-level dependencies}
+
+\begin{frame}{A JLD is a precedence constraint between two jobs}
+  \centering
+  \resizebox{0.8\textwidth}{!}{\input{figures/fig_jld.tex}}
+  \begin{itemize}
+    \item $\jld{\tau_i}{\tau_j}{k}{l}$: job $l$ of the consumer uses the output of job $k$ of
+          the producer \emph{or of a later job}.
+    \item Realized by $\mathcal{S}$ iff $\alpha_{e,k}\le s_{j,l}$, equivalently
+          $\rd_{\mathcal{S}}(e,l)\ge k$.
+    \item Producer index $k\ge -1$. For $k=-1$ (the last producer job of the preceding
+          hyperperiod) $\alpha_{e,-1}\le 0\le s_{j,l}$, so $k=-1$ imposes no constraint.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Which JLDs can be realized at all: $\Follows$}
+  \begin{itemize}
+    \item In every feasible schedule, $\tau_{j,l}$ starts at the latest at $d_{j,l}-C_j$, and
+          the output of $\tau_{i,k}$ becomes available at the earliest at
+          \[
+            \underline{\alpha}_{e,k}=
+            \begin{cases}
+              r_{i,k}+C_i & \text{local edge,}\\
+              r_{i,k}+C_i+\sum_{\lambda\in\rho_e} c_e & \text{remote edge (frame forwarded
+              without waiting),}
+            \end{cases}
+          \]
+          and $\underline{\alpha}_{e,-1}=\underline{\alpha}_{e,n_i-1}-H\le 0$.
+    \item The JLD $\jld{\tau_i}{\tau_j}{k}{l}$ can be realized by some feasible schedule only if
+          $\underline{\alpha}_{e,k}\le d_{j,l}-C_j$. The producer jobs that pass this test form
+          \[
+            \Follows(e,l)=\{\,k\ge -1 \mid \underline{\alpha}_{e,k}\le d_{j,l}-C_j\,\}
+            .
+          \]
+    \item Only JLDs with $k\in\Follows(e,l)$ are considered.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{JLD set}
+  \begin{definition}[JLD set]
+    $\Psi$ contains, for every edge $e=(\tau_i,\tau_j)$ and every consumer job $\tau_{j,l}$,
+    exactly one JLD $\jld{\tau_i}{\tau_j}{k}{l}$ with $k\in\Follows(e,l)$. Its \emph{entry} is
+    \[
+      \Psi(e,l)=k,
+      \qquad\text{with } \Psi(e,l)\le\Psi(e,l+1).
+    \]
+  \end{definition}
+  \begin{itemize}
+    \item Entry $-1$: the JLD on the last producer job of the preceding hyperperiod,
+          which imposes no constraint.
+    \item Non-decreasing: a later consumer job is never assigned an older producer job.
+    \item A schedule $\mathcal{S}$ \textbf{realizes} $\Psi$ if it realizes every JLD in $\Psi$,
+          that is, $\rd_{\mathcal{S}}(e,l)\ge\Psi(e,l)$ for every edge and consumer job.
+          $\Psi$ is \textbf{schedulable} if some feasible schedule realizes it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The data-age guarantee of a JLD set}
+  % say: this is decided from releases and deadlines only; no schedule, no network term.
+  \begin{itemize}
+    \item \textbf{Guaranteed source} $\gamma_\Psi(E,l)$: the oldest source job on which
+          $\tau_{n,l}$ can read in any feasible schedule that realizes $\Psi$
+          (follow the entries of $\Psi$ from the sink to the source).
+  \end{itemize}
+  \begin{lemma}[Schedule-independent bound on data age]
+    If $\mathcal{S}$ realizes $\Psi$, the job chain of $\tau_{n,l}$ ends at
+    $\tau_{1,\gamma_\Psi(E,l)}$ or later, and
+    $\DA_{\mathcal{S}}(E,l)\le d_{n,l}-r_{1,\gamma_\Psi(E,l)}$.
+  \end{lemma}
+  \begin{block}{DA-guaranteed $\Leftrightarrow$ a threshold on the guaranteed source}
+    \[
+      \gamma_\Psi(E,l)\ \ge\ \theta_E(l):=\Bigl\lfloor\frac{d_{n,l}-L_E}{T_1}\Bigr\rfloor+1
+      \qquad\text{for every chain $E$ and sink job $\tau_{n,l}$.}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The threshold may be negative; $\theta_E(l)\le -1$ on a two-task chain means that
+          the entry $-1$ (no constraint) already meets it.
+    \item Network delay needs no extra term: it lies between the release of the source job and
+          the deadline of the sink job.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 3. minimal sets
+\section{Minimal DA-guaranteed JLD sets}
+
+\begin{frame}{An order on JLD sets and two monotonicity lemmas}
+  \begin{itemize}
+    \item $\Psi\preceq\Psi'$ iff $\Psi(e,l)\le\Psi'(e,l)$ for every edge and consumer job:
+          $\Psi'$ is \emph{at least as strong} (every job waits for the same or a fresher
+          producer job).
+  \end{itemize}
+  \begin{lemma}[Monotonicity of the DA guarantee]
+    $\Psi\preceq\Psi'$ and $\Psi$ DA-guaranteed $\Rightarrow$ $\Psi'$ DA-guaranteed.
+  \end{lemma}
+  \begin{lemma}[Monotonicity of schedulability]
+    $\Psi\preceq\Psi'$: every schedule that realizes $\Psi'$ also realizes $\Psi$.
+    Hence $\Psi'$ schedulable $\Rightarrow$ $\Psi$ schedulable.
+  \end{lemma}
+  \vspace{0.3em}
+  % say: fresher source => smaller bound; weaker constraint => same schedule still works.
+  Why: a fresher entry moves every guaranteed source forward;
+  $\rd_{\mathcal{S}}(e,l)\ge\Psi'(e,l)\ge\Psi(e,l)$.
+\end{frame}
+
+\begin{frame}{Only the minimal sets need to be examined for schedulability}
+  \begin{theorem}[Minimal DA-guaranteed sets suffice]
+    A JLD set that is DA-guaranteed and schedulable exists if and only if a schedulable \emph{minimal}
+    DA-guaranteed JLD set exists.
+  \end{theorem}
+  \begin{corollary}[Rejection propagates upward]
+    If $\Psi$ is not schedulable, no $\Psi'\succeq\Psi$ is schedulable. If no minimal
+    DA-guaranteed set is schedulable, no DA-guaranteed set is.
+  \end{corollary}
+  \begin{block}{Consequences for the method}
+    \begin{itemize}
+      \item Search space = the minimal DA-guaranteed sets, not all DA-guaranteed sets.
+      \item The minimal DA-guaranteed JLD sets are constructed by adding one JLD at a time, and the schedulability check is invoked after every added
+            JLD. A rejected partial set is abandoned together with every JLD set that contains
+            it, since such a set is at least as strong as the partial set.
+    \end{itemize}
+  \end{block}
+  Minimal: no entry can be decreased without losing the DA guarantee.
+\end{frame}
+
+\begin{frame}{Example: two minimal DA-guaranteed JLD sets}
+  $E=(A\to B\to C)$, local edges; $T_A=10$, $T_B=20$, $T_C=40$, all WCETs $1$; $H=40$;
+  $L_E=35$ $\Rightarrow$ $\theta_E(0)=\lfloor(40-35)/10\rfloor+1=1$: $C_0$ needs $A_1$ or later.
+  \begin{center}
+    \resizebox{!}{0.72\textheight}{\input{figures/fig_minimal_example.tex}}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Example: the order on the JLD sets}
+  
+  \begin{center}
+    \resizebox{!}{0.66\textheight}{\input{figures/fig_hasse_example.tex}}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- 4. method overview
+\section{Method}
+
+\begin{frame}{The method}
+  % say: two procedures alternate; only complete sets that were never rejected reach the exact scheduler.
+  \centering
+  \includegraphics[height=0.86\textheight]{figures/method_flow.png}
+\end{frame}
+
+% ---------------------------------------------------------------- 5. construction
+\begin{frame}{Construction: from the sink toward the source}
+  \begin{itemize}
+    \item \textbf{Goal.} For every sink job, $\gamma_\Psi(E,l)\ge\theta_E(l)$: the path of
+          entries from $\tau_{n,l}$ back to the source task must end at a source job of index
+          $\ge\theta_E(l)$.
+    \item \textbf{Hence decide the entries from the sink toward the source.} The entry of
+          $\tau_{n,l}$ picks the job of $\tau_{n-1}$ on the path; that job must now bring the
+          path to a source job of index $\ge\theta_E(l)$: it \emph{carries the requirement}
+          $\theta_E(l)$. Then its entry is decided, and so on. (Entry $-1$ hands the requirement
+          to $\tau_{q-1,n_{q-1}-1}$, increased by $n_1$.)
+  \end{itemize}
+  \begin{block}{Candidates: the values the entry of $\tau_{q,k}$ may take}
+    \begin{itemize}
+      \item a JLD: $k'\in\Follows(e,k)$;
+      \item non-decreasing: $k'\ge\Psi(e,k-1)$ ($-1$ for $k=0$);
+      \item able to meet the requirement: $\mathrm{reach}_E(\tau_{q-1,k'})\ge$ the requirement
+            of $\tau_{q,k}$, where $\mathrm{reach}_E(\tau)$ is the source index reached from
+            $\tau$ with the freshest entries all the way.
+    \end{itemize}
+  \end{block}
+  If $\theta_E(l)>\mathrm{reach}_E(\tau_{n,l})$ for some sink job, no DA-guaranteed JLD set
+  exists.
+\end{frame}
+
+\begin{frame}{Construction: which candidate to take}
+  \begin{itemize}
+    \item[(i)] The inherited entry $\Psi(e,k-1)$ already meets the requirement: keep it,
+          no stronger constraint is added.
+    \item[(ii)] $\tau_{q-1}$ is the source task: take the smallest candidate, the oldest
+          source job that meets the requirement. The weakest JLD; no branching.
+    \item[(iii)] $\tau_{q-1}$ is an intermediate task: the candidates let the requirement pass
+          through different jobs of $\tau_{q-1}$, and no single one is weakest. Every candidate
+          gives its own set (a branch), tried from the oldest to the freshest; the check prunes.
+  \end{itemize}
+  \vspace{0.5em}
+  Completed sets pass the minimality test (next pages); the chain of two tasks has exactly one
+  minimal set, longer chains may have several.
+\end{frame}
+
+\begin{frame}{The construction on the example}
+  $\Follows(e_{AB},0)=\{-1,0,1\}$, $\Follows(e_{AB},1)=\{-1,\ldots,3\}$,
+  $\Follows(e_{BC},0)=\{-1,0,1\}$; $\mathrm{reach}_E(B_0)=1$, $\mathrm{reach}_E(B_1)=3$.
+  \begin{center}
+    \resizebox{!}{0.72\textheight}{\input{figures/fig_construction_example.tex}}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Pruning by the check}
+  The check (next section) is invoked after every added JLD, on the partial JLD set built so
+  far. A rejected partial set is abandoned together with every JLD set that contains it.
+  \begin{block}{Pruning by the check}
+    Let $\Psi_0$ be the partial JLD set built so far, and let $k'_1<k'_2<\cdots$ be the
+    candidates of the job $\tau_{q,k}$ decided next. Write $\Psi_0[k'_i]$ for $\Psi_0$ extended
+    by the entry $\Psi(e,k)=k'_i$. For $i<j$, the two sets differ in this entry only, so
+    \[
+      \Psi_0[k'_i]\ \preceq\ \Psi_0[k'_j].
+    \]
+    Hence, if the check rejects $\Psi_0[k'_i]$, then $\Psi_0[k'_j]$ is unschedulable for every
+    $j>i$ (Corollary). The candidates are therefore tried in increasing order, and the first
+    rejection ends the loop over the candidates of $\tau_{q,k}$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Minimality test and the output of the construction}
+  \begin{lemma}[Minimality test]
+    A DA-guaranteed JLD set $\Psi$ is minimal iff no set obtained from $\Psi$ by decreasing a
+    single entry by one is DA-guaranteed.
+  \end{lemma}
+  \begin{itemize}
+    \item Completed sets that fail the test are discarded; the rest is the output of the
+          construction.
+  \end{itemize}
+  \begin{proposition}[Output of the construction]
+    Every set that the construction outputs is a minimal DA-guaranteed JLD set. Every
+    minimal DA-guaranteed JLD set is either output by the construction or
+    unschedulable.
+  \end{proposition}
+\end{frame}
+
+% ---------------------------------------------------------------- 6. check
+\section{The schedulability check}
+
+\begin{frame}{The timing table}
+  \begin{itemize}
+    \item \textbf{Activities} $\mathcal{A}$: every job, and every frame on every link of its
+          route; duration $\delta(v)$: execution time or transmission time.
+    \item \textbf{Resource} $R$: a directed link or a CU. $\mathcal{A}_R$: the activities
+          assigned to it, all transmissions on the link or all jobs on the CU. By (S2), the
+          activities in $\mathcal{A}_R$ are executed one after the other.
+    \item \textbf{Timing table}: a window $[\est(v),\lst(v)]$ of start times per activity and a
+          set $P$ of precedence constraints $(u,v)$: $v$ starts after $u$ completes.
+          $P$ contains every order between two activities that is known to hold in every
+          schedule under consideration: initially the dependencies of (S1) and (S3) (job order
+          per task, frame after its producer, hop after hop, frames of a flow in index order),
+          then the added JLDs, and the orders that the check derives from the current windows
+          and $P$ (Rules 1 and 2 below).
+    \item The windows are tightened along $P$ until nothing changes (\emph{propagation}):
+          for every $(u,v)\in P$, $\est(v)\gets\max\{\est(v),\est(u)+\delta(u)\}$ and
+          $\lst(u)\gets\min\{\lst(u),\lst(v)-\delta(u)\}$. An empty window means that no
+          schedule satisfies $P$: the table is \emph{inconsistent}.
+    \item A JLD $\jld{\tau_i}{\tau_j}{k}{l}$ is one more constraint in $P$: $\tau_{j,l}$ after
+          $\tau_{i,k}$ (local) or after the last hop of $\phi_{e,k}$ (remote).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The check: idea}
+  \begin{itemize}
+    \item \textbf{Invariant.} Every window and every constraint in $P$ holds in every feasible
+          schedule that realizes the JLDs added so far.
+    \item \textbf{Adding a JLD} puts one more constraint into $P$. Propagation narrows the
+          windows: the consumer job cannot start before the output's earliest availability, and
+          the producer job or the frame's transmissions cannot complete after the consumer's
+          latest start.
+    \item \textbf{Narrower windows have two further consequences.}
+    \begin{enumerate}
+      \item Two activities of one resource whose windows are narrow may fit in only one order.
+            That order holds in every schedule and narrows the windows further (Rule 1).
+      \item If the two activities are frames in the same queue, (S4) imposes the same order
+            on every port the two frames share, which narrows the windows on those links
+            as well (Rule 2).
+    \end{enumerate}
+    \item \textbf{Procedure.} Add the constraint, propagate, apply Rules 1 and 2 until the
+          table no longer changes. A window becomes empty: no schedule satisfies the
+          constraints, the partial set is rejected (\emph{certainly not schedulable}).
+          Otherwise: \emph{not rejected}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rule 1: orders forced on a resource}
+  Let $R$ be a resource and $\mathcal{A}_R$ the activities assigned to it.
+  \begin{enumerate}
+    \item Under the current windows and $P$, determine all orders in which the activities of
+          $\mathcal{A}_R$ can be executed one after the other such that every start time lies
+          within its window and every constraint in $P$ between two of them holds.
+          These are the orders that a schedule can still use on $R$.
+    \item If there is no such order, the table is \emph{inconsistent}.
+    \item Otherwise, for every activity $v\in\mathcal{A}_R$: $\est(v)\gets$ the earliest start
+          of $v$ in any of these orders, $\lst(v)\gets$ the latest start of $v$ in any of these
+          orders. A start time outside this range occurs in none of the orders, hence in no
+          schedule.
+    \item For every two activities $u,v\in\mathcal{A}_R$ with $u$ before $v$ in all of these
+          orders, add $(u,v)$ to $P$.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Rule 2: queue order equals arrival order}
+  Frames $x,y$ of different flows in the same queue, common ports $p_1,\ldots,p_m$,
+  $w$ = switch of $p_1$; arrival at $w$ = completion of the transmission on the link into $w$.
+  \begin{enumerate}
+    \item[(a)] latest arrival of $x$ at $w$ $<$ earliest arrival of $y$ $\Rightarrow$ $x$ precedes
+          $y$ on $p_1$: add $(x,y)$ on $p_1$ to $P$.
+    \item[(b)] $(x,y)$ on one of $p_1,\ldots,p_m$ in $P$ $\Rightarrow$ add it on all of them.
+    \item[(c)] $x,y$ sent by the same ECU over the same link into $w$: their order on that link
+          and on $p_1$ coincide; add whichever is missing.
+  \end{enumerate}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item (b) is the TSN-specific part: an order found on one port is transferred to other
+          ports, where it narrows windows and may empty one.
+    \item Frames in different queues are not subject to Rule 2: the GCL is part of the output,
+          either queue may be served first.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rules 1 and 2 on an example}
+  Two frames of different flows in the same queue on $\lambda_3,\lambda_4$: $f_1$ ($3$\,ms)
+  with windows $[29,31]$ on $\lambda_3$ and $[32,34]$ on $\lambda_4$, and $g_3$ ($1$\,ms) with
+  windows $[32,38]$ on $\lambda_3$ and $[33,34]$ on $\lambda_4$ (its consumer needs it by $35$).
+  Rule~1 on $\lambda_3$: $g_3$ ahead of $f_1$ would push $f_1$ to $33>31$, so $f_1\prec g_3$ is
+  added to $P$. Rule~2: the same order holds on $\lambda_4$, where $g_3$ then cannot start
+  before $35$ but must start by $34$. The window is empty: the table is inconsistent.
+
+  \begin{center}
+  \resizebox{0.66\textwidth}{!}{%
+  \begin{tikzpicture}[x=0.58cm, y=1cm, font=\scriptsize, >=Latex]
+  \draw[gray!60] (0,0) -- (11.3,0);
+  \draw[gray!60] (0,-1.6) -- (11.3,-1.6);
+  \node[anchor=east, align=right] at (-0.15,0.17) {$\lambda_3$\\SW1$\to$SW2};
+  \node[anchor=east, align=right] at (-0.15,-1.43) {$\lambda_4$\\SW2$\to$ECU3};
+  \foreach \t in {28,30,32,34,36,38} {
+    \draw[gray!60] (\t-28,-2.3) -- (\t-28,-2.4) node[below, black] {\t};
+  }
+  \draw[gray!60] (0,-2.3) -- (11.3,-2.3) node[right, black] {$t$};
+  \draw[fill=blue!25, draw=blue!60!black] (1,0) rectangle (4,0.34) node[midway] {$f_1$};
+  \draw[blue!60!black, line width=1.4pt] (1,-0.12) -- (3,-0.12);
+  \node[anchor=north west, blue!60!black, inner sep=1pt] at (0.9,-0.16) {$[29,31]$};
+  \draw[fill=orange!35, draw=orange!70!black] (4,0) rectangle (5,0.34) node[midway] {$g_3$};
+  \draw[orange!70!black, line width=1.4pt] (4,-0.12) -- (10,-0.12);
+  \node[anchor=north west, orange!70!black, inner sep=1pt] at (3.9,-0.16) {$[32,38]$};
+  \node[anchor=west, text=red!70!black] at (5.3,0.17) {Rule 1: $f_1\prec g_3$};
+  \draw[dotted, orange!70!black, thick] (7,-2.1) -- (7,-0.8);
+  \node[above, orange!70!black] at (7,-0.82) {$g_3$ by 35};
+  \draw[fill=blue!25, draw=blue!60!black] (4,-1.6) rectangle (7,-1.26) node[midway] {$f_1$};
+  \draw[blue!60!black, line width=1.4pt] (4,-1.72) -- (6,-1.72);
+  \node[anchor=east, blue!60!black, inner sep=1pt] at (3.9,-1.72) {$[32,34]$};
+  \draw[orange!70!black, line width=1.4pt] (5,-1.9) -- (6,-1.9);
+  \node[anchor=east, orange!70!black, inner sep=1pt] at (4.9,-1.9) {$g_3$ $[33,34]$};
+  \draw[->, red!70!black] (5.5,-1.12) -- node[above] {Rule 2} (7.5,-1.12);
+  \draw[fill=red!20, draw=red!70!black] (7,-1.6) rectangle (8,-1.26) node[midway] {$g_3$};
+  \node[anchor=west, text=red!70!black, align=left, inner sep=1pt] at (8.15,-1.43)
+    {$\est 35>\lst 34$:\\window empty};
+  \end{tikzpicture}}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The exact scheduler (CP-SAT)}
+  \begin{itemize}
+    \item Variables: one start time per activity, domain = its window in the table;
+          fixed-length intervals.
+    \item Constraints:
+    \begin{enumerate}
+      \item every constraint of the table: $s_v\ge s_u+\delta(u)$ (job order, frame after
+            producer, hop after hop, flow index order, JLDs);
+      \item NoOverlap per CU and per link (S2);
+      \item FIFO (S4): for every pair of frames of different flows in one queue, a Boolean
+            ``$x$ first'': same order on every shared port, and arrival order at the first
+            shared switch equal to it;
+      \item no objective (feasibility); optionally minimize the sum of starts for a compact picture.
+    \end{enumerate}
+    \item Output: all start times; the GCLs are read off the frame transmissions per port and queue.
+  \end{itemize}
+\end{frame}
+
+
+\end{document}

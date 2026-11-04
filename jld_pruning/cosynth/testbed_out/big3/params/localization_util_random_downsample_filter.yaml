@@ -1,0 +1,29 @@
+/localization/util/random_downsample_filter:
+  ros__parameters:
+    approximate_sync: false
+    input_frame: ''
+    latched_indices: false
+    max_queue_size: 5
+    output_frame: ''
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /localization/util/downsample/pointcloud:
+        publisher:
+          depth: 5
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    sample_num: 1500
+    use_indices: false
+    use_sim_time: true
+

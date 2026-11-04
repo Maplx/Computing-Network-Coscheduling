@@ -1,0 +1,36 @@
+% one hyperperiod of the synthesized compute schedule (tb_big_jld, measured frame sizes): job boxes per core, x in ms
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=0.12cm, y=0.5cm]
+% #1 row  #2 start  #3 C  #4 label  #5 fill
+\newcommand{\job}[5]{\draw[fill=#5, draw=black!60] (#2,#1-0.3) rectangle (#2+#3,#1+0.3);
+  \node[anchor=west, inner sep=1pt] at (#2+#3,#1) {#4};}
+\newcommand{\jobE}[5]{\draw[fill=#5, draw=red!70!black, very thick] (#2,#1-0.3) rectangle (#2+#3,#1+0.3);
+  \node[anchor=west, inner sep=1pt] at (#2+#3,#1) {#4};}
+% rows
+\foreach \y/\lab in {8/ES2 core 2, 7/ES2 core 3, 6/ES1 (harness), 5/ES1 core 1, 4/ES1 core 2, 3/ES1 core 3, 2/ES3 core 2, 1/ES3 core 3, 0/ES3 core 4}
+  {\node[anchor=east] at (-1,\y) {\lab}; \draw[gray!30] (0,\y) -- (100,\y);}
+\foreach \x in {0,10,...,100} {\draw[gray!50] (\x,-0.6) -- (\x,8.5); \node[anchor=north] at (\x,-0.6) {\x};}
+\node[anchor=north] at (50,-1.3) {time in the hyperperiod (ms), $H = 100$\,ms};
+% ES2
+\jobE{8}{7}{3}{track}{orange!30}
+\jobE{7}{10}{1}{pred}{orange!30}
+\job{7}{33}{1}{cv}{green!25}
+% ES1
+\jobE{6}{0}{1}{harness}{blue!15}
+\jobE{5}{22}{3}{pv}{orange!30}
+\job{5}{56}{1}{sd}{green!25}
+\jobE{4}{16}{6}{vs}{orange!30}
+\jobE{3}{13}{3}{cruise}{orange!30}
+\foreach \s in {0,25,50,78} {\job{3}{\s}{1}{sf}{green!25}}
+% ES3
+\jobE{2}{27}{4}{ctrl}{orange!30}
+\job{2}{50}{4}{ctrl}{orange!30}
+\jobE{1}{3}{2}{olf}{green!25}
+\jobE{1}{31}{2}{gate}{orange!30}
+\foreach \s in {0,25,50,75} {\job{0}{\s}{1}{veh}{blue!15}}
+\job{0}{13}{1}{pe}{green!25}
+\node[anchor=west, align=left] at (44,7.4) {\tikz{\draw[red!70!black, very thick] (0,0) rectangle (0.4,0.25);}\;
+  jobs of chain $E_1$ (harness $\to$ olf $\to$ track $\to$ pred $\to$ cruise $\to$ vs $\to$ pv $\to$ ctrl $\to$ gate):\\
+  released 0, 3, 7, 10, 13, 16, 22, 27, 31\,ms; measured data age 31.1\,ms.\\
+  Box length = WCET slot; every job must finish inside its box.};
+\end{tikzpicture}}

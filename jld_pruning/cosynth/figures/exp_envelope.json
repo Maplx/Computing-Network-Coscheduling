@@ -1,0 +1,1769 @@
+[
+ {
+  "pool": "[10,20,30]",
+  "n": 3,
+  "per": [
+   20,
+   30,
+   30
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 2,
+  "L": 50,
+  "raw": 10,
+  "n_real": 6,
+  "n_poss": 6,
+  "n_cert": 2,
+  "edges": [
+   {
+    "size": 5,
+    "o_dead": 2,
+    "o_imp": 2,
+    "o_cert": 2,
+    "env_dead": 2,
+    "env_imp": 2,
+    "wit_cert": 2,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.003167599999869708,
+  "t_env": 0.0020982999994885176
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 3,
+  "per": [
+   20,
+   30,
+   30
+  ],
+  "ecu": [
+   "S1",
+   "S1",
+   "S2"
+  ],
+  "remote": 1,
+  "L": 50,
+  "raw": 10,
+  "n_real": 10,
+  "n_poss": 10,
+  "n_cert": 6,
+  "edges": [
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 4,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 4,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.003586499999073567,
+  "t_env": 0.002300599997397512
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 3,
+  "per": [
+   10,
+   10,
+   10
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 2,
+  "L": 10,
+  "raw": 1,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 7.929999992484227e-05,
+  "t_env": 0.0001669000012043398
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 3,
+  "per": [
+   30,
+   20,
+   30
+  ],
+  "ecu": [
+   "RS",
+   "S1",
+   "S1"
+  ],
+  "remote": 1,
+  "L": 50,
+  "raw": 15,
+  "n_real": 10,
+  "n_poss": 10,
+  "n_cert": 4,
+  "edges": [
+   {
+    "size": 3,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 2,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 1,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 3,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.005225200002314523,
+  "t_env": 0.0028910999972140417
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 3,
+  "per": [
+   20,
+   20,
+   20
+  ],
+  "ecu": [
+   "S2",
+   "S2",
+   "RS"
+  ],
+  "remote": 1,
+  "L": 20,
+  "raw": 1,
+  "n_real": 1,
+  "n_poss": 1,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.00022259999968810007,
+  "t_env": 0.0004406000007293187
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 4,
+  "per": [
+   30,
+   30,
+   10,
+   20
+  ],
+  "ecu": [
+   "RS",
+   "RS",
+   "RS",
+   "S2"
+  ],
+  "remote": 1,
+  "L": 60,
+  "raw": 240,
+  "n_real": 96,
+  "n_poss": 96,
+  "n_cert": 9,
+  "edges": [
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 4,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 30,
+    "o_dead": 18,
+    "o_imp": 18,
+    "o_cert": 6,
+    "env_dead": 18,
+    "env_imp": 18,
+    "wit_cert": 6,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0894600999999966,
+  "t_env": 0.012957800001458963
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 4,
+  "per": [
+   30,
+   20,
+   10,
+   30
+  ],
+  "ecu": [
+   "S2",
+   "S2",
+   "S1",
+   "S2"
+  ],
+  "remote": 2,
+  "L": 60,
+  "raw": 540,
+  "n_real": 471,
+  "n_poss": 471,
+  "n_cert": 78,
+  "edges": [
+   {
+    "size": 3,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 12,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 10,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 8,
+    "stepA": 0
+   },
+   {
+    "size": 15,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 9,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.35405530000207364,
+  "t_env": 0.016275000001769513
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 4,
+  "per": [
+   10,
+   10,
+   20,
+   20
+  ],
+  "ecu": [
+   "RS",
+   "RS",
+   "RS",
+   "RS"
+  ],
+  "remote": 0,
+  "L": 30,
+  "raw": 4,
+  "n_real": 4,
+  "n_poss": 4,
+  "n_cert": 4,
+  "edges": [
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 1,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0011153000014019199,
+  "t_env": 0.001172300002508564
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 4,
+  "per": [
+   20,
+   10,
+   30,
+   20
+  ],
+  "ecu": [
+   "S2",
+   "RS",
+   "RS",
+   "RS"
+  ],
+  "remote": 1,
+  "L": 60,
+  "raw": 504,
+  "n_real": 288,
+  "n_poss": 288,
+  "n_cert": 124,
+  "edges": [
+   {
+    "size": 12,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 12,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 14,
+    "o_dead": 4,
+    "o_imp": 4,
+    "o_cert": 8,
+    "env_dead": 4,
+    "env_imp": 4,
+    "wit_cert": 4,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 3,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.29866069999843603,
+  "t_env": 0.01701630000025034
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 4,
+  "per": [
+   30,
+   10,
+   10,
+   30
+  ],
+  "ecu": [
+   "RS",
+   "S1",
+   "RS",
+   "S1"
+  ],
+  "remote": 3,
+  "L": 40,
+  "raw": 15,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 3,
+    "o_imp": 3,
+    "o_cert": 0,
+    "env_dead": 3,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0015353000017057639,
+  "t_env": 0.0007404999996651895
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 5,
+  "per": [
+   10,
+   20,
+   30,
+   20,
+   30
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "RS",
+   "S2",
+   "S1"
+  ],
+  "remote": 4,
+  "L": 60,
+  "raw": 2250,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 30,
+    "o_dead": 30,
+    "o_imp": 30,
+    "o_cert": 0,
+    "env_dead": 30,
+    "env_imp": 30,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 3,
+    "o_imp": 3,
+    "o_cert": 0,
+    "env_dead": 3,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.40488940000068396,
+  "t_env": 0.005213600001297891
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 5,
+  "per": [
+   10,
+   10,
+   30,
+   10,
+   10
+  ],
+  "ecu": [
+   "S2",
+   "RS",
+   "S2",
+   "S1",
+   "S1"
+  ],
+  "remote": 3,
+  "L": 40,
+  "raw": 75,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 3,
+    "o_imp": 3,
+    "o_cert": 0,
+    "env_dead": 3,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.01587210000070627,
+  "t_env": 0.0016259000003628898
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 5,
+  "per": [
+   30,
+   30,
+   30,
+   30,
+   10
+  ],
+  "ecu": [
+   "S2",
+   "S2",
+   "S2",
+   "RS",
+   "S1"
+  ],
+  "remote": 2,
+  "L": 40,
+  "raw": 1,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.00015020000137155876,
+  "t_env": 0.00041849999979604036
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 5,
+  "per": [
+   30,
+   20,
+   20,
+   10,
+   20
+  ],
+  "ecu": [
+   "RS",
+   "RS",
+   "S1",
+   "S2",
+   "S2"
+  ],
+  "remote": 2,
+  "L": 60,
+  "raw": 4680,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 3,
+    "o_dead": 3,
+    "o_imp": 3,
+    "o_cert": 0,
+    "env_dead": 3,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 12,
+    "o_dead": 12,
+    "o_imp": 12,
+    "o_cert": 0,
+    "env_dead": 12,
+    "env_imp": 12,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 26,
+    "o_dead": 26,
+    "o_imp": 26,
+    "o_cert": 0,
+    "env_dead": 26,
+    "env_imp": 26,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 1.1418410000005679,
+  "t_env": 0.005786000001535285
+ },
+ {
+  "pool": "[10,20,30]",
+  "n": 5,
+  "per": [
+   10,
+   30,
+   10,
+   10,
+   30
+  ],
+  "ecu": [
+   "S1",
+   "S1",
+   "S1",
+   "S1",
+   "RS"
+  ],
+  "remote": 1,
+  "L": 40,
+  "raw": 45,
+  "n_real": 10,
+  "n_poss": 10,
+  "n_cert": 10,
+  "edges": [
+   {
+    "size": 3,
+    "o_dead": 2,
+    "o_imp": 2,
+    "o_cert": 1,
+    "env_dead": 2,
+    "env_imp": 2,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 5,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 2,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.007595800001581665,
+  "t_env": 0.003103800001554191
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 3,
+  "per": [
+   100,
+   30,
+   100
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 2,
+  "L": 130,
+  "raw": 4200,
+  "n_real": 4030,
+  "n_poss": 2174,
+  "n_cert": 300,
+  "edges": [
+   {
+    "size": 30,
+    "o_dead": 0,
+    "o_imp": 1,
+    "o_cert": 15,
+    "env_dead": 0,
+    "env_imp": 1,
+    "wit_cert": 9,
+    "stepA": 11
+   },
+   {
+    "size": 140,
+    "o_dead": 0,
+    "o_imp": 11,
+    "o_cert": 56,
+    "env_dead": 0,
+    "env_imp": 10,
+    "wit_cert": 36,
+    "stepA": 4
+   }
+  ],
+  "viol": [
+   [
+    "stepA",
+    0,
+    1
+   ],
+   [
+    "stepA",
+    0,
+    2
+   ],
+   [
+    "stepA",
+    0,
+    3
+   ],
+   [
+    "stepA",
+    0,
+    4
+   ],
+   [
+    "stepA",
+    0,
+    5
+   ],
+   [
+    "stepA",
+    0,
+    6
+   ],
+   [
+    "stepA",
+    0,
+    7
+   ],
+   [
+    "stepA",
+    0,
+    8
+   ],
+   [
+    "stepA",
+    0,
+    9
+   ],
+   [
+    "stepA",
+    0,
+    25
+   ]
+  ],
+  "t_oracle": 4.159418299997924,
+  "t_env": 0.1663501000002725
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 3,
+  "per": [
+   30,
+   50,
+   10
+  ],
+  "ecu": [
+   "RS",
+   "S1",
+   "S2"
+  ],
+  "remote": 2,
+  "L": 90,
+  "raw": 1173,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 23,
+    "o_dead": 23,
+    "o_imp": 23,
+    "o_cert": 0,
+    "env_dead": 23,
+    "env_imp": 23,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 51,
+    "o_dead": 51,
+    "o_imp": 51,
+    "o_cert": 0,
+    "env_dead": 51,
+    "env_imp": 51,
+    "wit_cert": 0,
+    "stepA": 15
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.39431730000069365,
+  "t_env": 0.011236600003030617
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 3,
+  "per": [
+   30,
+   30,
+   10
+  ],
+  "ecu": [
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 40,
+  "raw": 1,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0001187999987450894,
+  "t_env": 0.00019189999875379726
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 3,
+  "per": [
+   50,
+   30,
+   50
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "S2"
+  ],
+  "remote": 1,
+  "L": 80,
+  "raw": 228,
+  "n_real": 194,
+  "n_poss": 187,
+  "n_cert": 45,
+  "edges": [
+   {
+    "size": 12,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 9,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 1
+   },
+   {
+    "size": 19,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 14,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 9,
+    "stepA": 0
+   }
+  ],
+  "viol": [
+   [
+    "stepA",
+    0,
+    0
+   ]
+  ],
+  "t_oracle": 0.14207360000000335,
+  "t_env": 0.01741570000012871
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 3,
+  "per": [
+   30,
+   50,
+   50
+  ],
+  "ecu": [
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 80,
+  "raw": 115,
+  "n_real": 95,
+  "n_poss": 95,
+  "n_cert": 12,
+  "edges": [
+   {
+    "size": 23,
+    "o_dead": 4,
+    "o_imp": 4,
+    "o_cert": 8,
+    "env_dead": 4,
+    "env_imp": 4,
+    "wit_cert": 8,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.07937849999871105,
+  "t_env": 0.016431799998827046
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 4,
+  "per": [
+   10,
+   10,
+   50,
+   10
+  ],
+  "ecu": [
+   "S1",
+   "S1",
+   "S1",
+   "S2"
+  ],
+  "remote": 1,
+  "L": 60,
+  "raw": 170,
+  "n_real": 34,
+  "n_poss": 34,
+  "n_cert": 34,
+  "edges": [
+   {
+    "size": 34,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 34,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 4,
+    "o_imp": 4,
+    "o_cert": 1,
+    "env_dead": 4,
+    "env_imp": 4,
+    "wit_cert": 1,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.04866079999919748,
+  "t_env": 0.01856509999925038
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 4,
+  "per": [
+   50,
+   50,
+   100,
+   100
+  ],
+  "ecu": [
+   "RS",
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 150,
+  "raw": 4,
+  "n_real": 4,
+  "n_poss": 4,
+  "n_cert": 4,
+  "edges": [
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 2,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 1,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0018764000014925841,
+  "t_env": 0.0019126000006508548
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 4,
+  "per": [
+   100,
+   100,
+   100,
+   100
+  ],
+  "ecu": [
+   "S2",
+   "S1",
+   "S1",
+   "S1"
+  ],
+  "remote": 1,
+  "L": 100,
+  "raw": 1,
+  "n_real": 1,
+  "n_poss": 1,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.00028450000172597356,
+  "t_env": 0.0007235999983095098
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 4,
+  "per": [
+   10,
+   50,
+   10,
+   100
+  ],
+  "ecu": [
+   "RS",
+   "S2",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 160,
+  "raw": 2400,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 40,
+    "o_dead": 40,
+    "o_imp": 40,
+    "o_cert": 0,
+    "env_dead": 40,
+    "env_imp": 40,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 6,
+    "o_dead": 6,
+    "o_imp": 6,
+    "o_cert": 0,
+    "env_dead": 6,
+    "env_imp": 6,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 10,
+    "o_dead": 10,
+    "o_imp": 10,
+    "o_cert": 0,
+    "env_dead": 10,
+    "env_imp": 10,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.4156680000014603,
+  "t_env": 0.006556500000442611
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 4,
+  "per": [
+   100,
+   100,
+   50,
+   10
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "RS",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 160,
+  "raw": 6,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 6,
+    "o_dead": 6,
+    "o_imp": 6,
+    "o_cert": 0,
+    "env_dead": 6,
+    "env_imp": 6,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.001582500000949949,
+  "t_env": 0.0009986000004573725
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 5,
+  "per": [
+   30,
+   10,
+   10,
+   30,
+   10
+  ],
+  "ecu": [
+   "S1",
+   "RS",
+   "S2",
+   "S1",
+   "RS"
+  ],
+  "remote": 4,
+  "L": 40,
+  "raw": 15,
+  "n_real": 0,
+  "n_poss": 0,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 5,
+    "o_imp": 5,
+    "o_cert": 0,
+    "env_dead": 5,
+    "env_imp": 5,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 3,
+    "o_dead": 3,
+    "o_imp": 3,
+    "o_cert": 0,
+    "env_dead": 3,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 0,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0023643000022275373,
+  "t_env": 0.0010531000007176772
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 5,
+  "per": [
+   100,
+   100,
+   100,
+   100,
+   30
+  ],
+  "ecu": [
+   "S2",
+   "RS",
+   "S1",
+   "RS",
+   "RS"
+  ],
+  "remote": 3,
+  "L": 130,
+  "raw": 3000,
+  "n_real": 2764,
+  "n_poss": 39,
+  "n_cert": 1,
+  "edges": [
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 3,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 3,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 5,
+    "o_dead": 0,
+    "o_imp": 3,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 3,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 24,
+    "o_dead": 0,
+    "o_imp": 16,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 9,
+    "wit_cert": 1,
+    "stepA": 5
+   }
+  ],
+  "viol": [],
+  "t_oracle": 4.79264300000068,
+  "t_env": 0.04706399999849964
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 5,
+  "per": [
+   50,
+   10,
+   100,
+   100,
+   50
+  ],
+  "ecu": [
+   "RS",
+   "S1",
+   "RS",
+   "S1",
+   "RS"
+  ],
+  "remote": 4,
+  "L": 160,
+  "raw": 60,
+  "n_real": 24,
+  "n_poss": 24,
+  "n_cert": 24,
+  "edges": [
+   {
+    "size": 6,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 6,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 10,
+    "o_dead": 6,
+    "o_imp": 6,
+    "o_cert": 4,
+    "env_dead": 6,
+    "env_imp": 6,
+    "wit_cert": 4,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.03657229999953415,
+  "t_env": 0.014280999999755295
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 5,
+  "per": [
+   10,
+   50,
+   100,
+   50,
+   100
+  ],
+  "ecu": [
+   "S2",
+   "S2",
+   "RS",
+   "S1",
+   "S2"
+  ],
+  "remote": 3,
+  "L": 160,
+  "raw": 136,
+  "n_real": 42,
+  "n_poss": 42,
+  "n_cert": 42,
+  "edges": [
+   {
+    "size": 34,
+    "o_dead": 13,
+    "o_imp": 13,
+    "o_cert": 21,
+    "env_dead": 13,
+    "env_imp": 13,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 1,
+    "o_imp": 1,
+    "o_cert": 1,
+    "env_dead": 1,
+    "env_imp": 1,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 1,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 2,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 2,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.040846400002919836,
+  "t_env": 0.015398899999127025
+ },
+ {
+  "pool": "[10,30,50,100]",
+  "n": 5,
+  "per": [
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "ecu": [
+   "S1",
+   "S2",
+   "S2",
+   "RS",
+   "RS"
+  ],
+  "remote": 2,
+  "L": 30,
+  "raw": 1,
+  "n_real": 1,
+  "n_poss": 1,
+  "n_cert": 0,
+  "edges": [
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   },
+   {
+    "size": 1,
+    "o_dead": 0,
+    "o_imp": 0,
+    "o_cert": 0,
+    "env_dead": 0,
+    "env_imp": 0,
+    "wit_cert": 0,
+    "stepA": 0
+   }
+  ],
+  "viol": [],
+  "t_oracle": 0.0003282000034232624,
+  "t_env": 0.0012299000009079464
+ }
+]

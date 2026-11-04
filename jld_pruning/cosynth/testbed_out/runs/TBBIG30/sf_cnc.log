@@ -1,0 +1,14 @@
+[WARN] [1792513107.656407189] [rcl]: Found remap rule '/input/odom:=/tt/odom_raw'. This syntax is deprecated. Use '--ros-args --remap /input/odom:=/tt/odom_raw' instead.
+[WARN] [1792513107.656457960] [rcl]: Found remap rule '/output/odom:=/localization/kinematic_state'. This syntax is deprecated. Use '--ros-args --remap /output/odom:=/localization/kinematic_state' instead.
+mlockall: Cannot allocate memory
+loaded rclcpp_components::NodeFactoryTemplate<autoware::stop_filter::StopFilter>
+  node: /stop_filter
+  SUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  SUB /tt/odom_raw [nav_msgs/msg/Odometry]
+  PUB /debug/stop_flag [tier4_debug_msgs/msg/BoolStamped]
+  PUB /localization/kinematic_state [nav_msgs/msg/Odometry]
+  PUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  PUB /rosout [rcl_interfaces/msg/Log]
+  table: hyperperiod 100 ms, releases at 0 25 50 78 ms
+warm-up done, schedule starts at 1792513112400000000
+tt_load SUMMARY releases=2800 worst_late_us=10 worst_exec_us=175

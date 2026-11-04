@@ -1,0 +1,530 @@
+[
+ {
+  "n": 3,
+  "per": [
+   10,
+   20,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2"
+  ],
+  "queue": [
+   "q3",
+   "q3"
+  ],
+  "remote": 2,
+  "secs": 4.705507199978456,
+  "raw": 150,
+  "dead": 12,
+  "imp": 12,
+  "poss": 138,
+  "safe": 106,
+  "gcl": 90,
+  "sched": 54,
+  "real": 54,
+  "sched_nc": 54,
+  "real_and_safe": 30,
+  "poss_and_sched": 54,
+  "safe_and_sched": 30,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 3,
+  "per": [
+   10,
+   20,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "S2",
+   "RS",
+   "S1"
+  ],
+  "queue": [
+   "q3",
+   "q3"
+  ],
+  "remote": 2,
+  "secs": 4.71963860001415,
+  "raw": 150,
+  "dead": 12,
+  "imp": 12,
+  "poss": 138,
+  "safe": 106,
+  "gcl": 60,
+  "sched": 83,
+  "real": 83,
+  "sched_nc": 83,
+  "real_and_safe": 58,
+  "poss_and_sched": 83,
+  "safe_and_sched": 58,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 3,
+  "per": [
+   10,
+   30,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "L": 40,
+  "ecu": [
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "queue": [
+   "q3",
+   "q4"
+  ],
+  "remote": 1,
+  "secs": 0.06362780003109947,
+  "raw": 3,
+  "dead": 0,
+  "imp": 0,
+  "poss": 3,
+  "safe": 3,
+  "gcl": 0,
+  "sched": 2,
+  "real": 2,
+  "sched_nc": 2,
+  "real_and_safe": 2,
+  "poss_and_sched": 2,
+  "safe_and_sched": 2,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 3,
+  "per": [
+   10,
+   30,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "L": 40,
+  "ecu": [
+   "S2",
+   "S1",
+   "S2"
+  ],
+  "queue": [
+   "q3",
+   "q3"
+  ],
+  "remote": 2,
+  "secs": 0.07633189996704459,
+  "raw": 3,
+  "dead": 0,
+  "imp": 0,
+  "poss": 3,
+  "safe": 3,
+  "gcl": 0,
+  "sched": 2,
+  "real": 2,
+  "sched_nc": 2,
+  "real_and_safe": 2,
+  "poss_and_sched": 2,
+  "safe_and_sched": 2,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 3,
+  "per": [
+   30,
+   10,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "L": 40,
+  "ecu": [
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "queue": [
+   "q4",
+   "q4"
+  ],
+  "remote": 1,
+  "secs": 0.11124550004024059,
+  "raw": 3,
+  "dead": 0,
+  "imp": 0,
+  "poss": 3,
+  "safe": 3,
+  "gcl": 0,
+  "sched": 3,
+  "real": 3,
+  "sched_nc": 3,
+  "real_and_safe": 3,
+  "poss_and_sched": 3,
+  "safe_and_sched": 3,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 3,
+  "per": [
+   30,
+   20,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "S2",
+   "S1",
+   "S1"
+  ],
+  "queue": [
+   "q3",
+   "q3"
+  ],
+  "remote": 1,
+  "secs": 1.426145599980373,
+  "raw": 33,
+  "dead": 3,
+  "imp": 3,
+  "poss": 30,
+  "safe": 15,
+  "gcl": 0,
+  "sched": 30,
+  "real": 30,
+  "sched_nc": 30,
+  "real_and_safe": 15,
+  "poss_and_sched": 30,
+  "safe_and_sched": 15,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   20,
+   20,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "RS",
+   "RS",
+   "S2",
+   "S1"
+  ],
+  "queue": [
+   "q4",
+   "q4",
+   "q3"
+  ],
+  "remote": 2,
+  "secs": 2.7549141999916174,
+  "raw": 180,
+  "dead": 0,
+  "imp": 0,
+  "poss": 180,
+  "safe": 12,
+  "gcl": 0,
+  "sched": 0,
+  "real": 0,
+  "sched_nc": 0,
+  "real_and_safe": 0,
+  "poss_and_sched": 0,
+  "safe_and_sched": 0,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "INFEASIBLE",
+  "free_negreads": null
+ },
+ {
+  "n": 4,
+  "per": [
+   20,
+   30,
+   30,
+   20
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 50,
+  "ecu": [
+   "RS",
+   "S1",
+   "S1",
+   "S2"
+  ],
+  "queue": [
+   "q3",
+   "q3",
+   "q4"
+  ],
+  "remote": 2,
+  "secs": 0.9891003000084311,
+  "raw": 30,
+  "dead": 0,
+  "imp": 0,
+  "poss": 30,
+  "safe": 1,
+  "gcl": 12,
+  "sched": 17,
+  "real": 17,
+  "sched_nc": 17,
+  "real_and_safe": 0,
+  "poss_and_sched": 17,
+  "safe_and_sched": 0,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 4,
+  "per": [
+   20,
+   10,
+   30,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "S1",
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "queue": [
+   "q4",
+   "q3",
+   "q4"
+  ],
+  "remote": 2,
+  "secs": 8.60550989996409,
+  "raw": 330,
+  "dead": 0,
+  "imp": 0,
+  "poss": 330,
+  "safe": 30,
+  "gcl": 0,
+  "sched": 220,
+  "real": 220,
+  "sched_nc": 220,
+  "real_and_safe": 6,
+  "poss_and_sched": 220,
+  "safe_and_sched": 6,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   10,
+   10,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "L": 40,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "queue": [
+   "q3",
+   "q4",
+   "q4"
+  ],
+  "remote": 3,
+  "secs": 0.14653730002464727,
+  "raw": 15,
+  "dead": 0,
+  "imp": 0,
+  "poss": 15,
+  "safe": 5,
+  "gcl": 5,
+  "sched": 0,
+  "real": 0,
+  "sched_nc": 0,
+  "real_and_safe": 0,
+  "poss_and_sched": 0,
+  "safe_and_sched": 0,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "INFEASIBLE",
+  "free_negreads": null
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   20,
+   10,
+   20
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 60,
+  "ecu": [
+   "S2",
+   "S2",
+   "S2",
+   "S2"
+  ],
+  "queue": [
+   "q3",
+   "q3",
+   "q3"
+  ],
+  "remote": 0,
+  "secs": 18.36498940002639,
+  "raw": 858,
+  "dead": 78,
+  "imp": 78,
+  "poss": 780,
+  "safe": 108,
+  "gcl": 0,
+  "sched": 780,
+  "real": 780,
+  "sched_nc": 780,
+  "real_and_safe": 108,
+  "poss_and_sched": 780,
+  "safe_and_sched": 108,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   20,
+   20,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 60,
+  "L": 50,
+  "ecu": [
+   "RS",
+   "S2",
+   "S1",
+   "S1"
+  ],
+  "queue": [
+   "q4",
+   "q3",
+   "q3"
+  ],
+  "remote": 2,
+  "secs": 2.670198799984064,
+  "raw": 75,
+  "dead": 0,
+  "imp": 0,
+  "poss": 75,
+  "safe": 2,
+  "gcl": 0,
+  "sched": 65,
+  "real": 65,
+  "sched_nc": 65,
+  "real_and_safe": 0,
+  "poss_and_sched": 65,
+  "safe_and_sched": 0,
+  "gcl_and_real": 0,
+  "viol": [],
+  "free_status": "OPTIMAL",
+  "free_negreads": 0
+ }
+]

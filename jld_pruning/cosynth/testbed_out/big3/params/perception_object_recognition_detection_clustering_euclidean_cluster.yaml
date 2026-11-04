@@ -1,0 +1,23 @@
+/perception/object_recognition/detection/clustering/euclidean_cluster:
+  ros__parameters:
+    max_cluster_size: 3000
+    min_cluster_size: 10
+    min_points_number_per_voxel: 1
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    tolerance: 0.7
+    use_height: false
+    use_sim_time: true
+    voxel_leaf_size: 0.3
+

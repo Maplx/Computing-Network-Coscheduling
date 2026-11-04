@@ -1,0 +1,34 @@
+
+=== 1 queue(s) per switch port, 4-6 flows:  1020 JLD sets;  not schedulable on TSN 363 (36%);  of these 362 also fail on a plain network, 1 fail only because of FIFO
+    check                                                        caught / not schedulable   caught / FIFO-only  wrong      ms
+    table only (transmission time, no resource)                     0 / 363       0%       0 / 1        0%      0     0.9
+    pairs of same-queue frames (what the worked example used)     197 / 363      54%       1 / 1      100%      0     5.4
+    interleavings per link, link as a plain resource              242 / 363      67%       0 / 1        0%      0     3.8
+    interleavings per link + FIFO along shared paths              243 / 363      67%       1 / 1      100%      0     5.2
+    interleavings per link and per CU + FIFO                      363 / 363     100%       1 / 1      100%      0     6.2
+    all of the above                                              363 / 363     100%       1 / 1      100%      0     8.3
+    exact referee: 56 ms per set;  sets where a link/CU table hit the size cap: 0
+    (13 s)
+
+=== 2 queue(s) per switch port, 4-6 flows:  1150 JLD sets;  not schedulable on TSN 376 (33%);  of these 374 also fail on a plain network, 2 fail only because of FIFO
+    check                                                        caught / not schedulable   caught / FIFO-only  wrong      ms
+    table only (transmission time, no resource)                     0 / 376       0%       0 / 2        0%      0     0.9
+    pairs of same-queue frames (what the worked example used)      89 / 376      24%       0 / 2        0%      0     3.1
+    interleavings per link, link as a plain resource              282 / 376      75%       0 / 2        0%      0     3.6
+    interleavings per link + FIFO along shared paths              284 / 376      76%       0 / 2        0%      0     4.2
+    interleavings per link and per CU + FIFO                      376 / 376     100%       2 / 2      100%      0     5.6
+    all of the above                                              376 / 376     100%       2 / 2      100%      0     6.7
+    exact referee: 45 ms per set;  sets where a link/CU table hit the size cap: 0
+    (11 s)
+
+=== 3 queue(s) per switch port, 4-6 flows:  1180 JLD sets;  not schedulable on TSN 367 (31%);  of these 364 also fail on a plain network, 3 fail only because of FIFO
+    check                                                        caught / not schedulable   caught / FIFO-only  wrong      ms
+    table only (transmission time, no resource)                     0 / 367       0%       0 / 3        0%      0     0.9
+    pairs of same-queue frames (what the worked example used)      26 / 367       7%       2 / 3       67%      0     2.4
+    interleavings per link, link as a plain resource              262 / 367      71%       0 / 3        0%      0     4.3
+    interleavings per link + FIFO along shared paths              274 / 367      75%       3 / 3      100%      0     4.7
+    interleavings per link and per CU + FIFO                      367 / 367     100%       3 / 3      100%      0     6.0
+    all of the above                                              367 / 367     100%       3 / 3      100%      0     6.7
+    exact referee: 43 ms per set;  sets where a link/CU table hit the size cap: 0
+    (11 s)
+saved C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\figures\exp_tsn_merge.json

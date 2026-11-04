@@ -1,0 +1,13 @@
+host,role,table,jld_offset,extra
+es2,maps,-,,MAP=/ws/map
+es2,track,100:2,,"RT=""chrt -f 80 taskset -c 2"""
+es2,pred,100:4,,"RT=""chrt -f 80 taskset -c 3"""
+cnc,cruise,100:6,,"RT=""chrt -f 80 taskset -c 2"""
+cnc,vs,100:8,,"VS_IN=/tt/traj_cruise RT=""chrt -f 80 taskset -c 3"""
+cnc,pv,100:13,,"RT=""chrt -f 80 taskset -c 4"""
+rs,ctrl,"100:16,51",,"RT=""chrt -f 80 taskset -c 2"""
+rs,gate2,100:19,,"RT=""chrt -f 80 taskset -c 3"""
+rs,sim,"100:0,25,50,75",,"RT=""chrt -f 80 taskset -c 4"""
+rs,obs,-,,"RT=""chrt -f 80 taskset -c 5"""
+es2,obs,-,,"RT=""chrt -f 80 taskset -c 4"""
+cnc,dag,-,,DAG_ROUTE=/exp/distributed_tt/map/route_real.csv

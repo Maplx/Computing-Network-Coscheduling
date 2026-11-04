@@ -1,0 +1,84 @@
+capture cap_cnc.txt: 20655 messages in 442 streams
+capture cap_es2.txt: 19890 messages in 433 streams
+capture cap_rs.txt: 22795 messages in 462 streams
+
+stream chosen per flow (score, sender, consumer port, participant/writer, n, phase med us, size med B):
+  f_sd       0.0001 192.168.0.10    7455 01102a93/00001803  n=  614  phase  57332  size    104
+  f_ctrl     0.0002 192.168.0.11    7459 01103015/00002203  n= 1228  phase  51384  size    168
+  f_odom     0.0003 192.168.0.11    7457 0110ab57/00002c03  n= 2700  phase  51366  size    804
+  f_ptraj    0.0009 192.168.0.11    7455 01103015/00001c03  n= 1617  phase  31661  size   4428
+  f_gear     0.0009 192.168.0.11    7459 0110ab57/00002703  n= 2703  phase  26578  size    104
+  f_accel    0.0011 192.168.0.11    7451 0110ab57/00002d03  n= 2707  phase  31492  size    452
+  f_olf      0.0016 192.168.0.11    7451 0110d676/00001b03  n=  598  phase   5441  size   1500
+  f_obj      0.0017 192.168.0.10    7451 011014e6/00001503  n=  598  phase   1462  size   1500
+  f_ref      0.0024 192.168.0.10    7459 011014e6/00001603  n=  598  phase   1516  size   9180
+  f_sf_pe    0.0087 192.168.0.10    7459 0110a925/00001603  n= 2024  phase  51366  size    804
+  f_sf_cv    0.0095 192.168.0.10    7455 0110a925/00001603  n= 2026  phase  51490  size    804
+  f_sf_ctrl  0.0097 192.168.0.10    7453 0110a925/00001603  n= 2026  phase  51414  size    804
+  f_traj     0.0165 192.168.0.10    7453 011035de/00001703  n=  598  phase  25506  size   7772
+  f_traj_pe  0.0166 192.168.0.10    7459 011035de/00001703  n=  598  phase  25723  size   7772
+  f_traj_cv  0.0199 192.168.0.10    7455 011035de/00001703  n=  598  phase  25902  size   7772
+  f_pred_pe  0.0277 192.168.0.12    7459 0110a7ac/00001c03  n= 1007  phase  11553  size   2868
+  f_pred     0.0319 192.168.0.12    7451 0110a7ac/00001c03  n=  933  phase  11576  size   2868
+cycles analysed: 17925131251..17925131768 (518)
+
+messages per flow in the analysed cycles (expected = producer jobs with new input per cycle), arrival - planned (us), size:
+  f_sd       sd    ->gate   q7 n=  518 expected   518  arrival-planned med     12 min      9 p99     18 max     27  size    104
+  f_ctrl     ctrl  ->sd     q7 n= 1036 expected  1036  arrival-planned med     14 min  -2904 p99     19 max     24  size    168
+  f_odom     veh   ->sf     q7 n= 2072 expected  2072  arrival-planned med     26 min     11 p99     35 max     81  size    804
+  f_ptraj    ctrl  ->cv     q6 n= 1036 expected  1036  arrival-planned med   -141 min  -3111 p99    112 max    117  size   4428
+  f_gear     veh   ->sd     q7 n= 2072 expected  2072  arrival-planned med     69 min     47 p99    105 max    165  size    104
+  f_accel    veh   ->cruise q6 n= 2072 expected  2072  arrival-planned med     81 min     41 p99    137 max    209  size    452
+  f_olf      olf   ->track  q6 n=  518 expected   518  arrival-planned med     45 min     21 p99     59 max     84  size   1500
+  f_obj      dag   ->olf    q6 n=  518 expected   518  arrival-planned med     52 min     26 p99     79 max     81  size   1500
+  f_ref      dag   ->pe     q6 n=  518 expected   518  arrival-planned med   -225 min   -231 p99   -199 max   -194  size   9180
+  f_sf_pe    sf    ->pe     q6 n= 1554 expected  1554  arrival-planned med      6 min   -653 p99     18 max     36  size    804
+  f_sf_cv    sf    ->cv     q6 n= 1554 expected  1554  arrival-planned med     28 min   -890 p99    167 max    206  size    804
+  f_sf_ctrl  sf    ->ctrl   q7 n= 1554 expected  1554  arrival-planned med     44 min   -917 p99     50 max     81  size    804
+  f_traj     pv    ->ctrl   q7 n=  518 expected   518  arrival-planned med   -414 min   -468 p99   -199 max   -192  size   7772
+  f_traj_pe  pv    ->pe     q6 n=  518 expected   518  arrival-planned med   -444 min   -474 p99   -256 max   -126  size   7772
+  f_traj_cv  pv    ->cv     q6 n=  518 expected   518  arrival-planned med   -638 min   -884 p99   -574 max   -430  size   7772
+  f_pred_pe  pred  ->pe     q6 n=  518 expected   518  arrival-planned med   -264 min   -317 p99    -70 max    108  size   5708
+  f_pred     pred  ->cruise q6 n=  518 expected   518  arrival-planned med   -390 min   -443 p99   -195 max    -14  size   5708
+
+node timing (cycles analysed): exec_us p99 / max, release jitter p99 / max (us)
+  olf     n=  518  exec p99     82 max    101   late p99    5 max      6
+  track   n=  518  exec p99    602 max    624   late p99    8 max      8
+  pred    n=  518  exec p99    418 max    451   late p99    6 max      7
+  cruise  n=  518  exec p99    691 max    747   late p99    5 max      8
+  vs      n=  518  exec p99   3587 max   3792   late p99    5 max      6
+  pv      n=  518  exec p99    586 max    597   late p99    5 max      5
+  ctrl    n= 1036  exec p99   1656 max   2063   late p99    5 max      7
+  gate    n=  518  exec p99    155 max    180   late p99    5 max      7
+  veh     n= 2072  exec p99    500 max   1318   late p99    6 max    182
+  sf      n= 2072  exec p99     95 max    161   late p99    5 max      8
+  sd      n=  518  exec p99     70 max     96   late p99    5 max      6
+  cv      n=  518  exec p99    205 max    285   late p99    8 max     10
+  pe      n=  518  exec p99    389 max    398   late p99    5 max      7
+
+chains: data age of every sink job (ms)
+  E1  dag->olf->track->pred->cruise->vs->pv->ctrl->gate    n= 518 min   31.12 med   31.14 p99   31.16 max   31.19  L  150  violations 0
+  E2  veh->sf->ctrl->gate                                  n= 518 min   30.97 med   31.13 p99   31.16 max   31.18  L  175  violations 0
+  E3  veh->sf->cruise->vs->pv->ctrl->gate                  n= 518 min   56.12 med   56.13 p99   56.16 max   56.18  L  175  violations 0
+  E4  veh->sd->gate                                        n= 518 min   81.12 med   81.13 p99   81.16 max   81.18  L  175  violations 0
+  E5  ctrl->sd->gate                                       n= 518 min   81.12 med   81.13 p99   81.16 max   81.18  L  150  violations 0
+  E6  pv->ctrl->cv                                         n= 518 min   11.06 med   11.14 p99   11.21 max   11.29  L  150  violations 0
+  E7  veh->sf->pe                                          n= 518 min   38.21 med   38.29 p99   38.39 max   38.40  L  125  violations 0
+  E8  pred->pe                                             n= 518 min    3.21 med    3.29 p99    3.39 max    3.40  L  100  violations 0
+  E9  veh->cruise->vs->pv->ctrl->gate                      n= 518 min   30.97 med   31.13 p99   31.16 max   31.18  L  175  violations 0
+
+JLD realization: consumer jobs that read producer job k or later / measured  (oldest index read)
+  e_cg      (0->0) ctrl  ->gate  :  518/ 518  oldest 0
+  e_cv      (0->0) cruise->vs    :  518/ 518  oldest 0
+  e_tp      (0->0) track ->pred  :  518/ 518  oldest 0
+  e_vp      (0->0) vs    ->pv    :  518/ 518  oldest 0
+  f_ctrl    (1->0) ctrl  ->sd    :  518/ 518  oldest 1
+  f_gear    (1->0) veh   ->sd    :  518/ 518  oldest 2
+  f_obj     (0->0) dag   ->olf   :  518/ 518  oldest 0
+  f_odom    (3->3) veh   ->sf    :  518/ 518  oldest 3
+  f_olf     (0->0) olf   ->track :  518/ 518  oldest 0
+  f_pred    (0->0) pred  ->cruise:  518/ 518  oldest 0
+  f_pred_pe (0->0) pred  ->pe    :  518/ 518  oldest 0
+  f_ptraj   (0->0) ctrl  ->cv    :  518/ 518  oldest 0
+  f_traj    (0->0) pv    ->ctrl  :  518/ 518  oldest 0
+  f_traj    (0->1) pv    ->ctrl  :  518/ 518  oldest 0

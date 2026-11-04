@@ -1,0 +1,82 @@
+<CycloneDDS xmlns="https://cdds.io/config"><Domain id="any">
+  <General><Interfaces><NetworkInterface address="192.168.0.12"/></Interfaces><AllowMulticast>false</AllowMulticast>
+    <MaxMessageSize>1450B</MaxMessageSize><FragmentSize>1344B</FragmentSize></General>
+  <Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>32</MaxAutoParticipantIndex>
+    <SPDPInterval>5s</SPDPInterval>
+    <Peers>
+      <Peer address="192.168.0.12:7410"/>
+      <Peer address="192.168.0.12:7412"/>
+      <Peer address="192.168.0.12:7470"/>
+      <Peer address="192.168.0.12:7650"/>
+      <Peer address="192.168.0.12:7652"/>
+      <Peer address="192.168.0.12:7654"/>
+      <Peer address="192.168.0.12:7656"/>
+      <Peer address="192.168.0.12:7672"/>
+      <Peer address="192.168.0.12:7674"/>
+      <Peer address="192.168.0.12:7676"/>
+      <Peer address="192.168.0.12:7678"/>
+      <Peer address="192.168.0.12:7680"/>
+      <Peer address="192.168.0.12:7682"/>
+      <Peer address="192.168.0.12:7684"/>
+      <Peer address="192.168.0.12:7686"/>
+      <Peer address="192.168.0.12:7688"/>
+      <Peer address="192.168.0.12:7690"/>
+      <Peer address="192.168.0.12:7692"/>
+      <Peer address="192.168.0.12:7694"/>
+      <Peer address="192.168.0.12:7696"/>
+      <Peer address="192.168.0.12:7698"/>
+      <Peer address="192.168.0.12:7700"/>
+      <Peer address="192.168.0.12:7702"/>
+      <Peer address="192.168.0.12:7704"/>
+      <Peer address="192.168.0.12:7706"/>
+      <Peer address="192.168.0.12:7708"/>
+      <Peer address="192.168.0.12:7710"/>
+      <Peer address="192.168.0.12:7712"/>
+      <Peer address="192.168.0.12:7714"/>
+      <Peer address="192.168.0.12:7716"/>
+      <Peer address="192.168.0.12:7718"/>
+      <Peer address="192.168.0.12:7720"/>
+      <Peer address="192.168.0.12:7722"/>
+      <Peer address="192.168.0.12:7724"/>
+      <Peer address="192.168.0.12:7726"/>
+      <Peer address="192.168.0.12:7728"/>
+      <Peer address="192.168.0.12:7730"/>
+      <Peer address="192.168.0.12:7732"/>
+      <Peer address="192.168.0.12:7734"/>
+      <Peer address="192.168.0.12:7736"/>
+      <Peer address="192.168.0.12:7738"/>
+      <Peer address="192.168.0.12:7740"/>
+      <Peer address="192.168.0.12:7742"/>
+      <Peer address="192.168.0.12:7744"/>
+      <Peer address="192.168.0.12:7746"/>
+      <Peer address="192.168.0.12:7748"/>
+      <Peer address="192.168.0.12:7750"/>
+      <Peer address="192.168.0.12:7752"/>
+      <Peer address="192.168.0.12:7754"/>
+      <Peer address="192.168.0.12:7756"/>
+      <Peer address="192.168.0.12:7758"/>
+      <Peer address="192.168.0.12:7760"/>
+      <Peer address="192.168.0.12:7762"/>
+      <Peer address="192.168.0.12:7764"/>
+      <Peer address="192.168.0.12:7766"/>
+      <Peer address="192.168.0.12:7768"/>
+      <Peer address="192.168.0.12:7770"/>
+      <Peer address="192.168.0.12:7772"/>
+      <Peer address="192.168.0.12:7774"/>
+      <Peer address="192.168.0.12:7776"/>
+      <Peer address="192.168.0.12:7778"/>
+      <Peer address="192.168.0.12:7780"/>
+      <Peer address="192.168.0.12:7782"/>
+      <Peer address="192.168.0.12:7784"/>
+      <Peer address="192.168.0.12:7786"/>
+      <Peer address="192.168.0.12:7788"/>
+      <Peer address="192.168.0.12:7790"/>
+      <Peer address="192.168.0.12:7792"/>
+      <Peer address="192.168.0.12:7794"/>
+      <Peer address="192.168.0.12:7796"/>
+      <Peer address="192.168.0.12:7798"/>
+      <Peer address="192.168.0.12:7800"/>
+      <Peer address="192.168.0.12:7802"/>
+    </Peers></Discovery>
+  <Internal><HeartbeatInterval>10ms</HeartbeatInterval><AckDelay>0ms</AckDelay><NackDelay>0ms</NackDelay></Internal>
+</Domain></CycloneDDS>

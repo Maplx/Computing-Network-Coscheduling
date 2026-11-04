@@ -1,0 +1,282 @@
+% 10-21 group meeting: the method on the real TSN testbed.
+% Compile: pdflatex slides.tex (twice).  Figures: ./figures (TikZ).  All numbers: jld_pruning/cosynth/TESTBED_PLAN.md §4c-4d.
+% Comments "% say:" are speaking cues.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning}
+
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded]
+\setbeamercolor{frametitle}{fg=blue!40!black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamercolor{block title}{bg=blue!10,fg=blue!40!black}
+\setbeamercolor{block body}{bg=blue!3}
+
+\newcommand{\jld}[4]{#1\xrightarrow{(#3,#4)}#2}
+\DeclareMathOperator{\DA}{DA}
+
+\begin{document}
+
+
+% ---------------------------------------------------------------- 0. overview
+\begin{frame}{This week}
+  % say: last week the method; this week the method applied end to end on real hardware.
+  \begin{block}{What was done}
+    \begin{itemize}
+      \item The testbed (3 end stations, 8 TSN switches).
+            14 real Autoware tasks on 9 cores, 17 flows over three paths, 9 cause-effect chains with data-age bounds.
+
+      \item Tables, host shapers and GCLs were deployed; 60\,s runs; every job and every frame on PTP-synchronized clocks.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Result in one line}
+    In 518 observed hyperperiods (51.8\,s) all 14 JLDs were realized in every hyperperiod, all 4\,662 job chains met
+    their data-age bounds, every job ran inside its slot (release delay $\le 16\,\mu$s), and frames left the hosts
+    at the planned instant.
+  \end{block}
+  \vfill
+  Outline: platform $\to$ application and placement $\to$ what the method produced $\to$ measurements $\to$ what the hardware taught us.
+\end{frame}
+
+% ---------------------------------------------------------------- 1. platform
+\begin{frame}{Platform: three end stations on a chain of eight TSN switches}
+  % say: cabling is fixed; the three paths have 4, 5 and 8 switches; ES1-ES2 crosses the whole chain.
+  \input{figures/fig_topology.tex}
+\end{frame}
+
+\begin{frame}{Platform as an instance of the model}
+  \footnotesize
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{block}{Computing units}
+      \begin{itemize}
+        \item 3 ECUs, 2--3 task cores each (ES1 cores 1--3, ES2 2--3, ES3 2--4); the other cores hold the system
+              services, workqueues and NIC interrupts.
+        \item Every task pinned to one core (job thread SCHED\_FIFO, memory locked), several tasks per core; release jitter $\le 7\,\mu$s (p99).
+      \end{itemize}
+    \end{block}
+    \begin{block}{Links and switches}
+      \begin{itemize}
+        \item 1\,Gbit/s full duplex, one link per cable direction; 17 switch ports on the used paths; 2\,$\mu$s processing per hop.
+        \item Application frames in classes 7 and 6 (VLAN PCP, one queue each); one GCL per port.
+      \end{itemize}
+    \end{block}
+    \column{0.5\textwidth}
+    \begin{block}{Middleware constants (measured, fixed costs)}
+      \begin{itemize}
+        \item DDS receive cost 25\,$\mu$s; first hop $\ge$ job finish $+ 300\,\mu$s (DDS send cost and the host shaper).
+
+      \end{itemize}
+    \end{block}
+    \begin{block}{Hyperperiod}
+      $H = 100$\,ms (periods 100, 50, 25\,ms). The GCL cycle must divide $H$ and be $\le 16$\,ms: 10\,ms.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 2. application
+\begin{frame}{Application: 14 real Autoware components}
+  % say: nine were already in the testbed; five added this week; no synthetic tasks.
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llllrrr}
+    \toprule
+    task & Autoware component & ECU:core & role & $T$ (ms) & $C$ (ms) & exec p99 ($\mu$s) \\
+    \midrule
+    harness & stimulus: detected objects, reference trajectory & ES1 & source & 100 & 1 & -- \\
+    olf     & object\_lanelet\_filter                    & ES3:c3 & perception & 100 & 2 & 84 \\
+    track   & multi\_object\_tracker                     & ES2:c2 & perception & 100 & 3 & 598 \\
+    pred    & map\_based\_prediction                     & ES2:c3 & perception & 100 & 1 & 414 \\
+    cruise  & obstacle\_cruise\_planner                  & ES1:c3 & planning   & 100 & 3 & 706 \\
+    vs      & velocity\_smoother                         & ES1:c2 & planning   & 100 & 6 & 3620 \\
+    pv      & planning\_validator                        & ES1:c1 & planning   & 100 & 3 & 585 \\
+    ctrl    & trajectory\_follower (MPC + PID)           & ES3:c2 & control    & 50  & 4 & 1672 \\
+    gate    & vehicle\_cmd\_gate ($\to$ actuator)        & ES3:c3 & control    & 100 & 2 & 155 \\
+    veh     & simple\_planning\_simulator (the vehicle)  & ES3:c4 & source     & 25  & 1 & 488 \\
+    sf      & stop\_filter (localization)                & ES1:c3 & localization & 25 & 1 & 89 \\
+    sd      & shift\_decider                             & ES1:c1 & control    & 100 & 1 & 70 \\
+    cv      & control\_validator                         & ES2:c3 & monitoring & 100 & 1 & 189 \\
+    pe      & planning\_evaluator                        & ES3:c4 & monitoring & 100 & 1 & 390 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+  \begin{itemize}\footnotesize
+    \item $C$ = maximum execution time observed in the smoke runs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task graph: 14 tasks, 17 flows, 9 local edges}
+  % say: three colours = three paths; grey = same host; sources at the top (harness, vehicle); sinks gate, cv, pe.
+  \input{figures/fig_dag.tex}
+\end{frame}
+
+\begin{frame}{Flows and chains}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{lllrrc}
+      \toprule
+      flow & edge & path & bytes & frames/$H$ & class \\
+      \midrule
+      f\_obj     & harness $\to$ olf & ES1$\to$ES3 & 1588 & 1 & 6 \\
+      f\_ref     & harness $\to$ pe  & ES1$\to$ES3 & 9268 & 1 & 6 \\
+      f\_olf     & olf $\to$ track   & ES3$\to$ES2 & 1588 & 1 & 6 \\
+      f\_pred    & pred $\to$ cruise & ES2$\to$ES1 & 8636 & 1 & 6 \\
+      f\_pred\_pe& pred $\to$ pe     & ES2$\to$ES3 & 8636 & 1 & 6 \\
+      f\_traj    & pv $\to$ ctrl     & ES1$\to$ES3 & 14712 & 1 & 7 \\
+      f\_traj\_pe& pv $\to$ pe       & ES1$\to$ES3 & 14712 & 1 & 6 \\
+      f\_traj\_cv& pv $\to$ cv       & ES1$\to$ES2 & 14712 & 1 & 6 \\
+      f\_ptraj   & ctrl $\to$ cv     & ES3$\to$ES2 & 4516 & 2 & 6 \\
+      f\_ctrl    & ctrl $\to$ sd     & ES3$\to$ES1 & 168  & 2 & 7 \\
+      f\_odom    & veh $\to$ sf      & ES3$\to$ES1 & 804  & 4 & 7 \\
+      f\_accel   & veh $\to$ cruise  & ES3$\to$ES1 & 452  & 4 & 6 \\
+      f\_gear    & veh $\to$ sd      & ES3$\to$ES1 & 104  & 4 & 7 \\
+      f\_sf\_ctrl& sf $\to$ ctrl     & ES1$\to$ES3 & 836  & 4 & 7 \\
+      f\_sf\_pe  & sf $\to$ pe       & ES1$\to$ES3 & 836  & 4 & 6 \\
+      f\_sf\_cv  & sf $\to$ cv       & ES1$\to$ES2 & 836  & 4 & 6 \\
+      f\_sd      & sd $\to$ gate     & ES1$\to$ES3 & 988  & 1 & 7 \\
+      \bottomrule
+    \end{tabular}
+    \column{0.46\textwidth}
+    \scriptsize
+    One frame per producer job; 39 frames per hyperperiod. Bytes = largest UDP datagram of the message in a 40\,s capture.
+    Class = traffic class (VLAN PCP) and switch queue: 7 for the inputs of the control tasks sf, sd, ctrl, gate; 6 otherwise.
+    \vspace{2mm}
+
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l>{\raggedright\arraybackslash}p{3.8cm}r}
+      \toprule
+      chain & tasks & $L_E$ (ms) \\
+      \midrule
+      $E_1$ & harness$\to$olf$\to$track$\to$pred$\to$cruise $\to$vs$\to$pv$\to$ctrl$\to$gate & 150 \\
+      $E_2$ & veh$\to$sf$\to$ctrl$\to$gate & 175 \\
+      $E_3$ & veh$\to$sf$\to$cruise$\to$vs$\to$pv$\to$ctrl$\to$gate & 175 \\
+      $E_4$ & veh$\to$sd$\to$gate & 175 \\
+      $E_5$ & ctrl$\to$sd$\to$gate & 150 \\
+      $E_6$ & pv$\to$ctrl$\to$cv & 150 \\
+      $E_7$ & veh$\to$sf$\to$pe & 125 \\
+      $E_8$ & pred$\to$pe & 100 \\
+      $E_9$ & veh$\to$cruise$\to$vs$\to$pv$\to$ctrl$\to$gate & 175 \\
+      \bottomrule
+    \end{tabular}
+    \vspace{2mm}
+
+    $L_E$ = sum of the distinct periods on the chain (the WATERS convention).
+    Sensor-to-actuator chains end at the gate.
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{Task-to-core mapping}
+  % say: the placement is an input; two or three tasks per core so that the compute side of the check is exercised.
+  \centering
+  \begin{tabular}{lllll}
+    \toprule
+    ECU & task core & task core & task core & task core \\
+    \midrule
+    ES1 (planning, localization) & c1: pv, sd & c2: vs & c3: cruise, sf & c4: harness \\
+    ES2 (perception) & c1: track & c2: pred, cv & -- & -- \\
+    ES3 (vehicle, control) & c1: ctrl & c2: olf, gate & c3: veh, pe & -- \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+  \begin{itemize}\footnotesize
+    
+    \item Utilization per core 4--12\,\% (WCET-based); jobs of two tasks on one core must not overlap: the schedule decides their order.
+    
+  \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{The compute schedule, one hyperperiod}
+  % say: every box is a job slot of length WCET; the chain E1 runs through nine slots in 21 ms.
+  \input{figures/fig_gantt.tex}
+\end{frame}
+
+
+
+\begin{frame}{Result 1: every job ran inside its slot}
+  \centering
+  \scriptsize
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    task & $C$ (ms) & jobs & max start $-$ planned ($\mu$s) & max end $-$ planned ($\mu$s) & beyond slot & deadline misses \\
+    \midrule
+    olf & 2 & 850 & 6 & 1156 & 0 & 0 \\
+    track & 3 & 845 & 16 & 1425 & 0 & 0 \\
+    pred & 1 & 846 & 11 & 472 & 0 & 0 \\
+    cruise & 3 & 651 & 8 & 1625 & 0 & 0 \\
+    vs & 6 & 651 & 7 & 4665 & 0 & 0 \\
+    pv & 3 & 651 & 7 & 1901 & 0 & 0 \\
+    ctrl & 4 & 1700 & 8 & 2462 & 0 & 0 \\
+    gate & 2 & 850 & 6 & 726 & 0 & 0 \\
+    veh & 1 & 3400 & 12 & 571 & 0 & 0 \\
+    sf & 1 & 2599 & 10 & 159 & 0 & 0 \\
+    sd & 1 & 651 & 7 & 90 & 0 & 0 \\
+    cv & 1 & 845 & 11 & 268 & 0 & 0 \\
+    pe & 1 & 850 & 6 & 418 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+  
+\end{frame}
+
+\begin{frame}{Result 2: all 14 JLDs realized, all 9 bounds met}
+  \input{figures/fig_results.tex}
+  \vspace{-2mm}
+  \begin{itemize}\footnotesize
+    \item Every JLD: realized in 518 of 518 hyperperiods (the oldest producer index read is never below $k$).
+    \item 4\,662 job chains measured, 0 violations. 
+  \end{itemize}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 7. simulation
+\begin{frame}{Simulation: set-up, and what counts as success}
+  % say: the testbed is one instance; the simulation compares the method with three published methods on random instances.
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{block}{Random instances (20 per point, the same 20 at every $\alpha$)}
+      \scriptsize
+      \begin{itemize}
+        \item 12 periodic tasks, periods from $\{10,20,50,100\}$\,ms (hyperperiod 100\,ms), WCET 1--6\,\% of the period,
+              placed at random on 3 end stations $\times$ 3 cores (6--9 cores used).
+        \item 4 cause-effect chains of 3--6 tasks, each visiting at least two end stations; on average 9 flows
+              (message sizes = the ten sizes measured on the testbed) and 4 local edges, 45 frames per hyperperiod.
+        \item Topology: the 3 end stations on a line of 4 switches, 12 directed links, 1\,Gbit/s, two traffic classes. Loads are light: links $\approx 1$\,\%, cores $\approx 12$\,\%.
+        \item Bounds $L_E = \alpha \cdot \sum$ distinct periods of the chain ($\alpha = 1$: the WATERS convention); 60\,s per method and instance.
+      \end{itemize}
+    \end{block}
+    \column{0.5\textwidth}
+    \begin{block}{Success rate}
+      \scriptsize
+      \medskip
+      \textbf{Success} = the schedule is produced, every frame is delivered within a hyperperiod, and every job chain's
+      data age is bounded.\quad \textbf{Success rate} = successed instances / 20.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Simulation: success rate against the tightness of the bounds}
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/sim_alpha_success.png}
+
+
+\end{frame}
+
+
+\end{document}

@@ -1,0 +1,14 @@
+{
+ "g_grid": 65,
+ "g_loc": 18,
+ "occ_out": 20,
+ "g_det": 62,
+ "g_plan": 46,
+ "g_lidarpre_top": 29,
+ "rof_top": 15,
+ "ndt": 61,
+ "dec_left": 2,
+ "dec_right": 2,
+ "g_lidarpost_left": 2,
+ "g_lidarpost_right": 2
+}

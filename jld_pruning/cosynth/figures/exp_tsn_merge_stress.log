@@ -1,0 +1,23 @@
+
+=== FIFO stress, 1 queue(s) per switch port, 3-6 flows:  1528 JLD sets;  not schedulable on TSN 698 (46%);  of these 643 also fail on a plain network, 55 fail only because of FIFO
+    check                                                        caught / not schedulable   caught / FIFO-only  wrong      ms
+    table only (transmission time, no resource)                     0 / 698       0%       0 / 55       0%      0     0.9
+    pairs of same-queue frames (what the worked example used)     597 / 698      86%      40 / 55      73%      0     5.8
+    interleavings per link, link as a plain resource              635 / 698      91%       0 / 55       0%      0     4.3
+    interleavings per link + FIFO along shared paths              690 / 698      99%      47 / 55      85%      0     5.4
+    interleavings per link and per CU + FIFO                      690 / 698      99%      47 / 55      85%      0     5.6
+    all of the above                                              698 / 698     100%      55 / 55     100%      0     7.8
+    exact referee: 55 ms per set;  sets where a link/CU table hit the size cap: 0
+    (18 s)
+
+=== FIFO stress, 2 queue(s) per switch port, 3-6 flows:  1568 JLD sets;  not schedulable on TSN 707 (45%);  of these 666 also fail on a plain network, 41 fail only because of FIFO
+    check                                                        caught / not schedulable   caught / FIFO-only  wrong      ms
+    table only (transmission time, no resource)                     0 / 707       0%       0 / 41       0%      0     0.9
+    pairs of same-queue frames (what the worked example used)     325 / 707      46%       1 / 41       2%      0     3.6
+    interleavings per link, link as a plain resource              658 / 707      93%       0 / 41       0%      0     4.8
+    interleavings per link + FIFO along shared paths              690 / 707      98%      31 / 41      76%      0     5.5
+    interleavings per link and per CU + FIFO                      690 / 707      98%      31 / 41      76%      0     5.8
+    all of the above                                              699 / 707      99%      40 / 41      98%      0     7.2
+    exact referee: 40 ms per set;  sets where a link/CU table hit the size cap: 0
+    (16 s)
+saved C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\figures\exp_tsn_merge_stress.json

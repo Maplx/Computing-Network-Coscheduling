@@ -1,0 +1,17 @@
+% run TBBIG3VER_A1, chains T01..R08: job chains (one per sink job, 228 hyperperiods) within / outside the bound
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, bar width=4pt, width=6.6cm, height=5.7cm, xmin=0, xmax=456, clip=false,
+  y dir=reverse, ytick=data, symbolic y coords={T01,T02,T03,T04,T05,T06,T07,T08,L01,L02,L03,L04,L05,L06,L07,L08,R01,R02,R03,R04,R05,R06,R07,R08}, yticklabels={E1\,(450),E2\,(600),E3\,(550),E4\,(450),E5\,(550),E6\,(450),E7\,(550),E8\,(500),E9\,(400),E10\,(500),E11\,(450),E12\,(400),E13\,(450),E14\,(400),E15\,(450),E16\,(400),E17\,(400),E18\,(500),E19\,(450),E20\,(400),E21\,(450),E22\,(400),E23\,(450),E24\,(400)},
+  enlarge y limits=0.04, xtick={0,100,...,400}, xlabel={job chains in the analysed window (one per sink job)},
+  tick label style={font=\tiny}, label style={font=\tiny}, axis line style={gray!60}, xmajorgrids, grid style={gray!20},
+  legend style={at={(0,1.01)}, anchor=south west, legend columns=2, font=\tiny, draw=none, /tikz/every even column/.append style={column sep=4pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.25cm,0.08cm);}]
+\addplot[fill=blue!65, draw=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.style={anchor=east, font=\tiny, text=white, inner sep=0.5pt, xshift=-1pt}]
+  coordinates {(429,T01) [27 outside (5.9\,\%)] (282,T02) [] (423,T03) [33 outside (7.2\,\%)] (429,T04) [27 outside (5.9\,\%)] (423,T05) [33 outside (7.2\,\%)] (427,T06) [29 outside (6.4\,\%)] (232,T07) [] (278,T08) [] (456,L01) [] (453,L02) [3 outside (0.7\,\%)] (452,L03) [4 outside (0.9\,\%)] (456,L04) [] (452,L05) [4 outside (0.9\,\%)] (453,L06) [3 outside (0.7\,\%)] (454,L07) [2 outside (0.4\,\%)] (440,L08) [16 outside (3.5\,\%)] (456,R01) [] (452,R02) [4 outside (0.9\,\%)] (452,R03) [4 outside (0.9\,\%)] (456,R04) [] (452,R05) [4 outside (0.9\,\%)] (453,R06) [3 outside (0.7\,\%)] (452,R07) [4 outside (0.9\,\%)] (439,R08) [17 outside (3.7\,\%)]};
+\addplot[fill=red!75!orange, draw=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.style={anchor=east, font=\tiny, text=white, inner sep=0.5pt, xshift=-1pt}]
+  coordinates {(27,T01) [] (174,T02) [174 outside (38.2\,\%)] (33,T03) [] (27,T04) [] (33,T05) [] (29,T06) [] (224,T07) [224 outside (49.1\,\%)] (178,T08) [178 outside (39.0\,\%)] (0,L01) [] (3,L02) [] (4,L03) [] (0,L04) [] (4,L05) [] (3,L06) [] (2,L07) [] (16,L08) [] (0,R01) [] (4,R02) [] (4,R03) [] (0,R04) [] (4,R05) [] (3,R06) [] (4,R07) [] (17,R08) []};
+\legend{within the bound ($\mathrm{DA} \le L$), outside the bound ($\mathrm{DA} > L$)}
+\end{axis}
+\end{tikzpicture}

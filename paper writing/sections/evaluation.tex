@@ -1,0 +1,250 @@
+% ============================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+The evaluation has two parts. In simulation, the method is compared with
+three published methods by their schedulability ratio---the fraction of
+random instances for which a method finds a schedule that passes the same
+check---as the CU and link utilization rise
+(Section~\ref{subsec:eval-sim}). On a TSN testbed, the Autoware
+components of a real application execute the schedule that the method
+produces, and the data ages and the reads that actually occur are
+measured (Section~\ref{subsec:eval-tb}). The second part is the main one.
+
+\subsection{Simulation}
+\label{subsec:eval-sim}
+
+\paragraph{Instances}
+The platform is modelled after the testbed: three ECUs with three CUs each,
+connected through a line of four TSN switches by 1\,Gbit/s links;
+store-and-forward with 2\,\textmu s of switch processing per hop; two
+traffic classes, 7 and 6, with one FIFO queue per class on every switch
+port. An instance has 16 periodic tasks with periods from
+$\{10,20,50,100\}$\,ms ($H=100$\,ms), placed at random on the CUs with
+several tasks per CU; the execution times are drawn by UUniFast for a
+target utilization per CU. The task graph is a random DAG; an edge between
+two ECUs is a flow with one frame per producer job, whose size is drawn
+from ten message sizes measured on the testbed and scaled to a target link
+utilization. Six cause-effect chains of 3--6 tasks, each with at least
+one remote edge, carry the bound $L_E=1.5\cdot\sum$ of the distinct
+periods on the chain. Two sweeps are run: the target utilization of the busiest CU
+from 0.1 to 0.8 at a link utilization of 0.3, and the target link
+utilization from 0.1 to 1.0 at a CU utilization of 0.3. Every point uses
+the same 40 random seeds, with the instance scaled to the target, so that
+the points of a sweep differ only in load. Every method gets 120\,s per
+instance on 6 workers.
+
+\paragraph{Referee}
+One procedure, called the referee in the following, judges every
+method's output. A schedule is accepted if it
+is valid (jobs within their periods, no overlap on any CU or link, hops in
+route order with store-and-forward, first hop after the producer finishes),
+if the GCLs derived from it let a discrete-event simulation of the network
+over six hyperperiods---with one FIFO queue per class on every port, strict
+priority between classes and gates derived from the schedule---deliver
+every frame within a hyperperiod of its release, and if, in the simulated
+steady state, every sink job's data age is within its bound, with jobs
+reading the latest data that has actually arrived. Ties between frames
+that enter a queue in the same microsecond are broken against the
+schedule.
+
+\paragraph{Methods}
+\emph{Ours} runs Generate with the Check (the Rule-1 tables are capped at
+$2\cdot 10^5$ states; a resource above the cap is skipped, so the Check
+remains a necessary condition), solves every completed set with CP-SAT,
+and returns the first schedule that the referee accepts. \emph{Becker'16}
+is the JLD synthesis of Becker et al.~\cite{becker2016rtcsa} (one JLD per
+task pair, chains longest first), applied to the task set in which every
+flow is a task with the producer's period and the route's transmission
+time as execution time; its JLD set is scheduled with the same CP-SAT.
+\emph{Verucchi'20} is the single-rate DAG generation of Verucchi et
+al.~\cite{verucchi2020rtas}, with every hop a task, the arrangement space
+sampled uniformly when it exceeds 20\,000 combinations, and its own list
+scheduler (which does not know the queues) producing the schedule.
+\emph{McLean'22} is the simulated annealing over offsets and local
+deadlines of McLean et al.~\cite{mclean2022frontiers} with its list
+scheduler for flows and communicating tasks, without JLDs; since the
+published method's first solution is rejected by the referee for queue
+backlog on almost every instance, it runs with the frame-isolation
+constraint of~\cite{craciunas2016rtns} added to its list scheduler. Each
+method returns its own output; the schedulability ratio of a method is
+the fraction of instances on which this output is accepted by the
+referee, and the time is the time to produce it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_sim.pdf}
+\caption{Simulation: schedulability ratio over 40 instances per point,
+against the utilization of the busiest CU (left, link utilization 0.3)
+and of the busiest link (right, CU utilization 0.3). McLean'22 runs with
+frame isolation.}
+\label{fig:sim}
+\end{figure}
+
+\paragraph{Results}
+Figure~\ref{fig:sim} gives the schedulability ratios. Our method has the
+highest ratio at every load of both sweeps. Its median time to the output is 1--3\,s (19\,s at the
+highest CU load at which it still solves an instance), against 1--4\,s for
+Becker'16, 1--5\,s for McLean'22 and the full 120\,s for Verucchi'20,
+which always uses its budget. Becker'16 is ``unsuccessful'' on most
+instances because it adds one JLD per task pair and the network tasks
+consume these pairs. Part of the schedules selected by Verucchi'20 are
+rejected because its list scheduler ignores the queue order. McLean'22 is
+competitive only at the lightest loads. The failures of our method at high load are of two
+kinds: instances for which no DA-guaranteed set exists, and instances on
+which the enumeration does not finish within the budget. The second kind
+is the cost of the Check: propagation and Rule~2 are polynomial, but
+Rule~1 enumerates the orders of a resource exactly, which is exponential in
+the number of streams on it; the cap on its tables was necessary to keep
+the method within the budget.
+
+\paragraph{The guarantee without the timetable}
+Lemma~\ref{lem:bound} states that the data-age bounds hold in every
+schedule that respects the JLDs, not only in the one constructed. To test
+this, the solutions of a third instance set (12 tasks, four chains) were
+executed without their timetables: work-conserving non-preemptive EDF on
+every CU, execution times drawn uniformly between half the WCET and the
+WCET, ungated priority queues on the ports, five random draws per
+instance. With our JLD sets enforced as precedence constraints, 0 of 9\,170
+sink jobs exceeded its bound in 65 runs. A timetable constructed by CP-SAT
+without JLDs for the same instances, executed the same way, exceeded the
+bound in 5.8\,\% of its sink jobs, and the schedules of Verucchi'20 in
+4.3\,\%; at the same time, EDF missed more deadlines under the JLDs (7.4
+per run against 1.2), since the precedence constraints restrict it.
+
+\subsection{Testbed}
+\label{subsec:eval-tb}
+
+\paragraph{Platform}
+The testbed consists of three Linux end stations and eight TTTech DE-IP
+TSN switches, connected by 1\,Gbit/s Ethernet and synchronized by gPTP.
+The end stations are ES1 (Intel i7-7700, 4 cores), ES2 (i7-11700, 8
+cores) and ES3 (i5-8500, 6 cores); they run ROS\,2 Humble with Cyclone
+DDS. Five of the eight switches lie on the paths between the end stations
+(Figure~\ref{fig:tb-topology}). Scheduled frames use the traffic classes
+7 and 6, and the gate control lists are installed on the eleven switch
+ports that the flows traverse. Every task is one process pinned to one
+core, and a time-triggered loader releases its jobs at the instants of the
+computed schedule. Every end station runs a time-aware shaper (Linux
+\texttt{taprio}) on its NIC whose windows are the planned first-hop
+transmissions of its flows, so that a frame leaves the end station at its
+planned instant and not when the application publishes it. The switches'
+gate cycle is limited to 16\,ms, shorter than the hyperperiod of 100\,ms,
+so a gate control list cannot hold one window per planned frame; the lists
+repeat every 1\,ms and open a class at the offsets within the millisecond
+at which one of its frames is planned (from 150\,\textmu s before the
+planned transmission to 250\,\textmu s after its end), while the order of
+the frames is set by the shapers of the end stations. The platform enters
+the model through constants: the send path (300\,\textmu s between the
+end of a job and the earliest departure of its frame, plus 4.6\,ms per MB
+of serialization), the receive path (1\,ms between the arrival of a frame
+and its visibility to the consumer, plus 4\,ms per MB), 2\,ms between
+producer and consumer on local edges whose messages exceed 100\,KB, and
+messages larger than one Ethernet frame, which are transmitted as trains
+of frames.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_tb_topology.tex}
+\caption{The testbed and the paths of the application's flows. Five of
+the eight switches forward the application's traffic; the percentages are
+the planned link loads per hyperperiod.}
+\label{fig:tb-topology}
+\end{figure*}
+
+\paragraph{Application}
+The application is the sensing, localization, perception, planning and
+control of Autoware, driven by the sensor data of the Autoware sample
+recording (three lidars, an IMU and the wheel-speed sensor), which is
+replayed on ES3. It consists of 55 Autoware components: the three lidar
+pipelines (driver, two crop-box filters, distortion correction,
+ring-outlier filter), the concatenation of the three clouds and the
+occupancy grid map with its filters, the NDT scan matcher with its
+downsampling filters, the EKF localizer with the IMU and wheel-speed
+pipeline, the obstacle detection from the voxel filter to the map-based
+prediction, the planning stack from the behavior path planner to the
+planning validator, and the trajectory follower. Components that pass
+point clouds to each other were grouped into one task that runs them in
+order within one job, because copying multi-megabyte clouds between
+processes otherwise dominates the execution times. This gives 19 tasks on
+11 cores of the three end stations (Figure~\ref{fig:tb-dag}), with
+periods of 100\,ms, and 50\,ms for the vehicle-state tasks and the
+controller. Thirteen edges cross the network---among them the 3\,MB cloud
+of the top lidar and two 300\,KB clouds from ES3 to ES2, and the 1\,MB
+obstacle cloud from ES2 to ES1---and load each of the five links from ES3
+to ES2 to 29.6\,\% and the links from ES2 to ES1 to 9.6\,\%; 20 edges are
+local. The 38 cause-effect chains are all paths from the five sensor tasks
+to the controller, with 4 to 10 tasks each; the bound of a chain is the
+sum of its WCETs and transmission times, rounded up to a multiple of
+50\,ms, plus 200\,ms (250--600\,ms). With a margin of 100 or 150\,ms
+instead of 200\,ms, Generate proves that no DA-guaranteed set exists.
+With 200\,ms it produced one minimal DA-guaranteed set of 15 JLDs, and
+CP-SAT the schedule, within seconds each.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_tb_dag.tex}
+\caption{The application: 19 tasks (WCET in ms, period in ms, core), 13
+flows and 20 local edges. Five sources (three lidars, IMU, wheel speed),
+one sink (the controller).}
+\label{fig:tb-dag}
+\end{figure*}
+
+\paragraph{Measurement}
+The run lasts 180\,s. The three end stations capture their incoming
+frames with kernel timestamps on the gPTP clock, and every job logs its
+release, start and finish. From the captures and the logs, every frame is
+attributed to its flow and to the producer job that sent it; the producer
+job that a consumer job read is reconstructed as the latest message of the
+flow that was visible when the job started; the job chain of every sink
+job is traced back through these reads, and its data age is computed as
+in Section~\ref{subsec:da}. A JLD is realized in a consumer job if the
+job read the designated producer job or a later one. The recording lasts
+30\,s and is replayed in a loop; all numbers are over the 228
+hyperperiods of its second replay, after the localization has converged.
+
+\paragraph{Results}
+Figure~\ref{fig:tb-results} shows the measured data ages of every chain
+against its bound. Of the 456 job chains of a chain (two sink jobs per
+hyperperiod), 35 chains have at least 99.6\,\% within the bound, and the
+three chains through the obstacle cloud and the planner 96.7--96.9\,\%. Of the 15 JLDs, 14 were realized in
+all 228 consumer jobs and one in 227. The job chains outside the bound do
+not come from the schedule. Every job started within 221\,\textmu s of
+its planned instant (within 60\,\textmu s for every task but one) and
+finished within its WCET, and the frames of the point clouds arrived at
+ES2 at their planned instants in every hyperperiod. Yet in nine
+hyperperiods the occupancy-grid task received none of its three clouds:
+the messages reached the host on time and were lost or delayed on the way
+into the application, inside the ROS\,2/DDS middleware. The planned data
+age of the three chains through the obstacle cloud lies 88--99\,ms below
+their bounds, less than one hyperperiod, so each of these hyperperiods
+costs them a violation; the other chains have more than one hyperperiod of
+margin, and their violations, at most two per chain, fall in three
+hyperperiods.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tb_results.pdf}
+\caption{Measured data age of every chain against its bound, under the
+schedule of our method and under the deployed schedule of Verucchi'20:
+minimum, median and maximum over the 456 job chains of 228 hyperperiods.}
+\label{fig:tb-results}
+\end{figure*}
+
+\paragraph{A published method on the testbed}
+For the same application, the DAG generation of Verucchi et
+al.~\cite{verucchi2020rtas} (every hop a computing job) was given the
+bounds and 600\,s on four workers. Of the $2.9\cdot 10^6$ candidate DAGs
+it examined, 212 met every bound and 3\,155 were schedulable by its list
+scheduler, but none was both, so it returned its best schedulable
+candidate, which by its own analysis exceeds the bound on four chains. The
+referee of Section~\ref{subsec:eval-sim}, extended with the platform
+constants above, rejects this schedule: 19 frames are transmitted before
+the host can hand them over, 7 consumers start before their data can be
+visible, and one pair of frames is ordered against the FIFO. Deployed
+anyway (Figure~\ref{fig:tb-results}), it kept the three chains
+through the top lidar and the planner within their bounds in only
+51--62\,\% of their job chains, five further chains from the top lidar in
+93--94\,\%, and realized one JLD in 35\,\% of its consumer jobs; jobs and
+frames themselves were on time. The schedule of our method keeps 35 of
+the 38 chains within the bound in at least 99.6\,\% of their job chains.

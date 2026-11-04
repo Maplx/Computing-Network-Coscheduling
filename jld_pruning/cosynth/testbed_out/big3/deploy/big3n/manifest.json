@@ -1,0 +1,38 @@
+{
+ "tag": "big3n",
+ "made": "2026-10-24 17:41:17",
+ "placement": "big3",
+ "args": [
+  "--nocheck"
+ ],
+ "guard_us": 1000,
+ "alpha": 4.0,
+ "tasks": 63,
+ "flows": 34,
+ "chains": 13,
+ "jlds": 0,
+ "core_load_wcet": {
+  "es1:c1": 0.52,
+  "es2:c10": 0.57,
+  "es2:c11": 0.26,
+  "es2:c12": 0.41,
+  "es2:c2": 0.34,
+  "es2:c3": 0.57,
+  "es2:c4": 0.49,
+  "es3:c2": 0.18,
+  "es3:c3": 0.16,
+  "es3:c4": 0.58,
+  "es3:c5": 0.72
+ },
+ "max_link_load": 0.2963,
+ "rules": {
+  "cnc": 33,
+  "es2": 176,
+  "rs": 0
+ },
+ "md5": {
+  "tb.json": "3bd637c0ea73521394ac4cd60f36b919",
+  "tb.csv": "7434958fda56ab5f27062b285d645f8c",
+  "gcl.json": "be98341b1007e5cf02008f484866e1c2"
+ }
+}

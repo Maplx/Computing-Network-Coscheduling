@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""big3_verdict.py <run_dir> [tb.json]   (local) -- the BIG3 completion criterion on a run's analysis.txt
+(the BIG2 report's verdict needs vehicle laps, which do not exist in the rosbag setup, so it is always INVALID there).
+PASS only if
+  * every chain of the instance has measured data ages in >= 90 % of the analysed cycles (n >= 0.9 x cycles x sink
+    jobs per cycle), and its max data age is reported next to its bound L (violations counted, reported separately),
+  * every flow delivered >= 90 % of its expected messages in the analysed cycles,
+  * every flow's stream was matched to its producer by GUID prefix (analyzer line "[producer prefix ok]").
+Prints one line per chain and per failing flow, then PASS / FAIL with the reasons."""
+import json, os, re, sys
+rd = sys.argv[1]
+an = open(os.path.join(rd, "analysis.txt"), errors="replace").read()
+pj = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
+m = re.search(r"cycles analysed: (\d+)\.\.(\d+) \((-?\d+)\)", an)
+cycles = int(m.group(3)) if m else 0
+reasons = []
+# 10-25 (plan 7.1 D): a lap window (analyze_cap --lap) is ~24 s by construction -> 200 cycles (20 s) minimum there
+min_cycles = 200 if re.search(r"^lap \d+: bag started", an, re.M) else 300
+if cycles < min_cycles:
+    reasons.append(f"only {cycles} analysed cycles (< {min_cycles})")
+chains = {}
+for l in an.splitlines():
+    mm = re.match(r"\s+([A-Z][A-Z0-9]*)\s+(\S+->\S+)\s+n=\s*(\d+)\s+min\s+([\d.]+)\s+med\s+([\d.]+)\s+p99\s+([\d.]+)\s+max\s+([\d.]+)\s+L\s+(\d+)\s+violations\s+(\d+)", l)
+    if mm:
+        chains[mm.group(1)] = dict(path=mm.group(2), n=int(mm.group(3)), med=float(mm.group(5)), max=float(mm.group(7)),
+                                   L=int(mm.group(8)), viol=int(mm.group(9)))
+expected_chains, per_cycle = sorted(chains), {}
+if pj:
+    lst = pj["chains"] if isinstance(pj["chains"], list) else [dict(name=k, **v) for k, v in pj["chains"].items()]
+    expected_chains = [c["name"] for c in lst]
+    for c in lst:
+        per_cycle[c["name"]] = 100000 // pj["tasks"][c["tasks"][-1]]["T"]     # sink jobs per 100-ms cycle
+print(f"analysed cycles: {cycles}")
+print(f"{'chain':5s} {'n':>6s} {'need':>6s} {'med ms':>8s} {'max ms':>8s} {'L ms':>6s} {'viol':>6s}")
+for name in sorted(set(expected_chains) | set(chains), key=lambda s: (len(s), s)):   # 10-25: P1..P8, E2E (grouped) as well as E1..E13
+    c = chains.get(name)
+    need = int(0.9 * cycles * per_cycle.get(name, 1))
+    if c is None:
+        print(f"{name:5s} {'-':>6s} {need:6d}   NOT MEASURED"); reasons.append(f"{name} not measured"); continue
+    ok = c["n"] >= need
+    print(f"{name:5s} {c['n']:6d} {need:6d} {c['med']:8.1f} {c['max']:8.1f} {c['L']:6d} {c['viol']:6d}" + ("" if ok else "   <-- too few"))
+    if not ok:
+        reasons.append(f"{name} measured in {c['n']}/{need}")
+bad_flows, n_flows = [], 0
+for l in an.splitlines():
+    mm = re.match(r"\s+(f_\S+)\s+\S+\s*->\S+\s+q\d\s+n=\s*(\d+)\s+expected\s+(\d+)", l)
+    if mm:
+        n_flows += 1
+        n, ex = int(mm.group(2)), int(mm.group(3))
+        if ex and n < 0.9 * ex:
+            bad_flows.append(f"{mm.group(1)} {n}/{ex}")
+print(f"flows: {n_flows} analysed, {len(bad_flows)} below 90 %" + (": " + ", ".join(bad_flows) if bad_flows else ""))
+if bad_flows:
+    reasons.append(f"{len(bad_flows)} flows below 90 %")
+chosen = re.findall(r"^\s+(f_\S+)\s+[\d.]+\s+\S+\s+\d+\s+\S+\s+n=.*$", an, flags=re.M)
+sec = an.split("stream chosen per flow", 1)[1].split("cycles analysed", 1)[0] if "stream chosen per flow" in an else ""
+ok_gid = sec.count("[producer prefix ok]"); not_gid = sec.count("NOT the producer"); lines = [l for l in sec.splitlines() if l.strip().startswith("f_")]
+print(f"stream attribution: {ok_gid} of {len(lines)} chosen streams matched by producer GUID prefix, {not_gid} not the producer")
+if ok_gid < len(lines) or not lines:
+    reasons.append(f"GID match {ok_gid}/{len(lines)}")
+print("=== BIG3 " + ("PASS" if not reasons else "FAIL: " + "; ".join(reasons)))
+sys.exit(0 if not reasons else 1)

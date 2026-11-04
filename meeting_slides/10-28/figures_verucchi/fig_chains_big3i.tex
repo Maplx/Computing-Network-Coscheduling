@@ -1,0 +1,52 @@
+% the 38 cause-effect chains of big3ver_a (tb.json): name on the slides, tasks, bound L (ms)
+\begin{tabular}{@{}l l r@{}}
+\toprule
+chain & tasks & $L$ (ms) \\
+\midrule
+E1 & lidarpre\_top$\to$rof\_top$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$ctrl & 450 \\
+E2 & lidarpre\_top$\to$rof\_top$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$det$\to$plan$\to$ctrl & 600 \\
+E3 & lidarpre\_top$\to$rof\_top$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$plan$\to$ctrl & 550 \\
+E4 & lidarpre\_top$\to$rof\_top$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$ctrl & 450 \\
+E5 & lidarpre\_top$\to$rof\_top$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$plan$\to$ctrl & 550 \\
+E6 & lidarpre\_top$\to$rof\_top$\to$grid$\to$plan$\to$ctrl & 450 \\
+E7 & lidarpre\_top$\to$rof\_top$\to$grid$\to$occ\_out$\to$det$\to$plan$\to$ctrl & 550 \\
+E8 & lidarpre\_top$\to$rof\_top$\to$grid$\to$occ\_out$\to$plan$\to$ctrl & 500 \\
+E9 & dec\_left$\to$lidarpost\_left$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$ctrl & 400 \\
+E10 & dec\_left$\to$lidarpost\_left$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$det$\to$plan$\to$ctrl & 500 \\
+E11 & dec\_left$\to$lidarpost\_left$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$plan$\to$ctrl & 450 \\
+E12 & dec\_left$\to$lidarpost\_left$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$ctrl & 400 \\
+E13 & dec\_left$\to$lidarpost\_left$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$plan$\to$ctrl & 450 \\
+E14 & dec\_left$\to$lidarpost\_left$\to$grid$\to$plan$\to$ctrl & 400 \\
+E15 & dec\_left$\to$lidarpost\_left$\to$grid$\to$occ\_out$\to$det$\to$plan$\to$ctrl & 450 \\
+E16 & dec\_left$\to$lidarpost\_left$\to$grid$\to$occ\_out$\to$plan$\to$ctrl & 400 \\
+E17 & dec\_right$\to$lidarpost\_right$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$ctrl & 400 \\
+E18 & dec\_right$\to$lidarpost\_right$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$det$\to$plan$\to$ctrl & 500 \\
+E19 & dec\_right$\to$lidarpost\_right$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$plan$\to$ctrl & 450 \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}{@{}l l r@{}}
+\toprule
+chain & tasks & $L$ (ms) \\
+\midrule
+E20 & dec\_right$\to$lidarpost\_right$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$ctrl & 400 \\
+E21 & dec\_right$\to$lidarpost\_right$\to$grid$\to$loc$\to$ndt$\to$ekf$\to$sf$\to$t2a$\to$plan$\to$ctrl & 450 \\
+E22 & dec\_right$\to$lidarpost\_right$\to$grid$\to$plan$\to$ctrl & 400 \\
+E23 & dec\_right$\to$lidarpost\_right$\to$grid$\to$occ\_out$\to$det$\to$plan$\to$ctrl & 450 \\
+E24 & dec\_right$\to$lidarpost\_right$\to$grid$\to$occ\_out$\to$plan$\to$ctrl & 400 \\
+E25 & imu$\to$gyro$\to$ekf$\to$sf$\to$ctrl & 250 \\
+E26 & imu$\to$gyro$\to$ekf$\to$sf$\to$det$\to$plan$\to$ctrl & 400 \\
+E27 & imu$\to$gyro$\to$ekf$\to$sf$\to$plan$\to$ctrl & 300 \\
+E28 & imu$\to$gyro$\to$ekf$\to$sf$\to$t2a$\to$ctrl & 250 \\
+E29 & imu$\to$gyro$\to$ekf$\to$sf$\to$t2a$\to$plan$\to$ctrl & 300 \\
+E30 & imu$\to$gyro$\to$t2a$\to$ctrl & 250 \\
+E31 & imu$\to$gyro$\to$t2a$\to$plan$\to$ctrl & 300 \\
+E32 & vvc$\to$gyro$\to$ekf$\to$sf$\to$ctrl & 250 \\
+E33 & vvc$\to$gyro$\to$ekf$\to$sf$\to$det$\to$plan$\to$ctrl & 400 \\
+E34 & vvc$\to$gyro$\to$ekf$\to$sf$\to$plan$\to$ctrl & 300 \\
+E35 & vvc$\to$gyro$\to$ekf$\to$sf$\to$t2a$\to$ctrl & 250 \\
+E36 & vvc$\to$gyro$\to$ekf$\to$sf$\to$t2a$\to$plan$\to$ctrl & 300 \\
+E37 & vvc$\to$gyro$\to$t2a$\to$ctrl & 250 \\
+E38 & vvc$\to$gyro$\to$t2a$\to$plan$\to$ctrl & 300 \\
+\bottomrule
+\end{tabular}

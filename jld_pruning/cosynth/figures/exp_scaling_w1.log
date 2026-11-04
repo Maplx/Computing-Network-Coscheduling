@@ -1,0 +1,101 @@
+N=3 k=0 per=[100, 100, 100] hp=100 jobs=3 remote=1 raw=1e0.0 util=0.02: OPTIMAL 0.01s maxDA=99 L=100 verify=True
+N=3 k=1 per=[10, 10, 30] hp=30 jobs=7 remote=2 raw=1e1.2 util=0.13: INFEASIBLE 0.00s maxDA=None L=40 verify=None
+N=3 k=2 per=[10, 10, 10] hp=10 jobs=3 remote=2 raw=1e0.0 util=0.20: OPTIMAL 0.00s maxDA=9 L=10 verify=True
+N=3 k=3 per=[10, 100, 10] hp=100 jobs=21 remote=1 raw=1e1.0 util=0.11: OPTIMAL 0.01s maxDA=91 L=110 verify=True
+N=3 k=4 per=[50, 50, 10] hp=50 jobs=7 remote=1 raw=1e0.0 util=0.10: OPTIMAL 0.00s maxDA=41 L=60 verify=True
+N=3 k=5 per=[50, 50, 100] hp=100 jobs=5 remote=2 raw=1e0.6 util=0.02: OPTIMAL 0.02s maxDA=25 L=150 verify=True
+N=3 k=6 per=[10, 10, 50] hp=50 jobs=11 remote=1 raw=1e2.3 util=0.12: OPTIMAL 0.03s maxDA=12 L=60 verify=True
+N=3 k=7 per=[10, 50, 100] hp=100 jobs=13 remote=1 raw=1e1.9 util=0.10: OPTIMAL 0.05s maxDA=8 L=160 verify=True
+N=3 k=8 per=[10, 10, 10] hp=10 jobs=3 remote=2 raw=1e0.0 util=0.10: INFEASIBLE 0.00s maxDA=None L=10 verify=None
+N=3 k=9 per=[10, 100, 100] hp=100 jobs=12 remote=2 raw=1e1.0 util=0.11: OPTIMAL 0.05s maxDA=20 L=110 verify=True
+N=4 k=0 per=[10, 100, 10, 30] hp=300 jobs=73 remote=3 raw=1e13.8 util=0.13: INFEASIBLE 0.32s maxDA=None L=140 verify=None
+N=4 k=1 per=[30, 50, 30, 30] hp=150 jobs=18 remote=2 raw=1e4.0 util=0.07: OPTIMAL 0.16s maxDA=64 L=80 verify=True
+N=4 k=2 per=[50, 50, 50, 10] hp=50 jobs=8 remote=2 raw=1e0.0 util=0.12: INFEASIBLE 0.00s maxDA=None L=60 verify=None
+N=4 k=3 per=[30, 30, 50, 50] hp=150 jobs=16 remote=0 raw=1e3.5 util=0.11: OPTIMAL 0.03s maxDA=51 L=80 verify=True
+N=4 k=4 per=[30, 30, 100, 10] hp=300 jobs=53 remote=2 raw=1e8.5 util=0.14: INFEASIBLE 0.13s maxDA=None L=140 verify=None
+N=4 k=5 per=[100, 100, 10, 30] hp=300 jobs=46 remote=2 raw=1e10.9 util=0.11: INFEASIBLE 0.08s maxDA=None L=140 verify=None
+N=4 k=6 per=[10, 100, 10, 100] hp=100 jobs=22 remote=2 raw=1e2.0 util=0.21: INFEASIBLE 0.00s maxDA=None L=110 verify=None
+N=4 k=7 per=[10, 30, 30, 30] hp=30 jobs=6 remote=2 raw=1e0.5 util=0.10: OPTIMAL 0.01s maxDA=30 L=40 verify=True
+N=4 k=8 per=[30, 30, 30, 50] hp=150 jobs=18 remote=3 raw=1e4.6 util=0.05: OPTIMAL 0.18s maxDA=71 L=80 verify=True
+N=4 k=9 per=[50, 50, 10, 50] hp=50 jobs=8 remote=1 raw=1e0.7 util=0.12: INFEASIBLE 0.00s maxDA=None L=60 verify=None
+N=5 k=0 per=[100, 100, 100, 50, 100] hp=100 jobs=6 remote=4 raw=1e0.3 util=0.03: OPTIMAL 0.02s maxDA=37 L=150 verify=True
+N=5 k=1 per=[50, 50, 10, 30, 100] hp=300 jobs=55 remote=3 raw=1e15.7 util=0.13: INFEASIBLE 0.06s maxDA=None L=190 verify=None
+N=5 k=2 per=[10, 100, 100, 30, 10] hp=300 jobs=76 remote=3 raw=1e13.0 util=0.11: INFEASIBLE 0.12s maxDA=None L=140 verify=None
+N=5 k=3 per=[10, 100, 30, 100, 100] hp=300 jobs=49 remote=2 raw=1e7.6 util=0.10: OPTIMAL 0.70s maxDA=102 L=140 verify=True
+N=5 k=4 per=[50, 100, 10, 50, 10] hp=100 jobs=25 remote=3 raw=1e2.7 util=0.13: INFEASIBLE 0.01s maxDA=None L=160 verify=None
+N=5 k=5 per=[50, 100, 50, 30, 50] hp=300 jobs=31 remote=3 raw=1e8.8 util=0.05: OPTIMAL 0.69s maxDA=152 L=180 verify=True
+N=5 k=6 per=[50, 10, 10, 30, 30] hp=150 jobs=43 remote=1 raw=1e12.1 util=0.27: INFEASIBLE 0.00s maxDA=None L=90 verify=None
+N=5 k=7 per=[10, 100, 50, 10, 10] hp=100 jobs=33 remote=3 raw=1e6.0 util=0.20: INFEASIBLE 0.01s maxDA=None L=160 verify=None
+N=5 k=8 per=[50, 100, 50, 30, 100] hp=300 jobs=28 remote=2 raw=1e7.2 util=0.05: OPTIMAL 0.36s maxDA=148 L=180 verify=True
+N=5 k=9 per=[50, 10, 100, 10, 50] hp=100 jobs=25 remote=4 raw=1e3.4 util=0.20: INFEASIBLE 0.02s maxDA=None L=160 verify=None
+N=6 k=0 per=[10, 100, 50, 10, 100, 10] hp=100 jobs=34 remote=4 raw=1e2.8 util=0.20: INFEASIBLE 0.02s maxDA=None L=160 verify=None
+N=6 k=1 per=[10, 100, 10, 50, 10, 30] hp=300 jobs=109 remote=5 raw=1e24.4 util=0.30: INFEASIBLE 0.48s maxDA=None L=190 verify=None
+N=6 k=2 per=[10, 30, 10, 100, 50, 100] hp=300 jobs=82 remote=5 raw=1e21.6 util=0.12: INFEASIBLE 0.17s maxDA=None L=190 verify=None
+N=6 k=3 per=[50, 10, 30, 100, 30, 10] hp=300 jobs=89 remote=4 raw=1e22.4 util=0.13: INFEASIBLE 0.07s maxDA=None L=190 verify=None
+N=6 k=4 per=[100, 10, 30, 30, 50, 100] hp=300 jobs=62 remote=2 raw=1e18.2 util=0.12: OPTIMAL 1.83s maxDA=189 L=190 verify=True
+N=6 k=5 per=[10, 10, 30, 10, 30, 10] hp=30 jobs=14 remote=3 raw=1e1.7 util=0.33: INFEASIBLE 0.00s maxDA=None L=40 verify=None
+N=6 k=6 per=[50, 50, 10, 30, 50, 50] hp=150 jobs=32 remote=3 raw=1e8.0 util=0.10: INFEASIBLE 0.02s maxDA=None L=90 verify=None
+N=6 k=7 per=[50, 30, 50, 30, 10, 10] hp=150 jobs=46 remote=5 raw=1e13.5 util=0.14: INFEASIBLE 0.04s maxDA=None L=90 verify=None
+N=6 k=8 per=[30, 50, 30, 50, 10, 10] hp=150 jobs=46 remote=3 raw=1e12.3 util=0.15: INFEASIBLE 0.02s maxDA=None L=90 verify=None
+N=6 k=9 per=[100, 50, 50, 10, 30, 10] hp=300 jobs=85 remote=5 raw=1e23.6 util=0.21: INFEASIBLE 0.08s maxDA=None L=190 verify=None
+N=7 k=0 per=[10, 50, 30, 10, 100, 100, 100] hp=300 jobs=85 remote=4 raw=1e19.6 util=0.13: INFEASIBLE 0.13s maxDA=None L=190 verify=None
+N=7 k=1 per=[50, 100, 30, 50, 100, 100, 10] hp=300 jobs=61 remote=4 raw=1e10.6 util=0.15: INFEASIBLE 0.09s maxDA=None L=190 verify=None
+N=7 k=2 per=[100, 10, 30, 50, 30, 30, 30] hp=300 jobs=79 remote=2 raw=1e22.0 util=0.13: INFEASIBLE 0.03s maxDA=None L=190 verify=None
+N=7 k=3 per=[100, 50, 10, 30, 10, 100, 30] hp=300 jobs=92 remote=5 raw=1e26.3 util=0.20: INFEASIBLE 0.19s maxDA=None L=190 verify=None
+N=7 k=4 per=[100, 10, 50, 100, 100, 50, 30] hp=300 jobs=61 remote=4 raw=1e13.0 util=0.17: INFEASIBLE 0.03s maxDA=None L=190 verify=None
+N=7 k=5 per=[30, 10, 30, 100, 10, 50, 30] hp=300 jobs=99 remote=3 raw=1e26.8 util=0.24: INFEASIBLE 0.85s maxDA=None L=190 verify=None
+N=7 k=6 per=[30, 50, 100, 30, 50, 10, 50] hp=300 jobs=71 remote=4 raw=1e19.0 util=0.17: INFEASIBLE 0.25s maxDA=None L=190 verify=None
+N=7 k=7 per=[30, 50, 50, 100, 100, 30, 30] hp=300 jobs=48 remote=4 raw=1e13.1 util=0.09: INFEASIBLE 0.13s maxDA=None L=180 verify=None
+N=7 k=8 per=[100, 100, 50, 50, 100, 50, 30] hp=300 jobs=37 remote=6 raw=1e9.4 util=0.05: INFEASIBLE 0.10s maxDA=None L=180 verify=None
+N=7 k=9 per=[50, 50, 50, 50, 30, 100, 100] hp=300 jobs=40 remote=4 raw=1e11.8 util=0.06: OPTIMAL 0.87s maxDA=152 L=180 verify=True
+N=8 k=0 per=[30, 10, 100, 10, 30, 100, 10, 50] hp=300 jobs=122 remote=5 raw=1e29.9 util=0.21: INFEASIBLE 0.16s maxDA=None L=190 verify=None
+N=8 k=1 per=[30, 100, 100, 10, 50, 50, 100, 100] hp=300 jobs=64 remote=4 raw=1e14.2 util=0.16: INFEASIBLE 0.09s maxDA=None L=190 verify=None
+N=8 k=2 per=[30, 50, 50, 10, 100, 50, 10, 100] hp=300 jobs=94 remote=6 raw=1e22.7 util=0.23: INFEASIBLE 0.08s maxDA=None L=190 verify=None
+N=8 k=3 per=[50, 50, 10, 30, 10, 10, 50, 10] hp=150 jobs=74 remote=3 raw=1e18.5 util=0.25: INFEASIBLE 0.02s maxDA=None L=90 verify=None
+N=8 k=4 per=[10, 50, 10, 50, 30, 100, 100, 50] hp=300 jobs=94 remote=4 raw=1e21.9 util=0.13: INFEASIBLE 0.07s maxDA=None L=190 verify=None
+N=8 k=5 per=[10, 30, 30, 50, 50, 30, 100, 10] hp=300 jobs=105 remote=7 raw=1e25.1 util=0.15: INFEASIBLE 0.25s maxDA=None L=190 verify=None
+N=8 k=6 per=[100, 10, 10, 100, 100, 100, 100, 100] hp=100 jobs=26 remote=5 raw=1e5.2 util=0.11: INFEASIBLE 0.01s maxDA=None L=110 verify=None
+N=8 k=7 per=[10, 50, 50, 50, 100, 30, 10, 100] hp=300 jobs=94 remote=4 raw=1e22.2 util=0.24: INFEASIBLE 0.31s maxDA=None L=190 verify=None
+N=8 k=8 per=[50, 30, 100, 100, 10, 50, 50, 50] hp=300 jobs=70 remote=3 raw=1e16.5 util=0.17: INFEASIBLE 0.08s maxDA=None L=190 verify=None
+N=8 k=9 per=[10, 50, 100, 30, 100, 10, 50, 10] hp=300 jobs=118 remote=5 raw=1e22.8 util=0.23: INFEASIBLE 0.27s maxDA=None L=190 verify=None
+N=9 k=0 per=[100, 30, 10, 50, 10, 50, 10, 50, 10] hp=300 jobs=151 remote=7 raw=1e40.4 util=0.30: INFEASIBLE 0.14s maxDA=None L=190 verify=None
+N=9 k=1 per=[10, 50, 50, 10, 10, 50, 100, 10, 10] hp=100 jobs=57 remote=5 raw=1e12.4 util=0.31: INFEASIBLE 0.02s maxDA=None L=160 verify=None
+N=9 k=2 per=[30, 50, 10, 100, 10, 100, 50, 10, 100] hp=300 jobs=121 remote=6 raw=1e25.8 util=0.16: INFEASIBLE 0.18s maxDA=None L=190 verify=None
+N=9 k=3 per=[10, 50, 10, 50, 50, 100, 30, 100, 10] hp=300 jobs=124 remote=5 raw=1e24.6 util=0.14: INFEASIBLE 0.36s maxDA=None L=190 verify=None
+N=9 k=4 per=[50, 50, 10, 100, 10, 100, 10, 30, 50] hp=300 jobs=124 remote=5 raw=1e27.9 util=0.28: INFEASIBLE 0.18s maxDA=None L=190 verify=None
+N=9 k=5 per=[30, 50, 100, 100, 10, 100, 100, 30, 100] hp=300 jobs=71 remote=6 raw=1e14.9 util=0.15: INFEASIBLE 0.10s maxDA=None L=190 verify=None
+N=9 k=6 per=[10, 30, 100, 100, 100, 100, 10, 30, 30] hp=300 jobs=102 remote=7 raw=1e26.8 util=0.15: INFEASIBLE 0.24s maxDA=None L=140 verify=None
+N=9 k=7 per=[50, 50, 50, 50, 30, 50, 100, 10, 50] hp=300 jobs=79 remote=7 raw=1e21.9 util=0.12: INFEASIBLE 0.21s maxDA=None L=190 verify=None
+N=9 k=8 per=[10, 10, 30, 10, 100, 30, 10, 100, 30] hp=300 jobs=156 remote=7 raw=1e46.9 util=0.23: INFEASIBLE 0.25s maxDA=None L=140 verify=None
+N=9 k=9 per=[10, 50, 50, 10, 100, 10, 30, 30, 10] hp=300 jobs=155 remote=5 raw=1e35.5 util=0.32: INFEASIBLE 0.16s maxDA=None L=190 verify=None
+N=10 k=0 per=[10, 30, 50, 30, 10, 50, 50, 30, 10, 30] hp=150 jobs=74 remote=6 raw=1e19.3 util=0.23: INFEASIBLE 0.03s maxDA=None L=90 verify=None
+N=10 k=1 per=[30, 50, 10, 30, 30, 30, 30, 100, 50, 50] hp=300 jobs=101 remote=7 raw=1e33.0 util=0.14: INFEASIBLE 0.35s maxDA=None L=190 verify=None
+N=10 k=2 per=[100, 10, 50, 30, 10, 30, 100, 30, 10, 10] hp=300 jobs=162 remote=6 raw=1e49.5 util=0.23: INFEASIBLE 0.17s maxDA=None L=190 verify=None
+N=10 k=3 per=[50, 50, 10, 10, 50, 100, 10, 100, 100, 10] hp=100 jobs=49 remote=4 raw=1e7.5 util=0.25: INFEASIBLE 0.01s maxDA=None L=160 verify=None
+N=10 k=4 per=[30, 100, 50, 30, 30, 50, 50, 30, 10, 100] hp=300 jobs=94 remote=5 raw=1e27.2 util=0.17: INFEASIBLE 0.13s maxDA=None L=190 verify=None
+N=10 k=5 per=[100, 50, 100, 50, 30, 10, 50, 10, 50, 50] hp=300 jobs=106 remote=5 raw=1e30.0 util=0.15: INFEASIBLE 0.13s maxDA=None L=190 verify=None
+N=10 k=6 per=[100, 100, 50, 100, 10, 10, 30, 30, 10, 30] hp=300 jobs=135 remote=6 raw=1e44.7 util=0.32: INFEASIBLE 0.20s maxDA=None L=190 verify=None
+N=10 k=7 per=[10, 100, 100, 10, 30, 30, 100, 50, 10, 50] hp=300 jobs=131 remote=6 raw=1e30.4 util=0.21: INFEASIBLE 0.11s maxDA=None L=190 verify=None
+N=10 k=8 per=[50, 30, 10, 50, 100, 10, 100, 50, 100, 50] hp=300 jobs=103 remote=8 raw=1e26.8 util=0.22: INFEASIBLE 0.15s maxDA=None L=190 verify=None
+N=10 k=9 per=[100, 10, 50, 50, 100, 10, 10, 10, 50, 30] hp=300 jobs=154 remote=8 raw=1e53.3 util=0.32: INFEASIBLE 0.21s maxDA=None L=190 verify=None
+N=11 k=0 per=[50, 30, 30, 50, 30, 50, 100, 100, 30, 30, 30] hp=300 jobs=84 remote=7 raw=1e27.5 util=0.16: INFEASIBLE 0.20s maxDA=None L=180 verify=None
+N=11 k=1 per=[10, 50, 50, 100, 30, 50, 30, 10, 30, 10, 100] hp=300 jobs=144 remote=5 raw=1e40.2 util=0.35: INFEASIBLE 0.12s maxDA=None L=190 verify=None
+N=11 k=2 per=[100, 50, 10, 50, 50, 10, 10, 10, 30, 100, 10] hp=300 jobs=184 remote=6 raw=1e59.7 util=0.29: INFEASIBLE 0.27s maxDA=None L=190 verify=None
+N=11 k=3 per=[10, 10, 50, 100, 50, 100, 30, 100, 100, 10, 30] hp=300 jobs=134 remote=8 raw=1e39.1 util=0.22: INFEASIBLE 0.20s maxDA=None L=190 verify=None
+N=11 k=4 per=[10, 30, 30, 100, 100, 30, 100, 100, 30, 50, 10] hp=300 jobs=118 remote=7 raw=1e28.4 util=0.21: INFEASIBLE 0.33s maxDA=None L=190 verify=None
+N=11 k=5 per=[10, 100, 100, 50, 50, 30, 30, 100, 50, 10, 10] hp=300 jobs=137 remote=4 raw=1e37.2 util=0.16: INFEASIBLE 0.16s maxDA=None L=190 verify=None
+N=11 k=6 per=[50, 30, 100, 50, 10, 10, 10, 10, 50, 50, 100] hp=300 jobs=160 remote=8 raw=1e66.7 util=0.21: INFEASIBLE 0.32s maxDA=None L=190 verify=None
+N=11 k=7 per=[10, 30, 10, 30, 50, 30, 10, 50, 10, 50, 50] hp=150 jobs=87 remote=4 raw=1e22.0 util=0.29: INFEASIBLE 0.02s maxDA=None L=90 verify=None
+N=11 k=8 per=[100, 10, 30, 30, 100, 50, 50, 50, 100, 30, 10] hp=300 jobs=117 remote=4 raw=1e31.7 util=0.31: INFEASIBLE 0.16s maxDA=None L=190 verify=None
+N=11 k=9 per=[10, 30, 30, 50, 30, 30, 50, 30, 50, 30, 50] hp=150 jobs=57 remote=7 raw=1e15.4 util=0.17: INFEASIBLE 0.09s maxDA=None L=90 verify=None
+N=12 k=0 per=[10, 30, 50, 100, 10, 30, 10, 50, 100, 30, 10, 10] hp=300 jobs=198 remote=7 raw=1e55.0 util=0.41: INFEASIBLE 0.26s maxDA=None L=190 verify=None
+N=12 k=1 per=[50, 50, 10, 100, 10, 100, 30, 50, 10, 30, 100, 100] hp=300 jobs=140 remote=9 raw=1e36.3 util=0.29: INFEASIBLE 0.18s maxDA=None L=190 verify=None
+N=12 k=2 per=[100, 100, 30, 100, 30, 10, 50, 30, 100, 30, 10, 10] hp=300 jobs=148 remote=6 raw=1e42.9 util=0.38: INFEASIBLE 0.13s maxDA=None L=190 verify=None
+N=12 k=3 per=[30, 30, 100, 50, 100, 10, 50, 10, 100, 100, 50, 10] hp=300 jobs=140 remote=10 raw=1e31.7 util=0.20: INFEASIBLE 0.20s maxDA=None L=190 verify=None
+N=12 k=4 per=[50, 50, 10, 100, 10, 50, 100, 100, 10, 50, 10, 10] hp=100 jobs=61 remote=7 raw=1e10.5 util=0.43: INFEASIBLE 0.01s maxDA=None L=160 verify=None
+N=12 k=5 per=[100, 10, 10, 10, 100, 100, 30, 50, 30, 10, 100, 100] hp=300 jobs=161 remote=6 raw=1e56.1 util=0.32: INFEASIBLE 0.43s maxDA=None L=190 verify=None
+N=12 k=6 per=[30, 30, 50, 30, 30, 30, 10, 10, 100, 50, 10, 10] hp=300 jobs=185 remote=9 raw=1e66.0 util=0.28: INFEASIBLE 0.25s maxDA=None L=190 verify=None
+N=12 k=7 per=[100, 10, 100, 100, 10, 30, 50, 50, 10, 10, 50, 100] hp=300 jobs=160 remote=10 raw=1e49.8 util=0.33: INFEASIBLE 0.36s maxDA=None L=190 verify=None
+N=12 k=8 per=[50, 100, 10, 50, 30, 30, 10, 30, 10, 100, 100, 30] hp=300 jobs=151 remote=8 raw=1e43.5 util=0.22: INFEASIBLE 0.16s maxDA=None L=190 verify=None
+N=12 k=9 per=[50, 50, 50, 50, 10, 100, 50, 30, 30, 10, 10, 10] hp=300 jobs=173 remote=8 raw=1e57.2 util=0.27: INFEASIBLE 0.21s maxDA=None L=190 verify=None
+done

@@ -1,0 +1,19 @@
+/localization/pose_twist_fusion_filter/twist2accel:
+  ros__parameters:
+    accel_lowpass_gain: 0.9
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    use_odom: true
+    use_sim_time: true
+

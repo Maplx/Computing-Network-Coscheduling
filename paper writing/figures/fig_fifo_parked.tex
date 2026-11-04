@@ -1,0 +1,48 @@
+% Parked: Rules 1 and 2 on the first running example (not used in the paper).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.58cm, y=1cm, font=\scriptsize, >=Latex]
+% x = t - 28
+\draw[gray!60] (0,0) -- (11.3,0);
+\draw[gray!60] (0,-1.6) -- (11.3,-1.6);
+\node[anchor=east, align=right] at (-0.15,0.17) {$\lambda_3$\\SW1$\to$SW2};
+\node[anchor=east, align=right] at (-0.15,-1.43) {$\lambda_4$\\SW2$\to$ECU3};
+\foreach \t in {28,30,32,34,36,38} {
+  \draw[gray!60] (\t-28,-2.3) -- (\t-28,-2.4) node[below, black] {\t};
+}
+\draw[gray!60] (0,-2.3) -- (11.3,-2.3) node[right, black] {$t$};
+% lambda3: f1 [29,31], g3 [32,38]
+\draw[fill=blue!25, draw=blue!60!black] (1,0) rectangle (4,0.34) node[midway] {$f_1$};
+\draw[blue!60!black, line width=1.4pt] (1,-0.12) -- (3,-0.12);
+\node[anchor=north west, blue!60!black, inner sep=1pt] at (0.9,-0.16) {$[29,31]$};
+\draw[fill=orange!35, draw=orange!70!black] (4,0) rectangle (5,0.34) node[midway] {$g_3$};
+\draw[orange!70!black, line width=1.4pt] (4,-0.12) -- (10,-0.12);
+\node[anchor=north west, orange!70!black, inner sep=1pt] at (3.9,-0.16) {$[32,38]$};
+\node[anchor=west, text=red!70!black] at (5.3,0.17) {Rule 1: $f_1\prec g_3$};
+% deadline of g3 (JLD (D3,F3)): received by 35
+\draw[dotted, orange!70!black, thick] (7,-2.1) -- (7,-0.8);
+\node[above, orange!70!black] at (7,-0.82) {$g_3$ by 35};
+% lambda4: f1 [32,34]; g3 [33,34] before Rule 2, est 35 after
+\draw[fill=blue!25, draw=blue!60!black] (4,-1.6) rectangle (7,-1.26) node[midway] {$f_1$};
+\draw[blue!60!black, line width=1.4pt] (4,-1.72) -- (6,-1.72);
+\node[anchor=east, blue!60!black, inner sep=1pt] at (3.9,-1.72) {$[32,34]$};
+\draw[orange!70!black, line width=1.4pt] (5,-1.9) -- (6,-1.9);
+\node[anchor=east, orange!70!black, inner sep=1pt] at (4.9,-1.9) {$g_3$ $[33,34]$};
+\draw[->, red!70!black] (5.5,-1.12) -- node[above] {Rule 2} (7.5,-1.12);
+\draw[fill=red!20, draw=red!70!black] (7,-1.6) rectangle (8,-1.26) node[midway] {$g_3$};
+\node[anchor=west, text=red!70!black, align=left, inner sep=1pt] at (8.15,-1.43)
+  {$\est 35>\lst 34$:\\window empty};
+\end{tikzpicture}
+\caption{Rules 1 and 2 on the example of Figure~\ref{fig:system} with
+$L_{E_2}=15$, after the JLDs $\jld{A}{B}{2}{1}$ and $\jld{B}{M}{1}{0}$ of
+$E_1$. A box shows a frame at its earliest start, the bar below it the
+window of its start times. On $\lambda_3$, $g_3$ ahead of $f_1$ would
+delay $f_1$ beyond its latest start, so Rule~1 fixes $f_1\prec g_3$ on
+$\lambda_3$; Rule~2 carries the order to $\lambda_4$, where $g_3$ can
+then start at $35$ at the earliest. The JLD $\jld{D}{F}{3}{3}$ requires
+$g_3$ to be received by $35$, that is, to start by $34$: the window is
+empty and the JLD set is rejected. On a free-order network, $g_3$ could
+precede $f_1$ on $\lambda_4$ alone and both frames would be received in
+time.}
+\label{fig:fifo}
+\end{figure}

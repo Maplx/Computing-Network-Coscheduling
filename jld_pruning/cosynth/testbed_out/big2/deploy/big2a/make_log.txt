@@ -1,0 +1,523 @@
+placement 2cores: 25 tasks, 19 flows, 29 local edges, 44 frames/hp, 12 chains
+core load: {'es1:c1': '57%', 'es1:c6': '1%', 'es3:c2': '25%'}
+busiest links: [('es1>s2', '0.5%'), ('s2>s4', '0.5%'), ('s4>s6', '0.5%'), ('s6>s8', '0.5%'), ('s8>es3', '0.5%')]
+  E1: L=150 ms  dag->olf->track->pred->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E2: L=175 ms  veh->sf->ctrl->gate
+  E3: L=175 ms  veh->sf->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E4: L=125 ms  veh->sd->gate
+  E5: L=150 ms  ctrl->sd->gate
+  E6: L=150 ms  pv->ctrl->cv
+  E7: L=125 ms  veh->sf->pe
+  E8: L=100 ms  pred->pe
+  E9: L=175 ms  veh->sf->soc->evls->vs->pv->ctrl->gate
+  E10: L=125 ms  veh->aeb
+  E11: L=125 ms  veh->sf->ldc
+  E12: L=125 ms  veh->sf->omtm->gate
+set found after 0 s (86 nodes, 2 rejected), 34 JLDs: e_bpp_bvp(0->0), e_bvp_ebs(0->0), e_cruise_ss(0->0), e_ctrl_cv(1->0), e_ctrl_gate(1->0), e_ebs_popt(0->0), e_evls_vs(0->0), e_mvp_cruise(0->0), e_olf_track(0->0), e_omtm_gate(0->0), e_popt_mvp(0->0), 
+  CP-SAT: OPTIMAL (2 s)
+Generate: 86 nodes, 36 checks, 2 rejected, 2 s
+planned max DA (WCET) per chain [ms]: {'E1': '84.0/150', 'E10': '3.0/125', 'E11': '27.0/125', 'E12': '9.0/125', 'E2': '34.0/175', 'E3': '84.0/175', 'E4': '9.0/125', 'E5': '16.0/150', 'E6': '11.0/150', 'E7': '18.0/125', 'E8': '60.0/100', 'E9': '59.0/175'}
+written C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\tb_big2_2cores_1to1_nocheck.json
+written C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\tb_big2_2cores_1to1_nocheck.csv (30 rows)
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 226, in <module>
+    main()
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 177, in main
+    gen._search(0, seq, {}, req, chk)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 446, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 456, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 480, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 421, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 489, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 164, in guarded
+    return orig(*a, **k)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 397, in _search
+    self.out.append(dict(psi))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py", line 153, in append
+    sched, st = schedule(inst, jl, send_at_finish=True, ms_grid=True, time_limit=cp_time, compact=True)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 537, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+192.168.0.2:sw0p2      c6: open  55.1% closed<=  2593 us [[0, 592], [628, 3035], [5628, 7034], [8896, 10000]]  |  c7: open  48.4% closed<=  3561 us [[616, 4020], [5616, 7055]]
+192.168.0.2:sw0p4      c6: open  53.8% closed<=  2436 us [[0, 54], [679, 2174], [4610, 7054], [8609, 10000]]  |  c7: open  47.7% closed<=  3638 us [[0, 1008], [4646, 7045], [8636, 10000]]
+192.168.0.4:sw0p4      c6: open  55.1% closed<=  2593 us [[0, 518], [622, 3029], [5622, 7028], [8822, 10000]]  |  c7: open  48.4% closed<=  3566 us [[612, 4016], [5612, 7046]]
+192.168.0.4:sw0p5      c6: open  53.8% closed<=  2366 us [[0, 63], [758, 2253], [4619, 7063], [8618, 10000]]  |  c7: open  47.7% closed<=  3643 us [[0, 1012], [4655, 7054], [8645, 10000]]
+192.168.0.6:sw0p4      c6: open  53.8% closed<=  2296 us [[0, 72], [837, 2332], [4628, 7072], [8627, 10000]]  |  c7: open  47.6% closed<=  3648 us [[0, 1016], [4664, 7063], [8654, 10000]]
+192.168.0.6:sw0p5      c6: open  55.1% closed<=  2593 us [[0, 444], [616, 3023], [5616, 7022], [8748, 10000]]  |  c7: open  48.3% closed<=  3571 us [[608, 4012], [5608, 7037]]
+192.168.0.8:sw0p2      c6: open  53.8% closed<=  2226 us [[0, 81], [916, 2411], [4637, 7081], [8636, 10000]]  |  c7: open  47.6% closed<=  3653 us [[0, 1020], [4673, 7072], [8663, 10000]]
+192.168.0.8:sw0p4      c6: open  55.1% closed<=  2593 us [[0, 370], [610, 3017], [5610, 7016], [8674, 10000]]  |  c7: open  48.3% closed<=  3576 us [[604, 4008], [5604, 7028]]
+wrote C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2\deploy\big2a\gcl.json 8 ports
+cnc {'cruise': 7451, 'vs': 7453, 'pv': 7455, 'sf': 7457, 'sd': 7459, 'dag': 7461, 'olf': 7473, 'track': 7475, 'pred': 7477, 'cv': 7479, 'pe': 7481, 'ctrl': 7483, 'gate2': 7485, 'sim': 7487, 'bpp': 7489, 'bvp': 7491, 'ebs': 7493, 'popt': 7495, 'mvp': 7497, 'ss': 7499, 'evls': 7501, 'soc': 7503, 'ldc': 7505, 'aeb': 7507, 'omtm': 7509, 'mission': 7511, 'env': 7513}
+es2 {'track': 7451, 'pred': 7453, 'cv': 7455, 'obs': 7457, 'olf': 7473, 'cruise': 7475, 'vs': 7477, 'pv': 7479, 'sf': 7481, 'sd': 7483, 'pe': 7485, 'ctrl': 7487, 'gate2': 7489, 'sim': 7491, 'dag': 7493, 'bpp': 7495, 'bvp': 7497, 'ebs': 7499, 'popt': 7501, 'mvp': 7503, 'ss': 7505, 'evls': 7507, 'soc': 7509, 'ldc': 7511, 'aeb': 7513, 'omtm': 7515, 'mission': 7517, 'env': 7519}
+rs {'olf': 7451, 'ctrl': 7453, 'gate2': 7455, 'sim': 7457, 'pe': 7459, 'obs': 7461, 'track': 7473, 'pred': 7475, 'cruise': 7477, 'vs': 7479, 'pv': 7481, 'sf': 7483, 'sd': 7485, 'cv': 7487, 'dag': 7489, 'bpp': 7491, 'bvp': 7493, 'ebs': 7495, 'popt': 7497, 'mvp': 7499, 'ss': 7501, 'evls': 7503, 'soc': 7505, 'ldc': 7507, 'aeb': 7509, 'omtm': 7511, 'mission': 7513, 'env': 7515}
+cnc flow rules: [('192.168.0.11', 7451, 'olf', 6), ('192.168.0.11', 7453, 'ctrl', 7), ('192.168.0.11', 7455, 'gate', 7), ('192.168.0.11', 7459, 'pe', 6), ('192.168.0.11', 7487, 'cv', 6), ('192.168.0.11', 7507, 'ldc', 6), ('192.168.0.11', 7511, 'omtm', 6)]  PCP-5 (discovery): [('192.168.0.11', 7410, 'discovery@rs'), ('192.168.0.11', 7412, 'discovery@rs'), ('192.168.0.11', 7450, 'discovery@rs'), ('192.168.0.11', 7452, 'discovery@rs'), ('192.168.0.11', 7454, 'discovery@rs'), ('192.168.0.11', 7456, 'discovery@rs'), ('192.168.0.11', 7458, 'discovery@rs'), ('192.168.0.11', 7460, 'discovery@rs'), ('192.168.0.11', 7461, 'observer@rs'), ('192.168.0.11', 7470, 'discovery@rs'), ('192.168.0.11', 7472, 'discovery@rs'), ('192.168.0.11', 7474, 'discovery@rs'), ('192.168.0.11', 7476, 'discovery@rs'), ('192.168.0.11', 7478, 'discovery@rs'), ('192.168.0.11', 7480, 'discovery@rs'), ('192.168.0.11', 7482, 'discovery@rs'), ('192.168.0.11', 7484, 'discovery@rs'), ('192.168.0.11', 7486, 'discovery@rs'), ('192.168.0.11', 7488, 'discovery@rs'), ('192.168.0.11', 7490, 'discovery@rs'), ('192.168.0.11', 7492, 'discovery@rs'), ('192.168.0.11', 7494, 'discovery@rs'), ('192.168.0.11', 7496, 'discovery@rs'), ('192.168.0.11', 7498, 'discovery@rs'), ('192.168.0.11', 7500, 'discovery@rs'), ('192.168.0.11', 7502, 'discovery@rs'), ('192.168.0.11', 7504, 'discovery@rs'), ('192.168.0.11', 7506, 'discovery@rs'), ('192.168.0.11', 7508, 'discovery@rs'), ('192.168.0.11', 7510, 'discovery@rs'), ('192.168.0.11', 7512, 'discovery@rs'), ('192.168.0.11', 7514, 'discovery@rs'), ('192.168.0.12', 7410, 'discovery@es2'), ('192.168.0.12', 7412, 'discovery@es2'), ('192.168.0.12', 7450, 'discovery@es2'), ('192.168.0.12', 7452, 'discovery@es2'), ('192.168.0.12', 7454, 'discovery@es2'), ('192.168.0.12', 7456, 'discovery@es2'), ('192.168.0.12', 7457, 'observer@es2'), ('192.168.0.12', 7470, 'discovery@es2'), ('192.168.0.12', 7472, 'discovery@es2'), ('192.168.0.12', 7474, 'discovery@es2'), ('192.168.0.12', 7476, 'discovery@es2'), ('192.168.0.12', 7478, 'discovery@es2'), ('192.168.0.12', 7480, 'discovery@es2'), ('192.168.0.12', 7482, 'discovery@es2'), ('192.168.0.12', 7484, 'discovery@es2'), ('192.168.0.12', 7486, 'discovery@es2'), ('192.168.0.12', 7488, 'discovery@es2'), ('192.168.0.12', 7490, 'discovery@es2'), ('192.168.0.12', 7492, 'discovery@es2'), ('192.168.0.12', 7494, 'discovery@es2'), ('192.168.0.12', 7496, 'discovery@es2'), ('192.168.0.12', 7498, 'discovery@es2'), ('192.168.0.12', 7500, 'discovery@es2'), ('192.168.0.12', 7502, 'discovery@es2'), ('192.168.0.12', 7504, 'discovery@es2'), ('192.168.0.12', 7506, 'discovery@es2'), ('192.168.0.12', 7508, 'discovery@es2'), ('192.168.0.12', 7510, 'discovery@es2'), ('192.168.0.12', 7512, 'discovery@es2'), ('192.168.0.12', 7514, 'discovery@es2'), ('192.168.0.12', 7516, 'discovery@es2'), ('192.168.0.12', 7518, 'discovery@es2')]
+es2 flow rules: []  PCP-5 (discovery): [('192.168.0.10', 7410, 'discovery@cnc'), ('192.168.0.10', 7412, 'discovery@cnc'), ('192.168.0.10', 7450, 'discovery@cnc'), ('192.168.0.10', 7452, 'discovery@cnc'), ('192.168.0.10', 7454, 'discovery@cnc'), ('192.168.0.10', 7456, 'discovery@cnc'), ('192.168.0.10', 7458, 'discovery@cnc'), ('192.168.0.10', 7460, 'discovery@cnc'), ('192.168.0.10', 7461, 'observer@cnc'), ('192.168.0.10', 7470, 'discovery@cnc'), ('192.168.0.10', 7472, 'discovery@cnc'), ('192.168.0.10', 7474, 'discovery@cnc'), ('192.168.0.10', 7476, 'discovery@cnc'), ('192.168.0.10', 7478, 'discovery@cnc'), ('192.168.0.10', 7480, 'discovery@cnc'), ('192.168.0.10', 7482, 'discovery@cnc'), ('192.168.0.10', 7484, 'discovery@cnc'), ('192.168.0.10', 7486, 'discovery@cnc'), ('192.168.0.10', 7488, 'discovery@cnc'), ('192.168.0.10', 7490, 'discovery@cnc'), ('192.168.0.10', 7492, 'discovery@cnc'), ('192.168.0.10', 7494, 'discovery@cnc'), ('192.168.0.10', 7496, 'discovery@cnc'), ('192.168.0.10', 7498, 'discovery@cnc'), ('192.168.0.10', 7500, 'discovery@cnc'), ('192.168.0.10', 7502, 'discovery@cnc'), ('192.168.0.10', 7504, 'discovery@cnc'), ('192.168.0.10', 7506, 'discovery@cnc'), ('192.168.0.10', 7508, 'discovery@cnc'), ('192.168.0.10', 7510, 'discovery@cnc'), ('192.168.0.10', 7512, 'discovery@cnc'), ('192.168.0.11', 7410, 'discovery@rs'), ('192.168.0.11', 7412, 'discovery@rs'), ('192.168.0.11', 7450, 'discovery@rs'), ('192.168.0.11', 7452, 'discovery@rs'), ('192.168.0.11', 7454, 'discovery@rs'), ('192.168.0.11', 7456, 'discovery@rs'), ('192.168.0.11', 7458, 'discovery@rs'), ('192.168.0.11', 7460, 'discovery@rs'), ('192.168.0.11', 7461, 'observer@rs'), ('192.168.0.11', 7470, 'discovery@rs'), ('192.168.0.11', 7472, 'discovery@rs'), ('192.168.0.11', 7474, 'discovery@rs'), ('192.168.0.11', 7476, 'discovery@rs'), ('192.168.0.11', 7478, 'discovery@rs'), ('192.168.0.11', 7480, 'discovery@rs'), ('192.168.0.11', 7482, 'discovery@rs'), ('192.168.0.11', 7484, 'discovery@rs'), ('192.168.0.11', 7486, 'discovery@rs'), ('192.168.0.11', 7488, 'discovery@rs'), ('192.168.0.11', 7490, 'discovery@rs'), ('192.168.0.11', 7492, 'discovery@rs'), ('192.168.0.11', 7494, 'discovery@rs'), ('192.168.0.11', 7496, 'discovery@rs'), ('192.168.0.11', 7498, 'discovery@rs'), ('192.168.0.11', 7500, 'discovery@rs'), ('192.168.0.11', 7502, 'discovery@rs'), ('192.168.0.11', 7504, 'discovery@rs'), ('192.168.0.11', 7506, 'discovery@rs'), ('192.168.0.11', 7508, 'discovery@rs'), ('192.168.0.11', 7510, 'discovery@rs'), ('192.168.0.11', 7512, 'discovery@rs'), ('192.168.0.11', 7514, 'discovery@rs')]
+rs flow rules: [('192.168.0.10', 7451, 'cruise', 6), ('192.168.0.10', 7457, 'sf', 7), ('192.168.0.10', 7459, 'sd', 7), ('192.168.0.10', 7489, 'bpp', 6), ('192.168.0.10', 7491, 'bvp', 6), ('192.168.0.10', 7497, 'mvp', 6)]  PCP-5 (discovery): [('192.168.0.10', 7410, 'discovery@cnc'), ('192.168.0.10', 7412, 'discovery@cnc'), ('192.168.0.10', 7450, 'discovery@cnc'), ('192.168.0.10', 7452, 'discovery@cnc'), ('192.168.0.10', 7454, 'discovery@cnc'), ('192.168.0.10', 7456, 'discovery@cnc'), ('192.168.0.10', 7458, 'discovery@cnc'), ('192.168.0.10', 7460, 'discovery@cnc'), ('192.168.0.10', 7461, 'observer@cnc'), ('192.168.0.10', 7470, 'discovery@cnc'), ('192.168.0.10', 7472, 'discovery@cnc'), ('192.168.0.10', 7474, 'discovery@cnc'), ('192.168.0.10', 7476, 'discovery@cnc'), ('192.168.0.10', 7478, 'discovery@cnc'), ('192.168.0.10', 7480, 'discovery@cnc'), ('192.168.0.10', 7482, 'discovery@cnc'), ('192.168.0.10', 7484, 'discovery@cnc'), ('192.168.0.10', 7486, 'discovery@cnc'), ('192.168.0.10', 7488, 'discovery@cnc'), ('192.168.0.10', 7490, 'discovery@cnc'), ('192.168.0.10', 7492, 'discovery@cnc'), ('192.168.0.10', 7494, 'discovery@cnc'), ('192.168.0.10', 7496, 'discovery@cnc'), ('192.168.0.10', 7498, 'discovery@cnc'), ('192.168.0.10', 7500, 'discovery@cnc'), ('192.168.0.10', 7502, 'discovery@cnc'), ('192.168.0.10', 7504, 'discovery@cnc'), ('192.168.0.10', 7506, 'discovery@cnc'), ('192.168.0.10', 7508, 'discovery@cnc'), ('192.168.0.10', 7510, 'discovery@cnc'), ('192.168.0.10', 7512, 'discovery@cnc'), ('192.168.0.12', 7410, 'discovery@es2'), ('192.168.0.12', 7412, 'discovery@es2'), ('192.168.0.12', 7450, 'discovery@es2'), ('192.168.0.12', 7452, 'discovery@es2'), ('192.168.0.12', 7454, 'discovery@es2'), ('192.168.0.12', 7456, 'discovery@es2'), ('192.168.0.12', 7457, 'observer@es2'), ('192.168.0.12', 7470, 'discovery@es2'), ('192.168.0.12', 7472, 'discovery@es2'), ('192.168.0.12', 7474, 'discovery@es2'), ('192.168.0.12', 7476, 'discovery@es2'), ('192.168.0.12', 7478, 'discovery@es2'), ('192.168.0.12', 7480, 'discovery@es2'), ('192.168.0.12', 7482, 'discovery@es2'), ('192.168.0.12', 7484, 'discovery@es2'), ('192.168.0.12', 7486, 'discovery@es2'), ('192.168.0.12', 7488, 'discovery@es2'), ('192.168.0.12', 7490, 'discovery@es2'), ('192.168.0.12', 7492, 'discovery@es2'), ('192.168.0.12', 7494, 'discovery@es2'), ('192.168.0.12', 7496, 'discovery@es2'), ('192.168.0.12', 7498, 'discovery@es2'), ('192.168.0.12', 7500, 'discovery@es2'), ('192.168.0.12', 7502, 'discovery@es2'), ('192.168.0.12', 7504, 'discovery@es2'), ('192.168.0.12', 7506, 'discovery@es2'), ('192.168.0.12', 7508, 'discovery@es2'), ('192.168.0.12', 7510, 'discovery@es2'), ('192.168.0.12', 7512, 'discovery@es2'), ('192.168.0.12', 7514, 'discovery@es2'), ('192.168.0.12', 7516, 'discovery@es2'), ('192.168.0.12', 7518, 'discovery@es2')]
+cnc class 7:  6 windows, open   1.3%  [[4328, 4537], [29336, 29545], [56327, 56536], [65367, 65634], [79327, 79536], [80300, 80504]]
+cnc class 6:  6 windows, open   1.7%  [[1300, 1595], [4301, 4546], [29300, 29536], [56300, 56545], [65300, 65701], [79300, 79545]]
+cnc: 25 sched-entries
+es2 class 7:  0 windows, open   0.0%  []
+es2 class 6:  0 windows, open   0.0%  []
+es2: 1 sched-entries
+rs class 7:  6 windows, open   1.3%  [[1300, 1513], [13300, 13504], [26300, 26519], [51300, 51519], [72300, 72504], [76300, 76519]]
+rs class 6:  5 windows, open   1.3%  [[1313, 1519], [9300, 9796], [26304, 26510], [51304, 51510], [76304, 76510]]
+rs: 23 sched-entries
+wrote host_tas_{cnc,es2,rs}.sh

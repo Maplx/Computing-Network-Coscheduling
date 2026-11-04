@@ -1,0 +1,20 @@
+placement 2cores: 25 tasks, 20 flows, 28 local edges, 48 frames/hp, 12 chains
+core load: {'es1:c0': '1%', 'es1:c1': '60%', 'es3:c1': '26%'}
+busiest links: [('es1>s2', '0.5%'), ('s2>s4', '0.5%'), ('s4>s6', '0.5%'), ('s6>s8', '0.5%'), ('s8>es3', '0.5%')]
+  E1: L=150 ms  dag->olf->track->pred->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E2: L=175 ms  veh->sf->ctrl->gate
+  E3: L=175 ms  veh->sf->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E4: L=125 ms  veh->sd->gate
+  E5: L=150 ms  ctrl->sd->gate
+  E6: L=150 ms  pv->ctrl->cv
+  E7: L=125 ms  veh->sf->pe
+  E8: L=100 ms  pred->pe
+  E9: L=175 ms  veh->sf->soc->evls->vs->pv->ctrl->gate
+  E10: L=125 ms  veh->sf->aeb
+  E11: L=125 ms  veh->sf->ldc
+  E12: L=125 ms  veh->sf->omtm->gate
+set found after 0 s (90 nodes, 2 rejected), 34 JLDs: e_bpp_bvp(0->0), e_bvp_ebs(0->0), e_cruise_ss(0->0), e_ctrl_cv(1->0), e_ctrl_gate(1->0), e_ebs_popt(0->0), e_evls_vs(0->0), e_mvp_cruise(0->0), e_olf_track(0->0), e_omtm_gate(0->0), e_popt_mvp(0->0), 
+  CP-SAT: OPTIMAL (3 s)
+Generate: 90 nodes, 36 checks, 2 rejected, 3 s
+planned max DA (WCET) per chain [ms]: {'E1': '84.0/150', 'E10': '28.0/125', 'E11': '10.0/125', 'E12': '9.0/125', 'E2': '34.0/175', 'E3': '84.0/175', 'E4': '9.0/125', 'E5': '13.0/150', 'E6': '12.0/150', 'E7': '21.0/125', 'E8': '63.0/100', 'E9': '59.0/175'}
+written C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\tb_big2_2cores_1to1_nocheck.json

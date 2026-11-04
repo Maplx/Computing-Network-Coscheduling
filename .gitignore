@@ -8,3 +8,8 @@ cpp_benchmark/multi-rate-DAG/
 cpp_benchmark/eigen/
 cpp_benchmark/*.exe
 cpp_benchmark/*.o
+
+# Testbed run records: 13 GB, many files > GitHub's 100 MB limit; kept locally only
+jld_pruning/cosynth/testbed_out/big2/runs/
+jld_pruning/cosynth/testbed_out/big3/runs/
+

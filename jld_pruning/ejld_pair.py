@@ -31,6 +31,7 @@ whole-gjld tests with zero compositional slack."""
 
 from __future__ import annotations
 
+import ejld_core
 from ejld_core import EJLD, EPS
 
 
@@ -80,6 +81,20 @@ def _pair_rows(p1: EJLD, p2: EJLD):
         return max(k * Tc, f_B(r2[k], s, i_src)) + Wc
 
     lbs, ubs = [], []
+    if ejld_core.DA_SEMANTICS == "sink":
+        # DA = f(C_k) - s(A_i): the sink job itself, no next sink and no wrap.
+        # EF(C_k) waits for its own B stack AND for its same-task predecessor C_{k-1}
+        # (one step, keeping the 2-adjacent-reads locality the conditioned DP needs).
+        for k in range(mC):
+            j = r2[k]
+            i = r1[j]
+            s = ls_A(i)
+            ef = max(k * Tc, f_B(j, s, i))
+            if k:                                 # C_{k-1} must finish first
+                ef = max(ef, f_C(k - 1, s, i))
+            lbs.append(ef + Wc - s)
+            ubs.append((k + 1) * Tc - i * Ta)     # d(C_k) - r(A_i)
+        return lbs, ubs
     for k in range(mC):
         j = r2[k]
         i = r1[j]

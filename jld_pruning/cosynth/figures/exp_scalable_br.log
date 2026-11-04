@@ -1,0 +1,19 @@
+(3, 4, 4, 3) k=0 tasks=14 chains=16 jobs=136 remote=13 util=0.20 precheck=None | full: OPTIMAL 1s  hint: OPTIMAL 1s  prune: OPTIMAL 1s  twophase: OPTIMAL 1s
+(3, 4, 4, 3) k=1 tasks=14 chains=26 jobs=202 remote=17 util=0.31 precheck=None | full: OPTIMAL 7s  hint: OPTIMAL 6s  prune: OPTIMAL 7s  twophase: OPTIMAL 11s
+(3, 4, 4, 3) k=2 tasks=14 chains=34 jobs=194 remote=17 util=0.29 precheck=None | full: OPTIMAL 3s  hint: OPTIMAL 2s  prune: OPTIMAL 3s  twophase: OPTIMAL 2s
+(4, 5, 5, 4) k=0 tasks=18 chains=50 jobs=216 remote=22 util=0.36 precheck=None | full: OPTIMAL 4s  hint: OPTIMAL 3s  prune: OPTIMAL 3s  twophase: OPTIMAL 7s
+(4, 5, 5, 4) k=1 tasks=18 chains=50 jobs=236 remote=21 util=0.40 precheck=None | full: INFEASIBLE 13s  hint: INFEASIBLE 13s  prune: INFEASIBLE 20s  twophase: INFEASIBLE 24s
+(4, 5, 5, 4) k=2 tasks=18 chains=60 jobs=237 remote=24 util=0.28 precheck=None | full: OPTIMAL 16s  hint: OPTIMAL 14s  prune: OPTIMAL 13s  twophase: OPTIMAL 15s
+(4, 5, 5, 5, 4) k=0 tasks=23 chains=60 jobs=314 remote=25 util=0.43 precheck=None | full: OPTIMAL 9s  hint: OPTIMAL 9s  prune: OPTIMAL 9s  twophase: OPTIMAL 21s
+(4, 5, 5, 5, 4) k=1 tasks=23 chains=60 jobs=318 remote=27 util=0.50 precheck=None | full: INFEASIBLE 7s  hint: INFEASIBLE 7s  prune: INFEASIBLE 6s  twophase: INFEASIBLE 6s
+(4, 5, 5, 5, 4) k=2 tasks=23 chains=60 jobs=213 remote=39 util=0.32 precheck=None | full: INFEASIBLE 9s  hint: INFEASIBLE 9s  prune: INFEASIBLE 8s  twophase: INFEASIBLE 5s
+(5, 6, 6, 5) k=0 tasks=22 chains=53 jobs=220 remote=31 util=0.32 precheck=None | full: OPTIMAL 6s  hint: OPTIMAL 7s  prune: OPTIMAL 8s  twophase: OPTIMAL 15s
+(5, 6, 6, 5) k=1 tasks=22 chains=60 jobs=246 remote=29 util=0.37 precheck=None | full: OPTIMAL 11s  hint: OPTIMAL 10s  prune: OPTIMAL 9s  twophase: OPTIMAL 14s
+(5, 6, 6, 5) k=2 tasks=22 chains=60 jobs=200 remote=31 util=0.27 precheck=None | full: OPTIMAL 6s  hint: OPTIMAL 7s  prune: OPTIMAL 7s  twophase: OPTIMAL 11s
+(6, 6, 6, 6, 6) k=0 tasks=30 chains=60 jobs=386 remote=44 util=0.55 precheck=None | full: OPTIMAL 20s  hint: OPTIMAL 31s  prune: OPTIMAL 37s  twophase: OPTIMAL 29s
+(6, 6, 6, 6, 6) k=1 tasks=30 chains=60 jobs=370 remote=37 util=0.54 precheck=None | full: OPTIMAL 11s  hint: OPTIMAL 10s  prune: OPTIMAL 10s  twophase: OPTIMAL 20s
+(6, 6, 6, 6, 6) k=2 tasks=30 chains=60 jobs=337 remote=43 util=0.61 precheck=None | full: OPTIMAL 10s  hint: OPTIMAL 15s  prune: OPTIMAL 20s  twophase: OPTIMAL 32s
+(6, 8, 8, 6) k=0 tasks=28 chains=60 jobs=399 remote=46 util=0.60 precheck=None | full: OPTIMAL 16s  hint: OPTIMAL 16s  prune: OPTIMAL 28s  twophase: OPTIMAL 49s
+(6, 8, 8, 6) k=1 tasks=28 chains=60 jobs=349 remote=38 util=0.68 precheck=None | full: INFEASIBLE 17s  hint: INFEASIBLE 12s  prune: INFEASIBLE 11s  twophase: INFEASIBLE 8s
+(6, 8, 8, 6) k=2 tasks=28 chains=60 jobs=319 remote=44 util=0.44 precheck=None | full: OPTIMAL 16s  hint: OPTIMAL 23s  prune: OPTIMAL 22s  twophase: OPTIMAL 14s
+done

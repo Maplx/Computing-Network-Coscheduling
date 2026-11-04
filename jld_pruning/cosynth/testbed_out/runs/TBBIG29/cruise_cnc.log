@@ -1,0 +1,34 @@
+[WARN] [1792512512.742205522] [rcl]: Found remap rule '/obstacle_cruise_planner/input/trajectory:=/tt/traj_ref'. This syntax is deprecated. Use '--ros-args --remap /obstacle_cruise_planner/input/trajectory:=/tt/traj_ref' instead.
+[WARN] [1792512512.742249822] [rcl]: Found remap rule '/obstacle_cruise_planner/input/objects:=/tt/objects_pred'. This syntax is deprecated. Use '--ros-args --remap /obstacle_cruise_planner/input/objects:=/tt/objects_pred' instead.
+[WARN] [1792512512.742262536] [rcl]: Found remap rule '/obstacle_cruise_planner/input/odometry:=/localization/kinematic_state'. This syntax is deprecated. Use '--ros-args --remap /obstacle_cruise_planner/input/odometry:=/localization/kinematic_state' instead.
+[WARN] [1792512512.742271534] [rcl]: Found remap rule '/obstacle_cruise_planner/input/acceleration:=/localization/acceleration'. This syntax is deprecated. Use '--ros-args --remap /obstacle_cruise_planner/input/acceleration:=/localization/acceleration' instead.
+[WARN] [1792512512.742279695] [rcl]: Found remap rule '/obstacle_cruise_planner/output/trajectory:=/tt/traj_cruise'. This syntax is deprecated. Use '--ros-args --remap /obstacle_cruise_planner/output/trajectory:=/tt/traj_cruise' instead.
+mlockall: Cannot allocate memory
+loaded rclcpp_components::NodeFactoryTemplate<autoware::motion_planning::ObstacleCruisePlannerNode>
+  node: /obstacle_cruise_planner
+  SUB /localization/acceleration [geometry_msgs/msg/AccelWithCovarianceStamped]
+  SUB /localization/kinematic_state [nav_msgs/msg/Odometry]
+  SUB /obstacle_cruise_planner/input/pointcloud [sensor_msgs/msg/PointCloud2]
+  SUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  SUB /tt/objects_pred [autoware_perception_msgs/msg/PredictedObjects]
+  SUB /tt/traj_ref [autoware_planning_msgs/msg/Trajectory]
+  PUB /diagnostics [diagnostic_msgs/msg/DiagnosticArray]
+  PUB /obstacle_cruise_planner/debug/cruise/virtual_wall [visualization_msgs/msg/MarkerArray]
+  PUB /obstacle_cruise_planner/debug/cruise_planning_info [tier4_debug_msgs/msg/Float32MultiArrayStamped]
+  PUB /obstacle_cruise_planner/debug/marker [visualization_msgs/msg/MarkerArray]
+  PUB /obstacle_cruise_planner/debug/processing_time_ms [tier4_debug_msgs/msg/Float64Stamped]
+  PUB /obstacle_cruise_planner/debug/slow_down/virtual_wall [visualization_msgs/msg/MarkerArray]
+  PUB /obstacle_cruise_planner/debug/slow_down_planning_info [tier4_debug_msgs/msg/Float32MultiArrayStamped]
+  PUB /obstacle_cruise_planner/debug/stop_planning_info [tier4_debug_msgs/msg/Float32MultiArrayStamped]
+  PUB /obstacle_cruise_planner/output/clear_velocity_limit [tier4_planning_msgs/msg/VelocityLimitClearCommand]
+  PUB /obstacle_cruise_planner/output/stop_reasons [tier4_planning_msgs/msg/StopReasonArray]
+  PUB /obstacle_cruise_planner/output/stop_speed_exceeded [tier4_planning_msgs/msg/StopSpeedExceeded]
+  PUB /obstacle_cruise_planner/output/velocity_limit [tier4_planning_msgs/msg/VelocityLimit]
+  PUB /obstacle_cruise_planner/virtual_wall [visualization_msgs/msg/MarkerArray]
+  PUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  PUB /planning/velocity_factors/obstacle_cruise [autoware_adapi_v1_msgs/msg/VelocityFactorArray]
+  PUB /rosout [rcl_interfaces/msg/Log]
+  PUB /tt/traj_cruise [autoware_planning_msgs/msg/Trajectory]
+  table: hyperperiod 100 ms, releases at 13 ms
+warm-up done, schedule starts at 1792512517600000000
+tt_load SUMMARY releases=700 worst_late_us=7 worst_exec_us=1589

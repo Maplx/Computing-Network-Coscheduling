@@ -1,0 +1,1456 @@
+[ucore2] 0 runs to do (1440 already in C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\figures\sim_ucore2.jsonl), 6 workers
+[ucore2] done: 0/0 ok, 0.0 min
+[ulink2] 668 runs to do (712 already in C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\figures\sim_ulink2.jsonl), 6 workers
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 105, in run_method
+    return run_becker(si, budget=budget, cp_time=cp_time)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_becker.py", line 330, in run_becker
+    sched, status = tp.schedule(si.inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 105, in run_method
+    return run_becker(si, budget=budget, cp_time=cp_time)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_becker.py", line 330, in run_becker
+    sched, status = tp.schedule(si.inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+AttributeError: _ARRAY_API not found
+[ulink2] 1/668 link_util=0.4 rep 30 becker      ok=True any=True t=5.45  | elapsed 0.1 min, eta 65.8 min
+[ulink2] 2/668 link_util=0.6 rep 36 becker      ok=True any=True t=5.59  | elapsed 0.1 min, eta 33.7 min
+[ulink2] 3/668 link_util=0.8 rep 36 mclean_iso  ok=False any=False t=120.0  | elapsed 2.0 min, eta 445.1 min
+[ulink2] 4/668 link_util=0.4 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 2.0 min, eta 333.4 min
+[ulink2] 5/668 link_util=0.6 rep 31 verucchi    ok=False any=False t=120.01  | elapsed 2.0 min, eta 266.3 min
+[ulink2] 6/668 link_util=0.3 rep 10 becker      ok=False any=False t=0.06  | elapsed 2.0 min, eta 221.7 min
+[ulink2] 7/668 link_util=0.5 rep 20 ours        ok=False any=False t=120.76  | elapsed 2.0 min, eta 190.8 min
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 102, in run_method
+    return run_ours(si, budget=budget, cp_time=cp_time, check={"ours": "full", "ours_table": "table", "ours_nocheck": "none"}[m])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 117, in run_ours
+    gen._search(0, seq, {}, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 457, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 431, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, already)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 407, in _search
+    self.out.append(dict(psi))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 31, in append
+    if self.cb(psi):
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 91, in cb
+    sched, status = tp.schedule(inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+[ulink2] 8/668 link_util=0.3 rep 31 ours        ok=True any=True t=2.2  | elapsed 2.0 min, eta 168.7 min
+[ulink2] 9/668 link_util=0.3 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 2.1 min, eta 153.7 min
+[ulink2] 10/668 link_util=0.3 rep 18 ours        ok=False any=False t=123.11  | elapsed 2.2 min, eta 141.7 min
+[ulink2] 11/668 link_util=0.4 rep 23 verucchi    ok=False any=False t=120.01  | elapsed 4.0 min, eta 239.4 min
+[ulink2] 12/668 link_util=0.5 rep 37 ours        ok=False any=False t=0.01  | elapsed 4.0 min, eta 219.2 min
+[ulink2] 13/668 link_util=0.3 rep 26 mclean_iso  ok=False any=False t=120.0  | elapsed 4.0 min, eta 202.6 min
+[ulink2] 14/668 link_util=0.5 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 4.0 min, eta 189.0 min
+[ulink2] 15/668 link_util=1.0 rep 33 mclean_iso  ok=False any=False t=120.0  | elapsed 4.1 min, eta 178.4 min
+[ulink2] 16/668 link_util=0.5 rep 16 verucchi    ok=False any=False t=120.0  | elapsed 4.2 min, eta 169.2 min
+[ulink2] 17/668 link_util=0.5 rep 0 ours        ok=False any=False t=202.47  | elapsed 5.4 min, eta 206.2 min
+[ulink2] 18/668 link_util=0.4 rep 26 verucchi    ok=False any=False t=120.0  | elapsed 6.0 min, eta 218.3 min
+[ulink2] 19/668 link_util=1.0 rep 21 mclean_iso  ok=False any=False t=120.0  | elapsed 6.1 min, eta 208.3 min
+[ulink2] 20/668 link_util=0.3 rep 28 verucchi    ok=False any=False t=120.0  | elapsed 6.2 min, eta 199.4 min
+[ulink2] 21/668 link_util=0.8 rep 29 becker      ok=False any=False t=0.07  | elapsed 6.2 min, eta 189.6 min
+[ulink2] 22/668 link_util=0.3 rep 12 ours        ok=False any=False t=150.74  | elapsed 6.5 min, eta 191.8 min
+[ulink2] 23/668 link_util=1.0 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 7.4 min, eta 207.1 min
+[ulink2] 24/668 link_util=1.0 rep 32 becker      ok=False any=False t=0.01  | elapsed 7.4 min, eta 198.1 min
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 105, in run_method
+    return run_becker(si, budget=budget, cp_time=cp_time)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_becker.py", line 330, in run_becker
+    sched, status = tp.schedule(si.inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+[ulink2] 25/668 link_util=0.1 rep 1 becker      ok=True any=True t=1.8  | elapsed 7.4 min, eta 190.7 min
+[ulink2] 26/668 link_util=0.1 rep 32 becker      ok=False any=False t=0.87  | elapsed 7.4 min, eta 183.4 min
+[ulink2] 27/668 link_util=1.0 rep 31 becker      ok=False any=False t=0.01  | elapsed 7.4 min, eta 176.4 min
+[ulink2] 28/668 link_util=0.6 rep 33 verucchi    ok=False any=False t=120.02  | elapsed 8.0 min, eta 183.9 min
+[ulink2] 29/668 link_util=0.6 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 8.1 min, eta 178.4 min
+[ulink2] 30/668 link_util=0.3 rep 24 mclean_iso  ok=False any=False t=3.26  | elapsed 8.2 min, eta 173.4 min
+[ulink2] 31/668 link_util=0.5 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 8.5 min, eta 175.3 min
+[ulink2] 32/668 link_util=1.0 rep 31 mclean_iso  ok=False any=False t=120.0  | elapsed 9.4 min, eta 187.4 min
+[ulink2] 33/668 link_util=0.2 rep 35 becker      ok=False any=False t=0.03  | elapsed 9.4 min, eta 181.5 min
+[ulink2] 34/668 link_util=0.1 rep 20 becker      ok=True any=True t=1.31  | elapsed 9.5 min, eta 176.2 min
+[ulink2] 35/668 link_util=0.8 rep 32 verucchi    ok=False any=False t=120.0  | elapsed 10.0 min, eta 181.7 min
+[ulink2] 36/668 link_util=0.2 rep 21 verucchi    ok=False any=False t=120.0  | elapsed 10.1 min, eta 177.3 min
+[ulink2] 37/668 link_util=1.0 rep 36 mclean_iso  ok=False any=False t=120.0  | elapsed 10.2 min, eta 173.2 min
+[ulink2] 38/668 link_util=0.6 rep 33 mclean_iso  ok=False any=False t=120.0  | elapsed 10.5 min, eta 174.6 min
+[ulink2] 39/668 link_util=1.0 rep 32 verucchi    ok=False any=False t=120.0  | elapsed 11.5 min, eta 184.7 min
+[ulink2] 40/668 link_util=0.4 rep 28 becker      ok=False any=False t=0.32  | elapsed 11.5 min, eta 179.9 min
+[ulink2] 41/668 link_util=0.8 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 12.0 min, eta 184.2 min
+[ulink2] 42/668 link_util=0.5 rep 15 verucchi    ok=False any=False t=120.0  | elapsed 12.1 min, eta 180.3 min
+[ulink2] 43/668 link_util=0.2 rep 27 ours        ok=False any=False t=121.71  | elapsed 12.2 min, eta 177.1 min
+[ulink2] 44/668 link_util=0.4 rep 35 ours        ok=False any=False t=120.02  | elapsed 12.5 min, eta 177.7 min
+[ulink2] 45/668 link_util=0.2 rep 39 ours        ok=False any=False t=537.75  | elapsed 13.0 min, eta 179.6 min
+[ulink2] 46/668 link_util=0.5 rep 4 ours        ok=False any=False t=0.03  | elapsed 13.0 min, eta 175.4 min
+[ulink2] 47/668 link_util=0.5 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 14.0 min, eta 185.6 min
+[ulink2] 48/668 link_util=0.8 rep 20 becker      ok=False any=False t=0.2  | elapsed 14.0 min, eta 181.5 min
+[ulink2] 49/668 link_util=0.8 rep 28 verucchi    ok=False any=False t=120.01  | elapsed 14.1 min, eta 178.1 min
+[ulink2] 50/668 link_util=1.0 rep 29 ours        ok=False any=False t=0.02  | elapsed 14.1 min, eta 174.3 min
+[ulink2] 51/668 link_util=0.1 rep 0 becker      ok=False any=False t=0.16  | elapsed 14.1 min, eta 170.6 min
+[ulink2] 52/668 link_util=0.5 rep 6 ours        ok=False any=False t=120.02  | elapsed 14.2 min, eta 168.0 min
+[ulink2] 53/668 link_util=0.1 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 14.5 min, eta 168.6 min
+[ulink2] 54/668 link_util=0.4 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 15.0 min, eta 170.2 min
+[ulink2] 55/668 link_util=0.5 rep 8 mclean_iso  ok=False any=False t=120.0  | elapsed 16.0 min, eta 178.9 min
+[ulink2] 56/668 link_util=1.0 rep 27 verucchi    ok=False any=False t=120.0  | elapsed 16.1 min, eta 176.0 min
+[ulink2] 57/668 link_util=0.8 rep 27 ours        ok=False any=False t=0.0  | elapsed 16.1 min, eta 172.6 min
+[ulink2] 58/668 link_util=0.1 rep 13 ours        ok=False any=False t=0.01  | elapsed 16.1 min, eta 169.4 min
+[ulink2] 59/668 link_util=0.2 rep 20 ours        ok=False any=False t=125.87  | elapsed 16.3 min, eta 168.1 min
+[ulink2] 60/668 link_util=0.5 rep 31 mclean_iso  ok=False any=False t=65.23  | elapsed 16.5 min, eta 167.5 min
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 102, in run_method
+    return run_ours(si, budget=budget, cp_time=cp_time, check={"ours": "full", "ours_table": "table", "ours_nocheck": "none"}[m])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 117, in run_ours
+    gen._search(0, seq, {}, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 467, in _search
+    self._continue(i, seq, psi, req, checker, ch, q, k, inherited)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in _search
+    self._continue(i, seq, psi, req, c2, ch, q, k, kp)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 501, in _continue
+    self._search(i + 1, seq, psi, req, checker)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 114, in guarded_search
+    return orig_search(*a, **kw)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 407, in _search
+    self.out.append(dict(psi))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 31, in append
+    if self.cb(psi):
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_ours.py", line 91, in cb
+    sched, status = tp.schedule(inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+[ulink2] 61/668 link_util=0.3 rep 36 ours        ok=True any=True t=14.78  | elapsed 16.8 min, eta 167.0 min
+[ulink2] 62/668 link_util=0.1 rep 32 verucchi    ok=False any=False t=120.02  | elapsed 17.0 min, eta 165.9 min
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "<string>", line 1, in <module>
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 142, in run_task
+    r = run_method(task["method"], si, task["budget"], task["cp_time"], task["seed"])
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\run_sim.py", line 105, in run_method
+    return run_becker(si, budget=budget, cp_time=cp_time)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\sim\method_becker.py", line 330, in run_becker
+    sched, status = tp.schedule(si.inst, jl, send_at_finish=True, ms_grid=False, time_limit=max(1.0, min(cp_time, left)),
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 587, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+[ulink2] 63/668 link_util=0.1 rep 34 becker      ok=False any=False t=2.26  | elapsed 17.0 min, eta 163.3 min
+[ulink2] 64/668 link_util=0.6 rep 24 becker      ok=False any=False t=0.17  | elapsed 17.0 min, eta 160.6 min
+[ulink2] 65/668 link_util=0.1 rep 39 ours        ok=False any=False t=388.92  | elapsed 17.9 min, eta 166.4 min
+[ulink2] 66/668 link_util=0.1 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 18.0 min, eta 164.6 min
+[ulink2] 67/668 link_util=0.5 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 18.1 min, eta 162.4 min
+[ulink2] 68/668 link_util=0.2 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 18.3 min, eta 161.3 min
+[ulink2] 69/668 link_util=0.1 rep 33 becker      ok=True any=True t=2.71  | elapsed 18.3 min, eta 159.1 min
+[ulink2] 70/668 link_util=0.6 rep 26 mclean_iso  ok=False any=False t=120.0  | elapsed 18.8 min, eta 160.4 min
+[ulink2] 71/668 link_util=0.3 rep 22 verucchi    ok=False any=True t=120.1  | elapsed 19.0 min, eta 159.9 min
+[ulink2] 72/668 link_util=0.5 rep 25 verucchi    ok=False any=False t=120.0  | elapsed 19.9 min, eta 165.1 min
+[ulink2] 73/668 link_util=0.3 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 20.0 min, eta 163.4 min
+[ulink2] 74/668 link_util=0.5 rep 0 mclean_iso  ok=False any=False t=35.99  | elapsed 20.1 min, eta 161.4 min
+[ulink2] 75/668 link_util=0.3 rep 13 becker      ok=False any=False t=0.32  | elapsed 20.1 min, eta 159.0 min
+[ulink2] 76/668 link_util=0.4 rep 31 verucchi    ok=True any=True t=120.02  | elapsed 20.3 min, eta 158.3 min
+[ulink2] 77/668 link_util=0.8 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 20.8 min, eta 159.5 min
+[ulink2] 78/668 link_util=0.6 rep 36 verucchi    ok=False any=False t=120.0  | elapsed 21.0 min, eta 159.0 min
+[ulink2] 79/668 link_util=0.3 rep 26 ours        ok=True any=True t=54.73  | elapsed 21.2 min, eta 158.3 min
+[ulink2] 80/668 link_util=0.2 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 21.9 min, eta 161.3 min
+[ulink2] 81/668 link_util=0.1 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 22.0 min, eta 159.8 min
+[ulink2] 82/668 link_util=0.6 rep 36 mclean_iso  ok=False any=False t=120.0  | elapsed 22.1 min, eta 158.0 min
+[ulink2] 83/668 link_util=0.1 rep 10 verucchi    ok=False any=False t=120.0  | elapsed 22.8 min, eta 160.6 min
+[ulink2] 84/668 link_util=0.2 rep 23 verucchi    ok=False any=False t=120.0  | elapsed 23.0 min, eta 160.0 min
+[ulink2] 85/668 link_util=0.3 rep 39 verucchi    ok=False any=False t=120.59  | elapsed 23.2 min, eta 159.5 min
+[ulink2] 86/668 link_util=0.2 rep 38 verucchi    ok=True any=True t=120.04  | elapsed 23.9 min, eta 162.0 min
+[ulink2] 87/668 link_util=0.1 rep 3 verucchi    ok=False any=False t=120.0  | elapsed 24.0 min, eta 160.6 min
+[ulink2] 88/668 link_util=0.1 rep 22 verucchi    ok=True any=True t=120.05  | elapsed 24.1 min, eta 158.9 min
+[ulink2] 89/668 link_util=0.3 rep 22 ours        ok=False any=False t=122.0  | elapsed 24.8 min, eta 161.4 min
+[ulink2] 90/668 link_util=0.5 rep 38 becker      ok=False any=False t=0.47  | elapsed 24.8 min, eta 159.4 min
+[ulink2] 91/668 link_util=0.8 rep 28 ours        ok=False any=False t=0.02  | elapsed 24.8 min, eta 157.4 min
+[ulink2] 92/668 link_util=0.5 rep 21 ours        ok=True any=True t=3.72  | elapsed 24.9 min, eta 155.8 min
+[ulink2] 93/668 link_util=0.5 rep 2 verucchi    ok=False any=False t=120.0  | elapsed 25.0 min, eta 154.7 min
+[ulink2] 94/668 link_util=0.8 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 25.2 min, eta 154.2 min
+[ulink2] 95/668 link_util=0.5 rep 11 verucchi    ok=False any=False t=120.0  | elapsed 26.0 min, eta 157.1 min
+[ulink2] 96/668 link_util=0.2 rep 30 ours        ok=False any=False t=120.48  | elapsed 26.1 min, eta 155.6 min
+[ulink2] 97/668 link_util=0.1 rep 31 ours        ok=True any=True t=1.28  | elapsed 26.1 min, eta 153.9 min
+[ulink2] 98/668 link_util=0.3 rep 0 ours        ok=False any=False t=164.99  | elapsed 26.7 min, eta 155.2 min
+[ulink2] 99/668 link_util=0.4 rep 28 ours        ok=False any=False t=0.02  | elapsed 26.7 min, eta 153.4 min
+[ulink2] 100/668 link_util=0.5 rep 26 mclean_iso  ok=False any=False t=120.0  | elapsed 26.9 min, eta 152.7 min
+[ulink2] 101/668 link_util=0.5 rep 8 verucchi    ok=False any=False t=120.01  | elapsed 27.0 min, eta 151.7 min
+[ulink2] 102/668 link_util=0.3 rep 16 becker      ok=False any=False t=0.06  | elapsed 27.0 min, eta 149.9 min
+[ulink2] 103/668 link_util=0.6 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 27.2 min, eta 149.5 min
+[ulink2] 104/668 link_util=0.8 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 28.0 min, eta 152.1 min
+[ulink2] 105/668 link_util=0.1 rep 25 becker      ok=False any=False t=1.23  | elapsed 28.1 min, eta 150.5 min
+[ulink2] 106/668 link_util=0.1 rep 21 mclean_iso  ok=True any=True t=1.67  | elapsed 28.1 min, eta 149.0 min
+[ulink2] 107/668 link_util=0.6 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 28.1 min, eta 147.5 min
+[ulink2] 108/668 link_util=0.1 rep 18 ours        ok=False any=False t=120.98  | elapsed 28.7 min, eta 148.8 min
+[ulink2] 109/668 link_util=0.8 rep 20 verucchi    ok=False any=False t=120.0  | elapsed 28.9 min, eta 148.1 min
+[ulink2] 110/668 link_util=0.8 rep 22 ours        ok=False any=False t=0.46  | elapsed 28.9 min, eta 146.6 min
+[ulink2] 111/668 link_util=0.3 rep 5 becker      ok=True any=True t=1.17  | elapsed 28.9 min, eta 145.1 min
+[ulink2] 112/668 link_util=0.4 rep 22 mclean_iso  ok=True any=True t=2.73  | elapsed 29.0 min, eta 143.8 min
+[ulink2] 113/668 link_util=0.5 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 29.0 min, eta 142.5 min
+[ulink2] 114/668 link_util=0.1 rep 39 becker      ok=False any=False t=1.87  | elapsed 29.0 min, eta 141.2 min
+[ulink2] 115/668 link_util=0.1 rep 15 mclean_iso  ok=False any=False t=1.16  | elapsed 29.2 min, eta 140.6 min
+[ulink2] 116/668 link_util=0.1 rep 26 verucchi    ok=False any=False t=120.01  | elapsed 30.1 min, eta 143.2 min
+[ulink2] 117/668 link_util=0.2 rep 35 verucchi    ok=False any=False t=120.0  | elapsed 30.1 min, eta 141.9 min
+[ulink2] 118/668 link_util=0.2 rep 28 becker      ok=False any=False t=0.6  | elapsed 30.1 min, eta 140.5 min
+[ulink2] 119/668 link_util=0.5 rep 32 becker      ok=False any=False t=0.01  | elapsed 30.1 min, eta 139.1 min
+[ulink2] 120/668 link_util=0.5 rep 33 verucchi    ok=False any=False t=120.0  | elapsed 30.7 min, eta 140.2 min
+[ulink2] 121/668 link_util=0.8 rep 35 ours        ok=False any=False t=3.25  | elapsed 30.8 min, eta 139.1 min
+[ulink2] 122/668 link_util=0.1 rep 30 ours        ok=False any=False t=125.79  | elapsed 31.1 min, eta 139.4 min
+[ulink2] 123/668 link_util=0.3 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 31.2 min, eta 138.5 min
+[ulink2] 124/668 link_util=0.3 rep 6 ours        ok=True any=True t=2.47  | elapsed 31.3 min, eta 137.3 min
+[ulink2] 125/668 link_util=1.0 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 32.1 min, eta 139.7 min
+[ulink2] 126/668 link_util=0.3 rep 27 ours        ok=False any=False t=142.83  | elapsed 32.5 min, eta 139.7 min
+[ulink2] 127/668 link_util=0.5 rep 32 ours        ok=False any=False t=226.03  | elapsed 32.7 min, eta 139.4 min
+[ulink2] 128/668 link_util=0.3 rep 23 becker      ok=False any=False t=1.41  | elapsed 32.7 min, eta 138.2 min
+[ulink2] 129/668 link_util=0.3 rep 20 verucchi    ok=False any=False t=120.01  | elapsed 33.3 min, eta 139.1 min
+[ulink2] 130/668 link_util=0.1 rep 27 ours        ok=False any=False t=146.84  | elapsed 33.6 min, eta 139.0 min
+[ulink2] 131/668 link_util=0.1 rep 31 verucchi    ok=True any=True t=120.02  | elapsed 34.1 min, eta 140.0 min
+[ulink2] 132/668 link_util=0.3 rep 15 mclean_iso  ok=False any=False t=1.68  | elapsed 34.5 min, eta 140.0 min
+[ulink2] 133/668 link_util=0.4 rep 32 ours        ok=False any=False t=236.89  | elapsed 34.7 min, eta 139.6 min
+[ulink2] 134/668 link_util=0.5 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 34.7 min, eta 138.5 min
+[ulink2] 135/668 link_util=0.8 rep 32 ours        ok=False any=False t=0.05  | elapsed 34.7 min, eta 137.2 min
+[ulink2] 136/668 link_util=1.0 rep 27 ours        ok=False any=False t=0.01  | elapsed 34.7 min, eta 135.9 min
+[ulink2] 137/668 link_util=0.5 rep 35 ours        ok=True any=True t=4.67  | elapsed 34.8 min, eta 134.8 min
+[ulink2] 138/668 link_util=0.3 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 35.6 min, eta 136.7 min
+[ulink2] 139/668 link_util=0.6 rep 39 verucchi    ok=False any=False t=120.01  | elapsed 36.1 min, eta 137.6 min
+[ulink2] 140/668 link_util=0.8 rep 21 verucchi    ok=False any=False t=120.0  | elapsed 36.5 min, eta 137.6 min
+[ulink2] 141/668 link_util=0.5 rep 2 becker      ok=False any=False t=0.02  | elapsed 36.5 min, eta 136.3 min
+[ulink2] 142/668 link_util=0.6 rep 21 mclean_iso  ok=False any=False t=120.0  | elapsed 36.7 min, eta 136.1 min
+[ulink2] 143/668 link_util=0.2 rep 24 becker      ok=False any=False t=1.01  | elapsed 36.8 min, eta 135.0 min
+[ulink2] 144/668 link_util=0.1 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 36.8 min, eta 133.9 min
+[ulink2] 145/668 link_util=0.8 rep 21 ours        ok=False any=False t=0.01  | elapsed 36.8 min, eta 132.7 min
+[ulink2] 146/668 link_util=0.4 rep 33 mclean_iso  ok=False any=False t=120.0  | elapsed 37.6 min, eta 134.4 min
+[ulink2] 147/668 link_util=0.2 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 38.1 min, eta 135.2 min
+[ulink2] 148/668 link_util=1.0 rep 25 becker      ok=False any=False t=0.04  | elapsed 38.2 min, eta 134.0 min
+[ulink2] 149/668 link_util=0.3 rep 15 becker      ok=False any=False t=0.36  | elapsed 38.2 min, eta 132.9 min
+[ulink2] 150/668 link_util=0.3 rep 25 becker      ok=False any=False t=1.27  | elapsed 38.2 min, eta 131.8 min
+[ulink2] 151/668 link_util=0.3 rep 13 verucchi    ok=False any=False t=120.01  | elapsed 38.5 min, eta 131.7 min
+[ulink2] 152/668 link_util=0.1 rep 19 ours        ok=False any=False t=324.32  | elapsed 38.7 min, eta 131.4 min
+[ulink2] 153/668 link_util=0.3 rep 5 mclean_iso  ok=False any=False t=120.0  | elapsed 38.8 min, eta 130.5 min
+[ulink2] 154/668 link_util=0.3 rep 8 becker      ok=False any=False t=0.28  | elapsed 38.8 min, eta 129.4 min
+[ulink2] 155/668 link_util=0.6 rep 27 ours        ok=False any=False t=124.66  | elapsed 38.9 min, eta 128.6 min
+[ulink2] 156/668 link_util=0.6 rep 28 verucchi    ok=False any=False t=120.0  | elapsed 40.2 min, eta 131.9 min
+[ulink2] 157/668 link_util=0.4 rep 20 becker      ok=False any=False t=0.29  | elapsed 40.2 min, eta 130.8 min
+[ulink2] 158/668 link_util=0.2 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 40.5 min, eta 130.7 min
+[ulink2] 159/668 link_util=0.1 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 40.7 min, eta 130.3 min
+[ulink2] 160/668 link_util=0.3 rep 21 verucchi    ok=False any=False t=120.01  | elapsed 40.8 min, eta 129.5 min
+[ulink2] 161/668 link_util=0.5 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 40.9 min, eta 128.7 min
+[ulink2] 162/668 link_util=0.5 rep 27 becker      ok=False any=False t=1.68  | elapsed 40.9 min, eta 127.7 min
+[ulink2] 163/668 link_util=0.2 rep 28 ours        ok=False any=False t=0.02  | elapsed 40.9 min, eta 126.7 min
+[ulink2] 164/668 link_util=1.0 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 42.2 min, eta 129.6 min
+[ulink2] 165/668 link_util=0.2 rep 34 becker      ok=False any=False t=1.44  | elapsed 42.2 min, eta 128.7 min
+[ulink2] 166/668 link_util=0.2 rep 28 verucchi    ok=False any=False t=120.01  | elapsed 42.5 min, eta 128.5 min
+[ulink2] 167/668 link_util=0.1 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 42.7 min, eta 128.1 min
+[ulink2] 168/668 link_util=0.5 rep 36 mclean_iso  ok=False any=False t=120.0  | elapsed 42.8 min, eta 127.3 min
+[ulink2] 169/668 link_util=0.5 rep 8 ours        ok=False any=False t=0.01  | elapsed 42.8 min, eta 126.3 min
+[ulink2] 170/668 link_util=0.6 rep 31 mclean_iso  ok=False any=False t=120.0  | elapsed 42.9 min, eta 125.7 min
+[ulink2] 171/668 link_util=0.8 rep 25 becker      ok=False any=False t=0.22  | elapsed 42.9 min, eta 124.7 min
+[ulink2] 172/668 link_util=0.3 rep 21 becker      ok=True any=True t=0.73  | elapsed 42.9 min, eta 123.7 min
+[ulink2] 173/668 link_util=0.5 rep 37 becker      ok=False any=False t=0.1  | elapsed 42.9 min, eta 122.8 min
+[ulink2] 174/668 link_util=0.4 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 44.2 min, eta 125.5 min
+[ulink2] 175/668 link_util=0.2 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 44.5 min, eta 125.3 min
+[ulink2] 176/668 link_util=0.5 rep 27 verucchi    ok=False any=False t=120.0  | elapsed 44.7 min, eta 124.9 min
+[ulink2] 177/668 link_util=0.3 rep 2 becker      ok=False any=False t=0.05  | elapsed 44.7 min, eta 124.0 min
+[ulink2] 178/668 link_util=0.5 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 44.8 min, eta 123.2 min
+[ulink2] 179/668 link_util=0.4 rep 25 ours        ok=False any=False t=121.93  | elapsed 44.9 min, eta 122.8 min
+[ulink2] 180/668 link_util=0.2 rep 26 ours        ok=True any=True t=76.68  | elapsed 46.0 min, eta 124.6 min
+[ulink2] 181/668 link_util=0.6 rep 34 ours        ok=False any=False t=0.02  | elapsed 46.0 min, eta 123.7 min
+[ulink2] 182/668 link_util=0.1 rep 5 becker      ok=False any=False t=1.21  | elapsed 46.0 min, eta 122.8 min
+[ulink2] 183/668 link_util=1.0 rep 27 becker      ok=False any=False t=0.53  | elapsed 46.0 min, eta 121.9 min
+[ulink2] 184/668 link_util=0.1 rep 21 becker      ok=True any=True t=0.88  | elapsed 46.0 min, eta 121.1 min
+[ulink2] 185/668 link_util=0.5 rep 17 ours        ok=False any=False t=126.59  | elapsed 46.3 min, eta 120.9 min
+[ulink2] 186/668 link_util=0.2 rep 25 verucchi    ok=False any=True t=120.15  | elapsed 46.5 min, eta 120.5 min
+[ulink2] 187/668 link_util=0.8 rep 29 ours        ok=False any=False t=0.02  | elapsed 46.5 min, eta 119.6 min
+[ulink2] 188/668 link_util=0.5 rep 38 verucchi    ok=False any=False t=120.01  | elapsed 46.8 min, eta 119.4 min
+[ulink2] 189/668 link_util=0.4 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 46.9 min, eta 119.0 min
+[ulink2] 190/668 link_util=0.8 rep 39 ours        ok=False any=False t=569.45  | elapsed 47.1 min, eta 118.4 min
+[ulink2] 191/668 link_util=0.1 rep 26 becker      ok=False any=False t=0.34  | elapsed 47.1 min, eta 117.6 min
+[ulink2] 192/668 link_util=1.0 rep 26 verucchi    ok=False any=False t=120.01  | elapsed 48.0 min, eta 119.1 min
+[ulink2] 193/668 link_util=0.3 rep 36 mclean_iso  ok=True any=True t=80.44  | elapsed 48.3 min, eta 118.8 min
+[ulink2] 194/668 link_util=0.5 rep 10 becker      ok=False any=False t=0.06  | elapsed 48.3 min, eta 118.0 min
+[ulink2] 195/668 link_util=0.3 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 48.3 min, eta 117.2 min
+[ulink2] 196/668 link_util=0.5 rep 6 verucchi    ok=False any=False t=120.0  | elapsed 48.8 min, eta 117.5 min
+[ulink2] 197/668 link_util=0.6 rep 32 becker      ok=False any=False t=0.01  | elapsed 48.8 min, eta 116.6 min
+[ulink2] 198/668 link_util=0.2 rep 31 mclean_iso  ok=True any=True t=1.38  | elapsed 48.8 min, eta 115.8 min
+[ulink2] 199/668 link_util=0.3 rep 23 mclean_iso  ok=False any=False t=120.0  | elapsed 49.1 min, eta 115.7 min
+[ulink2] 200/668 link_util=0.3 rep 31 becker      ok=False any=False t=0.15  | elapsed 49.1 min, eta 114.9 min
+[ulink2] 201/668 link_util=0.1 rep 12 ours        ok=False any=False t=159.18  | elapsed 49.1 min, eta 114.2 min
+[ulink2] 202/668 link_util=0.3 rep 10 mclean_iso  ok=False any=False t=120.0  | elapsed 50.0 min, eta 115.4 min
+[ulink2] 203/668 link_util=1.0 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 50.3 min, eta 115.3 min
+[ulink2] 204/668 link_util=0.5 rep 15 ours        ok=False any=False t=120.13  | elapsed 50.8 min, eta 115.5 min
+[ulink2] 205/668 link_util=0.5 rep 16 becker      ok=False any=False t=0.07  | elapsed 50.8 min, eta 114.7 min
+[ulink2] 206/668 link_util=0.5 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 51.1 min, eta 114.6 min
+[ulink2] 207/668 link_util=0.8 rep 21 becker      ok=False any=False t=0.08  | elapsed 51.1 min, eta 113.8 min
+[ulink2] 208/668 link_util=0.2 rep 30 becker      ok=True any=True t=1.6  | elapsed 51.1 min, eta 113.0 min
+[ulink2] 209/668 link_util=0.2 rep 23 ours        ok=False any=False t=0.01  | elapsed 51.1 min, eta 112.3 min
+[ulink2] 210/668 link_util=0.5 rep 7 ours        ok=False any=False t=131.89  | elapsed 51.3 min, eta 112.0 min
+[ulink2] 211/668 link_util=0.2 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 52.0 min, eta 112.7 min
+[ulink2] 212/668 link_util=0.4 rep 35 verucchi    ok=False any=False t=120.0  | elapsed 52.3 min, eta 112.5 min
+[ulink2] 213/668 link_util=0.5 rep 24 mclean_iso  ok=False any=False t=120.0  | elapsed 52.8 min, eta 112.8 min
+[ulink2] 214/668 link_util=0.6 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 53.1 min, eta 112.7 min
+[ulink2] 215/668 link_util=0.1 rep 8 mclean_iso  ok=False any=False t=120.0  | elapsed 53.3 min, eta 112.4 min
+[ulink2] 216/668 link_util=0.5 rep 31 ours        ok=False any=False t=14.69  | elapsed 53.4 min, eta 111.7 min
+[ulink2] 217/668 link_util=0.1 rep 26 mclean_iso  ok=False any=False t=120.0  | elapsed 54.0 min, eta 112.3 min
+[ulink2] 218/668 link_util=0.5 rep 9 becker      ok=False any=False t=0.29  | elapsed 54.0 min, eta 111.5 min
+[ulink2] 219/668 link_util=0.8 rep 31 becker      ok=False any=False t=0.01  | elapsed 54.0 min, eta 110.8 min
+[ulink2] 220/668 link_util=1.0 rep 21 verucchi    ok=False any=False t=120.0  | elapsed 54.3 min, eta 110.6 min
+[ulink2] 221/668 link_util=0.5 rep 5 becker      ok=True any=True t=3.69  | elapsed 54.4 min, eta 110.0 min
+[ulink2] 222/668 link_util=0.4 rep 23 ours        ok=False any=False t=0.03  | elapsed 54.4 min, eta 109.2 min
+[ulink2] 223/668 link_util=0.8 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 54.8 min, eta 109.4 min
+[ulink2] 224/668 link_util=0.6 rep 23 becker      ok=False any=False t=0.98  | elapsed 54.8 min, eta 108.7 min
+[ulink2] 225/668 link_util=0.3 rep 30 becker      ok=True any=True t=1.73  | elapsed 54.8 min, eta 108.0 min
+[ulink2] 226/668 link_util=1.0 rep 35 becker      ok=False any=False t=0.04  | elapsed 54.8 min, eta 107.3 min
+[ulink2] 227/668 link_util=0.1 rep 11 verucchi    ok=False any=False t=120.0  | elapsed 55.3 min, eta 107.5 min
+[ulink2] 228/668 link_util=0.3 rep 7 ours        ok=False any=False t=122.51  | elapsed 55.4 min, eta 106.9 min
+[ulink2] 229/668 link_util=0.5 rep 13 becker      ok=False any=False t=0.34  | elapsed 55.4 min, eta 106.2 min
+[ulink2] 230/668 link_util=0.3 rep 14 becker      ok=True any=True t=1.0  | elapsed 55.4 min, eta 105.6 min
+[ulink2] 231/668 link_util=0.8 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 56.0 min, eta 106.0 min
+[ulink2] 232/668 link_util=0.1 rep 28 verucchi    ok=False any=False t=120.01  | elapsed 56.4 min, eta 106.0 min
+[ulink2] 233/668 link_util=0.1 rep 8 ours        ok=False any=False t=132.97  | elapsed 57.1 min, eta 106.5 min
+[ulink2] 234/668 link_util=0.8 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 57.3 min, eta 106.3 min
+[ulink2] 235/668 link_util=0.5 rep 3 verucchi    ok=False any=False t=120.0  | elapsed 57.4 min, eta 105.8 min
+[ulink2] 236/668 link_util=0.8 rep 23 becker      ok=False any=False t=1.26  | elapsed 57.4 min, eta 105.2 min
+[ulink2] 237/668 link_util=0.3 rep 33 verucchi    ok=False any=False t=120.41  | elapsed 58.0 min, eta 105.5 min
+[ulink2] 238/668 link_util=0.3 rep 28 becker      ok=False any=False t=0.48  | elapsed 58.0 min, eta 104.9 min
+[ulink2] 239/668 link_util=0.3 rep 26 becker      ok=False any=False t=0.27  | elapsed 58.0 min, eta 104.2 min
+[ulink2] 240/668 link_util=0.5 rep 22 becker      ok=False any=False t=0.09  | elapsed 58.0 min, eta 103.5 min
+[ulink2] 241/668 link_util=0.1 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 58.4 min, eta 103.4 min
+[ulink2] 242/668 link_util=0.5 rep 36 verucchi    ok=False any=False t=120.01  | elapsed 59.1 min, eta 104.0 min
+[ulink2] 243/668 link_util=0.4 rep 25 becker      ok=False any=False t=1.96  | elapsed 59.1 min, eta 103.4 min
+[ulink2] 244/668 link_util=0.4 rep 31 mclean_iso  ok=False any=True t=9.11  | elapsed 59.3 min, eta 103.0 min
+[ulink2] 245/668 link_util=0.3 rep 4 verucchi    ok=False any=False t=120.02  | elapsed 59.3 min, eta 102.4 min
+[ulink2] 246/668 link_util=0.8 rep 37 becker      ok=False any=False t=0.08  | elapsed 59.3 min, eta 101.8 min
+[ulink2] 247/668 link_util=0.5 rep 14 mclean_iso  ok=True any=True t=2.6  | elapsed 59.4 min, eta 101.2 min
+[ulink2] 248/668 link_util=1.0 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 59.4 min, eta 100.7 min
+[ulink2] 249/668 link_util=0.1 rep 21 ours        ok=True any=True t=4.7  | elapsed 59.5 min, eta 100.1 min
+[ulink2] 250/668 link_util=0.5 rep 18 verucchi    ok=False any=False t=120.0  | elapsed 60.0 min, eta 100.4 min
+[ulink2] 251/668 link_util=0.5 rep 2 mclean_iso  ok=False any=False t=120.0  | elapsed 60.4 min, eta 100.3 min
+[ulink2] 252/668 link_util=0.5 rep 7 mclean_iso  ok=False any=False t=120.0  | elapsed 61.3 min, eta 101.1 min
+[ulink2] 253/668 link_util=0.3 rep 9 mclean_iso  ok=False any=False t=120.0  | elapsed 61.4 min, eta 100.8 min
+[ulink2] 254/668 link_util=0.4 rep 20 verucchi    ok=False any=False t=120.02  | elapsed 61.5 min, eta 100.2 min
+[ulink2] 255/668 link_util=0.5 rep 39 verucchi    ok=False any=False t=120.01  | elapsed 62.0 min, eta 100.5 min
+[ulink2] 256/668 link_util=0.2 rep 21 ours        ok=True any=True t=4.14  | elapsed 62.1 min, eta 100.0 min
+[ulink2] 257/668 link_util=0.5 rep 22 verucchi    ok=False any=False t=120.01  | elapsed 62.4 min, eta 99.8 min
+[ulink2] 258/668 link_util=1.0 rep 20 becker      ok=False any=False t=0.22  | elapsed 62.4 min, eta 99.1 min
+[ulink2] 259/668 link_util=0.1 rep 31 mclean_iso  ok=True any=True t=0.11  | elapsed 62.4 min, eta 98.5 min
+[ulink2] 260/668 link_util=0.8 rep 30 becker      ok=False any=False t=0.76  | elapsed 62.4 min, eta 97.9 min
+[ulink2] 261/668 link_util=0.1 rep 15 verucchi    ok=False any=False t=120.0  | elapsed 63.3 min, eta 98.7 min
+[ulink2] 262/668 link_util=0.4 rep 21 mclean_iso  ok=False any=False t=120.0  | elapsed 63.4 min, eta 98.3 min
+[ulink2] 263/668 link_util=0.8 rep 27 verucchi    ok=False any=False t=120.0  | elapsed 63.5 min, eta 97.7 min
+[ulink2] 264/668 link_util=0.5 rep 18 becker      ok=False any=False t=0.98  | elapsed 63.5 min, eta 97.1 min
+[ulink2] 265/668 link_util=0.2 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 64.1 min, eta 97.5 min
+[ulink2] 266/668 link_util=0.1 rep 7 ours        ok=False any=False t=121.96  | elapsed 64.4 min, eta 97.4 min
+[ulink2] 267/668 link_util=1.0 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 65.3 min, eta 98.0 min
+[ulink2] 268/668 link_util=0.8 rep 22 verucchi    ok=False any=False t=120.02  | elapsed 65.5 min, eta 97.7 min
+[ulink2] 269/668 link_util=0.5 rep 4 mclean_iso  ok=False any=False t=120.01  | elapsed 65.5 min, eta 97.1 min
+[ulink2] 270/668 link_util=0.4 rep 35 becker      ok=False any=False t=0.06  | elapsed 65.5 min, eta 96.5 min
+[ulink2] 271/668 link_util=0.3 rep 1 becker      ok=False any=False t=0.27  | elapsed 65.5 min, eta 95.9 min
+[ulink2] 272/668 link_util=0.2 rep 27 becker      ok=False any=False t=1.64  | elapsed 65.5 min, eta 95.3 min
+[ulink2] 273/668 link_util=0.2 rep 21 becker      ok=True any=True t=0.92  | elapsed 65.5 min, eta 94.8 min
+[ulink2] 274/668 link_util=0.2 rep 31 ours        ok=True any=True t=2.46  | elapsed 65.5 min, eta 94.2 min
+[ulink2] 275/668 link_util=1.0 rep 23 becker      ok=False any=False t=0.83  | elapsed 65.5 min, eta 93.7 min
+[ulink2] 276/668 link_util=0.3 rep 36 becker      ok=False any=False t=0.2  | elapsed 65.5 min, eta 93.1 min
+[ulink2] 277/668 link_util=0.6 rep 39 becker      ok=False any=False t=1.33  | elapsed 65.6 min, eta 92.6 min
+[ulink2] 278/668 link_util=0.4 rep 30 ours        ok=False any=False t=129.07  | elapsed 66.3 min, eta 93.0 min
+[ulink2] 279/668 link_util=0.3 rep 17 verucchi    ok=False any=False t=120.23  | elapsed 66.4 min, eta 92.6 min
+[ulink2] 280/668 link_util=0.3 rep 4 ours        ok=False any=False t=1134.67  | elapsed 67.2 min, eta 93.1 min
+[ulink2] 281/668 link_util=1.0 rep 36 becker      ok=False any=False t=0.13  | elapsed 67.2 min, eta 92.5 min
+[ulink2] 282/668 link_util=0.8 rep 34 ours        ok=False any=False t=0.02  | elapsed 67.2 min, eta 92.0 min
+[ulink2] 283/668 link_util=0.1 rep 15 ours        ok=False any=False t=120.59  | elapsed 67.3 min, eta 91.5 min
+[ulink2] 284/668 link_util=0.1 rep 33 mclean_iso  ok=False any=False t=120.0  | elapsed 67.5 min, eta 91.3 min
+[ulink2] 285/668 link_util=0.6 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 67.6 min, eta 90.8 min
+[ulink2] 286/668 link_util=0.2 rep 39 verucchi    ok=False any=False t=120.17  | elapsed 68.3 min, eta 91.2 min
+[ulink2] 287/668 link_util=0.4 rep 36 becker      ok=False any=False t=0.2  | elapsed 68.3 min, eta 90.6 min
+[ulink2] 288/668 link_util=0.3 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 68.4 min, eta 90.3 min
+[ulink2] 289/668 link_util=0.2 rep 21 mclean_iso  ok=False any=False t=1.61  | elapsed 69.2 min, eta 90.8 min
+[ulink2] 290/668 link_util=0.2 rep 32 becker      ok=False any=False t=0.02  | elapsed 69.2 min, eta 90.2 min
+[ulink2] 291/668 link_util=0.8 rep 23 verucchi    ok=False any=False t=120.01  | elapsed 69.3 min, eta 89.8 min
+[ulink2] 292/668 link_util=0.3 rep 18 verucchi    ok=False any=False t=120.37  | elapsed 69.5 min, eta 89.5 min
+[ulink2] 293/668 link_util=0.5 rep 19 mclean_iso  ok=False any=False t=120.0  | elapsed 69.6 min, eta 89.0 min
+[ulink2] 294/668 link_util=0.4 rep 31 ours        ok=True any=True t=2.13  | elapsed 69.6 min, eta 88.5 min
+[ulink2] 295/668 link_util=0.8 rep 22 mclean_iso  ok=False any=False t=120.0  | elapsed 70.4 min, eta 89.1 min
+[ulink2] 296/668 link_util=0.1 rep 4 becker      ok=False any=False t=1.7  | elapsed 70.5 min, eta 88.6 min
+[ulink2] 297/668 link_util=0.4 rep 29 becker      ok=False any=False t=0.15  | elapsed 70.5 min, eta 88.0 min
+[ulink2] 298/668 link_util=0.6 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 71.5 min, eta 88.8 min
+[ulink2] 299/668 link_util=0.1 rep 35 ours        ok=True any=True t=4.3  | elapsed 71.6 min, eta 88.3 min
+[ulink2] 300/668 link_util=0.4 rep 27 ours        ok=False any=False t=137.7  | elapsed 71.6 min, eta 87.8 min
+[ulink2] 301/668 link_util=0.1 rep 17 becker      ok=True any=True t=1.1  | elapsed 71.6 min, eta 87.3 min
+[ulink2] 302/668 link_util=0.3 rep 22 becker      ok=True any=True t=1.0  | elapsed 71.6 min, eta 86.8 min
+[ulink2] 303/668 link_util=1.0 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 71.6 min, eta 86.3 min
+[ulink2] 304/668 link_util=0.6 rep 29 becker      ok=False any=False t=0.08  | elapsed 71.6 min, eta 85.7 min
+[ulink2] 305/668 link_util=0.3 rep 8 ours        ok=False any=False t=153.22  | elapsed 71.8 min, eta 85.4 min
+[ulink2] 306/668 link_util=0.1 rep 10 ours        ok=False any=False t=220.07  | elapsed 71.9 min, eta 85.1 min
+[ulink2] 307/668 link_util=0.4 rep 37 ours        ok=False any=False t=0.02  | elapsed 71.9 min, eta 84.6 min
+[ulink2] 308/668 link_util=0.3 rep 14 mclean_iso  ok=True any=True t=1.05  | elapsed 72.0 min, eta 84.1 min
+[ulink2] 309/668 link_util=0.2 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 72.5 min, eta 84.2 min
+[ulink2] 310/668 link_util=0.2 rep 32 verucchi    ok=False any=False t=120.02  | elapsed 73.6 min, eta 85.0 min
+[ulink2] 311/668 link_util=0.5 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 73.6 min, eta 84.5 min
+[ulink2] 312/668 link_util=0.3 rep 33 mclean_iso  ok=False any=False t=120.0  | elapsed 73.8 min, eta 84.2 min
+[ulink2] 313/668 link_util=0.1 rep 17 verucchi    ok=False any=True t=120.08  | elapsed 74.0 min, eta 83.9 min
+[ulink2] 314/668 link_util=0.8 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 74.5 min, eta 84.0 min
+[ulink2] 315/668 link_util=0.6 rep 22 ours        ok=False any=False t=0.65  | elapsed 74.5 min, eta 83.5 min
+[ulink2] 316/668 link_util=0.3 rep 13 ours        ok=False any=False t=0.02  | elapsed 74.5 min, eta 83.0 min
+[ulink2] 317/668 link_util=0.4 rep 37 becker      ok=False any=False t=0.13  | elapsed 74.5 min, eta 82.5 min
+[ulink2] 318/668 link_util=0.2 rep 20 becker      ok=True any=True t=1.8  | elapsed 74.5 min, eta 82.0 min
+[ulink2] 319/668 link_util=0.6 rep 28 becker      ok=False any=False t=0.48  | elapsed 74.5 min, eta 81.5 min
+[ulink2] 320/668 link_util=0.5 rep 0 becker      ok=False any=False t=0.12  | elapsed 74.5 min, eta 81.0 min
+[ulink2] 321/668 link_util=0.4 rep 32 becker      ok=False any=False t=0.02  | elapsed 74.5 min, eta 80.6 min
+[ulink2] 322/668 link_util=0.2 rep 29 ours        ok=False any=False t=180.46  | elapsed 74.6 min, eta 80.2 min
+[ulink2] 323/668 link_util=0.1 rep 15 becker      ok=False any=False t=0.62  | elapsed 74.6 min, eta 79.7 min
+[ulink2] 324/668 link_util=1.0 rep 22 mclean_iso  ok=False any=False t=120.0  | elapsed 75.6 min, eta 80.2 min
+[ulink2] 325/668 link_util=0.8 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 75.6 min, eta 79.8 min
+[ulink2] 326/668 link_util=0.1 rep 2 becker      ok=False any=False t=0.1  | elapsed 75.6 min, eta 79.3 min
+[ulink2] 327/668 link_util=0.5 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 75.8 min, eta 79.0 min
+[ulink2] 328/668 link_util=0.1 rep 20 ours        ok=False any=False t=137.89  | elapsed 76.3 min, eta 79.1 min
+[ulink2] 329/668 link_util=1.0 rep 28 ours        ok=False any=False t=0.02  | elapsed 76.3 min, eta 78.6 min
+[ulink2] 330/668 link_util=0.2 rep 26 becker      ok=False any=False t=0.35  | elapsed 76.3 min, eta 78.1 min
+[ulink2] 331/668 link_util=1.0 rep 33 ours        ok=False any=False t=0.04  | elapsed 76.3 min, eta 77.7 min
+[ulink2] 332/668 link_util=0.3 rep 11 mclean_iso  ok=False any=False t=120.0  | elapsed 76.5 min, eta 77.4 min
+[ulink2] 333/668 link_util=0.1 rep 2 verucchi    ok=True any=True t=120.04  | elapsed 76.6 min, eta 77.1 min
+[ulink2] 334/668 link_util=0.8 rep 33 ours        ok=False any=False t=0.04  | elapsed 76.6 min, eta 76.6 min
+[ulink2] 335/668 link_util=0.4 rep 37 verucchi    ok=False any=False t=120.01  | elapsed 77.6 min, eta 77.1 min
+[ulink2] 336/668 link_util=0.8 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 77.6 min, eta 76.7 min
+[ulink2] 337/668 link_util=0.5 rep 12 becker      ok=False any=False t=0.0  | elapsed 77.6 min, eta 76.2 min
+[ulink2] 338/668 link_util=0.1 rep 12 mclean_iso  ok=True any=True t=1.95  | elapsed 77.6 min, eta 75.8 min
+[ulink2] 339/668 link_util=0.5 rep 28 ours        ok=False any=False t=0.02  | elapsed 77.6 min, eta 75.3 min
+[ulink2] 340/668 link_util=0.1 rep 7 verucchi    ok=False any=False t=120.11  | elapsed 77.8 min, eta 75.0 min
+[ulink2] 341/668 link_util=0.3 rep 2 ours        ok=True any=True t=26.54  | elapsed 78.0 min, eta 74.8 min
+[ulink2] 342/668 link_util=1.0 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 78.3 min, eta 74.6 min
+[ulink2] 343/668 link_util=0.5 rep 30 becker      ok=False any=False t=1.3  | elapsed 78.3 min, eta 74.2 min
+[ulink2] 344/668 link_util=0.5 rep 9 mclean_iso  ok=False any=False t=120.0  | elapsed 78.5 min, eta 74.0 min
+[ulink2] 345/668 link_util=0.8 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 78.6 min, eta 73.6 min
+[ulink2] 346/668 link_util=0.5 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 79.6 min, eta 74.1 min
+[ulink2] 347/668 link_util=0.6 rep 22 becker      ok=False any=False t=0.1  | elapsed 79.6 min, eta 73.7 min
+[ulink2] 348/668 link_util=0.3 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 79.8 min, eta 73.3 min
+[ulink2] 349/668 link_util=0.6 rep 27 becker      ok=False any=False t=3.64  | elapsed 79.8 min, eta 73.0 min
+[ulink2] 350/668 link_util=0.4 rep 26 ours        ok=True any=True t=77.06  | elapsed 79.9 min, eta 72.6 min
+[ulink2] 351/668 link_util=0.5 rep 11 ours        ok=False any=False t=0.07  | elapsed 79.9 min, eta 72.2 min
+[ulink2] 352/668 link_util=0.1 rep 11 becker      ok=False any=False t=0.29  | elapsed 79.9 min, eta 71.7 min
+[ulink2] 353/668 link_util=0.3 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 80.0 min, eta 71.4 min
+[ulink2] 354/668 link_util=0.8 rep 35 becker      ok=False any=False t=0.04  | elapsed 80.0 min, eta 71.0 min
+[ulink2] 355/668 link_util=0.5 rep 21 mclean_iso  ok=False any=False t=120.0  | elapsed 80.3 min, eta 70.8 min
+[ulink2] 356/668 link_util=0.4 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 80.5 min, eta 70.6 min
+[ulink2] 357/668 link_util=0.1 rep 26 ours        ok=True any=True t=70.71  | elapsed 81.0 min, eta 70.6 min
+[ulink2] 358/668 link_util=0.5 rep 4 verucchi    ok=False any=False t=120.01  | elapsed 81.6 min, eta 70.7 min
+[ulink2] 359/668 link_util=0.5 rep 14 ours        ok=False any=False t=0.19  | elapsed 81.6 min, eta 70.3 min
+[ulink2] 360/668 link_util=0.3 rep 10 verucchi    ok=False any=False t=120.0  | elapsed 81.9 min, eta 70.1 min
+[ulink2] 361/668 link_util=0.5 rep 35 verucchi    ok=False any=False t=120.0  | elapsed 82.0 min, eta 69.8 min
+[ulink2] 362/668 link_util=0.5 rep 9 ours        ok=False any=False t=0.03  | elapsed 82.0 min, eta 69.3 min
+[ulink2] 363/668 link_util=0.5 rep 18 mclean_iso  ok=False any=False t=18.91  | elapsed 82.3 min, eta 69.1 min
+[ulink2] 364/668 link_util=0.3 rep 35 verucchi    ok=False any=False t=120.01  | elapsed 82.5 min, eta 68.9 min
+[ulink2] 365/668 link_util=1.0 rep 25 verucchi    ok=False any=False t=120.01  | elapsed 83.0 min, eta 68.9 min
+[ulink2] 366/668 link_util=0.3 rep 25 ours        ok=False any=False t=122.06  | elapsed 83.7 min, eta 69.0 min
+[ulink2] 367/668 link_util=0.2 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 84.0 min, eta 68.9 min
+[ulink2] 368/668 link_util=0.2 rep 22 mclean_iso  ok=True any=True t=1.27  | elapsed 84.0 min, eta 68.5 min
+[ulink2] 369/668 link_util=0.6 rep 21 ours        ok=False any=False t=0.04  | elapsed 84.0 min, eta 68.1 min
+[ulink2] 370/668 link_util=0.4 rep 23 becker      ok=False any=False t=1.29  | elapsed 84.1 min, eta 67.7 min
+[ulink2] 371/668 link_util=0.4 rep 24 ours        ok=False any=False t=135.91  | elapsed 84.2 min, eta 67.4 min
+[ulink2] 372/668 link_util=0.1 rep 19 mclean_iso  ok=False any=False t=120.0  | elapsed 84.3 min, eta 67.1 min
+[ulink2] 373/668 link_util=0.2 rep 36 ours        ok=True any=True t=16.98  | elapsed 84.3 min, eta 66.7 min
+[ulink2] 374/668 link_util=0.6 rep 35 becker      ok=False any=False t=0.04  | elapsed 84.3 min, eta 66.3 min
+[ulink2] 375/668 link_util=0.6 rep 37 ours        ok=False any=False t=0.01  | elapsed 84.3 min, eta 65.9 min
+[ulink2] 376/668 link_util=0.1 rep 29 becker      ok=False any=False t=0.18  | elapsed 84.4 min, eta 65.5 min
+[ulink2] 377/668 link_util=0.1 rep 22 mclean_iso  ok=True any=True t=1.65  | elapsed 84.4 min, eta 65.1 min
+[ulink2] 378/668 link_util=1.0 rep 39 verucchi    ok=False any=False t=120.01  | elapsed 84.5 min, eta 64.8 min
+[ulink2] 379/668 link_util=0.5 rep 23 verucchi    ok=False any=False t=120.01  | elapsed 85.0 min, eta 64.8 min
+[ulink2] 380/668 link_util=0.3 rep 3 ours        ok=False any=False t=146.51  | elapsed 86.1 min, eta 65.3 min
+[ulink2] 381/668 link_util=1.0 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 86.2 min, eta 64.9 min
+[ulink2] 382/668 link_util=0.5 rep 12 mclean_iso  ok=False any=False t=120.0  | elapsed 86.3 min, eta 64.6 min
+[ulink2] 383/668 link_util=1.0 rep 33 becker      ok=False any=False t=0.19  | elapsed 86.3 min, eta 64.2 min
+[ulink2] 384/668 link_util=0.1 rep 13 verucchi    ok=False any=False t=120.01  | elapsed 86.4 min, eta 63.9 min
+[ulink2] 385/668 link_util=0.3 rep 32 becker      ok=False any=False t=0.02  | elapsed 86.4 min, eta 63.5 min
+[ulink2] 386/668 link_util=1.0 rep 22 becker      ok=False any=False t=0.03  | elapsed 86.4 min, eta 63.1 min
+[ulink2] 387/668 link_util=0.1 rep 6 mclean_iso  ok=False any=False t=1.09  | elapsed 86.5 min, eta 62.8 min
+[ulink2] 388/668 link_util=0.5 rep 5 ours        ok=False any=False t=128.25  | elapsed 87.1 min, eta 62.9 min
+[ulink2] 389/668 link_util=1.0 rep 21 becker      ok=False any=False t=0.07  | elapsed 87.1 min, eta 62.5 min
+[ulink2] 390/668 link_util=1.0 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 88.1 min, eta 62.8 min
+[ulink2] 391/668 link_util=0.5 rep 20 becker      ok=False any=False t=0.29  | elapsed 88.1 min, eta 62.4 min
+[ulink2] 392/668 link_util=1.0 rep 38 mclean_iso  ok=False any=False t=120.0  | elapsed 88.2 min, eta 62.1 min
+[ulink2] 393/668 link_util=0.8 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 88.3 min, eta 61.8 min
+[ulink2] 394/668 link_util=0.3 rep 14 ours        ok=True any=True t=7.63  | elapsed 88.4 min, eta 61.5 min
+[ulink2] 395/668 link_util=0.2 rep 37 ours        ok=False any=False t=0.01  | elapsed 88.4 min, eta 61.1 min
+[ulink2] 396/668 link_util=0.1 rep 23 becker      ok=False any=False t=1.28  | elapsed 88.4 min, eta 60.7 min
+[ulink2] 397/668 link_util=0.2 rep 38 ours        ok=False any=False t=124.68  | elapsed 88.5 min, eta 60.4 min
+[ulink2] 398/668 link_util=0.3 rep 37 becker      ok=False any=False t=0.13  | elapsed 88.5 min, eta 60.0 min
+[ulink2] 399/668 link_util=0.3 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 88.5 min, eta 59.7 min
+[ulink2] 400/668 link_util=0.1 rep 16 ours        ok=False any=False t=124.28  | elapsed 89.2 min, eta 59.8 min
+[ulink2] 401/668 link_util=0.2 rep 24 verucchi    ok=False any=True t=120.26  | elapsed 90.1 min, eta 60.0 min
+[ulink2] 402/668 link_util=0.1 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 90.2 min, eta 59.7 min
+[ulink2] 403/668 link_util=0.5 rep 13 mclean_iso  ok=False any=False t=120.0  | elapsed 90.4 min, eta 59.5 min
+[ulink2] 404/668 link_util=0.8 rep 33 verucchi    ok=False any=False t=120.01  | elapsed 90.5 min, eta 59.1 min
+[ulink2] 405/668 link_util=0.5 rep 21 verucchi    ok=False any=False t=120.0  | elapsed 90.5 min, eta 58.8 min
+[ulink2] 406/668 link_util=0.1 rep 27 verucchi    ok=False any=True t=120.25  | elapsed 91.2 min, eta 58.9 min
+[ulink2] 407/668 link_util=0.6 rep 26 verucchi    ok=False any=False t=120.01  | elapsed 92.1 min, eta 59.1 min
+[ulink2] 408/668 link_util=0.8 rep 33 becker      ok=False any=False t=0.97  | elapsed 92.1 min, eta 58.7 min
+[ulink2] 409/668 link_util=0.3 rep 27 becker      ok=True any=True t=1.88  | elapsed 92.2 min, eta 58.4 min
+[ulink2] 410/668 link_util=0.2 rep 27 verucchi    ok=False any=False t=120.01  | elapsed 92.2 min, eta 58.0 min
+[ulink2] 411/668 link_util=0.3 rep 9 verucchi    ok=False any=False t=120.0  | elapsed 92.4 min, eta 57.8 min
+[ulink2] 412/668 link_util=0.4 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 92.5 min, eta 57.5 min
+[ulink2] 413/668 link_util=0.2 rep 34 verucchi    ok=False any=False t=120.0  | elapsed 92.5 min, eta 57.1 min
+[ulink2] 414/668 link_util=0.1 rep 2 mclean_iso  ok=False any=False t=120.0  | elapsed 93.2 min, eta 57.2 min
+[ulink2] 415/668 link_util=0.2 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 94.2 min, eta 57.4 min
+[ulink2] 416/668 link_util=0.3 rep 7 verucchi    ok=False any=False t=120.0  | elapsed 94.2 min, eta 57.1 min
+[ulink2] 417/668 link_util=1.0 rep 22 verucchi    ok=False any=False t=120.0  | elapsed 94.4 min, eta 56.8 min
+[ulink2] 418/668 link_util=0.1 rep 17 mclean_iso  ok=False any=False t=120.0  | elapsed 94.5 min, eta 56.5 min
+[ulink2] 419/668 link_util=0.3 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 94.5 min, eta 56.2 min
+[ulink2] 420/668 link_util=0.5 rep 26 ours        ok=True any=True t=66.04  | elapsed 95.3 min, eta 56.3 min
+[ulink2] 421/668 link_util=0.1 rep 33 ours        ok=False any=False t=125.17  | elapsed 95.3 min, eta 55.9 min
+[ulink2] 422/668 link_util=0.8 rep 36 becker      ok=False any=False t=0.27  | elapsed 95.3 min, eta 55.6 min
+[ulink2] 423/668 link_util=1.0 rep 24 becker      ok=False any=False t=0.15  | elapsed 95.3 min, eta 55.2 min
+[ulink2] 424/668 link_util=0.6 rep 25 verucchi    ok=False any=False t=120.01  | elapsed 96.2 min, eta 55.4 min
+[ulink2] 425/668 link_util=0.5 rep 26 becker      ok=False any=False t=0.25  | elapsed 96.2 min, eta 55.0 min
+[ulink2] 426/668 link_util=1.0 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 96.4 min, eta 54.8 min
+[ulink2] 427/668 link_util=0.4 rep 27 becker      ok=False any=False t=1.89  | elapsed 96.5 min, eta 54.5 min
+[ulink2] 428/668 link_util=0.6 rep 21 becker      ok=False any=False t=0.2  | elapsed 96.5 min, eta 54.1 min
+[ulink2] 429/668 link_util=0.1 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 96.5 min, eta 53.8 min
+[ulink2] 430/668 link_util=1.0 rep 31 ours        ok=False any=False t=0.0  | elapsed 96.5 min, eta 53.4 min
+[ulink2] 431/668 link_util=0.1 rep 16 verucchi    ok=False any=True t=120.15  | elapsed 97.3 min, eta 53.5 min
+[ulink2] 432/668 link_util=0.3 rep 4 mclean_iso  ok=False any=False t=120.0  | elapsed 97.3 min, eta 53.2 min
+[ulink2] 433/668 link_util=0.8 rep 20 ours        ok=False any=False t=18.96  | elapsed 97.6 min, eta 53.0 min
+[ulink2] 434/668 link_util=0.1 rep 37 ours        ok=False any=False t=0.02  | elapsed 97.6 min, eta 52.6 min
+[ulink2] 435/668 link_util=0.5 rep 19 becker      ok=False any=False t=0.19  | elapsed 97.6 min, eta 52.3 min
+[ulink2] 436/668 link_util=0.4 rep 21 becker      ok=False any=False t=0.26  | elapsed 97.6 min, eta 51.9 min
+[ulink2] 437/668 link_util=0.3 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 98.2 min, eta 51.9 min
+[ulink2] 438/668 link_util=1.0 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 98.5 min, eta 51.7 min
+[ulink2] 439/668 link_util=0.1 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 98.5 min, eta 51.4 min
+[ulink2] 440/668 link_util=0.3 rep 38 ours        ok=False any=False t=123.2  | elapsed 99.4 min, eta 51.5 min
+[ulink2] 441/668 link_util=0.1 rep 6 verucchi    ok=False any=False t=120.07  | elapsed 99.6 min, eta 51.3 min
+[ulink2] 442/668 link_util=0.6 rep 35 mclean_iso  ok=False any=False t=120.0  | elapsed 100.5 min, eta 51.4 min
+[ulink2] 443/668 link_util=0.5 rep 24 ours        ok=False any=False t=139.08  | elapsed 100.5 min, eta 51.0 min
+[ulink2] 444/668 link_util=0.1 rep 1 mclean_iso  ok=False any=False t=120.0  | elapsed 100.5 min, eta 50.7 min
+[ulink2] 445/668 link_util=0.1 rep 22 ours        ok=False any=False t=123.49  | elapsed 101.4 min, eta 50.8 min
+[ulink2] 446/668 link_util=0.6 rep 27 verucchi    ok=False any=False t=120.01  | elapsed 101.6 min, eta 50.6 min
+[ulink2] 447/668 link_util=0.3 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 102.5 min, eta 50.7 min
+[ulink2] 448/668 link_util=0.2 rep 31 becker      ok=False any=False t=0.2  | elapsed 102.5 min, eta 50.3 min
+[ulink2] 449/668 link_util=0.3 rep 12 verucchi    ok=False any=False t=120.02  | elapsed 102.5 min, eta 50.0 min
+[ulink2] 450/668 link_util=0.1 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 102.5 min, eta 49.7 min
+[ulink2] 451/668 link_util=0.1 rep 11 ours        ok=False any=False t=0.05  | elapsed 102.5 min, eta 49.3 min
+[ulink2] 452/668 link_util=0.5 rep 7 verucchi    ok=False any=False t=120.0  | elapsed 103.4 min, eta 49.4 min
+[ulink2] 453/668 link_util=0.5 rep 32 mclean_iso  ok=False any=False t=120.0  | elapsed 103.6 min, eta 49.2 min
+[ulink2] 454/668 link_util=0.3 rep 39 ours        ok=False any=False t=552.58  | elapsed 103.7 min, eta 48.9 min
+[ulink2] 455/668 link_util=0.1 rep 11 mclean_iso  ok=False any=False t=120.0  | elapsed 104.5 min, eta 48.9 min
+[ulink2] 456/668 link_util=1.0 rep 39 becker      ok=False any=False t=0.24  | elapsed 104.5 min, eta 48.6 min
+[ulink2] 457/668 link_util=0.5 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 104.5 min, eta 48.3 min
+[ulink2] 458/668 link_util=0.2 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 104.5 min, eta 47.9 min
+[ulink2] 459/668 link_util=0.8 rep 32 becker      ok=False any=False t=0.01  | elapsed 104.5 min, eta 47.6 min
+[ulink2] 460/668 link_util=0.6 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 105.4 min, eta 47.7 min
+[ulink2] 461/668 link_util=1.0 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 105.6 min, eta 47.4 min
+[ulink2] 462/668 link_util=0.1 rep 35 verucchi    ok=False any=False t=120.0  | elapsed 105.7 min, eta 47.1 min
+[ulink2] 463/668 link_util=0.2 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 106.5 min, eta 47.1 min
+[ulink2] 464/668 link_util=0.5 rep 6 mclean_iso  ok=False any=False t=61.34  | elapsed 106.5 min, eta 46.8 min
+[ulink2] 465/668 link_util=0.3 rep 39 becker      ok=False any=False t=0.12  | elapsed 106.5 min, eta 46.5 min
+[ulink2] 466/668 link_util=0.6 rep 20 verucchi    ok=False any=False t=120.01  | elapsed 106.5 min, eta 46.2 min
+[ulink2] 467/668 link_util=0.4 rep 36 ours        ok=True any=True t=17.82  | elapsed 106.8 min, eta 46.0 min
+[ulink2] 468/668 link_util=0.4 rep 32 verucchi    ok=False any=False t=120.02  | elapsed 107.6 min, eta 46.0 min
+[ulink2] 469/668 link_util=0.4 rep 31 becker      ok=False any=False t=0.17  | elapsed 107.6 min, eta 45.7 min
+[ulink2] 470/668 link_util=0.2 rep 33 verucchi    ok=False any=True t=120.38  | elapsed 107.7 min, eta 45.4 min
+[ulink2] 471/668 link_util=0.4 rep 29 ours        ok=False any=False t=151.48  | elapsed 107.9 min, eta 45.1 min
+[ulink2] 472/668 link_util=0.5 rep 16 mclean_iso  ok=False any=False t=120.0  | elapsed 108.5 min, eta 45.0 min
+[ulink2] 473/668 link_util=0.3 rep 8 verucchi    ok=False any=False t=120.0  | elapsed 108.5 min, eta 44.7 min
+[ulink2] 474/668 link_util=0.1 rep 5 ours        ok=False any=False t=128.95  | elapsed 109.0 min, eta 44.6 min
+[ulink2] 475/668 link_util=0.3 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 109.6 min, eta 44.5 min
+[ulink2] 476/668 link_util=0.1 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 109.7 min, eta 44.2 min
+[ulink2] 477/668 link_util=0.8 rep 24 becker      ok=False any=False t=0.21  | elapsed 109.7 min, eta 43.9 min
+[ulink2] 478/668 link_util=1.0 rep 25 ours        ok=False any=False t=0.02  | elapsed 109.7 min, eta 43.6 min
+[ulink2] 479/668 link_util=0.3 rep 34 ours        ok=False any=False t=0.02  | elapsed 109.7 min, eta 43.3 min
+[ulink2] 480/668 link_util=0.3 rep 17 mclean_iso  ok=False any=False t=120.0  | elapsed 109.9 min, eta 43.1 min
+[ulink2] 481/668 link_util=0.3 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 110.5 min, eta 43.0 min
+[ulink2] 482/668 link_util=0.4 rep 39 verucchi    ok=False any=False t=120.01  | elapsed 110.5 min, eta 42.7 min
+[ulink2] 483/668 link_util=0.5 rep 1 becker      ok=False any=False t=0.18  | elapsed 110.5 min, eta 42.3 min
+[ulink2] 484/668 link_util=0.4 rep 36 mclean_iso  ok=True any=True t=48.17  | elapsed 110.7 min, eta 42.1 min
+[ulink2] 485/668 link_util=0.1 rep 28 ours        ok=False any=False t=0.02  | elapsed 110.7 min, eta 41.8 min
+[ulink2] 486/668 link_util=0.5 rep 4 becker      ok=False any=False t=0.34  | elapsed 110.8 min, eta 41.5 min
+[ulink2] 487/668 link_util=0.5 rep 16 ours        ok=False any=False t=122.43  | elapsed 111.0 min, eta 41.3 min
+[ulink2] 488/668 link_util=0.4 rep 28 verucchi    ok=False any=False t=120.01  | elapsed 111.6 min, eta 41.2 min
+[ulink2] 489/668 link_util=0.3 rep 13 mclean_iso  ok=False any=False t=120.0  | elapsed 111.7 min, eta 40.9 min
+[ulink2] 490/668 link_util=0.3 rep 27 verucchi    ok=False any=False t=120.01  | elapsed 112.5 min, eta 40.9 min
+[ulink2] 491/668 link_util=0.1 rep 6 ours        ok=False any=False t=120.01  | elapsed 112.8 min, eta 40.6 min
+[ulink2] 492/668 link_util=0.1 rep 3 becker      ok=True any=True t=2.8  | elapsed 112.8 min, eta 40.4 min
+[ulink2] 493/668 link_util=0.5 rep 19 ours        ok=False any=False t=0.06  | elapsed 112.8 min, eta 40.0 min
+[ulink2] 494/668 link_util=1.0 rep 30 becker      ok=False any=False t=0.68  | elapsed 112.8 min, eta 39.7 min
+[ulink2] 495/668 link_util=0.3 rep 17 ours        ok=False any=False t=145.47  | elapsed 113.0 min, eta 39.5 min
+[ulink2] 496/668 link_util=0.1 rep 25 verucchi    ok=False any=True t=120.1  | elapsed 113.0 min, eta 39.2 min
+[ulink2] 497/668 link_util=0.1 rep 35 becker      ok=False any=False t=0.09  | elapsed 113.0 min, eta 38.9 min
+[ulink2] 498/668 link_util=0.6 rep 26 ours        ok=False any=False t=4.76  | elapsed 113.1 min, eta 38.6 min
+[ulink2] 499/668 link_util=0.3 rep 8 mclean_iso  ok=False any=False t=120.0  | elapsed 113.6 min, eta 38.5 min
+[ulink2] 500/668 link_util=0.8 rep 23 ours        ok=False any=False t=0.02  | elapsed 113.6 min, eta 38.2 min
+[ulink2] 501/668 link_util=1.0 rep 38 becker      ok=False any=False t=0.08  | elapsed 113.6 min, eta 37.9 min
+[ulink2] 502/668 link_util=1.0 rep 30 mclean_iso  ok=False any=False t=120.0  | elapsed 113.7 min, eta 37.6 min
+[ulink2] 503/668 link_util=0.1 rep 38 ours        ok=True any=True t=80.15  | elapsed 113.8 min, eta 37.3 min
+[ulink2] 504/668 link_util=1.0 rep 20 verucchi    ok=False any=False t=120.01  | elapsed 114.8 min, eta 37.4 min
+[ulink2] 505/668 link_util=0.6 rep 23 verucchi    ok=False any=False t=120.0  | elapsed 115.0 min, eta 37.1 min
+[ulink2] 506/668 link_util=0.8 rep 24 mclean_iso  ok=False any=False t=120.0  | elapsed 115.1 min, eta 36.8 min
+[ulink2] 507/668 link_util=0.5 rep 22 mclean_iso  ok=True any=True t=3.7  | elapsed 115.1 min, eta 36.6 min
+[ulink2] 508/668 link_util=0.2 rep 22 verucchi    ok=True any=True t=120.07  | elapsed 115.6 min, eta 36.4 min
+[ulink2] 509/668 link_util=0.5 rep 12 ours        ok=False any=False t=0.03  | elapsed 115.6 min, eta 36.1 min
+[ulink2] 510/668 link_util=0.1 rep 18 verucchi    ok=False any=False t=120.38  | elapsed 115.7 min, eta 35.8 min
+[ulink2] 511/668 link_util=0.8 rep 24 verucchi    ok=False any=False t=120.0  | elapsed 115.8 min, eta 35.6 min
+[ulink2] 512/668 link_util=0.1 rep 38 becker      ok=False any=False t=2.19  | elapsed 115.9 min, eta 35.3 min
+[ulink2] 513/668 link_util=1.0 rep 36 verucchi    ok=False any=False t=120.01  | elapsed 116.8 min, eta 35.3 min
+[ulink2] 514/668 link_util=0.6 rep 28 ours        ok=False any=False t=0.02  | elapsed 116.8 min, eta 35.0 min
+[ulink2] 515/668 link_util=0.5 rep 15 mclean_iso  ok=False any=False t=4.18  | elapsed 117.0 min, eta 34.7 min
+[ulink2] 516/668 link_util=0.4 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 117.1 min, eta 34.5 min
+[ulink2] 517/668 link_util=0.4 rep 21 ours        ok=True any=True t=5.04  | elapsed 117.2 min, eta 34.2 min
+[ulink2] 518/668 link_util=0.3 rep 34 becker      ok=False any=False t=1.59  | elapsed 117.3 min, eta 34.0 min
+[ulink2] 519/668 link_util=0.4 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 117.6 min, eta 33.8 min
+[ulink2] 520/668 link_util=0.6 rep 38 becker      ok=False any=False t=0.58  | elapsed 117.6 min, eta 33.5 min
+[ulink2] 521/668 link_util=0.1 rep 7 mclean_iso  ok=False any=False t=120.0  | elapsed 117.7 min, eta 33.2 min
+[ulink2] 522/668 link_util=0.2 rep 36 becker      ok=False any=False t=0.22  | elapsed 117.7 min, eta 32.9 min
+[ulink2] 523/668 link_util=0.2 rep 33 becker      ok=True any=True t=6.12  | elapsed 117.7 min, eta 32.6 min
+[ulink2] 524/668 link_util=0.6 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 117.9 min, eta 32.4 min
+[ulink2] 525/668 link_util=0.8 rep 27 becker      ok=False any=False t=0.62  | elapsed 117.9 min, eta 32.1 min
+[ulink2] 526/668 link_util=0.3 rep 3 becker      ok=False any=False t=1.7  | elapsed 117.9 min, eta 31.8 min
+[ulink2] 527/668 link_util=0.1 rep 37 becker      ok=False any=False t=0.19  | elapsed 117.9 min, eta 31.5 min
+[ulink2] 528/668 link_util=0.8 rep 26 becker      ok=False any=False t=0.23  | elapsed 117.9 min, eta 31.3 min
+[ulink2] 529/668 link_util=0.4 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 118.8 min, eta 31.2 min
+[ulink2] 530/668 link_util=0.3 rep 37 ours        ok=False any=False t=0.02  | elapsed 118.8 min, eta 30.9 min
+[ulink2] 531/668 link_util=0.5 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 119.0 min, eta 30.7 min
+[ulink2] 532/668 link_util=0.5 rep 34 becker      ok=False any=False t=1.41  | elapsed 119.0 min, eta 30.4 min
+[ulink2] 533/668 link_util=0.8 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 119.3 min, eta 30.2 min
+[ulink2] 534/668 link_util=0.3 rep 26 verucchi    ok=False any=False t=120.01  | elapsed 119.9 min, eta 30.1 min
+[ulink2] 535/668 link_util=0.4 rep 20 ours        ok=False any=False t=145.33  | elapsed 120.1 min, eta 29.9 min
+[ulink2] 536/668 link_util=0.1 rep 10 becker      ok=False any=False t=0.15  | elapsed 120.2 min, eta 29.6 min
+[ulink2] 537/668 link_util=1.0 rep 39 ours        ok=False any=False t=0.02  | elapsed 120.2 min, eta 29.3 min
+[ulink2] 538/668 link_util=0.1 rep 31 becker      ok=False any=False t=0.23  | elapsed 120.2 min, eta 29.0 min
+[ulink2] 539/668 link_util=0.1 rep 24 ours        ok=False any=False t=165.94  | elapsed 120.5 min, eta 28.8 min
+[ulink2] 540/668 link_util=0.2 rep 39 becker      ok=False any=False t=0.11  | elapsed 120.5 min, eta 28.6 min
+[ulink2] 541/668 link_util=0.1 rep 4 verucchi    ok=False any=False t=120.02  | elapsed 120.8 min, eta 28.4 min
+[ulink2] 542/668 link_util=0.1 rep 9 ours        ok=False any=False t=0.02  | elapsed 120.8 min, eta 28.1 min
+[ulink2] 543/668 link_util=0.1 rep 5 verucchi    ok=False any=True t=120.08  | elapsed 121.0 min, eta 27.8 min
+[ulink2] 544/668 link_util=0.4 rep 34 ours        ok=False any=False t=0.03  | elapsed 121.0 min, eta 27.6 min
+[ulink2] 545/668 link_util=0.5 rep 36 ours        ok=True any=True t=16.6  | elapsed 121.1 min, eta 27.3 min
+[ulink2] 546/668 link_util=0.4 rep 39 becker      ok=False any=False t=0.12  | elapsed 121.1 min, eta 27.1 min
+[ulink2] 547/668 link_util=0.8 rep 39 becker      ok=False any=False t=1.08  | elapsed 121.1 min, eta 26.8 min
+[ulink2] 548/668 link_util=0.1 rep 24 verucchi    ok=False any=True t=120.14  | elapsed 121.9 min, eta 26.7 min
+[ulink2] 549/668 link_util=0.1 rep 29 ours        ok=False any=False t=160.34  | elapsed 121.9 min, eta 26.4 min
+[ulink2] 550/668 link_util=0.6 rep 24 ours        ok=False any=False t=1.89  | elapsed 121.9 min, eta 26.2 min
+[ulink2] 551/668 link_util=0.3 rep 1 mclean_iso  ok=False any=False t=120.0  | elapsed 122.2 min, eta 25.9 min
+[ulink2] 552/668 link_util=0.1 rep 0 verucchi    ok=False any=False t=120.39  | elapsed 123.0 min, eta 25.8 min
+[ulink2] 553/668 link_util=0.5 rep 3 ours        ok=False any=False t=162.17  | elapsed 123.8 min, eta 25.7 min
+[ulink2] 554/668 link_util=0.6 rep 23 ours        ok=False any=False t=0.02  | elapsed 123.8 min, eta 25.5 min
+[ulink2] 555/668 link_util=0.5 rep 20 verucchi    ok=False any=False t=120.0  | elapsed 123.9 min, eta 25.2 min
+[ulink2] 556/668 link_util=0.8 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 124.2 min, eta 25.0 min
+[ulink2] 557/668 link_util=0.6 rep 30 ours        ok=False any=False t=154.59  | elapsed 124.5 min, eta 24.8 min
+[ulink2] 558/668 link_util=0.5 rep 5 mclean_iso  ok=False any=False t=120.0  | elapsed 125.0 min, eta 24.6 min
+[ulink2] 559/668 link_util=0.2 rep 23 becker      ok=False any=False t=1.18  | elapsed 125.0 min, eta 24.4 min
+[ulink2] 560/668 link_util=0.1 rep 19 verucchi    ok=False any=False t=120.0  | elapsed 125.8 min, eta 24.3 min
+[ulink2] 561/668 link_util=0.5 rep 24 verucchi    ok=False any=False t=120.01  | elapsed 125.9 min, eta 24.0 min
+[ulink2] 562/668 link_util=0.3 rep 11 verucchi    ok=False any=False t=120.0  | elapsed 126.2 min, eta 23.8 min
+[ulink2] 563/668 link_util=0.8 rep 28 becker      ok=False any=False t=0.31  | elapsed 126.2 min, eta 23.5 min
+[ulink2] 564/668 link_util=0.3 rep 33 becker      ok=True any=True t=3.53  | elapsed 126.2 min, eta 23.3 min
+[ulink2] 565/668 link_util=1.0 rep 26 becker      ok=False any=False t=0.2  | elapsed 126.2 min, eta 23.0 min
+[ulink2] 566/668 link_util=0.1 rep 2 ours        ok=True any=True t=24.11  | elapsed 126.3 min, eta 22.8 min
+[ulink2] 567/668 link_util=0.4 rep 38 becker      ok=False any=False t=0.87  | elapsed 126.3 min, eta 22.5 min
+[ulink2] 568/668 link_util=0.6 rep 33 becker      ok=True any=True t=8.26  | elapsed 126.5 min, eta 22.3 min
+[ulink2] 569/668 link_util=0.5 rep 2 ours        ok=True any=True t=17.44  | elapsed 126.5 min, eta 22.0 min
+[ulink2] 570/668 link_util=0.6 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 126.5 min, eta 21.8 min
+[ulink2] 571/668 link_util=0.6 rep 32 verucchi    ok=False any=False t=120.01  | elapsed 127.0 min, eta 21.6 min
+[ulink2] 572/668 link_util=0.5 rep 10 verucchi    ok=False any=False t=120.0  | elapsed 127.8 min, eta 21.5 min
+[ulink2] 573/668 link_util=0.3 rep 9 becker      ok=False any=False t=0.32  | elapsed 127.8 min, eta 21.2 min
+[ulink2] 574/668 link_util=0.5 rep 18 ours        ok=False any=False t=107.11  | elapsed 128.3 min, eta 21.0 min
+[ulink2] 575/668 link_util=0.3 rep 18 becker      ok=True any=True t=5.01  | elapsed 128.3 min, eta 20.8 min
+[ulink2] 576/668 link_util=0.3 rep 19 mclean_iso  ok=False any=False t=120.0  | elapsed 128.5 min, eta 20.5 min
+[ulink2] 577/668 link_util=0.8 rep 35 verucchi    ok=False any=False t=120.01  | elapsed 128.5 min, eta 20.3 min
+[ulink2] 578/668 link_util=0.2 rep 37 becker      ok=False any=False t=0.15  | elapsed 128.5 min, eta 20.0 min
+[ulink2] 579/668 link_util=0.2 rep 36 mclean_iso  ok=True any=True t=8.18  | elapsed 128.7 min, eta 19.8 min
+[ulink2] 580/668 link_util=0.4 rep 26 becker      ok=False any=False t=0.25  | elapsed 128.7 min, eta 19.5 min
+[ulink2] 581/668 link_util=0.1 rep 14 becker      ok=True any=True t=1.15  | elapsed 128.7 min, eta 19.3 min
+[ulink2] 582/668 link_util=0.5 rep 39 becker      ok=False any=False t=1.24  | elapsed 128.7 min, eta 19.0 min
+[ulink2] 583/668 link_util=0.8 rep 21 mclean_iso  ok=False any=False t=120.0  | elapsed 129.0 min, eta 18.8 min
+[ulink2] 584/668 link_util=0.6 rep 26 becker      ok=False any=False t=0.27  | elapsed 129.0 min, eta 18.6 min
+[ulink2] 585/668 link_util=0.5 rep 7 becker      ok=False any=False t=0.06  | elapsed 129.0 min, eta 18.3 min
+[ulink2] 586/668 link_util=0.6 rep 29 verucchi    ok=False any=False t=120.0  | elapsed 130.3 min, eta 18.2 min
+[ulink2] 587/668 link_util=0.5 rep 14 verucchi    ok=False any=False t=120.0  | elapsed 130.5 min, eta 18.0 min
+[ulink2] 588/668 link_util=0.2 rep 35 ours        ok=True any=True t=3.8  | elapsed 130.6 min, eta 17.8 min
+[ulink2] 589/668 link_util=0.1 rep 9 verucchi    ok=False any=False t=120.01  | elapsed 130.7 min, eta 17.5 min
+[ulink2] 590/668 link_util=0.6 rep 31 becker      ok=False any=False t=0.18  | elapsed 130.7 min, eta 17.3 min
+[ulink2] 591/668 link_util=0.8 rep 38 verucchi    ok=False any=False t=120.01  | elapsed 131.0 min, eta 17.1 min
+[ulink2] 592/668 link_util=0.3 rep 19 ours        ok=False any=False t=639.22  | elapsed 131.1 min, eta 16.8 min
+[ulink2] 593/668 link_util=0.5 rep 8 becker      ok=False any=False t=0.33  | elapsed 131.1 min, eta 16.6 min
+[ulink2] 594/668 link_util=0.8 rep 24 ours        ok=False any=False t=1.21  | elapsed 131.1 min, eta 16.3 min
+[ulink2] 595/668 link_util=0.5 rep 6 becker      ok=False any=False t=0.52  | elapsed 131.2 min, eta 16.1 min
+[ulink2] 596/668 link_util=0.2 rep 38 becker      ok=False any=False t=1.16  | elapsed 131.2 min, eta 15.8 min
+[ulink2] 597/668 link_util=0.6 rep 35 verucchi    ok=False any=False t=120.01  | elapsed 132.3 min, eta 15.7 min
+[ulink2] 598/668 link_util=0.1 rep 36 verucchi    ok=False any=True t=120.04  | elapsed 132.6 min, eta 15.5 min
+[ulink2] 599/668 link_util=0.5 rep 28 verucchi    ok=False any=False t=120.0  | elapsed 132.7 min, eta 15.3 min
+[ulink2] 600/668 link_util=0.1 rep 29 mclean_iso  ok=False any=False t=120.0  | elapsed 133.0 min, eta 15.1 min
+[ulink2] 601/668 link_util=0.5 rep 20 mclean_iso  ok=False any=False t=120.0  | elapsed 133.2 min, eta 14.8 min
+[ulink2] 602/668 link_util=0.8 rep 37 ours        ok=False any=False t=0.01  | elapsed 133.2 min, eta 14.6 min
+[ulink2] 603/668 link_util=0.5 rep 14 becker      ok=False any=False t=0.54  | elapsed 133.2 min, eta 14.4 min
+[ulink2] 604/668 link_util=0.5 rep 17 mclean_iso  ok=False any=False t=120.0  | elapsed 134.3 min, eta 14.2 min
+[ulink2] 605/668 link_util=0.3 rep 24 verucchi    ok=False any=False t=120.21  | elapsed 134.6 min, eta 14.0 min
+[ulink2] 606/668 link_util=0.6 rep 22 verucchi    ok=False any=False t=120.01  | elapsed 134.7 min, eta 13.8 min
+[ulink2] 607/668 link_util=0.1 rep 10 mclean_iso  ok=False any=False t=120.0  | elapsed 135.0 min, eta 13.6 min
+[ulink2] 608/668 link_util=0.6 rep 30 verucchi    ok=False any=False t=120.01  | elapsed 135.2 min, eta 13.3 min
+[ulink2] 609/668 link_util=0.6 rep 28 mclean_iso  ok=False any=False t=120.0  | elapsed 136.3 min, eta 13.2 min
+[ulink2] 610/668 link_util=0.6 rep 31 ours        ok=False any=False t=0.32  | elapsed 136.4 min, eta 13.0 min
+[ulink2] 611/668 link_util=0.8 rep 36 verucchi    ok=False any=False t=120.0  | elapsed 136.6 min, eta 12.7 min
+[ulink2] 612/668 link_util=0.3 rep 37 mclean_iso  ok=False any=False t=120.0  | elapsed 136.7 min, eta 12.5 min
+[ulink2] 613/668 link_util=0.4 rep 24 mclean_iso  ok=False any=False t=120.0  | elapsed 137.0 min, eta 12.3 min
+[ulink2] 614/668 link_util=0.6 rep 29 ours        ok=False any=False t=28.75  | elapsed 137.1 min, eta 12.1 min
+[ulink2] 615/668 link_util=1.0 rep 30 ours        ok=False any=False t=93.6  | elapsed 137.9 min, eta 11.9 min
+[ulink2] 616/668 link_util=0.1 rep 4 ours        ok=False any=False t=617.46  | elapsed 138.1 min, eta 11.7 min
+[ulink2] 617/668 link_util=0.1 rep 34 ours        ok=False any=False t=0.02  | elapsed 138.1 min, eta 11.4 min
+[ulink2] 618/668 link_util=0.4 rep 34 mclean_iso  ok=False any=False t=120.0  | elapsed 138.7 min, eta 11.2 min
+[ulink2] 619/668 link_util=0.5 rep 21 becker      ok=False any=False t=0.17  | elapsed 138.7 min, eta 11.0 min
+[ulink2] 620/668 link_util=0.2 rep 20 verucchi    ok=False any=False t=120.01  | elapsed 139.0 min, eta 10.8 min
+[ulink2] 621/668 link_util=0.4 rep 21 verucchi    ok=False any=False t=120.0  | elapsed 139.1 min, eta 10.5 min
+[ulink2] 622/668 link_util=0.5 rep 36 becker      ok=True any=True t=0.69  | elapsed 139.1 min, eta 10.3 min
+[ulink2] 623/668 link_util=0.3 rep 5 ours        ok=False any=False t=239.98  | elapsed 139.2 min, eta 10.1 min
+[ulink2] 624/668 link_util=0.3 rep 19 becker      ok=False any=False t=0.21  | elapsed 139.2 min, eta 9.8 min
+[ulink2] 625/668 link_util=0.3 rep 3 mclean_iso  ok=False any=False t=120.0  | elapsed 139.9 min, eta 9.6 min
+[ulink2] 626/668 link_util=0.3 rep 20 becker      ok=True any=True t=1.35  | elapsed 139.9 min, eta 9.4 min
+[ulink2] 627/668 link_util=0.8 rep 26 verucchi    ok=False any=False t=120.01  | elapsed 140.1 min, eta 9.2 min
+[ulink2] 628/668 link_util=1.0 rep 31 verucchi    ok=False any=False t=120.0  | elapsed 140.7 min, eta 9.0 min
+[ulink2] 629/668 link_util=0.5 rep 28 becker      ok=False any=False t=0.38  | elapsed 140.7 min, eta 8.7 min
+[ulink2] 630/668 link_util=0.3 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 141.0 min, eta 8.5 min
+[ulink2] 631/668 link_util=0.3 rep 15 verucchi    ok=False any=False t=120.0  | elapsed 141.1 min, eta 8.3 min
+[ulink2] 632/668 link_util=1.0 rep 36 ours        ok=False any=False t=0.56  | elapsed 141.1 min, eta 8.0 min
+[ulink2] 633/668 link_util=0.5 rep 23 becker      ok=False any=False t=0.87  | elapsed 141.1 min, eta 7.8 min
+[ulink2] 634/668 link_util=0.8 rep 25 verucchi    ok=False any=False t=120.01  | elapsed 141.9 min, eta 7.6 min
+[ulink2] 635/668 link_util=0.5 rep 10 ours        ok=False any=False t=0.01  | elapsed 141.9 min, eta 7.4 min
+[ulink2] 636/668 link_util=1.0 rep 38 verucchi    ok=False any=False t=120.02  | elapsed 142.1 min, eta 7.2 min
+[ulink2] 637/668 link_util=0.8 rep 22 becker      ok=False any=False t=0.06  | elapsed 142.1 min, eta 6.9 min
+[ulink2] 638/668 link_util=0.1 rep 8 becker      ok=False any=False t=0.34  | elapsed 142.1 min, eta 6.7 min
+[ulink2] 639/668 link_util=0.1 rep 7 becker      ok=True any=True t=1.34  | elapsed 142.1 min, eta 6.5 min
+[ulink2] 640/668 link_util=0.3 rep 16 mclean_iso  ok=False any=False t=120.0  | elapsed 142.7 min, eta 6.2 min
+[ulink2] 641/668 link_util=0.6 rep 38 ours        ok=False any=False t=121.98  | elapsed 143.0 min, eta 6.0 min
+[ulink2] 642/668 link_util=0.3 rep 14 verucchi    ok=False any=False t=120.0  | elapsed 143.1 min, eta 5.8 min
+[ulink2] 643/668 link_util=0.1 rep 9 mclean_iso  ok=False any=False t=120.0  | elapsed 144.1 min, eta 5.6 min
+[ulink2] 644/668 link_util=0.3 rep 18 mclean_iso  ok=False any=True t=8.23  | elapsed 144.3 min, eta 5.4 min
+[ulink2] 645/668 link_util=0.4 rep 29 verucchi    ok=False any=False t=120.01  | elapsed 144.7 min, eta 5.2 min
+[ulink2] 646/668 link_util=0.5 rep 31 becker      ok=True any=True t=0.33  | elapsed 144.7 min, eta 4.9 min
+[ulink2] 647/668 link_util=0.1 rep 0 mclean_iso  ok=True any=True t=1.36  | elapsed 144.7 min, eta 4.7 min
+[ulink2] 648/668 link_util=0.1 rep 3 ours        ok=False any=False t=175.88  | elapsed 144.9 min, eta 4.5 min
+[ulink2] 649/668 link_util=0.1 rep 34 verucchi    ok=False any=False t=120.01  | elapsed 145.0 min, eta 4.2 min
+[ulink2] 650/668 link_util=0.8 rep 37 verucchi    ok=False any=False t=120.0  | elapsed 145.1 min, eta 4.0 min
+[ulink2] 651/668 link_util=0.1 rep 9 becker      ok=False any=False t=0.35  | elapsed 145.1 min, eta 3.8 min
+[ulink2] 652/668 link_util=0.3 rep 31 verucchi    ok=True any=True t=120.03  | elapsed 146.3 min, eta 3.6 min
+[ulink2] 653/668 link_util=1.0 rep 24 mclean_iso  ok=False any=False t=120.0  | elapsed 146.7 min, eta 3.4 min
+[ulink2] 654/668 link_util=0.3 rep 12 mclean_iso  ok=True any=True t=4.8  | elapsed 146.8 min, eta 3.1 min
+[ulink2] 655/668 link_util=0.5 rep 13 verucchi    ok=False any=False t=120.01  | elapsed 147.0 min, eta 2.9 min
+[ulink2] 656/668 link_util=0.6 rep 25 mclean_iso  ok=False any=False t=120.0  | elapsed 147.1 min, eta 2.7 min
+[ulink2] 657/668 link_util=0.4 rep 39 ours        ok=False any=False t=482.0  | elapsed 147.2 min, eta 2.5 min
+[ulink2] 658/668 link_util=0.5 rep 27 ours        ok=False any=False t=152.45  | elapsed 147.4 min, eta 2.2 min
+[ulink2] 659/668 link_util=0.6 rep 20 ours        ok=False any=False t=23.88  | elapsed 147.4 min, eta 2.0 min
+[ulink2] 660/668 link_util=0.3 rep 28 ours        ok=False any=False t=0.02  | elapsed 147.4 min, eta 1.8 min
+[ulink2] 661/668 link_util=0.5 rep 9 verucchi    ok=False any=False t=120.0  | elapsed 148.8 min, eta 1.6 min
+[ulink2] 662/668 link_util=0.5 rep 32 verucchi    ok=False any=False t=120.02  | elapsed 149.1 min, eta 1.4 min
+[ulink2] 663/668 link_util=0.2 rep 25 becker      ok=False any=False t=1.47  | elapsed 149.1 min, eta 1.1 min
+[ulink2] 664/668 link_util=0.6 rep 27 mclean_iso  ok=False any=False t=120.0  | elapsed 149.2 min, eta 0.9 min
+[ulink2] 665/668 link_util=0.1 rep 39 mclean_iso  ok=False any=False t=120.0  | elapsed 149.4 min, eta 0.7 min
+[ulink2] 666/668 link_util=0.1 rep 21 verucchi    ok=False any=False t=120.11  | elapsed 149.4 min, eta 0.4 min
+[ulink2] 667/668 link_util=0.1 rep 32 ours        ok=False any=False t=204.34  | elapsed 149.7 min, eta 0.2 min
+[ulink2] 668/668 link_util=0.8 rep 30 ours        ok=False any=False t=121.66  | elapsed 150.8 min, eta 0.0 min
+[ulink2] done: 75/668 ok, 150.8 min

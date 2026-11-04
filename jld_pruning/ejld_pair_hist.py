@@ -34,6 +34,7 @@ from collections import defaultdict
 from functools import reduce
 from math import gcd
 
+import ejld_core
 from ejld_core import EPS, DataEdge, build_ejld_set
 from ejld_pair import pair_chain_bounds, pair_feasible
 
@@ -75,6 +76,13 @@ def _sweep(e1: DataEdge, e2: DataEdge, last_seg: bool, mode: str,
            max_states: int = MAX_STATES) -> dict:
     """One histogram: mode="sur" -> {(minLB-jub, maxLB-minLB): n},
                       mode="cer" -> {maxUB-jlb: n}."""
+    if ejld_core.DA_SEMANTICS != "next":
+        raise NotImplementedError(
+            "the pair histogram DP twin is still written for DA_SEMANTICS='next' "
+            "(its state machine settles chain k one placement LATE and finalises a "
+            "wrap chain, neither of which exists under 'sink'). Use "
+            "pair_hists_explicit, or set ejld_core.DA_SEMANTICS='next'. The "
+            "explicit path and the per-edge DP twin support both semantics.")
     assert e1.Tc == e2.Tp and e1.hp == e2.hp and abs(e1.Wc - e2.Wp) < EPS
     Ta, Tb, Tc, hp = e1.Tp, e1.Tc, e2.Tc, e1.hp
     Wa, Wb, Wc = e1.Wp, e1.Wc, e2.Wc
@@ -282,4 +290,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # The DP twin itself is only implemented for the legacy semantics, so this
+    # self-test (DP vs explicit enumeration) pins them. The EXPLICIT pair path
+    # supports both; the "sink" bounds are validated against exhaustive schedule
+    # enumeration instead (see the DA_SEMANTICS notes in ejld_core).
+    ejld_core.DA_SEMANTICS = "next"
     main()

@@ -1,0 +1,39 @@
+/perception/occupancy_grid_map/occupancy_grid_map_node:
+  ros__parameters:
+    OccupancyGridMapFixedBlindSpot:
+      distance_margin: 1.0
+    base_link_frame: base_link
+    enable_single_frame_mode: false
+    filter_obstacle_pointcloud_by_raw_pointcloud: false
+    grid_map_type: OccupancyGridMapFixedBlindSpot
+    gridmap_origin_frame: base_link
+    height_filter:
+      max_height: 2.0
+      min_height: -1.0
+      use_height_filter: true
+    map_frame: map
+    map_length: 150.0
+    map_resolution: 0.5
+    probability_matrix:
+      free_to_free: 0.8
+      free_to_occupied: 0.2
+      occupied_to_free: 0.05
+      occupied_to_occupied: 0.95
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    scan_origin_frame: base_link
+    updater_type: binary_bayes_filter
+    use_sim_time: true
+    v_ratio: 10.0
+

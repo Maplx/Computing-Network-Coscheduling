@@ -1,0 +1,1170 @@
+{
+ "L": {
+  "E1": 150000,
+  "E2": 175000,
+  "E3": 175000,
+  "E4": 125000,
+  "E5": 150000,
+  "E6": 150000,
+  "E7": 125000,
+  "E8": 100000,
+  "E9": 175000,
+  "E10": 125000,
+  "E11": 125000,
+  "E12": 125000
+ },
+ "chains": [
+  {
+   "name": "E1",
+   "tasks": [
+    "dag",
+    "olf",
+    "track",
+    "pred",
+    "bpp",
+    "bvp",
+    "ebs",
+    "popt",
+    "mvp",
+    "cruise",
+    "ss",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_dag_olf",
+    "e_olf_track",
+    "e_track_pred",
+    "f_pred_bpp",
+    "e_bpp_bvp",
+    "e_bvp_ebs",
+    "e_ebs_popt",
+    "e_popt_mvp",
+    "e_mvp_cruise",
+    "e_cruise_ss",
+    "e_ss_vs",
+    "e_vs_pv",
+    "f_pv_ctrl",
+    "e_ctrl_gate"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E2",
+   "tasks": [
+    "veh",
+    "sf",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "f_sf_ctrl",
+    "e_ctrl_gate"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E3",
+   "tasks": [
+    "veh",
+    "sf",
+    "bpp",
+    "bvp",
+    "ebs",
+    "popt",
+    "mvp",
+    "cruise",
+    "ss",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "e_sf_bpp",
+    "e_bpp_bvp",
+    "e_bvp_ebs",
+    "e_ebs_popt",
+    "e_popt_mvp",
+    "e_mvp_cruise",
+    "e_cruise_ss",
+    "e_ss_vs",
+    "e_vs_pv",
+    "f_pv_ctrl",
+    "e_ctrl_gate"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E4",
+   "tasks": [
+    "veh",
+    "sd",
+    "gate"
+   ],
+   "edges": [
+    "f_veh_sd",
+    "f_sd_gate"
+   ],
+   "L": 125000
+  },
+  {
+   "name": "E5",
+   "tasks": [
+    "ctrl",
+    "sd",
+    "gate"
+   ],
+   "edges": [
+    "f_ctrl_sd",
+    "f_sd_gate"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E6",
+   "tasks": [
+    "pv",
+    "ctrl",
+    "cv"
+   ],
+   "edges": [
+    "f_pv_ctrl",
+    "e_ctrl_cv"
+   ],
+   "L": 150000
+  },
+  {
+   "name": "E7",
+   "tasks": [
+    "veh",
+    "sf",
+    "pe"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "f_sf_pe"
+   ],
+   "L": 125000
+  },
+  {
+   "name": "E8",
+   "tasks": [
+    "pred",
+    "pe"
+   ],
+   "edges": [
+    "e_pred_pe"
+   ],
+   "L": 100000
+  },
+  {
+   "name": "E9",
+   "tasks": [
+    "veh",
+    "sf",
+    "soc",
+    "evls",
+    "vs",
+    "pv",
+    "ctrl",
+    "gate"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "e_sf_soc",
+    "e_soc_evls",
+    "e_evls_vs",
+    "e_vs_pv",
+    "f_pv_ctrl",
+    "e_ctrl_gate"
+   ],
+   "L": 175000
+  },
+  {
+   "name": "E10",
+   "tasks": [
+    "veh",
+    "aeb"
+   ],
+   "edges": [
+    "e_veh_aeb"
+   ],
+   "L": 125000
+  },
+  {
+   "name": "E11",
+   "tasks": [
+    "veh",
+    "sf",
+    "ldc"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "f_sf_ldc"
+   ],
+   "L": 125000
+  },
+  {
+   "name": "E12",
+   "tasks": [
+    "veh",
+    "sf",
+    "omtm",
+    "gate"
+   ],
+   "edges": [
+    "f_veh_sf",
+    "f_sf_omtm",
+    "e_omtm_gate"
+   ],
+   "L": 125000
+  }
+ ],
+ "tasks": {
+  "dag": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c6"
+  },
+  "olf": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c2"
+  },
+  "track": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es3:c2"
+  },
+  "pred": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "bpp": {
+   "T": 100000,
+   "C": 9000,
+   "cu": "es1:c1"
+  },
+  "bvp": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es1:c1"
+  },
+  "ebs": {
+   "T": 100000,
+   "C": 5000,
+   "cu": "es1:c1"
+  },
+  "popt": {
+   "T": 100000,
+   "C": 8000,
+   "cu": "es1:c1"
+  },
+  "mvp": {
+   "T": 100000,
+   "C": 12000,
+   "cu": "es1:c1"
+  },
+  "cruise": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es1:c1"
+  },
+  "ss": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c1"
+  },
+  "evls": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c1"
+  },
+  "vs": {
+   "T": 100000,
+   "C": 6000,
+   "cu": "es1:c1"
+  },
+  "pv": {
+   "T": 100000,
+   "C": 3000,
+   "cu": "es1:c1"
+  },
+  "soc": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c1"
+  },
+  "ctrl": {
+   "T": 50000,
+   "C": 4000,
+   "cu": "es3:c2"
+  },
+  "ldc": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "aeb": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "omtm": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "gate": {
+   "T": 100000,
+   "C": 2000,
+   "cu": "es3:c2"
+  },
+  "sd": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es1:c1"
+  },
+  "cv": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "pe": {
+   "T": 100000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "veh": {
+   "T": 25000,
+   "C": 1000,
+   "cu": "es3:c2"
+  },
+  "sf": {
+   "T": 25000,
+   "C": 1000,
+   "cu": "es1:c1"
+  }
+ },
+ "flows": {
+  "f_dag_olf": {
+   "src": "dag",
+   "dst": "olf",
+   "length": 16,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 1588
+  },
+  "f_pred_bpp": {
+   "src": "pred",
+   "dst": "bpp",
+   "length": 74,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_pred_bvp": {
+   "src": "pred",
+   "dst": "bvp",
+   "length": 74,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_pred_mvp": {
+   "src": "pred",
+   "dst": "mvp",
+   "length": 74,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_pred_cruise": {
+   "src": "pred",
+   "dst": "cruise",
+   "length": 74,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 8636
+  },
+  "f_dag_pe": {
+   "src": "dag",
+   "dst": "pe",
+   "length": 79,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 9268
+  },
+  "f_pv_ctrl": {
+   "src": "pv",
+   "dst": "ctrl",
+   "length": 67,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 7772
+  },
+  "f_pv_pe": {
+   "src": "pv",
+   "dst": "pe",
+   "length": 67,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 7772
+  },
+  "f_pv_cv": {
+   "src": "pv",
+   "dst": "cv",
+   "length": 67,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 7772
+  },
+  "f_ctrl_sd": {
+   "src": "ctrl",
+   "dst": "sd",
+   "length": 4,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 168
+  },
+  "f_sd_gate": {
+   "src": "sd",
+   "dst": "gate",
+   "length": 4,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 104
+  },
+  "f_veh_sf": {
+   "src": "veh",
+   "dst": "sf",
+   "length": 9,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 804
+  },
+  "f_veh_cruise": {
+   "src": "veh",
+   "dst": "cruise",
+   "length": 6,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 6,
+   "bytes": 452
+  },
+  "f_veh_sd": {
+   "src": "veh",
+   "dst": "sd",
+   "length": 4,
+   "route": [
+    "es3>s8",
+    "s8>s6",
+    "s6>s4",
+    "s4>s2",
+    "s2>es1"
+   ],
+   "queue": 7,
+   "bytes": 104
+  },
+  "f_sf_ldc": {
+   "src": "sf",
+   "dst": "ldc",
+   "length": 9,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 804
+  },
+  "f_sf_omtm": {
+   "src": "sf",
+   "dst": "omtm",
+   "length": 9,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 804
+  },
+  "f_sf_ctrl": {
+   "src": "sf",
+   "dst": "ctrl",
+   "length": 9,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 7,
+   "bytes": 804
+  },
+  "f_sf_cv": {
+   "src": "sf",
+   "dst": "cv",
+   "length": 9,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 804
+  },
+  "f_sf_pe": {
+   "src": "sf",
+   "dst": "pe",
+   "length": 9,
+   "route": [
+    "es1>s2",
+    "s2>s4",
+    "s4>s6",
+    "s6>s8",
+    "s8>es3"
+   ],
+   "queue": 6,
+   "bytes": 804
+  }
+ },
+ "locals": {
+  "e_olf_track": [
+   "olf",
+   "track"
+  ],
+  "e_track_pred": [
+   "track",
+   "pred"
+  ],
+  "e_pred_pe": [
+   "pred",
+   "pe"
+  ],
+  "e_bpp_bvp": [
+   "bpp",
+   "bvp"
+  ],
+  "e_bvp_ebs": [
+   "bvp",
+   "ebs"
+  ],
+  "e_ebs_popt": [
+   "ebs",
+   "popt"
+  ],
+  "e_popt_mvp": [
+   "popt",
+   "mvp"
+  ],
+  "e_mvp_cruise": [
+   "mvp",
+   "cruise"
+  ],
+  "e_cruise_ss": [
+   "cruise",
+   "ss"
+  ],
+  "e_ss_vs": [
+   "ss",
+   "vs"
+  ],
+  "e_soc_evls": [
+   "soc",
+   "evls"
+  ],
+  "e_evls_vs": [
+   "evls",
+   "vs"
+  ],
+  "e_vs_pv": [
+   "vs",
+   "pv"
+  ],
+  "e_ctrl_gate": [
+   "ctrl",
+   "gate"
+  ],
+  "e_ctrl_cv": [
+   "ctrl",
+   "cv"
+  ],
+  "e_omtm_gate": [
+   "omtm",
+   "gate"
+  ],
+  "e_veh_ctrl": [
+   "veh",
+   "ctrl"
+  ],
+  "e_veh_pe": [
+   "veh",
+   "pe"
+  ],
+  "e_veh_aeb": [
+   "veh",
+   "aeb"
+  ],
+  "e_sf_bpp": [
+   "sf",
+   "bpp"
+  ],
+  "e_sf_bvp": [
+   "sf",
+   "bvp"
+  ],
+  "e_sf_ebs": [
+   "sf",
+   "ebs"
+  ],
+  "e_sf_popt": [
+   "sf",
+   "popt"
+  ],
+  "e_sf_mvp": [
+   "sf",
+   "mvp"
+  ],
+  "e_sf_cruise": [
+   "sf",
+   "cruise"
+  ],
+  "e_sf_ss": [
+   "sf",
+   "ss"
+  ],
+  "e_sf_vs": [
+   "sf",
+   "vs"
+  ],
+  "e_sf_pv": [
+   "sf",
+   "pv"
+  ],
+  "e_sf_soc": [
+   "sf",
+   "soc"
+  ]
+ },
+ "jlds": [
+  [
+   "e_bpp_bvp",
+   0,
+   0
+  ],
+  [
+   "e_bvp_ebs",
+   0,
+   0
+  ],
+  [
+   "e_cruise_ss",
+   0,
+   0
+  ],
+  [
+   "e_ctrl_cv",
+   1,
+   0
+  ],
+  [
+   "e_ctrl_gate",
+   1,
+   0
+  ],
+  [
+   "e_ebs_popt",
+   0,
+   0
+  ],
+  [
+   "e_evls_vs",
+   0,
+   0
+  ],
+  [
+   "e_mvp_cruise",
+   0,
+   0
+  ],
+  [
+   "e_olf_track",
+   0,
+   0
+  ],
+  [
+   "e_omtm_gate",
+   0,
+   0
+  ],
+  [
+   "e_popt_mvp",
+   0,
+   0
+  ],
+  [
+   "e_pred_pe",
+   0,
+   0
+  ],
+  [
+   "e_sf_soc",
+   1,
+   0
+  ],
+  [
+   "e_soc_evls",
+   0,
+   0
+  ],
+  [
+   "e_ss_vs",
+   0,
+   0
+  ],
+  [
+   "e_track_pred",
+   0,
+   0
+  ],
+  [
+   "e_vs_pv",
+   0,
+   0
+  ],
+  [
+   "f_ctrl_sd",
+   1,
+   0
+  ],
+  [
+   "f_dag_olf",
+   0,
+   0
+  ],
+  [
+   "f_dag_pe",
+   0,
+   0
+  ],
+  [
+   "f_pred_bpp",
+   0,
+   0
+  ],
+  [
+   "f_pred_bvp",
+   0,
+   0
+  ],
+  [
+   "f_pred_cruise",
+   0,
+   0
+  ],
+  [
+   "f_pred_mvp",
+   0,
+   0
+  ],
+  [
+   "f_pv_ctrl",
+   0,
+   1
+  ],
+  [
+   "f_pv_cv",
+   0,
+   0
+  ],
+  [
+   "f_pv_pe",
+   0,
+   0
+  ],
+  [
+   "f_sd_gate",
+   0,
+   0
+  ],
+  [
+   "f_sf_omtm",
+   3,
+   0
+  ],
+  [
+   "f_veh_sd",
+   3,
+   0
+  ],
+  [
+   "f_veh_sf",
+   0,
+   0
+  ],
+  [
+   "f_veh_sf",
+   1,
+   1
+  ],
+  [
+   "f_veh_sf",
+   2,
+   2
+  ],
+  [
+   "f_veh_sf",
+   3,
+   3
+  ]
+ ],
+ "sched_us": {
+  "dag.0": 0,
+  "olf.0": 6000,
+  "track.0": 8000,
+  "pred.0": 11000,
+  "bpp.0": 17000,
+  "bvp.0": 26000,
+  "ebs.0": 29000,
+  "popt.0": 37000,
+  "mvp.0": 45000,
+  "cruise.0": 58000,
+  "ss.0": 61000,
+  "evls.0": 36000,
+  "vs.0": 62000,
+  "pv.0": 68000,
+  "soc.0": 35000,
+  "ctrl.0": 2000,
+  "ctrl.1": 77000,
+  "ldc.0": 1000,
+  "aeb.0": 12000,
+  "omtm.0": 87000,
+  "gate.0": 92000,
+  "sd.0": 86000,
+  "cv.0": 81000,
+  "pe.0": 76000,
+  "veh.0": 0,
+  "veh.1": 25000,
+  "veh.2": 50000,
+  "veh.3": 75000,
+  "sf.0": 6000,
+  "sf.1": 34000,
+  "sf.2": 57000,
+  "sf.3": 81000,
+  "f_dag_olf.0@es1>s2": 1300,
+  "f_dag_olf.0@s2>s4": 1316,
+  "f_dag_olf.0@s4>s6": 1332,
+  "f_dag_olf.0@s6>s8": 1348,
+  "f_dag_olf.0@s8>es3": 1364,
+  "f_pred_bpp.0@es3>s8": 12300,
+  "f_pred_bpp.0@s8>s6": 12374,
+  "f_pred_bpp.0@s6>s4": 12448,
+  "f_pred_bpp.0@s4>s2": 12522,
+  "f_pred_bpp.0@s2>es1": 12596,
+  "f_pred_bvp.0@es3>s8": 12522,
+  "f_pred_bvp.0@s8>s6": 12596,
+  "f_pred_bvp.0@s6>s4": 12670,
+  "f_pred_bvp.0@s4>s2": 12744,
+  "f_pred_bvp.0@s2>es1": 12818,
+  "f_pred_mvp.0@es3>s8": 12448,
+  "f_pred_mvp.0@s8>s6": 12522,
+  "f_pred_mvp.0@s6>s4": 12596,
+  "f_pred_mvp.0@s4>s2": 12670,
+  "f_pred_mvp.0@s2>es1": 12744,
+  "f_pred_cruise.0@es3>s8": 12374,
+  "f_pred_cruise.0@s8>s6": 12448,
+  "f_pred_cruise.0@s6>s4": 12522,
+  "f_pred_cruise.0@s4>s2": 12596,
+  "f_pred_cruise.0@s2>es1": 12670,
+  "f_dag_pe.0@es1>s2": 1316,
+  "f_dag_pe.0@s2>s4": 1395,
+  "f_dag_pe.0@s4>s6": 1474,
+  "f_dag_pe.0@s6>s8": 1553,
+  "f_dag_pe.0@s8>es3": 1632,
+  "f_pv_ctrl.0@es1>s2": 71367,
+  "f_pv_ctrl.0@s2>s4": 71434,
+  "f_pv_ctrl.0@s4>s6": 71501,
+  "f_pv_ctrl.0@s6>s8": 71568,
+  "f_pv_ctrl.0@s8>es3": 71635,
+  "f_pv_pe.0@es1>s2": 71434,
+  "f_pv_pe.0@s2>s4": 71501,
+  "f_pv_pe.0@s4>s6": 71568,
+  "f_pv_pe.0@s6>s8": 71635,
+  "f_pv_pe.0@s8>es3": 71702,
+  "f_pv_cv.0@es1>s2": 71300,
+  "f_pv_cv.0@s2>s4": 71367,
+  "f_pv_cv.0@s4>s6": 71434,
+  "f_pv_cv.0@s6>s8": 71501,
+  "f_pv_cv.0@s8>es3": 71568,
+  "f_ctrl_sd.0@es3>s8": 6300,
+  "f_ctrl_sd.0@s8>s6": 6304,
+  "f_ctrl_sd.0@s6>s4": 6308,
+  "f_ctrl_sd.0@s4>s2": 6312,
+  "f_ctrl_sd.0@s2>es1": 6316,
+  "f_ctrl_sd.1@es3>s8": 81300,
+  "f_ctrl_sd.1@s8>s6": 81304,
+  "f_ctrl_sd.1@s6>s4": 81308,
+  "f_ctrl_sd.1@s4>s2": 81312,
+  "f_ctrl_sd.1@s2>es1": 81316,
+  "f_sd_gate.0@es1>s2": 87300,
+  "f_sd_gate.0@s2>s4": 87304,
+  "f_sd_gate.0@s4>s6": 87308,
+  "f_sd_gate.0@s6>s8": 87312,
+  "f_sd_gate.0@s8>es3": 87316,
+  "f_veh_sf.0@es3>s8": 1310,
+  "f_veh_sf.0@s8>s6": 1319,
+  "f_veh_sf.0@s6>s4": 1328,
+  "f_veh_sf.0@s4>s2": 1337,
+  "f_veh_sf.0@s2>es1": 1346,
+  "f_veh_sf.1@es3>s8": 26310,
+  "f_veh_sf.1@s8>s6": 26319,
+  "f_veh_sf.1@s6>s4": 26328,
+  "f_veh_sf.1@s4>s2": 26337,
+  "f_veh_sf.1@s2>es1": 26346,
+  "f_veh_sf.2@es3>s8": 51310,
+  "f_veh_sf.2@s8>s6": 51319,
+  "f_veh_sf.2@s6>s4": 51328,
+  "f_veh_sf.2@s4>s2": 51337,
+  "f_veh_sf.2@s2>es1": 51346,
+  "f_veh_sf.3@es3>s8": 76310,
+  "f_veh_sf.3@s8>s6": 76319,
+  "f_veh_sf.3@s6>s4": 76328,
+  "f_veh_sf.3@s4>s2": 76337,
+  "f_veh_sf.3@s2>es1": 76346,
+  "f_veh_cruise.0@es3>s8": 1304,
+  "f_veh_cruise.0@s8>s6": 1310,
+  "f_veh_cruise.0@s6>s4": 1316,
+  "f_veh_cruise.0@s4>s2": 1322,
+  "f_veh_cruise.0@s2>es1": 1328,
+  "f_veh_cruise.1@es3>s8": 26304,
+  "f_veh_cruise.1@s8>s6": 26310,
+  "f_veh_cruise.1@s6>s4": 26316,
+  "f_veh_cruise.1@s4>s2": 26322,
+  "f_veh_cruise.1@s2>es1": 26328,
+  "f_veh_cruise.2@es3>s8": 51304,
+  "f_veh_cruise.2@s8>s6": 51310,
+  "f_veh_cruise.2@s6>s4": 51316,
+  "f_veh_cruise.2@s4>s2": 51322,
+  "f_veh_cruise.2@s2>es1": 51328,
+  "f_veh_cruise.3@es3>s8": 76304,
+  "f_veh_cruise.3@s8>s6": 76310,
+  "f_veh_cruise.3@s6>s4": 76316,
+  "f_veh_cruise.3@s4>s2": 76322,
+  "f_veh_cruise.3@s2>es1": 76328,
+  "f_veh_sd.0@es3>s8": 1300,
+  "f_veh_sd.0@s8>s6": 1304,
+  "f_veh_sd.0@s6>s4": 1308,
+  "f_veh_sd.0@s4>s2": 1312,
+  "f_veh_sd.0@s2>es1": 1316,
+  "f_veh_sd.1@es3>s8": 26300,
+  "f_veh_sd.1@s8>s6": 26304,
+  "f_veh_sd.1@s6>s4": 26308,
+  "f_veh_sd.1@s4>s2": 26312,
+  "f_veh_sd.1@s2>es1": 26316,
+  "f_veh_sd.2@es3>s8": 51300,
+  "f_veh_sd.2@s8>s6": 51304,
+  "f_veh_sd.2@s6>s4": 51308,
+  "f_veh_sd.2@s4>s2": 51312,
+  "f_veh_sd.2@s2>es1": 51316,
+  "f_veh_sd.3@es3>s8": 76300,
+  "f_veh_sd.3@s8>s6": 76304,
+  "f_veh_sd.3@s6>s4": 76308,
+  "f_veh_sd.3@s4>s2": 76312,
+  "f_veh_sd.3@s2>es1": 76316,
+  "f_sf_ldc.0@es1>s2": 7327,
+  "f_sf_ldc.0@s2>s4": 7336,
+  "f_sf_ldc.0@s4>s6": 7345,
+  "f_sf_ldc.0@s6>s8": 7354,
+  "f_sf_ldc.0@s8>es3": 7363,
+  "f_sf_ldc.1@es1>s2": 35318,
+  "f_sf_ldc.1@s2>s4": 35327,
+  "f_sf_ldc.1@s4>s6": 35336,
+  "f_sf_ldc.1@s6>s8": 35345,
+  "f_sf_ldc.1@s8>es3": 35354,
+  "f_sf_ldc.2@es1>s2": 58327,
+  "f_sf_ldc.2@s2>s4": 58336,
+  "f_sf_ldc.2@s4>s6": 58345,
+  "f_sf_ldc.2@s6>s8": 58354,
+  "f_sf_ldc.2@s8>es3": 58363,
+  "f_sf_ldc.3@es1>s2": 82336,
+  "f_sf_ldc.3@s2>s4": 82345,
+  "f_sf_ldc.3@s4>s6": 82354,
+  "f_sf_ldc.3@s6>s8": 82363,
+  "f_sf_ldc.3@s8>es3": 82372,
+  "f_sf_omtm.0@es1>s2": 7318,
+  "f_sf_omtm.0@s2>s4": 7327,
+  "f_sf_omtm.0@s4>s6": 7336,
+  "f_sf_omtm.0@s6>s8": 7345,
+  "f_sf_omtm.0@s8>es3": 7354,
+  "f_sf_omtm.1@es1>s2": 35300,
+  "f_sf_omtm.1@s2>s4": 35309,
+  "f_sf_omtm.1@s4>s6": 35318,
+  "f_sf_omtm.1@s6>s8": 35327,
+  "f_sf_omtm.1@s8>es3": 35336,
+  "f_sf_omtm.2@es1>s2": 58318,
+  "f_sf_omtm.2@s2>s4": 58327,
+  "f_sf_omtm.2@s4>s6": 58336,
+  "f_sf_omtm.2@s6>s8": 58345,
+  "f_sf_omtm.2@s8>es3": 58354,
+  "f_sf_omtm.3@es1>s2": 82318,
+  "f_sf_omtm.3@s2>s4": 82327,
+  "f_sf_omtm.3@s4>s6": 82336,
+  "f_sf_omtm.3@s6>s8": 82345,
+  "f_sf_omtm.3@s8>es3": 82354,
+  "f_sf_ctrl.0@es1>s2": 7300,
+  "f_sf_ctrl.0@s2>s4": 7309,
+  "f_sf_ctrl.0@s4>s6": 7318,
+  "f_sf_ctrl.0@s6>s8": 7327,
+  "f_sf_ctrl.0@s8>es3": 7336,
+  "f_sf_ctrl.1@es1>s2": 35309,
+  "f_sf_ctrl.1@s2>s4": 35318,
+  "f_sf_ctrl.1@s4>s6": 35327,
+  "f_sf_ctrl.1@s6>s8": 35336,
+  "f_sf_ctrl.1@s8>es3": 35345,
+  "f_sf_ctrl.2@es1>s2": 58309,
+  "f_sf_ctrl.2@s2>s4": 58318,
+  "f_sf_ctrl.2@s4>s6": 58327,
+  "f_sf_ctrl.2@s6>s8": 58336,
+  "f_sf_ctrl.2@s8>es3": 58345,
+  "f_sf_ctrl.3@es1>s2": 82327,
+  "f_sf_ctrl.3@s2>s4": 82336,
+  "f_sf_ctrl.3@s4>s6": 82345,
+  "f_sf_ctrl.3@s6>s8": 82354,
+  "f_sf_ctrl.3@s8>es3": 82363,
+  "f_sf_cv.0@es1>s2": 7336,
+  "f_sf_cv.0@s2>s4": 7345,
+  "f_sf_cv.0@s4>s6": 7354,
+  "f_sf_cv.0@s6>s8": 7363,
+  "f_sf_cv.0@s8>es3": 7372,
+  "f_sf_cv.1@es1>s2": 35327,
+  "f_sf_cv.1@s2>s4": 35336,
+  "f_sf_cv.1@s4>s6": 35345,
+  "f_sf_cv.1@s6>s8": 35354,
+  "f_sf_cv.1@s8>es3": 35363,
+  "f_sf_cv.2@es1>s2": 58300,
+  "f_sf_cv.2@s2>s4": 58309,
+  "f_sf_cv.2@s4>s6": 58318,
+  "f_sf_cv.2@s6>s8": 58327,
+  "f_sf_cv.2@s8>es3": 58336,
+  "f_sf_cv.3@es1>s2": 82300,
+  "f_sf_cv.3@s2>s4": 82309,
+  "f_sf_cv.3@s4>s6": 82318,
+  "f_sf_cv.3@s6>s8": 82327,
+  "f_sf_cv.3@s8>es3": 82336,
+  "f_sf_pe.0@es1>s2": 7309,
+  "f_sf_pe.0@s2>s4": 7318,
+  "f_sf_pe.0@s4>s6": 7327,
+  "f_sf_pe.0@s6>s8": 7336,
+  "f_sf_pe.0@s8>es3": 7345,
+  "f_sf_pe.1@es1>s2": 35336,
+  "f_sf_pe.1@s2>s4": 35345,
+  "f_sf_pe.1@s4>s6": 35354,
+  "f_sf_pe.1@s6>s8": 35363,
+  "f_sf_pe.1@s8>es3": 35372,
+  "f_sf_pe.2@es1>s2": 58336,
+  "f_sf_pe.2@s2>s4": 58345,
+  "f_sf_pe.2@s4>s6": 58354,
+  "f_sf_pe.2@s6>s8": 58363,
+  "f_sf_pe.2@s8>es3": 58372,
+  "f_sf_pe.3@es1>s2": 82309,
+  "f_sf_pe.3@s2>s4": 82318,
+  "f_sf_pe.3@s4>s6": 82327,
+  "f_sf_pe.3@s6>s8": 82336,
+  "f_sf_pe.3@s8>es3": 82345
+ },
+ "placement": "2cores",
+ "one_to_one": true,
+ "wcet_estimated": []
+}

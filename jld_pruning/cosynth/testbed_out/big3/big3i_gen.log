@@ -1,0 +1,49 @@
+local guard (>= 1 MB between processes): ['e_g_grid_g_loc', 'e_g_lidarpre_top_rof_top']
+BIG3: 19 tasks, 13 flows, 20 local edges, 19 frames/hp, 38 chains, alpha 3.0, GUARD 1000 us
+core load: {'es1:c1': '46%', 'es2:c1': '65%', 'es2:c2': '20%', 'es2:c3': '61%', 'es2:c4': '22%', 'es2:c5': '20%', 'es2:c6': '62%', 'es3:c2': '4%', 'es3:c3': '8%', 'es3:c4': '29%', 'es3:c5': '15%'}
+busiest links: [('es3>s8', '29.6%'), ('s8>s6', '29.6%'), ('s6>s5', '29.6%'), ('s5>s1', '29.6%'), ('s1>es2', '29.6%'), ('es2>s1', '9.6%')]
+  T01: L=450 ms  sum WCET 198 ms  8 tasks  g_lidarpre_top->rof_top->g_grid->g_loc->ndt->ekf->sf->ctrl
+  T02: L=550 ms  sum WCET 306 ms  10 tasks  g_lidarpre_top->rof_top->g_grid->g_loc->ndt->ekf->sf->g_det->g_plan->ctrl
+  T03: L=500 ms  sum WCET 244 ms  9 tasks  g_lidarpre_top->rof_top->g_grid->g_loc->ndt->ekf->sf->g_plan->ctrl
+  T04: L=450 ms  sum WCET 199 ms  9 tasks  g_lidarpre_top->rof_top->g_grid->g_loc->ndt->ekf->sf->t2a->ctrl
+  T05: L=500 ms  sum WCET 245 ms  10 tasks  g_lidarpre_top->rof_top->g_grid->g_loc->ndt->ekf->sf->t2a->g_plan->ctrl
+  T06: L=400 ms  sum WCET 159 ms  5 tasks  g_lidarpre_top->rof_top->g_grid->g_plan->ctrl
+  T07: L=500 ms  sum WCET 241 ms  7 tasks  g_lidarpre_top->rof_top->g_grid->occ_out->g_det->g_plan->ctrl
+  T08: L=450 ms  sum WCET 179 ms  6 tasks  g_lidarpre_top->rof_top->g_grid->occ_out->g_plan->ctrl
+  L01: L=400 ms  sum WCET 158 ms  8 tasks  dec_left->g_lidarpost_left->g_grid->g_loc->ndt->ekf->sf->ctrl
+  L02: L=500 ms  sum WCET 266 ms  10 tasks  dec_left->g_lidarpost_left->g_grid->g_loc->ndt->ekf->sf->g_det->g_plan->ctrl
+  L03: L=450 ms  sum WCET 204 ms  9 tasks  dec_left->g_lidarpost_left->g_grid->g_loc->ndt->ekf->sf->g_plan->ctrl
+  L04: L=400 ms  sum WCET 159 ms  9 tasks  dec_left->g_lidarpost_left->g_grid->g_loc->ndt->ekf->sf->t2a->ctrl
+  L05: L=450 ms  sum WCET 205 ms  10 tasks  dec_left->g_lidarpost_left->g_grid->g_loc->ndt->ekf->sf->t2a->g_plan->ctrl
+  L06: L=350 ms  sum WCET 119 ms  5 tasks  dec_left->g_lidarpost_left->g_grid->g_plan->ctrl
+  L07: L=450 ms  sum WCET 201 ms  7 tasks  dec_left->g_lidarpost_left->g_grid->occ_out->g_det->g_plan->ctrl
+  L08: L=400 ms  sum WCET 139 ms  6 tasks  dec_left->g_lidarpost_left->g_grid->occ_out->g_plan->ctrl
+  R01: L=400 ms  sum WCET 158 ms  8 tasks  dec_right->g_lidarpost_right->g_grid->g_loc->ndt->ekf->sf->ctrl
+  R02: L=500 ms  sum WCET 266 ms  10 tasks  dec_right->g_lidarpost_right->g_grid->g_loc->ndt->ekf->sf->g_det->g_plan->ctrl
+  R03: L=450 ms  sum WCET 204 ms  9 tasks  dec_right->g_lidarpost_right->g_grid->g_loc->ndt->ekf->sf->g_plan->ctrl
+  R04: L=400 ms  sum WCET 159 ms  9 tasks  dec_right->g_lidarpost_right->g_grid->g_loc->ndt->ekf->sf->t2a->ctrl
+  R05: L=450 ms  sum WCET 205 ms  10 tasks  dec_right->g_lidarpost_right->g_grid->g_loc->ndt->ekf->sf->t2a->g_plan->ctrl
+  R06: L=350 ms  sum WCET 119 ms  5 tasks  dec_right->g_lidarpost_right->g_grid->g_plan->ctrl
+  R07: L=450 ms  sum WCET 201 ms  7 tasks  dec_right->g_lidarpost_right->g_grid->occ_out->g_det->g_plan->ctrl
+  R08: L=400 ms  sum WCET 139 ms  6 tasks  dec_right->g_lidarpost_right->g_grid->occ_out->g_plan->ctrl
+  I01: L=250 ms  sum WCET 12 ms  5 tasks  imu->gyro->ekf->sf->ctrl
+  I02: L=350 ms  sum WCET 120 ms  7 tasks  imu->gyro->ekf->sf->g_det->g_plan->ctrl
+  I03: L=300 ms  sum WCET 58 ms  6 tasks  imu->gyro->ekf->sf->g_plan->ctrl
+  I04: L=250 ms  sum WCET 13 ms  6 tasks  imu->gyro->ekf->sf->t2a->ctrl
+  I05: L=300 ms  sum WCET 59 ms  7 tasks  imu->gyro->ekf->sf->t2a->g_plan->ctrl
+  I06: L=250 ms  sum WCET 7 ms  4 tasks  imu->gyro->t2a->ctrl
+  I07: L=300 ms  sum WCET 53 ms  5 tasks  imu->gyro->t2a->g_plan->ctrl
+  V01: L=250 ms  sum WCET 12 ms  5 tasks  vvc->gyro->ekf->sf->ctrl
+  V02: L=350 ms  sum WCET 120 ms  7 tasks  vvc->gyro->ekf->sf->g_det->g_plan->ctrl
+  V03: L=300 ms  sum WCET 58 ms  6 tasks  vvc->gyro->ekf->sf->g_plan->ctrl
+  V04: L=250 ms  sum WCET 13 ms  6 tasks  vvc->gyro->ekf->sf->t2a->ctrl
+  V05: L=300 ms  sum WCET 59 ms  7 tasks  vvc->gyro->ekf->sf->t2a->g_plan->ctrl
+  V06: L=250 ms  sum WCET 7 ms  4 tasks  vvc->gyro->t2a->ctrl
+  V07: L=300 ms  sum WCET 53 ms  5 tasks  vvc->gyro->t2a->g_plan->ctrl
+  data-age span terms: 176 equal-period chain edges
+set found after 0 s (947 nodes, 123 rejected), 16 JLDs
+  CP-SAT: OPTIMAL (6 s)
+Generate: 947 nodes, 210 checks, 123 rejected, 6 s
+planned max DA (WCET) per chain [ms]: {'I01': '23.0/250', 'I02': '215.0/350', 'I03': '165.0/300', 'I04': '23.0/250', 'I05': '165.0/300', 'I06': '23.0/250', 'I07': '165.0/300', 'L01': '212.0/400', 'L02': '412.0/500', 'L03': '312.0/450', 'L04': '212.0/400', 'L05': '312.0/450', 'L06': '212.0/350', 'L07': '312.0/450', 'L08': '312.0/400', 'R01': '209.0/400', 'R02': '409.0/500', 'R03': '309.0/450', 'R04': '209.0/400', 'R05': '309.0/450', 'R06': '209.0/350', 'R07': '309.0/450', 'R08': '309.0/400', 'T01': '288.0/450', 'T02': '488.0/550', 'T03': '388.0/500', 'T04': '288.0/450', 'T05': '388.0/500', 'T06': '288.0/400', 'T07': '388.0/500', 'T08': '388.0/450', 'V01': '24.0/250', 'V02': '216.0/350', 'V03': '166.0/300', 'V04': '24.0/250', 'V05': '166.0/300', 'V06': '24.0/250', 'V07': '166.0/300'}
+judged chains over L: none
+written C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\tb_big3_nocheck.json

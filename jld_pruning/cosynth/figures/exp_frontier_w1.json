@@ -1,0 +1,2282 @@
+[
+ {
+  "n": 3,
+  "per": [
+   10,
+   100,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 110,
+  "ecu": [
+   "S2",
+   "S1",
+   "RS"
+  ],
+  "remote": 2,
+  "util": 0.1,
+  "a_poss": 84.0,
+  "a_poss_last": 84.0,
+  "a_safe": 100.0,
+  "da_ncnn": 84.0,
+  "da_nn": 84.0,
+  "da_os": null,
+  "da_wr": 101.0,
+  "bd_ncnn": 84.0,
+  "bd_nn": 84.0,
+  "bd_os": null,
+  "bd_wr": 101.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.37582519999705255
+ },
+ {
+  "n": 3,
+  "per": [
+   100,
+   50,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S1",
+   "S2",
+   "S2"
+  ],
+  "remote": 1,
+  "util": 0.05333333333333333,
+  "a_poss": 64.0,
+  "a_poss_last": 64.0,
+  "a_safe": 100.0,
+  "da_ncnn": 64.0,
+  "da_nn": 64.0,
+  "da_os": 67.0,
+  "da_wr": 67.0,
+  "bd_ncnn": 64.0,
+  "bd_nn": 64.0,
+  "bd_os": 67.0,
+  "bd_wr": 67.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.3158741999650374
+ },
+ {
+  "n": 3,
+  "per": [
+   30,
+   50,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 80,
+  "ecu": [
+   "RS",
+   "S1",
+   "S2"
+  ],
+  "remote": 2,
+  "util": 0.03333333333333333,
+  "a_poss": 4.0,
+  "a_poss_last": 4.0,
+  "a_safe": 60.0,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 15.0,
+  "da_wr": 15.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 15.0,
+  "bd_wr": 15.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.9181652000406757
+ },
+ {
+  "n": 3,
+  "per": [
+   10,
+   100,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "S1",
+   "S1"
+  ],
+  "remote": 1,
+  "util": 0.1,
+  "a_poss": 4.0,
+  "a_poss_last": 4.0,
+  "a_safe": 60.0,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 12.0,
+  "da_wr": 12.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 12.0,
+  "bd_wr": 12.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.2237948999973014
+ },
+ {
+  "n": 3,
+  "per": [
+   50,
+   100,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 150,
+  "ecu": [
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 2,
+  "util": 0.04,
+  "a_poss": 4.0,
+  "a_poss_last": 4.0,
+  "a_safe": 100.0,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 14.0,
+  "da_wr": 14.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 14.0,
+  "bd_wr": 14.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.12092100002337247
+ },
+ {
+  "n": 3,
+  "per": [
+   50,
+   10,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 50,
+  "base": 60,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2"
+  ],
+  "remote": 2,
+  "util": 0.12000000000000001,
+  "a_poss": 34.0,
+  "a_poss_last": 34.0,
+  "a_safe": 50.0,
+  "da_ncnn": 34.0,
+  "da_nn": 34.0,
+  "da_os": null,
+  "da_wr": 52.0,
+  "bd_ncnn": 34.0,
+  "bd_nn": 34.0,
+  "bd_os": null,
+  "bd_wr": 52.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.16997569997329265
+ },
+ {
+  "n": 3,
+  "per": [
+   30,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 130,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2"
+  ],
+  "remote": 2,
+  "util": 0.043333333333333335,
+  "a_poss": 3.0,
+  "a_poss_last": 3.0,
+  "a_safe": 30.0,
+  "da_ncnn": 3.0,
+  "da_nn": 3.0,
+  "da_os": 22.0,
+  "da_wr": 22.0,
+  "bd_ncnn": 3.0,
+  "bd_nn": 3.0,
+  "bd_os": 22.0,
+  "bd_wr": 22.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.01876910001738
+ },
+ {
+  "n": 3,
+  "per": [
+   30,
+   30,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "base": 30,
+  "ecu": [
+   "RS",
+   "RS",
+   "S2"
+  ],
+  "remote": 1,
+  "util": 0.06666666666666667,
+  "a_poss": 3.0,
+  "a_poss_last": 3.0,
+  "a_safe": 30.0,
+  "da_ncnn": 3.0,
+  "da_nn": 3.0,
+  "da_os": 9.0,
+  "da_wr": 9.0,
+  "bd_ncnn": 3.0,
+  "bd_nn": 3.0,
+  "bd_os": 9.0,
+  "bd_wr": 9.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.10178129997802898
+ },
+ {
+  "n": 4,
+  "per": [
+   100,
+   100,
+   10,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "S1",
+   "S1",
+   "S2"
+  ],
+  "remote": 1,
+  "util": 0.12000000000000001,
+  "a_poss": 85.0,
+  "a_poss_last": 4,
+  "a_safe": 109,
+  "da_ncnn": 44.0,
+  "da_nn": 44.0,
+  "da_os": 44.0,
+  "da_wr": 11.0,
+  "bd_ncnn": 44.0,
+  "bd_nn": 44.0,
+  "bd_os": 44.0,
+  "bd_wr": 11.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.33945739996852353
+ },
+ {
+  "n": 4,
+  "per": [
+   50,
+   50,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 150,
+  "ecu": [
+   "S1",
+   "S1",
+   "RS",
+   "S1"
+  ],
+  "remote": 2,
+  "util": 0.05,
+  "a_poss": 4.0,
+  "a_poss_last": 4,
+  "a_safe": 149,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 18.0,
+  "da_wr": 18.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 18.0,
+  "bd_wr": 18.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.1453526000259444
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   50,
+   30,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 80,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "remote": 3,
+  "util": 0.06666666666666667,
+  "a_poss": 5.0,
+  "a_poss_last": 4,
+  "a_safe": 89,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 25.0,
+  "da_wr": 25.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 25.0,
+  "bd_wr": 25.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 2.093139600008726
+ },
+ {
+  "n": 4,
+  "per": [
+   100,
+   50,
+   10,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "RS",
+   "S1",
+   "RS"
+  ],
+  "remote": 3,
+  "util": 0.1,
+  "a_poss": 85.0,
+  "a_poss_last": 4,
+  "a_safe": 109,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": null,
+  "da_wr": 24.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": null,
+  "bd_wr": 24.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.5135865000193007
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   30,
+   10,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "S2",
+   "S2",
+   "S2",
+   "RS"
+  ],
+  "remote": 1,
+  "util": 0.16666666666666669,
+  "a_poss": 15.0,
+  "a_poss_last": 4,
+  "a_safe": 39,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 12.0,
+  "da_wr": 12.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 12.0,
+  "bd_wr": 12.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 2.076698699966073
+ },
+ {
+  "n": 4,
+  "per": [
+   30,
+   100,
+   50,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S2",
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "remote": 2,
+  "util": 0.03333333333333333,
+  "a_poss": 5.0,
+  "a_poss_last": 4,
+  "a_safe": 129,
+  "da_ncnn": 4.0,
+  "da_nn": 4.0,
+  "da_os": 20.0,
+  "da_wr": 20.0,
+  "bd_ncnn": 4.0,
+  "bd_nn": 4.0,
+  "bd_os": 20.0,
+  "bd_wr": 20.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.3220516999717802
+ },
+ {
+  "n": 4,
+  "per": [
+   100,
+   50,
+   100,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S2",
+   "S2",
+   "RS",
+   "RS"
+  ],
+  "remote": 1,
+  "util": 0.043333333333333335,
+  "a_poss": 65.0,
+  "a_poss_last": 65,
+  "a_safe": 199,
+  "da_ncnn": 65.0,
+  "da_nn": 65.0,
+  "da_os": 72.0,
+  "da_wr": 72.0,
+  "bd_ncnn": 65.0,
+  "bd_nn": 65.0,
+  "bd_os": 72.0,
+  "bd_wr": 72.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.9633609000011347
+ },
+ {
+  "n": 4,
+  "per": [
+   50,
+   100,
+   50,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "S1",
+   "S1",
+   "S2"
+  ],
+  "remote": 2,
+  "util": 0.12000000000000001,
+  "a_poss": 35.0,
+  "a_poss_last": 35,
+  "a_safe": 149,
+  "da_ncnn": 85.0,
+  "da_nn": 85.0,
+  "da_os": 90.0,
+  "da_wr": 90.0,
+  "bd_ncnn": 85.0,
+  "bd_nn": 85.0,
+  "bd_os": 90.0,
+  "bd_wr": 90.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.3735621999949217
+ },
+ {
+  "n": 5,
+  "per": [
+   30,
+   50,
+   10,
+   50,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "S2",
+   "S2",
+   "S2",
+   "RS",
+   "RS"
+  ],
+  "remote": 1,
+  "util": 0.15333333333333332,
+  "a_poss": 36.0,
+  "a_poss_last": 5.0,
+  "a_safe": 69.0,
+  "da_ncnn": 5.0,
+  "da_nn": 5.0,
+  "da_os": 14.0,
+  "da_wr": 14.0,
+  "bd_ncnn": 5.0,
+  "bd_nn": 5.0,
+  "bd_os": 14.0,
+  "bd_wr": 14.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.4453477999777533
+ },
+ {
+  "n": 5,
+  "per": [
+   100,
+   10,
+   100,
+   100,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "RS",
+   "S1",
+   "RS",
+   "S1",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.11,
+  "a_poss": 6.0,
+  "a_poss_last": 6.0,
+  "a_safe": 199.0,
+  "da_ncnn": 43.0,
+  "da_nn": 43.0,
+  "da_os": null,
+  "da_wr": 38.0,
+  "bd_ncnn": 43.0,
+  "bd_nn": 43.0,
+  "bd_os": null,
+  "bd_wr": 38.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.35382039996329695
+ },
+ {
+  "n": 5,
+  "per": [
+   100,
+   30,
+   100,
+   30,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S1",
+   "S2",
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 4,
+  "util": 0.06666666666666667,
+  "a_poss": 25.0,
+  "a_poss_last": 25.0,
+  "a_safe": 199.0,
+  "da_ncnn": 25.0,
+  "da_nn": 25.0,
+  "da_os": 38.0,
+  "da_wr": 23.0,
+  "bd_ncnn": 25.0,
+  "bd_nn": 25.0,
+  "bd_os": 38.0,
+  "bd_wr": 23.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 2.138681400043424
+ },
+ {
+  "n": 5,
+  "per": [
+   10,
+   100,
+   100,
+   100,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "RS",
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "remote": 2,
+  "util": 0.1,
+  "a_poss": 6.0,
+  "a_poss_last": 6.0,
+  "a_safe": 109.0,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": 30.0,
+  "da_wr": 30.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": 30.0,
+  "bd_wr": 30.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.31014720001257956
+ },
+ {
+  "n": 5,
+  "per": [
+   50,
+   50,
+   10,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "S1",
+   "S1",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "util": 0.14,
+  "a_poss": 36.0,
+  "a_poss_last": 5.0,
+  "a_safe": 59.0,
+  "da_ncnn": 5.0,
+  "da_nn": 5.0,
+  "da_os": 20.0,
+  "da_wr": 20.0,
+  "bd_ncnn": 5.0,
+  "bd_nn": 5.0,
+  "bd_os": 20.0,
+  "bd_wr": 20.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.2652461000252515
+ },
+ {
+  "n": 5,
+  "per": [
+   10,
+   50,
+   50,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "S2",
+   "S2",
+   "S2",
+   "RS"
+  ],
+  "remote": 2,
+  "util": 0.1,
+  "a_poss": 5.0,
+  "a_poss_last": 5.0,
+  "a_safe": 59.0,
+  "da_ncnn": 5.0,
+  "da_nn": 5.0,
+  "da_os": 15.0,
+  "da_wr": 15.0,
+  "bd_ncnn": 5.0,
+  "bd_nn": 5.0,
+  "bd_os": 15.0,
+  "bd_wr": 15.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.3258695999975316
+ },
+ {
+  "n": 5,
+  "per": [
+   50,
+   100,
+   10,
+   50,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "RS",
+   "RS",
+   "RS",
+   "S1",
+   "RS"
+  ],
+  "remote": 2,
+  "util": 0.14,
+  "a_poss": 86.0,
+  "a_poss_last": 5.0,
+  "a_safe": 109.0,
+  "da_ncnn": 5.0,
+  "da_nn": 5.0,
+  "da_os": 22.0,
+  "da_wr": 22.0,
+  "bd_ncnn": 5.0,
+  "bd_nn": 5.0,
+  "bd_os": 22.0,
+  "bd_wr": 22.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.4786428000079468
+ },
+ {
+  "n": 5,
+  "per": [
+   30,
+   10,
+   10,
+   30,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 30,
+  "base": 40,
+  "ecu": [
+   "RS",
+   "S1",
+   "RS",
+   "S2",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.23333333333333334,
+  "a_poss": 16.0,
+  "a_poss_last": 16.0,
+  "a_safe": 59.0,
+  "da_ncnn": 16.0,
+  "da_nn": 16.0,
+  "da_os": null,
+  "da_wr": 41.0,
+  "bd_ncnn": 16.0,
+  "bd_nn": 16.0,
+  "bd_os": null,
+  "bd_wr": 41.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.30730129999574274
+ },
+ {
+  "n": 6,
+  "per": [
+   30,
+   50,
+   50,
+   50,
+   30,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 80,
+  "ecu": [
+   "S2",
+   "S1",
+   "S1",
+   "S2",
+   "S1",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.07333333333333333,
+  "a_poss": 7.0,
+  "a_poss_last": 6,
+  "a_safe": 108,
+  "da_ncnn": 7.0,
+  "da_nn": 7.0,
+  "da_os": null,
+  "da_wr": 34.0,
+  "bd_ncnn": 7.0,
+  "bd_nn": 7.0,
+  "bd_os": null,
+  "bd_wr": 34.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 1.5064676000038162
+ },
+ {
+  "n": 6,
+  "per": [
+   10,
+   50,
+   10,
+   50,
+   30,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "RS",
+   "RS",
+   "S1",
+   "S1",
+   "RS",
+   "S1"
+  ],
+  "remote": 3,
+  "util": 0.15333333333333335,
+  "a_poss": 37.0,
+  "a_poss_last": 6,
+  "a_safe": 118,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": null,
+  "da_wr": 30.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": null,
+  "bd_wr": 30.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 1.6997227999963798
+ },
+ {
+  "n": 6,
+  "per": [
+   100,
+   30,
+   100,
+   30,
+   50,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "RS",
+   "S2",
+   "S2",
+   "S2",
+   "S1",
+   "S2"
+  ],
+  "remote": 3,
+  "util": 0.08666666666666666,
+  "a_poss": 26.0,
+  "a_poss_last": 6,
+  "a_safe": 248,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": 29.0,
+  "da_wr": 29.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": 29.0,
+  "bd_wr": 29.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.4641014999942854
+ },
+ {
+  "n": 6,
+  "per": [
+   10,
+   50,
+   50,
+   10,
+   50,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 50,
+  "base": 60,
+  "ecu": [
+   "S2",
+   "RS",
+   "S1",
+   "S2",
+   "RS",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.2,
+  "a_poss": 6.0,
+  "a_poss_last": 6,
+  "a_safe": 108,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": null,
+  "da_wr": 31.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": null,
+  "bd_wr": 31.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.25184129999252036
+ },
+ {
+  "n": 6,
+  "per": [
+   50,
+   100,
+   10,
+   100,
+   10,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "S2",
+   "S1",
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 3,
+  "util": 0.13,
+  "a_poss": 87.0,
+  "a_poss_last": 6,
+  "a_safe": 208,
+  "da_ncnn": 46.0,
+  "da_nn": 46.0,
+  "da_os": null,
+  "da_wr": 24.0,
+  "bd_ncnn": 46.0,
+  "bd_nn": 46.0,
+  "bd_os": null,
+  "bd_wr": 24.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.38291169999865815
+ },
+ {
+  "n": 6,
+  "per": [
+   10,
+   100,
+   50,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "S2",
+   "S2",
+   "S1",
+   "S2",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.11,
+  "a_poss": 7.0,
+  "a_poss_last": 6,
+  "a_safe": 208,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": 24.0,
+  "da_wr": 24.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": 24.0,
+  "bd_wr": 24.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.3074387999949977
+ },
+ {
+  "n": 6,
+  "per": [
+   50,
+   100,
+   50,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 150,
+  "ecu": [
+   "RS",
+   "RS",
+   "S1",
+   "RS",
+   "RS",
+   "S2"
+  ],
+  "remote": 3,
+  "util": 0.05,
+  "a_poss": 7.0,
+  "a_poss_last": 6,
+  "a_safe": 248,
+  "da_ncnn": 6.0,
+  "da_nn": 6.0,
+  "da_os": 30.0,
+  "da_wr": 30.0,
+  "bd_ncnn": 6.0,
+  "bd_nn": 6.0,
+  "bd_os": 30.0,
+  "bd_wr": 30.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.1736990999779664
+ },
+ {
+  "n": 6,
+  "per": [
+   50,
+   100,
+   100,
+   50,
+   50,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "RS",
+   "S2",
+   "RS",
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "remote": 3,
+  "util": 0.1,
+  "a_poss": 37.0,
+  "a_poss_last": 37,
+  "a_safe": 198,
+  "da_ncnn": 87.0,
+  "da_nn": 87.0,
+  "da_os": null,
+  "da_wr": 110.0,
+  "bd_ncnn": 87.0,
+  "bd_nn": 87.0,
+  "bd_os": null,
+  "bd_wr": 110.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.4758131999988109
+ },
+ {
+  "n": 7,
+  "per": [
+   100,
+   100,
+   100,
+   30,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 130,
+  "ecu": [
+   "RS",
+   "RS",
+   "S1",
+   "S2",
+   "RS",
+   "S2",
+   "S2"
+  ],
+  "remote": 4,
+  "util": 0.05333333333333334,
+  "a_poss": 7.0,
+  "a_poss_last": 7.0,
+  "a_safe": 298.0,
+  "da_ncnn": 7.0,
+  "da_nn": 7.0,
+  "da_os": 34.0,
+  "da_wr": 34.0,
+  "bd_ncnn": 7.0,
+  "bd_nn": 7.0,
+  "bd_os": 34.0,
+  "bd_wr": 34.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.720230100036133
+ },
+ {
+  "n": 7,
+  "per": [
+   100,
+   100,
+   30,
+   50,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S1",
+   "S1",
+   "S2",
+   "RS",
+   "S1",
+   "S2",
+   "RS"
+  ],
+  "remote": 5,
+  "util": 0.043333333333333335,
+  "a_poss": 68.0,
+  "a_poss_last": 7.0,
+  "a_safe": 228.0,
+  "da_ncnn": 7.0,
+  "da_nn": 7.0,
+  "da_os": 37.0,
+  "da_wr": 37.0,
+  "bd_ncnn": 7.0,
+  "bd_nn": 7.0,
+  "bd_os": 37.0,
+  "bd_wr": 37.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.786926599976141
+ },
+ {
+  "n": 7,
+  "per": [
+   50,
+   30,
+   10,
+   50,
+   50,
+   50,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "S1",
+   "S2",
+   "S2",
+   "S2",
+   "S1",
+   "S1",
+   "S1"
+  ],
+  "remote": 2,
+  "util": 0.15333333333333332,
+  "a_poss": 38.0,
+  "a_poss_last": 8.0,
+  "a_safe": 108.0,
+  "da_ncnn": 8.0,
+  "da_nn": 8.0,
+  "da_os": 28.0,
+  "da_wr": 17.0,
+  "bd_ncnn": 8.0,
+  "bd_nn": 8.0,
+  "bd_os": 28.0,
+  "bd_wr": 17.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.1440607000258751
+ },
+ {
+  "n": 7,
+  "per": [
+   10,
+   50,
+   50,
+   100,
+   50,
+   50,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S2",
+   "S1",
+   "S2",
+   "RS",
+   "S2",
+   "S1",
+   "S2"
+  ],
+  "remote": 6,
+  "util": 0.16,
+  "a_poss": 8.0,
+  "a_poss_last": 7.0,
+  "a_safe": 158.0,
+  "da_ncnn": 8.0,
+  "da_nn": 8.0,
+  "da_os": 42.0,
+  "da_wr": 42.0,
+  "bd_ncnn": 8.0,
+  "bd_nn": 8.0,
+  "bd_os": 42.0,
+  "bd_wr": 42.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.6191304000094533
+ },
+ {
+  "n": 7,
+  "per": [
+   50,
+   50,
+   100,
+   30,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "RS",
+   "S1",
+   "S1",
+   "S2",
+   "S2",
+   "RS",
+   "S2"
+  ],
+  "remote": 4,
+  "util": 0.05333333333333334,
+  "a_poss": 7.0,
+  "a_poss_last": 7.0,
+  "a_safe": 248.0,
+  "da_ncnn": 7.0,
+  "da_nn": 7.0,
+  "da_os": 32.0,
+  "da_wr": 32.0,
+  "bd_ncnn": 7.0,
+  "bd_nn": 7.0,
+  "bd_os": 32.0,
+  "bd_wr": 32.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 1.1155462000169791
+ },
+ {
+  "n": 7,
+  "per": [
+   30,
+   30,
+   30,
+   30,
+   10,
+   50,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "S2",
+   "RS",
+   "S2",
+   "S2",
+   "RS",
+   "RS",
+   "S1"
+  ],
+  "remote": 4,
+  "util": 0.15333333333333332,
+  "a_poss": 38.0,
+  "a_poss_last": 38.0,
+  "a_safe": 108.0,
+  "da_ncnn": 38.0,
+  "da_nn": 38.0,
+  "da_os": null,
+  "da_wr": 70.0,
+  "bd_ncnn": 38.0,
+  "bd_nn": 38.0,
+  "bd_os": null,
+  "bd_wr": 70.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 5.609709899988957
+ },
+ {
+  "n": 7,
+  "per": [
+   100,
+   10,
+   100,
+   100,
+   100,
+   50,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "S2",
+   "S1",
+   "RS",
+   "S1",
+   "RS",
+   "S1"
+  ],
+  "remote": 6,
+  "util": 0.1,
+  "a_poss": 7.0,
+  "a_poss_last": 7.0,
+  "a_safe": 298.0,
+  "da_ncnn": 7.0,
+  "da_nn": 7.0,
+  "da_os": 37.0,
+  "da_wr": 37.0,
+  "bd_ncnn": 7.0,
+  "bd_nn": 7.0,
+  "bd_os": 37.0,
+  "bd_wr": 37.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.4264728000271134
+ },
+ {
+  "n": 7,
+  "per": [
+   30,
+   50,
+   100,
+   50,
+   50,
+   100,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "RS",
+   "S2",
+   "RS",
+   "S2",
+   "S2",
+   "S2",
+   "S1"
+  ],
+  "remote": 4,
+  "util": 0.06999999999999999,
+  "a_poss": 8.0,
+  "a_poss_last": 8.0,
+  "a_safe": 228.0,
+  "da_ncnn": 8.0,
+  "da_nn": 8.0,
+  "da_os": 29.0,
+  "da_wr": 29.0,
+  "bd_ncnn": 8.0,
+  "bd_nn": 8.0,
+  "bd_os": 29.0,
+  "bd_wr": 29.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 2.4676146000274457
+ },
+ {
+  "n": 8,
+  "per": [
+   100,
+   30,
+   100,
+   30,
+   100,
+   100,
+   30,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 300,
+  "base": 180,
+  "ecu": [
+   "S1",
+   "S1",
+   "S2",
+   "S1",
+   "RS",
+   "S1",
+   "S2",
+   "S1"
+  ],
+  "remote": 6,
+  "util": 0.10666666666666666,
+  "a_poss": 69.0,
+  "a_poss_last": 8,
+  "a_safe": 327,
+  "da_ncnn": 28.0,
+  "da_nn": 28.0,
+  "da_os": null,
+  "da_wr": 43.0,
+  "bd_ncnn": 28.0,
+  "bd_nn": 28.0,
+  "bd_os": null,
+  "bd_wr": 43.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 2.8350346000515856
+ },
+ {
+  "n": 8,
+  "per": [
+   50,
+   10,
+   100,
+   10,
+   100,
+   50,
+   10,
+   50
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "S1",
+   "RS",
+   "S2",
+   "RS",
+   "S2",
+   "S1",
+   "RS",
+   "S2"
+  ],
+  "remote": 7,
+  "util": 0.30000000000000004,
+  "a_poss": 89.0,
+  "a_poss_last": 8,
+  "a_safe": 257,
+  "da_ncnn": 48.0,
+  "da_nn": 48.0,
+  "da_os": null,
+  "da_wr": 60.0,
+  "bd_ncnn": 48.0,
+  "bd_nn": 48.0,
+  "bd_os": null,
+  "bd_wr": 60.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 1.5429435999831185
+ },
+ {
+  "n": 8,
+  "per": [
+   10,
+   50,
+   50,
+   50,
+   100,
+   10,
+   50,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 160,
+  "ecu": [
+   "RS",
+   "RS",
+   "RS",
+   "RS",
+   "RS",
+   "RS",
+   "S2",
+   "S2"
+  ],
+  "remote": 1,
+  "util": 0.27,
+  "a_poss": 48.0,
+  "a_poss_last": 8,
+  "a_safe": 207,
+  "da_ncnn": 8.0,
+  "da_nn": 8.0,
+  "da_os": 18.0,
+  "da_wr": 18.0,
+  "bd_ncnn": 8.0,
+  "bd_nn": 8.0,
+  "bd_os": 18.0,
+  "bd_wr": 18.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL",
+   "OPTIMAL"
+  ],
+  "secs": 0.4227644999627955
+ },
+ {
+  "n": 8,
+  "per": [
+   10,
+   100,
+   100,
+   10,
+   100,
+   100,
+   100,
+   100
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 100,
+  "base": 110,
+  "ecu": [
+   "S1",
+   "S1",
+   "S2",
+   "RS",
+   "S2",
+   "S1",
+   "S2",
+   "S2"
+  ],
+  "remote": 5,
+  "util": 0.12,
+  "a_poss": 8.0,
+  "a_poss_last": 8,
+  "a_safe": 307,
+  "da_ncnn": 8.0,
+  "da_nn": 8.0,
+  "da_os": null,
+  "da_wr": 35.0,
+  "bd_ncnn": 8.0,
+  "bd_nn": 8.0,
+  "bd_os": null,
+  "bd_wr": 35.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.40586130000883713
+ },
+ {
+  "n": 8,
+  "per": [
+   10,
+   50,
+   50,
+   10,
+   10,
+   50,
+   50,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 50,
+  "base": 60,
+  "ecu": [
+   "RS",
+   "S1",
+   "RS",
+   "RS",
+   "S2",
+   "S1",
+   "RS",
+   "S2"
+  ],
+  "remote": 6,
+  "util": 0.24000000000000002,
+  "a_poss": 39.0,
+  "a_poss_last": 39,
+  "a_safe": 117,
+  "da_ncnn": 39.0,
+  "da_nn": 39.0,
+  "da_os": null,
+  "da_wr": 89.0,
+  "bd_ncnn": 39.0,
+  "bd_nn": 39.0,
+  "bd_os": null,
+  "bd_wr": 89.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.7606809000135399
+ },
+ {
+  "n": 8,
+  "per": [
+   50,
+   10,
+   10,
+   50,
+   10,
+   10,
+   10,
+   10
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 50,
+  "base": 60,
+  "ecu": [
+   "RS",
+   "RS",
+   "S2",
+   "S1",
+   "S1",
+   "S2",
+   "S2",
+   "S2"
+  ],
+  "remote": 3,
+  "util": 0.4,
+  "a_poss": 39.0,
+  "a_poss_last": 8,
+  "a_safe": 117,
+  "da_ncnn": 39.0,
+  "da_nn": 39.0,
+  "da_os": null,
+  "da_wr": 58.0,
+  "bd_ncnn": 39.0,
+  "bd_nn": 39.0,
+  "bd_os": null,
+  "bd_wr": 58.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 0.797113900014665
+ },
+ {
+  "n": 8,
+  "per": [
+   30,
+   50,
+   50,
+   10,
+   50,
+   30,
+   50,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "RS",
+   "S1",
+   "S1",
+   "S2",
+   "S2",
+   "S1",
+   "S1",
+   "RS"
+  ],
+  "remote": 4,
+  "util": 0.12000000000000001,
+  "a_poss": 9.0,
+  "a_poss_last": 9,
+  "a_safe": 177,
+  "da_ncnn": 9.0,
+  "da_nn": 9.0,
+  "da_os": null,
+  "da_wr": 30.0,
+  "bd_ncnn": 9.0,
+  "bd_nn": 9.0,
+  "bd_os": null,
+  "bd_wr": 30.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 3.0384480000357144
+ },
+ {
+  "n": 8,
+  "per": [
+   50,
+   10,
+   50,
+   10,
+   50,
+   50,
+   50,
+   30
+  ],
+  "wc": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "hp": 150,
+  "base": 90,
+  "ecu": [
+   "S1",
+   "S2",
+   "RS",
+   "S2",
+   "RS",
+   "S2",
+   "S1",
+   "RS"
+  ],
+  "remote": 7,
+  "util": 0.22,
+  "a_poss": 9.0,
+  "a_poss_last": 9,
+  "a_safe": 197,
+  "da_ncnn": 9.0,
+  "da_nn": 9.0,
+  "da_os": null,
+  "da_wr": 68.0,
+  "bd_ncnn": 9.0,
+  "bd_nn": 9.0,
+  "bd_os": null,
+  "bd_wr": 68.0,
+  "st": [
+   "OPTIMAL",
+   "OPTIMAL",
+   "INFEASIBLE",
+   "OPTIMAL"
+  ],
+  "secs": 5.184400799975265
+ }
+]

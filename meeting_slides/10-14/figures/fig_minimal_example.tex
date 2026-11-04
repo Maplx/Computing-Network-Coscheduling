@@ -1,0 +1,47 @@
+% Two minimal DA-guaranteed JLD sets on the chain A -> B -> C.
+% A: T=10;  B: T=20;  C: T=40;  all WCETs 1;  H=40;  L_E=35  =>  theta_E(0)=1.
+% Boxes = [release, deadline] of each job; arrows = JLDs;
+% red = the JLDs on the path of the guaranteed source of C_0, gray = trivially satisfied.
+\begin{tikzpicture}[x=0.3cm, y=1cm, font=\scriptsize, >=Latex,
+  job/.style={draw, fill=gray!12, minimum height=0.4cm, inner sep=0, anchor=south west},
+  jl/.style={->, thick, red!75!black},
+  jg/.style={->, thick, gray!70}]
+\foreach \yo/\name/\ent/\gam in {
+    0/$\Psi_1$/{$\Psi(e_{AB},0)=1$, $\Psi(e_{AB},1)=1$, $\Psi(e_{BC},0)=0$}/{$\gamma_{\Psi_1}(E,0)=1$: $C_0\to B_0\to A_1$},
+    -3.5/$\Psi_2$/{$\Psi(e_{AB},0)=-1$, $\Psi(e_{AB},1)=1$, $\Psi(e_{BC},0)=1$}/{$\gamma_{\Psi_2}(E,0)=1$: $C_0\to B_1\to A_1$}} {
+  \begin{scope}[yshift=\yo cm]
+    \node[anchor=east] at (-1,1.6) {$A$};
+    \node[anchor=east] at (-1,0.9) {$B$};
+    \node[anchor=east] at (-1,0.2) {$C$};
+    \foreach \k in {0,1,2,3} {
+      \draw[job] (10*\k,1.4) rectangle (10*\k+10,1.8);
+      \node at (10*\k+5,1.6) {$A_{\k}$};
+    }
+    \foreach \j in {0,1} {
+      \draw[job] (20*\j,0.7) rectangle (20*\j+20,1.1);
+      \node at (20*\j+10,0.9) {$B_{\j}$};
+    }
+    \draw[job] (0,0) rectangle (40,0.4);
+    \node at (20,0.2) {$C_0$};
+    \draw[gray!60] (0,-0.2) -- (40,-0.2);
+    \foreach \t in {0,10,20,30,40} {
+      \draw[gray!60] (\t,-0.15) -- (\t,-0.25) node[below, black, inner sep=1pt] {\t};
+    }
+    \node[anchor=west] at (0,-0.85) {\name: \ent;\quad \gam};
+  \end{scope}
+}
+% Psi_1: A->B (1,0), A->B (1,1), B->C (0,0)
+\draw[jl] (15,1.4) -- (10,1.1);
+\draw[jg] (15,1.4) -- (30,1.1);
+\draw[jl] (10,0.7) -- (20,0.4);
+\node[anchor=west, text=gray!60!black] at (0,-1.25)
+  {gray: $\jld{A}{B}{1}{1}$ is forced by the non-decreasing entries and always satisfied};
+% Psi_2: A->B (1,1), B->C (1,0)
+\begin{scope}[yshift=-3.5cm]
+\draw[jl] (15,1.4) -- (30,1.1);
+\draw[jl] (30,0.7) -- (20,0.4);
+\node[anchor=west, text=gray!60!black] at (0,-1.25)
+  {$\Psi(e_{AB},0)=-1$: no constraint on $B_0$, no arrow.\quad
+   $\Psi_1$ and $\Psi_2$ are incomparable; both are minimal.};
+\end{scope}
+\end{tikzpicture}

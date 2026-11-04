@@ -1,0 +1,15 @@
+% run TBBIG3IW6_1, chains T01..R08: job chains (one per sink job, 228 hyperperiods) within / outside the bound
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, bar width=4pt, width=6.6cm, height=5.7cm, xmin=0, xmax=456, clip=false,
+  y dir=reverse, ytick=data, symbolic y coords={T01,T02,T03,T04,T05,T06,T07,T08,L01,L02,L03,L04,L05,L06,L07,L08,R01,R02,R03,R04,R05,R06,R07,R08}, yticklabels={E1\,(450),E2\,(600),E3\,(550),E4\,(450),E5\,(550),E6\,(450),E7\,(550),E8\,(500),E9\,(400),E10\,(500),E11\,(450),E12\,(400),E13\,(450),E14\,(400),E15\,(450),E16\,(400),E17\,(400),E18\,(500),E19\,(450),E20\,(400),E21\,(450),E22\,(400),E23\,(450),E24\,(400)},
+  enlarge y limits=0.04, xtick={0,100,...,400}, xlabel={job chains in the analysed window (one per sink job)},
+  tick label style={font=\tiny}, label style={font=\tiny}, axis line style={gray!60}, xmajorgrids, grid style={gray!20},
+  legend style={at={(0,1.01)}, anchor=south west, legend columns=2, font=\tiny, draw=none, /tikz/every even column/.append style={column sep=4pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.25cm,0.08cm);}]
+\addplot[fill=blue!65, draw=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.style={anchor=east, font=\tiny, text=white, inner sep=0.5pt, xshift=-1pt}]
+  coordinates {(456,T01) [] (454,T02) [2 outside (0.4\,\%)] (454,T03) [2 outside (0.4\,\%)] (456,T04) [] (454,T05) [2 outside (0.4\,\%)] (456,T06) [] (456,T07) [] (441,T08) [15 outside (3.3\,\%)] (456,L01) [] (455,L02) [1 outside (0.2\,\%)] (454,L03) [2 outside (0.4\,\%)] (456,L04) [] (454,L05) [2 outside (0.4\,\%)] (456,L06) [] (456,L07) [] (442,L08) [14 outside (3.1\,\%)] (456,R01) [] (454,R02) [2 outside (0.4\,\%)] (454,R03) [2 outside (0.4\,\%)] (456,R04) [] (454,R05) [2 outside (0.4\,\%)] (456,R06) [] (456,R07) [] (442,R08) [14 outside (3.1\,\%)]};
+\addplot[fill=red!75!orange, draw=none] coordinates {(0,T01) (2,T02) (2,T03) (0,T04) (2,T05) (0,T06) (0,T07) (15,T08) (0,L01) (1,L02) (2,L03) (0,L04) (2,L05) (0,L06) (0,L07) (14,L08) (0,R01) (2,R02) (2,R03) (0,R04) (2,R05) (0,R06) (0,R07) (14,R08)};
+\legend{within the bound ($\mathrm{DA} \le L$), outside the bound ($\mathrm{DA} > L$)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,77 @@
+% Task graph of the big3iw6 deployment (deploy/big3iw6/tb.json, run TBBIG3IW6_1): 19 tasks, 13 flows, 20 local edges.
+% WCETs are those of big3iw6 (rof_top 19, occ_out 29, g_plan 77; the rest as in big3i).
+% Not drawn (side inputs for motion compensation): imu, vvc -> g_lidarpre_top (2 flows); imu, vvc -> g_lidarpost_left/right
+% and vvc -> g_grid (5 local edges).
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  task/.style={draw, rounded corners=2pt, fill=white, minimum width=2.0cm, minimum height=0.78cm, align=center, inner sep=1.2pt},
+  fast/.style={task, fill=gray!14},
+  host/.style={draw=gray!60, rounded corners=4pt},
+  hl/.style={anchor=north west, font=\small\bfseries, text=gray!45!black},
+  loc/.style={->, thick, gray!60!black},
+  r5/.style={->, very thick, blue!70!black},
+  r8/.style={->, very thick, red!70!black},
+  r4/.style={->, very thick, green!50!black},
+  sz/.style={font=\tiny, fill=white, inner sep=0.8pt}]
+% ---- hosts
+\fill[green!5]  (-1.2,0.3) rectangle (1.2,5.85);    \draw[host] (-1.2,0.3) rectangle (1.2,5.85);
+\node[hl] at (-1.15,5.82) {ES3};
+\fill[orange!5] (1.75,-2.2) rectangle (11.85,5.85);  \draw[host] (1.75,-2.2) rectangle (11.85,5.85);
+\node[hl] at (1.8,5.82) {ES2};
+\fill[blue!5]   (12.2,1.25) rectangle (14.4,3.15);   \draw[host] (12.2,1.25) rectangle (14.4,3.15);
+\node[hl] at (12.25,3.12) {ES1};
+\fill[green!5]  (14.95,-0.45) rectangle (17.15,1.6); \draw[host] (14.95,-0.45) rectangle (17.15,1.6);
+\node[hl] at (15.0,1.57) {ES3};
+% ---- tasks  (name / WCET C, period T in ms / core)
+\newcommand{\tk}[4]{\textbf{#1}\\[-1pt]{\tiny $C{=}#2$, $T{=}#3$, c#4}}
+\node[task] (pre)  at (0,4.6)    {\tk{g\_lidarpre\_top}{29}{100}{4}};
+\node[task] (rof)  at (0,3.4)    {\tk{rof\_top}{19}{100}{5}};
+\node[task] (decl) at (0,2.2)    {\tk{dec\_left}{2}{100}{2}};
+\node[task] (decr) at (0,1.0)    {\tk{dec\_right}{2}{100}{2}};
+\node[task] (lpl)  at (2.9,2.2)  {\tk{g\_lidarpost\_left}{2}{100}{4}};
+\node[task] (lpr)  at (2.9,1.0)  {\tk{g\_lidarpost\_right}{2}{100}{4}};
+\node[task] (grid) at (5.4,3.4)  {\tk{g\_grid}{65}{100}{1}};
+\node[task] (occ)  at (7.9,4.6)  {\tk{occ\_out}{29}{100}{5}};
+\node[task] (det)  at (10.4,4.6) {\tk{g\_det}{62}{100}{6}};
+\node[task] (gloc) at (7.9,2.2)  {\tk{g\_loc}{18}{100}{4}};
+\node[task] (ndt)  at (10.4,2.2) {\tk{ndt}{61}{100}{3}};
+\node[fast] (imu)  at (2.9,-0.45) {\tk{imu}{1}{50}{2}};
+\node[fast] (vvc)  at (2.9,-1.55) {\tk{vvc}{1}{50}{2}};
+\node[fast] (gyro) at (5.4,-1.0)  {\tk{gyro}{1}{50}{2}};
+\node[fast] (ekf)  at (7.9,-0.45) {\tk{ekf}{5}{50}{2}};
+\node[fast] (sf)   at (10.4,-0.45){\tk{sf}{1}{50}{2}};
+\node[fast] (t2a)  at (10.4,-1.55){\tk{t2a}{1}{50}{2}};
+\node[task] (plan) at (13.3,2.2)  {\tk{g\_plan}{77}{100}{1}};
+\node[fast] (ctrl) at (16.05,0.55){\tk{ctrl}{4}{50}{3}};
+% ---- local edges (same host)
+\draw[loc] (pre) -- (rof);
+\draw[loc] (lpl) -- (grid); \draw[loc] (lpr) -- (grid);
+\draw[loc] (grid) -- (occ); \draw[loc] (occ) -- (det);
+\draw[loc] (grid) -- (gloc); \draw[loc] (gloc) -- (ndt);
+\draw[loc] (ndt) -- (ekf);
+\draw[loc] (imu) -- (gyro); \draw[loc] (vvc) -- (gyro);
+\draw[loc] (gyro) -- (ekf); \draw[loc] (ekf) -- (sf);
+\draw[loc] (gyro) -- (t2a); \draw[loc] (sf) -- (t2a);
+\draw[loc, rounded corners=3pt] (sf.east) -- (11.6,-0.45) -- (11.6,4.6) -- (det.east);
+% ---- flows
+\draw[r5] (rof) -- node[sz, pos=0.5, above=1pt] {3\,MB} (grid);
+\draw[r5] (decl) -- node[sz, above=1pt] {300\,KB} (lpl);
+\draw[r5] (decr) -- node[sz, above=1pt] {300\,KB} (lpr);
+\draw[r8, rounded corners=3pt] (occ.north) -- (7.9,5.2) -- node[sz, pos=0.45] {1\,MB} (13.1,5.2) -- (13.1,2.59);
+\draw[r8, rounded corners=3pt] (grid.north) -- (5.4,5.5) -- node[sz, pos=0.12] {92\,KB} (13.5,5.5) -- (13.5,2.59);
+\draw[r8] (det.south east) -- (plan.north west);
+\draw[r8] (sf.north east) -- (plan.south west);
+\draw[r8] (t2a.north east) -- (plan.south);
+\draw[r4] (plan.south east) -- (ctrl.north west);
+\draw[r5] (sf.south east) -- (ctrl.west);
+\draw[r5] (t2a.east) -- (ctrl.south west);
+% ---- legend
+\node[anchor=north west, align=left] at (-1.2,-2.4) {%
+  \tikz[baseline=-0.6ex]\draw[loc] (0,0) -- (0.6,0);\ same host \quad
+  \tikz[baseline=-0.6ex]\draw[r5] (0,0) -- (0.6,0);\ flow ES3 $\leftrightarrow$ ES2, ES2 $\to$ ES3 (4 switches) \quad
+  \tikz[baseline=-0.6ex]\draw[r8] (0,0) -- (0.6,0);\ flow ES2 $\to$ ES1 (2 switches) \quad
+  \tikz[baseline=-0.6ex]\draw[r4] (0,0) -- (0.6,0);\ flow ES1 $\to$ ES3 (5 switches) \quad
+  \tikz[baseline=-0.6ex]\node[fast, minimum width=0.5cm, minimum height=0.3cm] {};\ period 50\,ms (white: 100\,ms)\\[1pt]
+  Not drawn: imu and vvc also feed every lidar task (motion compensation): 2 flows to g\_lidarpre\_top, 5 local edges to
+  g\_lidarpost\_left/right and g\_grid.};
+\end{tikzpicture}}

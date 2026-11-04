@@ -1,0 +1,13 @@
+N=3 per=[10, 20, 30] ecu=('S2', 'RS', 'S2') remote=2 L=60: raw=150 dead=12 imp=12 poss=138 safe=106 gcl=90 | sched=54 sched_nc=54 REAL=54 real&safe=30 viol=0 (5s)
+N=3 per=[10, 20, 30] ecu=('S2', 'RS', 'S1') remote=2 L=60: raw=150 dead=12 imp=12 poss=138 safe=106 gcl=60 | sched=83 sched_nc=83 REAL=83 real&safe=58 viol=0 (5s)
+N=3 per=[10, 30, 30] ecu=('RS', 'RS', 'S1') remote=1 L=40: raw=3 dead=0 imp=0 poss=3 safe=3 gcl=0 | sched=2 sched_nc=2 REAL=2 real&safe=2 viol=0 (0s)
+N=3 per=[10, 30, 30] ecu=('S2', 'S1', 'S2') remote=2 L=40: raw=3 dead=0 imp=0 poss=3 safe=3 gcl=0 | sched=2 sched_nc=2 REAL=2 real&safe=2 viol=0 (0s)
+N=3 per=[30, 10, 30] ecu=('RS', 'RS', 'S1') remote=1 L=40: raw=3 dead=0 imp=0 poss=3 safe=3 gcl=0 | sched=3 sched_nc=3 REAL=3 real&safe=3 viol=0 (0s)
+N=3 per=[30, 20, 10] ecu=('S2', 'S1', 'S1') remote=1 L=60: raw=33 dead=3 imp=3 poss=30 safe=15 gcl=0 | sched=30 sched_nc=30 REAL=30 real&safe=15 viol=0 (1s)
+N=4 per=[30, 20, 20, 10] ecu=('RS', 'RS', 'S2', 'S1') remote=2 L=60: raw=180 dead=0 imp=0 poss=180 safe=12 gcl=0 | sched=0 sched_nc=0 REAL=0 real&safe=0 viol=0 (3s)
+N=4 per=[20, 30, 30, 20] ecu=('RS', 'S1', 'S1', 'S2') remote=2 L=50: raw=30 dead=0 imp=0 poss=30 safe=1 gcl=12 | sched=17 sched_nc=17 REAL=17 real&safe=0 viol=0 (1s)
+N=4 per=[20, 10, 30, 30] ecu=('S1', 'S1', 'S2', 'S1') remote=2 L=60: raw=330 dead=0 imp=0 poss=330 safe=30 gcl=0 | sched=220 sched_nc=220 REAL=220 real&safe=6 viol=0 (9s)
+N=4 per=[30, 10, 10, 30] ecu=('S2', 'RS', 'S2', 'RS') remote=3 L=40: raw=15 dead=0 imp=0 poss=15 safe=5 gcl=5 | sched=0 sched_nc=0 REAL=0 real&safe=0 viol=0 (0s)
+N=4 per=[30, 20, 10, 20] ecu=('S2', 'S2', 'S2', 'S2') remote=0 L=60: raw=858 dead=78 imp=78 poss=780 safe=108 gcl=0 | sched=780 sched_nc=780 REAL=780 real&safe=108 viol=0 (18s)
+N=4 per=[30, 20, 20, 30] ecu=('RS', 'S2', 'S1', 'S1') remote=2 L=50: raw=75 dead=0 imp=0 poss=75 safe=2 gcl=0 | sched=65 sched_nc=65 REAL=65 real&safe=0 viol=0 (3s)
+done

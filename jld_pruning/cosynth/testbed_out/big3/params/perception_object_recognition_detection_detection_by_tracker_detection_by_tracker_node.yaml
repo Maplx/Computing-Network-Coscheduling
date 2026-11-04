@@ -1,0 +1,26 @@
+/perception/object_recognition/detection/detection_by_tracker/detection_by_tracker_node:
+  ros__parameters:
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    tracker_ignore_label:
+      BICYCLE: false
+      BUS: false
+      CAR: false
+      MOTORCYCLE: false
+      PEDESTRIAN: false
+      TRAILER: false
+      TRUCK: false
+      UNKNOWN: true
+    use_sim_time: true
+

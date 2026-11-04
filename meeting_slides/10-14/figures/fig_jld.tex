@@ -1,0 +1,29 @@
+\resizebox{\columnwidth}{!}{%
+    \begin{tikzpicture}[x=0.5cm, y=1cm, >=Latex, font=\small]
+        \draw[->, gray] (0,2) -- (21.5,2) node[right, black] {$t$};
+        \draw[->, gray] (0,0) -- (21.5,0) node[right, black] {$t$};
+        \node[left] at (0,2.4) {$A$ ($T=10$)};
+        \node[left] at (0,0.4) {$B$ ($T=20$)};
+        \foreach \t in {0,10,20} {
+            \draw (\t,1.9) -- (\t,2.1);
+            \node[below] at (\t,1.9) {\t};
+            \draw (\t,-0.1) -- (\t,0.1);
+            \node[below] at (\t,-0.1) {\t};
+        }
+        \draw[fill=blue!12] (1,2.1) rectangle (3,2.7);
+        \node at (2,2.4) {$A_0$};
+        \draw[fill=blue!12] (11,2.1) rectangle (13,2.7);
+        \node at (12,2.4) {$A_1$};
+        \draw[dashed, fill=orange!10] (5,0.1) rectangle (9,0.7);
+        \node at (7,0.4) {$B_0$};
+        \draw[fill=orange!30] (14,0.1) rectangle (18,0.7);
+        \node at (16,0.4) {$B_0$};
+        \draw[->, dashed] (3,2.1) -- (5,0.7);
+        \draw[->, thick] (13,2.1) -- (14,0.7);
+        \node[anchor=west] at (0,-1.2)
+            {dashed: without a JLD, $B_0$ may read $A_0$;
+             its data age can reach $d_{B,0}-r_{A,0}=20$};
+        \node[anchor=west] at (0,-1.9)
+            {solid: with the JLD $\jld{A}{B}{1}{0}$, $B_0$ waits for $A_1$;
+             its data age is at most $d_{B,0}-r_{A,1}=10$};
+    \end{tikzpicture}}

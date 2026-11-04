@@ -1,0 +1,17 @@
+[WARN] [1792512512.718782264] [rcl]: Found remap rule '/input/control_cmd:=/tt/control_cmd'. This syntax is deprecated. Use '--ros-args --remap /input/control_cmd:=/tt/control_cmd' instead.
+[WARN] [1792512512.718831498] [rcl]: Found remap rule '/input/current_gear:=/output/gear_report'. This syntax is deprecated. Use '--ros-args --remap /input/current_gear:=/output/gear_report' instead.
+[WARN] [1792512512.718841584] [rcl]: Found remap rule '/input/state:=/autoware/state'. This syntax is deprecated. Use '--ros-args --remap /input/state:=/autoware/state' instead.
+[WARN] [1792512512.718849972] [rcl]: Found remap rule '/output/gear_cmd:=/control/command/gear_cmd'. This syntax is deprecated. Use '--ros-args --remap /output/gear_cmd:=/control/command/gear_cmd' instead.
+mlockall: Cannot allocate memory
+loaded rclcpp_components::NodeFactoryTemplate<autoware::shift_decider::ShiftDecider>
+  node: /shift_decider
+  SUB /autoware/state [autoware_system_msgs/msg/AutowareState]
+  SUB /output/gear_report [autoware_vehicle_msgs/msg/GearReport]
+  SUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  SUB /tt/control_cmd [autoware_control_msgs/msg/Control]
+  PUB /control/command/gear_cmd [autoware_vehicle_msgs/msg/GearCommand]
+  PUB /parameter_events [rcl_interfaces/msg/ParameterEvent]
+  PUB /rosout [rcl_interfaces/msg/Log]
+  table: hyperperiod 100 ms, releases at 56 ms
+warm-up done, schedule starts at 1792512517500000000
+tt_load SUMMARY releases=700 worst_late_us=12 worst_exec_us=114

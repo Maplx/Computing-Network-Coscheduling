@@ -1,0 +1,28 @@
+% Topology of the big3g deployment (10-25): 3 end stations, chain of 8 DE-IP switches, routes fixed.
+% Link loads = planned transmission time of the 13 flows per 100-ms hyperperiod (tb_big3g_a2.json).
+\resizebox{0.8\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  es/.style={draw, rounded corners=2pt, fill=orange!12, minimum width=3.3cm, minimum height=1.05cm, align=center, inner sep=3pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!15, minimum width=0.9cm, minimum height=0.48cm},
+  lk/.style={thick}]
+\node[sw] (s1) at (0,0)     {SW .1};
+\node[sw] (s3) at (1.25,0)  {SW .3};
+\node[sw] (s5) at (2.5,0)   {SW .5};
+\node[sw] (s7) at (3.75,0)  {SW .7};
+\node[sw] (s8) at (5.0,0)   {SW .8};
+\node[sw] (s6) at (6.25,0)  {SW .6};
+\node[sw] (s4) at (7.5,0)   {SW .4};
+\node[sw] (s2) at (8.75,0)  {SW .2};
+\foreach \a/\b in {s1/s3, s3/s5, s5/s7, s7/s8, s8/s6, s6/s4, s4/s2} \draw[lk] (\a) -- (\b);
+\node[es] (es2) at (0,2.45)     {\textbf{ES2}\ \ Intel i7-11700, 8 cores\\perception, localization, vehicle state\\13 tasks on cores 1--6};
+\node[es] (es1) at (8.75,2.45)  {\textbf{ES1}\ \ Intel i7-7700, 4 cores\\planning\\1 task (g\_plan) on core 1};
+\node[es] (es3) at (5.0,-2.55)  {\textbf{ES3}\ \ Intel i5-8500, 6 cores\\lidar drivers and filters, control\\5 tasks on cores 2--5};
+\draw[lk] (es2) -- (s1); \draw[lk] (es1) -- (s2); \draw[lk] (es3) -- (s8);
+% directed paths and their planned utilization (busiest link of the path)
+\draw[->, red!70!black, very thick] (0.3,0.55) -- (8.45,0.55);
+\node[text=red!70!black, align=center] at (4.375,1.15) {ES2 $\to$ ES1: 8 switches, \textbf{9.6\,\%}\\obstacle cloud 1\,MB, grid 92\,KB, objects, pose, acceleration};
+\draw[->, blue!70!black, very thick] (4.7,-0.55) -- (0.3,-0.55);
+\node[text=blue!70!black, align=center] at (2.2,-1.1) {ES3 $\to$ ES2: 5 switches, \textbf{29.6\,\%}\\3 point clouds: 3\,MB + 2 $\times$ 300\,KB};
+\draw[->, green!50!black, very thick] (8.45,-0.55) -- (5.3,-0.55);
+\node[text=green!50!black, align=center] at (7.6,-1.1) {ES1 $\to$ ES3: 4 switches, \textbf{0.07\,\%}\\trajectory 7.8\,KB};
+\end{tikzpicture}}

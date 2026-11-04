@@ -22,6 +22,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))          # jld_prunin
 from functools import reduce
 from math import gcd
 
+import ejld_core
 from ejld_core import Chain, DataEdge, build_ejld_set, prune_edge_sets
 from ejld_pair import pair_bounds, pair_chain_bounds, pair_feasible
 
@@ -138,4 +139,11 @@ def main():
 
 
 if __name__ == "__main__":
+    # The bottleneck DP is derived for DA_SEMANTICS="next": it exploits that a
+    # chain's pair-LB depends on the partner ejld only through reads[k], reads[k+1]
+    # (+ reads[0] for the wrap chain), which is the next-sink structure. Under
+    # "sink" the locality is different (reads[k], reads[k-1], no wrap) and the DP
+    # would have to be re-derived, so pin the semantics rather than report unsound
+    # deletions. Porting it is an open item alongside ejld_pair_hist._sweep.
+    ejld_core.DA_SEMANTICS = "next"
     main()

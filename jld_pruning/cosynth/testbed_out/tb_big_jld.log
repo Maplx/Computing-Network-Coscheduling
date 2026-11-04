@@ -1,0 +1,101 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.4.6 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 736, in <module>
+    main()
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 701, in main
+    sched, status = schedule(inst, jl, send_at_finish=not a.no_send_at_finish, time_limit=a.time_limit)
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py", line 492, in schedule
+    from ortools.sat.python import cp_model
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\ortools\sat\python\cp_model.py", line 62, in <module>
+    import pandas as pd
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\__init__.py", line 34, in <module>
+    from pandas.compat import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\__init__.py", line 29, in <module>
+    from pandas.compat.pyarrow import (
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\compat\pyarrow.py", line 12, in <module>
+    import pyarrow as pa
+  File "C:\Users\Kefan\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyarrow\__init__.py", line 65, in <module>
+    import pyarrow.lib as _lib
+AttributeError: _ARRAY_API not found
+flows: {'f_obj': (16, 5), 'f_ref': (79, 5), 'f_olf': (16, 6), 'f_pred': (74, 9), 'f_traj': (124, 5), 'f_traj_pe': (124, 5), 'f_traj_cv': (124, 9), 'f_odom': (9, 5), 'f_accel': (6, 5), 'f_gear': (4, 5), 'f_ctrl': (4, 5), 'f_sd': (4, 5), 'f_sf_ctrl': (10, 5), 'f_sf_pe': (10, 5), 'f_sf_cv': (10, 9), 'f_ptraj': (40, 6), 'f_pred_pe': (74, 6)}
+E1: L=150 ms, thresholds {0: 0} reach {0: 0}
+E2: L=175 ms, thresholds {0: -3} reach {0: 3}
+E3: L=175 ms, thresholds {0: -3} reach {0: 3}
+E4: L=175 ms, thresholds {0: -3} reach {0: 3}
+E5: L=150 ms, thresholds {0: -1} reach {0: 1}
+E6: L=150 ms, thresholds {0: 0} reach {0: 0}
+E7: L=125 ms, thresholds {0: -1} reach {0: 3}
+E8: L=100 ms, thresholds {0: 0} reach {0: 0}
+E9: L=175 ms, thresholds {0: -3} reach {0: 3}
+Generate: nodes 121, checks 35, rejected 0, completed 4, non-minimal 2, minimal sets 2
+
+set 0: e_cg(0->0), e_cv(0->0), e_tp(0->0), e_vp(0->0), f_ctrl(1->0), f_gear(1->0), f_obj(0->0), f_odom(3->3), f_olf(0->0), f_pred(0->0), f_pred_pe(0->0), f_ptraj(0->0), f_traj(0->0), f_traj(0->1)
+  exact: OPTIMAL
+  verify: OK
+   dag [0.0]
+   olf [3.0]
+   track [7.0]
+   pred [10.0]
+   cruise [13.0]
+   vs [16.0]
+   pv [22.0]
+   ctrl [27.0, 50.0]
+   gate [31.0]
+   veh [0.0, 25.0, 50.0, 75.0]
+   sf [0.0, 25.0, 50.0, 78.0]
+   sd [56.0]
+   cv [33.0]
+   pe [13.0]
+   f_obj [(1.33, 1.41)] (first-hop start, arrival) ms
+   f_ref [(1.346, 1.7409999999999999)] (first-hop start, arrival) ms
+   f_olf [(5.3, 5.396)] (first-hop start, arrival) ms
+   f_pred [(11.3, 11.966)] (first-hop start, arrival) ms
+   f_traj [(25.3, 25.919999999999998)] (first-hop start, arrival) ms
+   f_traj_pe [(25.548, 26.168)] (first-hop start, arrival) ms
+   f_traj_cv [(25.424, 26.54)] (first-hop start, arrival) ms
+   f_odom [(1.31, 1.355), (26.31, 26.355), (51.31, 51.355), (76.31, 76.355)] (first-hop start, arrival) ms
+   f_accel [(1.304, 1.334), (26.304, 26.334), (51.304, 51.334), (76.304, 76.334)] (first-hop start, arrival) ms
+   f_gear [(1.3, 1.32), (26.3, 26.32), (51.3, 51.32), (76.3, 76.32000000000001)] (first-hop start, arrival) ms
+   f_ctrl [(31.3, 31.32), (54.3, 54.32)] (first-hop start, arrival) ms
+   f_sd [(57.3, 57.32)] (first-hop start, arrival) ms
+   f_sf_ctrl [(1.3, 1.35), (26.32, 26.37), (51.32, 51.37), (79.32, 79.37)] (first-hop start, arrival) ms
+   f_sf_pe [(1.32, 1.37), (26.3, 26.35), (51.31, 51.36), (79.3, 79.35000000000001)] (first-hop start, arrival) ms
+   f_sf_cv [(1.31, 1.4), (26.31, 26.55), (51.3, 51.39), (79.31, 79.4)] (first-hop start, arrival) ms
+   f_ptraj [(31.304, 31.544), (54.304, 54.544)] (first-hop start, arrival) ms
+   f_pred_pe [(11.374, 11.818)] (first-hop start, arrival) ms
+   DA E1 sink 0: 33.000 ms (L 150) path [('gate', 0), ('ctrl', 0), ('pv', 0), ('vs', 0), ('cruise', 0), ('pred', 0), ('track', 0), ('olf', 0), ('dag', 0)]
+   DA E2 sink 0: 33.000 ms (L 175) path [('gate', 0), ('ctrl', 0), ('sf', 1), ('veh', 0)]
+   DA E3 sink 0: 58.000 ms (L 175) path [('gate', 0), ('ctrl', 0), ('pv', 0), ('vs', 0), ('cruise', 0), ('sf', 0), ('veh', -1)]
+   DA E4 sink 0: 83.000 ms (L 175) path [('gate', 0), ('sd', -1), ('veh', -2)]
+   DA E5 sink 0: 83.000 ms (L 150) path [('gate', 0), ('sd', -1), ('ctrl', -1)]
+   DA E6 sink 0: 12.000 ms (L 150) path [('cv', 0), ('ctrl', 0), ('pv', 0)]
+   DA E7 sink 0: 39.000 ms (L 125) path [('pe', 0), ('sf', 0), ('veh', -1)]
+   DA E8 sink 0: 4.000 ms (L 100) path [('pe', 0), ('pred', 0)]
+   DA E9 sink 0: 33.000 ms (L 175) path [('gate', 0), ('ctrl', 0), ('pv', 0), ('vs', 0), ('cruise', 0), ('veh', 0)]
+
+wrote testbed_out/tb_big_jld.csv and .json
+host,role,table,jld_offset,extra
+es2,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,olf,100:3,,"CYCLONEDDS_URI=file:///ws/cfg/olf.xml TT_PRIO=80 RT=""taskset -c 3"""
+es2,track,100:7,,"CYCLONEDDS_URI=file:///ws/cfg/track.xml TRACK_IN=/tt/objects_filtered TT_PRIO=80 RT=""taskset -c 2"""
+es2,pred,100:10,,"CYCLONEDDS_URI=file:///ws/cfg/pred.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,cruise,100:13,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/cruise.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,vs,100:16,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/vs.xml VS_IN=/tt/traj_cruise TT_PRIO=80 RT=""taskset -c 2"""
+cnc,pv,100:22,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/pv.xml TT_PRIO=80 RT=""taskset -c 1"""
+rs,ctrl,"100:27,50",,"CYCLONEDDS_URI=file:///ws/cfg/ctrl.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,gate2,100:31,,"CYCLONEDDS_URI=file:///ws/cfg/gate2.xml TT_PRIO=80 RT=""taskset -c 3"""
+rs,sim,"100:0,25,50,75",,"CYCLONEDDS_URI=file:///ws/cfg/sim.xml SIM_ODOM=/tt/odom_raw TT_PRIO=80 RT=""taskset -c 4"""
+cnc,sf,"100:0,25,50,78",,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sf.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,sd,100:56,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sd.xml TT_PRIO=80 RT=""taskset -c 1"""
+es2,cv,100:33,,"CYCLONEDDS_URI=file:///ws/cfg/cv.xml TT_PRIO=80 RT=""taskset -c 3"""
+rs,pe,100:13,,"CYCLONEDDS_URI=file:///ws/cfg/pe.xml TT_PRIO=80 RT=""taskset -c 4"""
+cnc,dag,-,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/dag.xml DAG_ROUTE=/exp/distributed_tt/map/route_real.csv DAG_FLAGS=""--no-gear --no-observe"" TT_PRIO=80 RT=""taskset -c 6"""

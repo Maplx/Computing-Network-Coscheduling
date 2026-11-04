@@ -1,0 +1,67 @@
+\resizebox{!}{0.84\textheight}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  task/.style={draw, rounded corners=2pt, fill=orange!15, minimum width=1.45cm, minimum height=0.62cm, align=center, inner sep=1.5pt},
+  new/.style={task, fill=green!15},
+  src/.style={task, fill=blue!10},
+  loc/.style={->, thick, gray!70!black},
+  r8/.style={->, thick, red!70!black},
+  r4/.style={->, thick, green!50!black},
+  r5/.style={->, thick, blue!70!black}]
+% column headers
+\node[font=\small\bfseries] at (0,6.75)  {ES2 (perception)};
+\node[font=\small\bfseries] at (5.4,6.75)  {ES1 (planning, localization)};
+\node[font=\small\bfseries] at (10.8,6.75) {ES3 (vehicle, control)};
+\foreach \x in {0,5.4,10.8} \draw[gray!50] (\x-1.9,6.5) -- (\x+1.9,6.5);
+% ES1
+\node[src]  (dag)    at (5.4,5.4)  {harness (dag)\\$T{=}100$, $C{=}1$};
+\node[task] (cruise) at (5.4,3.5)  {cruise\\$T{=}100$, $C{=}2$, c2};
+\node[task] (vs)     at (5.4,2.6)  {vs\\$T{=}100$, $C{=}5$, c3};
+\node[task] (pv)     at (5.4,1.7)  {pv\\$T{=}100$, $C{=}2$, c4};
+\node[new]  (sf)     at (5.4,0.4)  {sf (stop\_filter)\\$T{=}25$, $C{=}1$, c2};
+\node[new]  (sd)     at (5.4,-0.7) {sd (shift\_decider)\\$T{=}100$, $C{=}1$, c4};
+% ES3
+\node[new]  (olf)    at (10.8,5.4) {olf (lanelet filter)\\$T{=}100$, $C{=}1$, c3};
+\node[src]  (veh)    at (10.8,4.3) {veh (simulator)\\$T{=}25$, $C{=}1$, c4};
+\node[task] (ctrl)   at (10.8,3.1) {ctrl\\$T{=}50$, $C{=}3$, c2};
+\node[task] (gate)   at (10.8,2.0) {gate $\to$ actuator\\$T{=}100$, $C{=}1$, c3};
+\node[new]  (pe)     at (10.8,0.4) {pe (planning eval.)\\$T{=}100$, $C{=}1$, c4};
+% ES2
+\node[task] (track)  at (0,4.8)  {track\\$T{=}100$, $C{=}2$, c2};
+\node[task] (pred)   at (0,3.7)  {pred\\$T{=}100$, $C{=}1$, c3};
+\node[new]  (cv)     at (0,0.4)  {cv (control validator)\\$T{=}100$, $C{=}1$, c4};
+% remote edges
+\draw[r4] (dag) -- (olf);                                      % f_obj
+\draw[r4] (dag.south east) to[out=-25, in=165] (pe.north west); % f_ref (reference trajectory)
+\draw[r5] (olf.north) to[out=165, in=15, looseness=0.6] (track.north);   % f_olf
+\draw[r8] (pred) -- (cruise);                                  % f_pred
+\draw[r5, rounded corners=5pt] (pred.west) -- (-2.1,3.7) -- (-2.1,-2.0) -- (10.8,-2.0) -- (pe.south);  % f_pred_pe
+\draw[r4] (pv) -- (ctrl);                                      % f_traj
+\draw[r4] (pv.east) to[out=-10, in=170] (pe.west);             % f_traj_pe
+\draw[r8] (pv.west) to[out=190, in=20] (cv.north);             % f_traj_cv
+\draw[r4] (veh.west) to[out=200, in=30] (sf.east);             % f_odom
+\draw[r4] (veh) -- (cruise);                                   % f_accel
+\draw[r4] (veh.south west) to[out=215, in=10] (sd.east);       % f_gear
+\draw[r4] (ctrl.west) to[out=195, in=20] (sd.north east);      % f_ctrl
+\draw[r4] (sd.east) to[out=-10, in=250] (gate.south);          % f_sd
+\draw[r4] (sf.north east) to[out=30, in=190] (ctrl.south west);% f_sf_ctrl
+\draw[r4] (sf) -- (pe);                                        % f_sf_pe
+\draw[r8] (sf) -- (cv);                                        % f_sf_cv
+\draw[r5, rounded corners=5pt] (ctrl.east) -- (12.7,3.1) -- (12.7,-2.5) -- (-1.4,-2.5) -- (-1.4,0.4) -- (cv.west);  % f_ptraj
+% local edges
+\draw[loc] (dag) -- (cruise);                                  % reference trajectory
+\draw[loc] (veh.east) to[out=-20, in=20, looseness=1.2] (pe.east);  % acceleration
+\draw[loc] (track) -- (pred);
+\draw[loc] (cruise) -- (vs); \draw[loc] (vs) -- (pv);
+\draw[loc] (ctrl) -- (gate);
+\draw[loc] (veh) -- (ctrl);
+\draw[loc] (sf.west) to[out=160, in=200] (cruise.west);
+\draw[loc] (sf.west) to[out=150, in=200] (vs.west);
+% legend
+\node[anchor=north west, align=left] at (-2.1,-2.85) {%
+  \tikz{\draw[r8] (0,0) -- (0.5,0);} 8 switches (ES1$\leftrightarrow$ES2)\quad
+  \tikz{\draw[r4] (0,0) -- (0.5,0);} 4 switches (ES1$\leftrightarrow$ES3)\quad
+  \tikz{\draw[r5] (0,0) -- (0.5,0);} 5 switches (ES2$\leftrightarrow$ES3)\quad
+  \tikz{\draw[loc] (0,0) -- (0.5,0);} local edge\quad
+  \tikz{\node[src, minimum width=0.5cm, minimum height=0.3cm] {};} source\quad
+  \tikz{\node[new, minimum width=0.5cm, minimum height=0.3cm] {};} added this week};
+\end{tikzpicture}}

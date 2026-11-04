@@ -1,0 +1,456 @@
+% ============================================================================
+\section{Methodology}
+\label{sec:method}
+
+The input of the method is the application, the platform and the chains
+with their data-age bounds (Section~\ref{subsec:problem}); its output is a
+DA-guaranteed JLD set together with a feasible schedule that realizes it,
+so that every data-age bound is met (Lemma~\ref{lem:bound}), or the
+statement that no DA-guaranteed JLD set is schedulable. By
+Theorem~\ref{thm:minimal}, it suffices to examine the minimal
+DA-guaranteed sets. These can still be many, and whether one of them is
+schedulable is decided by constructing a schedule, which is expensive and
+fails for most candidates. The method therefore does not construct the
+minimal sets first and examine them afterwards. It constructs them one JLD
+at a time (Section~\ref{subsec:construct}), and after every added JLD it
+runs a check that decides, without constructing a schedule, whether the
+JLDs chosen so far can certainly not be scheduled together
+(Section~\ref{sec:check}). A rejected partial set is abandoned together
+with every set that extends it, since every such set is at least as strong
+(Corollary~\ref{cor:reject}); one rejection thus cuts off a whole family of
+sets. The check is where the FIFO queues of TSN enter. The completed sets
+that the check did not reject are passed, in turn, to an exact scheduler
+for the feasibility constraints and the JLDs of the set; the first schedule
+found is returned together with the GCLs derived from it
+(Section~\ref{subsec:schedule}). Section~\ref{subsec:overview} states the
+correctness of the whole.
+
+\subsection{Constructing the Minimal DA-Guaranteed JLD Sets}
+\label{subsec:construct}
+
+By~\eqref{eq:threshold}, a JLD set $\Psi$ is DA-guaranteed if and only
+if, for every chain $E$ and every sink job $\tau_{n,l}$,
+\begin{equation}
+\label{eq:goal}
+    \gamma_\Psi(E,l)\ \ge\ \theta_E(l).
+\end{equation}
+The guaranteed source is the end of the path that starts at the sink job
+and follows the JLDs: $\tau_{n,l}$ is assigned $\tau_{n-1,k_{n-1}}$ with
+$k_{n-1}=\Psi(e_{n-1},l)$, that job is assigned $\tau_{n-2,k_{n-2}}$ with
+$k_{n-2}=\Psi(e_{n-2},k_{n-1})$, and so on (Section~\ref{subsec:daguar}).
+The data-age bound is thus a requirement on the sink job, and the JLDs
+along its path are what meet it. The construction therefore decides the
+JLDs from the sink task toward the source task: when the JLD of a consumer
+job is chosen, the requirement of that job is passed on to the producer
+job it designates, which has to meet it in turn. We say that every job on
+the path of $\tau_{n,l}$ \emph{carries the requirement} $\theta_E(l)$, and
+write $\mathrm{req}_E(\tau_{q,k})$ for the largest requirement that
+$\tau_{q,k}$ carries in chain $E$; a job carries one requirement per chain
+through it, and a job to which no requirement has been passed carries
+$\mathrm{req}_E=-\infty$.
+
+\paragraph{Order of decisions}
+The JLDs are decided one consumer job at a time: edge by edge, where an
+edge is decided after every edge that follows it on some chain, and on an
+edge in increasing job index. In this order, when the JLD of $\tau_{q,k}$
+on the chain edge $e=(\tau_{q-1},\tau_q)$ is decided, (a)~every job that
+passes a requirement to $\tau_{q,k}$ has been decided, so that
+$\mathrm{req}_E(\tau_{q,k})$ is final; (b)~the JLD of $\tau_{q,k-1}$ on $e$
+is known, and by Definition~\ref{def:jldset} its value
+$c=\Psi(e,k-1)$ is the smallest value that $\Psi(e,k)$ may take ($c=-1$
+for $k=0$); choosing $\Psi(e,k)=c$ adds no constraint beyond the one that
+the JLD of $\tau_{q,k-1}$ already implies for $\tau_{q,k}$; and (c)~no JLD
+on the edges before $e$ has been decided yet.
+
+\paragraph{Candidates}
+Two conditions restrict the values worth considering for $\Psi(e,k)$.
+First, $k'\in\Follows(e,k)$ and $k'\ge c$. Second, the producer job must
+be able to meet the requirement that $\tau_{q,k}$ passes to it. Let
+$\mathrm{reach}_E(\tau_{q,k})$ be the largest guaranteed source that
+$\tau_{q,k}$ can obtain in chain $E$. By Lemma~\ref{lem:up} it is obtained
+when every JLD on the path designates the most recent job in $\Follows$:
+\begin{align*}
+    \mathrm{reach}_E(\tau_{1,k})&=k,\\
+    \mathrm{reach}_E(\tau_{q,k})&=\mathrm{reach}_E\bigl(\tau_{q-1,\max\Follows(e_{q-1},k)}\bigr)
+    \quad(q\ge 2),
+\end{align*}
+and $\mathrm{reach}_E(\tau_{q,k})=\mathrm{reach}_E(\tau_{q,k+n_q})-n_1$
+for $k<0$.
+If $\theta_E(l)>\mathrm{reach}_E(\tau_{n,l})$ for some sink job, no JLD
+set is DA-guaranteed, and the construction reports so. The
+\emph{candidates} for $\Psi(e,k)$ are the values $k'\in\Follows(e,k)$ with
+$k'\ge c$ and $\mathrm{reach}_E(\tau_{q-1,k'})\ge\mathrm{req}_E(\tau_{q,k})$
+for every chain $E$ through $e$. Passing a requirement to
+$\tau_{q-1,-1}$, the last job of $\tau_{q-1}$ of the preceding
+hyperperiod, means passing it, increased by $n_1$, to the job
+$\tau_{q-1,n_{q-1}-1}$ of the current hyperperiod, on which the JLDs are
+placed. The list of candidates is never empty: a
+requirement is passed to $\tau_{q,k}$ only through a candidate, so that
+$\mathrm{reach}_E(\tau_{q,k})\ge\mathrm{req}_E(\tau_{q,k})$, and
+$k'=\max\Follows(e,k)$, which is at least $c$ because $\Follows$ grows
+with the job index, attains this value.
+
+\paragraph{Three cases}
+Every minimal DA-guaranteed JLD set must be output
+(Proposition~\ref{prop:construct}). We use the following criterion, proved
+as Lemma~\ref{lem:mintest} below: a DA-guaranteed JLD set in which a single
+JLD can be lowered by one step, to the preceding producer job, without
+losing the guarantee is not minimal.
+Three cases arise when $\Psi(e,k)$ is decided.
+\begin{enumerate}
+    \item[(i)] \emph{The requirement is met with $\Psi(e,k)=c$}: the path
+    from $\tau_{q,k}$ along the JLDs decided so far, with $\Psi(e,k)=c$
+    and every JLD not yet decided at its smallest value $-1$, ends at a
+    source job with index at least $\mathrm{req}_E(\tau_{q,k})$ for every
+    chain $E$ through $e$. Then $\Psi(e,k)=c$, and no other candidate is
+    explored. The values not yet decided can only increase later, which
+    preserves the requirement by Lemma~\ref{lem:up}. Hence in every
+    completed set obtained with a candidate $k'>c$, lowering $\Psi(e,k)$
+    to $c$ keeps every requirement met---those of $\tau_{q,k}$ by the
+    above, and those of the sink jobs whose paths pass through
+    $\tau_{q,k}$ are among them---and such a set is therefore not minimal.
+    \item[(ii)] \emph{The requirement is not met with $\Psi(e,k)=c$, and
+    $\tau_{q-1}$ is the source task.} Then $\Psi(e,k)$ is the smallest
+    candidate. A job of the source task passes no requirement on, so that
+    the candidates differ only in this JLD; the smallest candidate meets
+    the requirement, and every larger one yields a set that can be lowered
+    to it and is therefore not minimal.
+    \item[(iii)] \emph{The requirement is not met with $\Psi(e,k)=c$, and
+    $\tau_{q-1}$ is an intermediate task.} Then the construction branches:
+    for every candidate $k'$, in increasing order, a separate JLD set is
+    built in which $\Psi(e,k)=k'$ and $\tau_{q-1,k'}$ carries the
+    requirements of $\tau_{q,k}$, and the remaining JLDs are chosen by the
+    same rules. The candidate $k'=c$, if it is one, adds no new JLD; it
+    passes the requirement to the job that $\tau_{q,k-1}$ designated. No candidate can be omitted: with the candidate $k'$, the
+    JLDs that meet the requirement are placed on $\tau_{q-1,k'}$ and its
+    predecessors, so that the sets built for different candidates differ
+    in several JLDs, and at the time of branching none of them can be
+    shown to be non-minimal. Which of the completed sets are minimal is
+    decided afterwards by the test of Lemma~\ref{lem:mintest}.
+\end{enumerate}
+
+\paragraph{Rejecting partial sets}
+After every added JLD, the check of Section~\ref{sec:check} is run on the
+JLDs chosen so far. Let $k'_1<k'_2<\cdots$ be the candidates of
+$\tau_{q,k}$. If the check rejects the partial set with $\Psi(e,k)=k'_i$,
+then for every $j>i$ the partial set with $\Psi(e,k)=k'_j$ has the same
+JLDs except a more recent one for $\tau_{q,k}$; it is at least as strong
+and therefore unschedulable as well (Corollary~\ref{cor:reject}). Hence
+the candidates $k'_{i+1},k'_{i+2},\ldots$ are not tried.
+
+\paragraph{Completed sets}
+Every completed set is DA-guaranteed, since every requirement is passed
+along the chosen JLDs to a source job that meets it. It is not necessarily
+minimal: in case~(iii), the JLDs chosen later for the jobs of $\tau_{q-1}$
+may meet the requirement of $\tau_{q,k}$ also through an older job of
+$\tau_{q-1}$, which cannot be known when $\tau_{q,k}$ is decided. The
+following lemma decides minimality once a JLD set is complete; sets that
+fail the test are discarded.
+
+\begin{lemma}[Minimality test]
+\label{lem:mintest}
+A DA-guaranteed JLD set $\Psi$ is minimal if and only if no JLD set
+obtained from $\Psi$ by lowering a single JLD by one step is
+DA-guaranteed.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\Psi$ is not minimal, and let $\Psi'\ne\Psi$ be a
+DA-guaranteed JLD set with $\Psi'\preceq\Psi$. Choose an edge $e$ on
+which $\Psi'$ and $\Psi$ differ and the smallest index $l$ with
+$\Psi'(e,l)<\Psi(e,l)$, and let $\Psi^{-}$ be obtained from $\Psi$ by
+lowering $\Psi(e,l)$ by one. Then $\Psi^{-}$ is a JLD set: for $l>0$,
+$\Psi^{-}(e,l)=\Psi(e,l)-1\ge\Psi'(e,l)\ge\Psi'(e,l-1)=\Psi(e,l-1)$, and
+$\Psi(e,l)-1$ lies in $\Follows(e,l)$. Moreover
+$\Psi'\preceq\Psi^{-}\preceq\Psi$; hence $\Psi^{-}$ is DA-guaranteed by
+Lemma~\ref{lem:up}. The converse implication holds by
+Definition~\ref{def:minimal}.
+\end{proof}
+
+Algorithm~\ref{alg:generate} states the construction: a depth-first
+search over the consumer jobs in the order given above, in which every
+job receives its JLD according to the three cases, the check is invoked
+after every added JLD, and the completed sets are subjected to the
+minimality test.
+
+\begin{algorithm}[t]
+\caption{\textsc{Generate}: construction of the minimal DA-guaranteed JLD sets}
+\label{alg:generate}
+\KwIn{the chains $E$ with their thresholds $\theta_E(l)$; $\Follows$ and
+  $\mathrm{reach}_E$}
+\KwOut{$\mathit{OUT}$: the JLD sets of Proposition~\ref{prop:construct}}
+\lIf{$\theta_E(l)>\mathrm{reach}_E(\tau_{n,l})$ for some chain $E$ and
+  sink job $\tau_{n,l}$}{\Return{``no DA-guaranteed JLD set''}}
+$\Psi(e,l)\gets-1$ for every edge $e$ and consumer job $\tau_{j,l}$;\quad
+  $\mathit{OUT}\gets\emptyset$\;
+$\mathrm{req}_E(\tau_{n,l})\gets\theta_E(l)$ for every chain $E$ and sink
+  job $\tau_{n,l}$; every other requirement $\gets-\infty$\;
+$\mathit{JOBS}\gets$ the consumer jobs of the chains in the order of
+  decision (Section~\ref{subsec:construct})\;
+\Search{$1$}\;
+remove from $\mathit{OUT}$ every set that fails the test of
+  Lemma~\ref{lem:mintest}\;
+\BlankLine
+\Proc(\Comment*[f]{$i$: position in $\mathit{JOBS}$}){\Search{$i$}}{
+  \If{$i>|\mathit{JOBS}|$}{add a copy of $\Psi$ to $\mathit{OUT}$; \Return{}}
+  $\tau_{q,k}\gets\mathit{JOBS}[i]$;\quad $e\gets(\tau_{q-1},\tau_q)$;\quad
+    $c\gets\Psi(e,k-1)$ \Comment*[r]{$c=-1$ if $k=0$}
+  \If(\Comment*[f]{case (i)}){with $\Psi(e,k)=c$ and every undecided JLD
+    at $-1$, the guaranteed source of $\tau_{q,k}$ is at least
+    $\mathrm{req}_E(\tau_{q,k})$ for every chain $E$ through $e$}{
+     $\Psi(e,k)\gets c$;\quad \Search{$i+1$};\quad $\Psi(e,k)\gets-1$;\quad \Return{}
+  }
+  \ForAll(\Comment*[f]{cases (ii) and (iii)}){candidates $k'$ of
+    $\tau_{q,k}$ (Section~\ref{subsec:construct}) in increasing order}{
+     \If{$k'>c$ \textnormal{\textbf{and}} \Check{$\Psi$ with $\Psi(e,k)=k'$} rejects}{
+        \Return{} \Comment*[r]{larger $k'$ are stronger: Corollary~\ref{cor:reject}}
+     }
+     $\Psi(e,k)\gets k'$\;
+     \lIf{$\tau_{q-1}$ is not the source task}{pass
+       $\mathrm{req}_E(\tau_{q,k})$ to $\tau_{q-1,k'}$ for every chain $E$
+       through $e$, keeping the maximum (to $\tau_{q-1,n_{q-1}-1}$ with
+       $\mathrm{req}_E(\tau_{q,k})+n_1$ if $k'=-1$)}
+     \Search{$i+1$}\;
+     undo the passing of requirements;\quad $\Psi(e,k)\gets-1$\;
+     \lIf(\Comment*[f]{case (ii)}){$\tau_{q-1}$ is the source task}{\Return{}}
+  }
+}
+\end{algorithm}
+
+\subsection{The Schedulability Check}
+\label{sec:check}
+
+The check is invoked after every added JLD, on the JLDs chosen so far,
+and answers ``certainly not schedulable'' or ``not rejected''. It is a
+necessary condition for schedulability: a set that is not rejected is not
+thereby known to be schedulable; the exact scheduler decides this in the
+end.
+
+\paragraph{The timing table}
+A JLD set that is not schedulable leaves, in the end, no admissible start
+time for some activity. The check therefore keeps, for every activity, the
+interval of start times that every schedule under consideration still
+admits, and rejects as soon as an interval becomes empty. Let
+$\mathcal{A}$ denote the set of activities (Section~\ref{subsec:schedule}):
+the jobs of all tasks and, for every frame $\phi_{e,k}$ and every link
+$\lambda$ of its route, the transmission of $\phi_{e,k}$ on $\lambda$,
+denoted $\phi^{\lambda}_{e,k}$. The \emph{duration} $\delta(v)$ of an
+activity $v$ is the execution time of a job or the transmission time of a
+frame. The \emph{timing table} records a window $[\est(v),\lst(v)]$ of
+start times for every activity $v\in\mathcal{A}$ and a set $P$ of
+\emph{precedence constraints}, where a precedence constraint is an ordered
+pair $(u,v)$ stating that $v$ starts after $u$ has completed,
+$s_v\ge s_u+\delta(u)$. Every feasible schedule satisfies the following:
+(a)~job $\tau_{i,k}$ starts within $[r_{i,k},\,d_{i,k}-C_i]$,
+and $\tau_{i,k+1}$ starts after $\tau_{i,k}$ has completed; (b)~every
+frame transmission starts within $[0,H]$, the transmission on the last
+link of the route within $[0,\,H-c_e]$, the transmission on the first link
+starts after the producer job has completed, and the transmission on every
+further link after the transmission on the preceding link has completed;
+(c)~on every link, the frames of a flow are transmitted in index order.
+Initially, the windows are the intervals in (a)--(b) and $P$ contains
+exactly the pairs in (a)--(c). \emph{Propagation} tightens the windows
+until a fixpoint is reached: for every $(u,v)\in P$,
+$\est(v)\leftarrow\max\{\est(v),\est(u)+\delta(u)\}$ and
+$\lst(u)\leftarrow\min\{\lst(u),\lst(v)-\delta(u)\}$. Thereafter,
+$\est(v)$ and $\lst(v)$ are the earliest and the latest start time of $v$
+in any schedule that satisfies $P$; if some window is empty, no such
+schedule exists, and the table is called \emph{inconsistent}. The order of
+two activities whose windows overlap is known only if $P$ contains a
+constraint between them. In the initial table, $\est(\tau_{i,k})=r_{i,k}$
+and the transmission of $\phi_{e,k}$ on the last link of its route
+completes at the earliest at $\underline{\alpha}_{e,k}$;
+$\Follows(e,l)$ of~\eqref{eq:follows} is thus the set of producer jobs
+whose output is available by $\lst(\tau_{j,l})$ in the initial table.
+
+\paragraph{Adding a JLD}
+A JLD $\jld{\tau_i}{\tau_j}{k}{l}$ adds the constraint
+$(\tau_{i,k},\tau_{j,l})$ to $P$ on a local edge and
+$(\phi^{\lambda_{h_e}}_{e,k},\tau_{j,l})$ on a remote edge, and
+propagation narrows the windows accordingly: $\tau_{j,l}$ can no longer
+start before the output's earliest availability, and $\tau_{i,k}$, or the
+transmissions of $\phi_{e,k}$, can no longer complete after the latest
+start of $\tau_{j,l}$. A JLD with $k=-1$ adds no constraint. Since all
+previously added JLDs are already in the table, only the constraint of
+the most recent one has to be added.
+
+\paragraph{Why two further rules}
+Propagation sees only the constraints in $P$. It does not see the
+resources: the jobs on a CU and the frames on a link are executed one
+after the other, and several activities whose windows are
+individually admissible may not fit on their resource together. Rule 1
+examines every resource. Narrowed windows on one resource change nothing
+on another, except through propagation; on TSN, however, the FIFO queues
+carry an order from one port to the next, and this is what makes the
+schedulability of a JLD set on TSN differ from that on a free-order
+network. Rule 2 examines the queues.
+
+\paragraph{Rule 1: orders forced on a resource}
+Let $R$ be a \emph{resource}, a directed link or a CU, and
+$\mathcal{A}_R\subseteq\mathcal{A}$ the activities assigned to it: all
+transmissions on the link, regardless of the queues of the frames, or all
+jobs executed on the CU. The activities in $\mathcal{A}_R$ are executed
+one after the other. Rule 1 considers every order in which they
+can be executed one after the other such that every start time lies
+within its window and every constraint in $P$ between two of them holds.
+If there is no such order, the table is inconsistent. Otherwise, the
+window of every activity is narrowed to the start times it can have in
+some such order: its earliest start becomes the earliest start it has in
+any of these orders, and its latest start the latest; and for every pair
+of activities whose order is the same in all of these orders, that order
+is added to $P$ as a constraint.
+
+\paragraph{Rule 2: queue order equals arrival order}
+On a free-order network, an order of two frames forced on one link says
+nothing about other links. On TSN, the order of two frames in the same
+queue is the order of their arrival at the switch and is the same on
+every port they share; an order forced on one port therefore holds
+on the other shared ports as well, where it narrows the windows further.
+Let $x$ and $y$ be two frames that use the same queue on a common
+sequence of switch ports $p_1,\ldots,p_m$, let $w$ be the switch of $p_1$,
+and let the \emph{arrival} of a frame at $w$ be the completion of its
+transmission on its link into $w$, whose window yields an earliest and a
+latest arrival. (a)~If the latest arrival of $x$ at $w$ is earlier than
+the earliest arrival of $y$, then $x$ precedes $y$ on $p_1$: the
+constraint $(x,y)$ between their transmissions on $p_1$ is added to $P$.
+(b)~If $P$ states that $x$ precedes $y$ on one of $p_1,\ldots,p_m$, then
+$x$ precedes $y$ on all of them; the missing constraints are added.
+(c)~If $x$ and $y$ are sent by the same ECU over the same link into $w$,
+then their order on that link and their order on $p_1$ coincide:
+whichever of the two is known is added for the other. Part~(c) is not
+covered by (b), since the sending port of an ECU has no queue and is not
+among $p_1,\ldots,p_m$; it holds because the link transmits one frame at
+a time, so that the order of transmission on the link is the order of
+arrival at $w$ and hence the order in the queue. Frames in different
+queues are not subject to Rule 2, since the GCL is part of the output and
+either queue may be served first.
+
+Windows are shared by the whole table and affect other resources through
+propagation; an order is a property of one resource and is transferred to
+another resource only by Rule 2. Algorithm~\ref{alg:check} states the
+complete check.
+
+\begin{algorithm}[t]
+\caption{\textsc{Check}: a sound test for the unschedulability of a JLD set}
+\label{alg:check}
+\KwIn{the timing table, windows $[\est(v),\lst(v)]$ for $v\in\mathcal{A}$
+  and the set $P$, with the JLDs of $\Psi$ except the most recently added
+  one}
+\KwOut{``certainly not schedulable'' or ``not rejected''}
+add the constraint of the most recently added JLD to $P$; \Propagate{}\;
+\lIf{the table is inconsistent}{\Return{``certainly not schedulable''}}
+\Repeat{\textnormal{not} $\mathit{changed}$}{
+  $\mathit{changed}\gets\mathbf{false}$\;
+  \ForAll(\Comment*[f]{Rule 1}){resources $R$}{
+     $\mathit{ORDERS}\gets$ every order in which the activities in
+       $\mathcal{A}_R$ can be executed one after the other such that every
+       start time lies in its window and every constraint in $P$ between
+       two of them holds\;
+     \lIf{$\mathit{ORDERS}=\emptyset$}{\Return{``certainly not schedulable''}}
+     for every $v\in\mathcal{A}_R$: $\est(v)\gets$ the earliest start of $v$
+       in any order in $\mathit{ORDERS}$, $\lst(v)\gets$ the latest\;
+     for every $u,v\in\mathcal{A}_R$ with $u$ before $v$ in every order in
+       $\mathit{ORDERS}$: add $(u,v)$ to $P$\;
+     \lIf{a window or $P$ changed}{$\mathit{changed}\gets\mathbf{true}$;
+       \Propagate{}}
+  }
+  \ForAll(\Comment*[f]{Rule 2}){frames $x,y$ of different flows in the same
+    queue}{
+     (a) \lIf{the latest arrival of $x$ at the switch of their first common
+       port $p_1$ is earlier than the earliest arrival of $y$}{add $(x,y)$
+       on $p_1$ to $P$}
+     (b) \lIf{$(x,y)$ on some common port is in $P$}{add $(x,y)$ on every
+       common port $p_1,\ldots,p_m$ to $P$}
+     (c) \lIf{$x$ and $y$ are sent by the same ECU over the same link into
+       the switch of $p_1$ and $(x,y)$ on that link or on $p_1$ is in
+       $P$}{add the other to $P$}
+     \lIf{$P$ changed}{$\mathit{changed}\gets\mathbf{true}$; \Propagate{}}
+  }
+  \lIf{the table is inconsistent}{\Return{``certainly not schedulable''}}
+}
+\Return{``not rejected''}\;
+\BlankLine
+\Proc{\Propagate{}}{
+  \Repeat{no window changes}{
+    \ForEach{$(u,v)\in P$}{
+      $\est(v)\gets\max\{\est(v),\est(u)+\delta(u)\}$;\quad
+      $\lst(u)\gets\min\{\lst(u),\lst(v)-\delta(u)\}$\;
+    }
+  }
+}
+\end{algorithm}
+
+\begin{theorem}[Soundness]
+\label{thm:sound}
+If the check rejects a JLD set, then the set is not schedulable.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Every window and every constraint in the table is satisfied by every
+schedule that realizes the JLD set: this holds for the initial table by
+the feasibility constraints on jobs and frames, and for the constraints
+of the JLDs by the definition of realization, and propagation preserves
+it. For Rule 1, a feasible schedule executes the activities of a resource
+in one of the orders considered, since a resource executes one activity
+at a time; its start times lie within the narrowed windows, and every
+pair ordered alike in all of these orders is ordered so in the schedule.
+Rule 2 restates the FIFO constraint; part~(c) combines it with the fact
+that a link transmits one frame at a time. An inconsistent table
+therefore contradicts the
+existence of a realizing schedule.
+\end{proof}
+
+The check is not complete. Rule 1 examines one resource at a time, and
+the only information one resource conveys to the others is a window per
+activity: when a resource admits several orders, the window of an
+activity is the union of its start times over all of them, and the
+information as to which start times are attained in the same order is
+lost. A JLD set that fits on every resource separately but on no
+combination of orders is therefore not rejected. Detecting such cases
+requires fixing an order on one resource and following its consequences
+on the others, which amounts to search; one level of search (assuming one
+order for one undecided pair, applying the rules, and rejecting if both
+orders lead to an inconsistent table) detects some of these cases. An
+unschedulable set that is not rejected is not accepted erroneously, since
+the exact scheduler finds no schedule for it; incompleteness costs
+computation time, not correctness.
+
+\subsection{Correctness}
+\label{subsec:overview}
+
+\begin{proposition}[Output of the construction]
+\label{prop:construct}
+Every JLD set in $\mathit{OUT}$ is a minimal DA-guaranteed JLD set.
+Conversely, every minimal DA-guaranteed JLD set is either in
+$\mathit{OUT}$ or not schedulable.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+The first statement holds because every completed set is DA-guaranteed
+(Section~\ref{subsec:construct}) and the sets that are not minimal are
+removed by Lemma~\ref{lem:mintest}. For the second, let $\Psi^\ast$ be a
+minimal DA-guaranteed JLD set, and follow the decisions of
+Algorithm~\ref{alg:generate} with the values of $\Psi^\ast$. At every job,
+the value of $\Psi^\ast$ is among the candidates considered: in
+case~(i), a value above $c$ could be lowered to $c$ without losing the
+guarantee, so that $\Psi^\ast$ would not be minimal; in case~(ii), the
+value must meet the requirement, and a value above the smallest candidate
+could be lowered to it; in case~(iii), the value of $\Psi^\ast$ lies in
+$\Follows$, is at least $c$, and meets the requirement through a job of
+$\tau_{q-1}$, so that it satisfies the condition on $\mathrm{reach}_E$.
+The branch that follows $\Psi^\ast$ is abandoned only if the check
+rejects a partial set $\Psi\preceq\Psi^\ast$, in which case $\Psi^\ast$
+is not schedulable by Theorem~\ref{thm:sound} and
+Corollary~\ref{cor:reject}.
+\end{proof}
+
+Together with Theorem~\ref{thm:minimal}, Proposition~\ref{prop:construct}
+yields the correctness of the method: if any DA-guaranteed JLD set is
+schedulable, then some set in $\mathit{OUT}$ is schedulable, and the exact
+scheduler finds a schedule for it; if the scheduler finds no schedule for
+any set in $\mathit{OUT}$, then no DA-guaranteed JLD set is schedulable
+(Corollary~\ref{cor:reject}). For a chain of two tasks, case~(iii) never
+arises and $\mathit{OUT}$ contains at most one set; for longer chains the
+number of minimal DA-guaranteed JLD sets grows, in the worst case,
+exponentially with the length of the chain, since the requirement of a
+sink job can be met through different jobs of every intermediate task.

@@ -1,0 +1,125 @@
+% The application drawn on the platform. ECU boxes hold their CUs, CUs hold
+% the tasks assigned to them, labelled (T_i, C_i) in ms. Solid arrows are
+% local edges. Grey pipes are the directed links. Dashed coloured lines are
+% the flows of the remote edges, drawn along their routes inside the pipes.
+\pgfdeclarelayer{ecu}
+\pgfdeclarelayer{cu}
+\pgfsetlayers{ecu,cu,main}
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=4pt, width=3.5pt]},
+  ecu/.style={draw, rounded corners=2pt, fill=blue!6, inner sep=3pt},
+  cu/.style={draw, rounded corners=1.5pt, fill=white, inner sep=2.5pt},
+  lbl/.style={anchor=north west, inner sep=1.5pt, font=\scriptsize},
+  task/.style={draw, rounded corners=1.5pt, fill=green!12, minimum width=1.05cm,
+    minimum height=0.6cm, align=center, inner sep=1.5pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!30, minimum width=0.75cm,
+    minimum height=0.6cm},
+  lk/.style={gray!35, line width=4pt, rounded corners=3pt,
+    -{Triangle[length=5pt, width=8pt, line width=0pt]}},
+  lkl/.style={text=gray!40!black, font=\scriptsize, inner sep=1pt},
+  loc/.style={->, thick},
+  flow/.style={->, line width=0.8pt, dash pattern=on 3pt off 1.5pt,
+    rounded corners=3pt},
+  fa/.style={flow, red!75!black},
+  fb/.style={flow, blue!75!black},
+  fc/.style={flow, violet!80!black},
+  fl/.style={font=\scriptsize, inner sep=1pt}]
+% ---- tasks (T, C) in ms
+\node[task] (cam) at (0.55,1.75)  {CAM\\(40,\,4)};
+\node[task] (per) at (2.15,1.75)  {PER\\(40,\,15)};
+\node[task] (loc) at (0.55,-1.95) {LOC\\(20,\,5)};
+\node[task] (fus) at (7.8,1.75)   {FUS\\(40,\,8)};
+\node[task] (pln) at (7.8,0)      {PLN\\(80,\,25)};
+\node[task] (ctl) at (7.8,-1.95)  {CTL\\(10,\,2)};
+% ---- CUs (behind the tasks) and ECUs (behind the CUs)
+% (fit does not accept coordinates with [shift] prefixes: name the points first)
+\coordinate (p1) at ([yshift=11pt]per.north);
+\coordinate (p2) at ([yshift=11pt]loc.north);
+\coordinate (p3) at ([yshift=11pt]fus.north);
+\coordinate (p4) at ([yshift=11pt]pln.north);
+\coordinate (p5) at ([yshift=11pt]ctl.north);
+\begin{pgfonlayer}{cu}
+\node[cu, fit=(cam)(per)(p1)] (cu1) {};
+\node[cu, fit=(loc)(p2)] (cu2) {};
+\node[cu, fit=(fus)(p3)] (cu3) {};
+\node[cu, fit=(pln)(p4)] (cu4) {};
+\node[cu, fit=(ctl)(p5)] (cu5) {};
+\foreach \n in {1,...,5} \node[lbl] at (cu\n.north west) {CU\n};
+\end{pgfonlayer}
+\coordinate (q1) at ([yshift=11pt]cu1.north);
+\coordinate (q2) at ([yshift=11pt]cu2.north);
+\coordinate (q3) at ([yshift=11pt]cu3.north);
+\coordinate (q3b) at ([xshift=-9pt]cu4.west);
+\coordinate (q4) at ([yshift=11pt]cu5.north);
+\coordinate (q4b) at ([xshift=-9pt]cu5.west);
+\begin{pgfonlayer}{ecu}
+\node[ecu, fit=(cu1)(q1)] (ecu1) {};
+\node[ecu, fit=(cu2)(q2)] (ecu2) {};
+\node[ecu, fit=(cu3)(cu4)(q3)(q3b)] (ecu3) {};
+\node[ecu, fit=(cu5)(q4)(q4b)] (ecu4) {};
+\node[lbl] at (ecu1.north west) {ECU1};
+\node[lbl] at (ecu2.north west) {ECU2};
+\node[lbl] at (ecu3.north west) {ECU3};
+\node[lbl] at (ecu4.north west) {ECU4};
+\end{pgfonlayer}
+% ---- switches and directed links
+\node[sw] (sw1) at (3.9,0) {SW1};
+\node[sw] (sw2) at (5.6,0) {SW2};
+\coordinate (a1) at (ecu1.east |- per);
+\coordinate (k1) at (sw1 |- per);
+\coordinate (a2) at (ecu2.east |- loc);
+\coordinate (k2) at (sw1 |- loc);
+\coordinate (w3) at (ecu3.west |- sw2);
+\coordinate (a4) at ([yshift=4.5pt]sw2.east);
+\coordinate (b4) at ([yshift=4.5pt]w3);
+\coordinate (a5) at ([yshift=-4.5pt]w3);
+\coordinate (b5) at ([yshift=-4.5pt]sw2.east);
+\coordinate (k6) at (sw2 |- ctl);
+\coordinate (b6) at (ecu4.west |- ctl);
+\draw[lk] (a1) -- (k1) -- (sw1.north);
+\draw[lk] (a2) -- (k2) -- (sw1.south);
+\draw[lk] (sw1.east) -- (sw2.west);
+\draw[lk] (a4) -- (b4);
+\draw[lk] (a5) -- (b5);
+\draw[lk] (sw2.south) -- (k6) -- (b6);
+\node[lkl, above=3pt] at ($(a1)!0.5!(k1)$) {$\lambda_1$};
+\node[lkl, below=3pt] at ($(a2)!0.5!(k2)$) {$\lambda_2$};
+\node[lkl, below=3pt] at ($(sw1.east)!0.5!(sw2.west)$) {$\lambda_3$};
+\node[lkl, above=3pt] at ($(a4)!0.5!(b4)$) {$\lambda_4$};
+\node[lkl, below=3pt] at ($(a5)!0.5!(b5)$) {$\lambda_5$};
+\node[lkl, above=3pt] at ($(k6)!0.5!(b6)$) {$\lambda_6$};
+% queue q at the port of SW1 where the two flows meet
+\foreach \x in {0,4,8}
+  \draw[thin, fill=white] ([shift={(3pt,4pt)}]sw1.east) ++(\x pt,0)
+    rectangle ++(3.4pt,3.4pt);
+\node[lkl, above, inner sep=0.5pt] at ([shift={(8.7pt,8pt)}]sw1.east) {queue $q$};
+% ---- local edges
+\draw[loc] (cam) -- (per);
+\draw[loc] (fus) -- (pln);
+% ---- flows along their routes (transmission time per link)
+\coordinate (r4a) at ([yshift=5.8pt]sw2.east);
+\coordinate (r4b) at ([yshift=3.2pt]sw2.east);
+\coordinate (r5)  at ([yshift=-4.5pt]sw2.east);
+\coordinate (c3)  at ([xshift=4.5pt]ecu3.west);
+\draw[fa] (per.east) -- (k1) -- (sw1.north) -- (sw1.center)
+  -- ([yshift=1.3pt]sw1.east) -- ([yshift=1.3pt]sw2.west) -- (sw2.center)
+  -- (r4a) -- (c3 |- r4a) -- (c3 |- fus.west) -- (fus.west);
+\draw[fb] (loc.east) -- (k2) -- (sw1.south) -- (sw1.center)
+  -- ([yshift=-1.3pt]sw1.east) -- ([yshift=-1.3pt]sw2.west) -- (sw2.center)
+  -- (r4b) -- (pln.west |- r4b);
+\draw[fc] (pln.west |- r5) -- (r5) -- (sw2.center) -- (sw2.south)
+  -- (k6) -- (ctl.west);
+\node[fl, below=3pt, text=red!75!black] at ($(a1)!0.5!(k1)$) {2\,ms};
+\node[fl, above=3pt, text=blue!75!black] at ($(a2)!0.5!(k2)$) {1\,ms};
+\node[fl, below=3pt, text=violet!80!black] at ($(k6)!0.5!(b6)$) {1\,ms};
+% switches on top of the flows
+\node[sw] at (sw1) {SW1};
+\node[sw] at (sw2) {SW2};
+% ---- chains
+\node[anchor=north west, align=left] at ([xshift=-3pt, yshift=-9pt]ecu2.south west)
+  {$H=80$;\quad
+   $E_1=(\mathrm{CAM}\to\mathrm{PER}\to\mathrm{FUS}\to\mathrm{PLN}\to\mathrm{CTL})$,
+   $L_{E_1}=150$;\\[1pt]
+   \phantom{$H=80$;}\quad
+   $E_2=(\mathrm{LOC}\to\mathrm{PLN}\to\mathrm{CTL})$, $L_{E_2}=100$};
+\end{tikzpicture}}

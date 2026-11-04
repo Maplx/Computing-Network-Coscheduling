@@ -1,0 +1,45 @@
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  ecu/.style={draw, rounded corners=2pt, fill=blue!8, minimum width=1.7cm,
+    minimum height=0.8cm, align=center, inner sep=2pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!15, minimum width=0.85cm,
+    minimum height=0.55cm},
+  task/.style={draw, rounded corners=2pt, fill=green!10, minimum width=1.2cm,
+    minimum height=0.9cm, align=center, inner sep=2pt},
+  lk/.style={->, thick}, rem/.style={->, thick, dashed}]
+% (a) platform
+\node[anchor=west] at (-0.85,1.55) {(a) Platform};
+\node[ecu] (e1) at (0,0.8) {ECU1 (zone)\\CU1: CAM, PER};
+\node[ecu] (e2) at (0,-0.8) {ECU2 (zone)\\CU2: LOC};
+\node[sw] (s1) at (2.45,0) {SW1};
+\node[sw] (s2) at (4.55,0) {SW2};
+\node[ecu] (e3) at (6.85,0.8) {ECU3 (central)\\CU3: FUS, PLN};
+\node[ecu] (e4) at (6.85,-0.8) {ECU4 (control)\\CU4: CTL};
+\draw[lk] (e1.east) -- node[above, sloped] {$\lambda_1$} (s1.west);
+\draw[lk] (e2.east) -- node[below, sloped] {$\lambda_2$} (s1.west);
+\draw[lk] (s1.east) -- node[above] {$\lambda_3$} (s2.west);
+\draw[lk] ([yshift=1.6pt]s2.east) -- node[above, sloped] {$\lambda_4$}
+  ([yshift=1.6pt]e3.west);
+\draw[lk] ([yshift=-1.6pt]e3.west) -- node[below, sloped] {$\lambda_5$}
+  ([yshift=-1.6pt]s2.east);
+\draw[lk] (s2.east) -- node[below, sloped] {$\lambda_6$} (e4.west);
+\foreach \x in {2.95,3.1,3.25} \draw[fill=white] (\x,-0.08) rectangle (\x+0.13,0.08);
+\node[below, text=gray!60!black] at (3.15,-0.12) {queue $q$};
+% (b) application
+\node[anchor=west] at (-0.85,-1.75) {(b) Application ($H=80$)};
+\node[task] (cam) at (0,-2.6)   {CAM\\CU1\\$T{=}40$, $C{=}4$};
+\node[task] (per) at (2.6,-2.6) {PER\\CU1\\$T{=}40$, $C{=}15$};
+\node[task] (fus) at (5.2,-2.6) {FUS\\CU3\\$T{=}40$, $C{=}8$};
+\node[task] (loc) at (2.6,-4.0) {LOC\\CU2\\$T{=}20$, $C{=}5$};
+\node[task] (pln) at (5.2,-4.0) {PLN\\CU3\\$T{=}80$, $C{=}25$};
+\node[task] (ctl) at (7.8,-4.0) {CTL\\CU4\\$T{=}10$, $C{=}2$};
+\draw[lk]  (cam) -- node[above] {local} (per);
+\draw[rem] (per) -- node[above] {2\,ms, $q$} (fus);
+\draw[rem] (loc) -- node[above] {1\,ms, $q$} (pln);
+\draw[lk]  (fus) -- node[right] {local} (pln);
+\draw[rem] (pln) -- node[above] {1\,ms, $q$} (ctl);
+\node[anchor=west, align=left] at (-0.85,-5.0)
+  {$E_1=(\mathrm{CAM}\to\mathrm{PER}\to\mathrm{FUS}\to\mathrm{PLN}\to\mathrm{CTL})$,
+   $L_{E_1}=150$\\
+   $E_2=(\mathrm{LOC}\to\mathrm{PLN}\to\mathrm{CTL})$, $L_{E_2}=100$};
+\end{tikzpicture}}

@@ -1,0 +1,13 @@
+ports with gates disabled: 17 of 17
+qdisc etf 8025: parent 100:1 clockid TAI delta 600000 offload on deadline_mode off skip_sock_check off
+removed
+qdisc etf 8019: parent 100:1 clockid TAI delta 600000 offload on deadline_mode off skip_sock_check off
+removed
+qdisc etf 8008: parent 100:2 clockid TAI delta 600000 offload on deadline_mode off skip_sock_check off
+removed
+[PASS] cnc restored  RESULT: PASS (sub-microsecond) mqprio 0
+[PASS] es2 restored  RESULT: PASS (sub-microsecond) mqprio 0
+[PASS] rs restored  RESULT: PASS (sub-microsecond) mqprio 0
+[PASS] switch gates disabled  17
+RESTORE PASS
+RESTORE EXIT 0

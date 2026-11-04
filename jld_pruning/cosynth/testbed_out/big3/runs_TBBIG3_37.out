@@ -1,0 +1,152 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1753, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 2601, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 1711, host run scripts/probes/tcpdump 0
+ES1 
+root@100.82.143.113 
+root@100.101.106.88 
+run TBBIG3_37  deployment big3zc  made 2026-10-25 07:34:27  started 2026-10-25 07:36:22  length 480 s
+instance: 63 tasks 41 flows 13 chains 0 JLDs; core load (WCET) {'es1:c1': 0.73, 'es2:c1': 0.58, 'es2:c2': 0.5, 'es2:c3': 0.58, 'es2:c4': 0.46, 'es2:c5': 0.7, 'es2:c6': 0.84, 'es2:c7': 0.6, 'es3:c1': 0.53, 'es3:c2': 0.48, 'es3:c3': 0.16, 'es3:c4': 0.62, 'es3:c5': 0.72}; max link load 0.3758
+md5: {'tb.json': 'dc66332455f623d1189987ac624bf37a', 'tb.csv': '60cba57a43cc3665994cad9b094060be', 'gcl.json': 'dd2d3dea6dd5e705aaed0f240ce138f4'}
+[PASS] one claude.exe  found 1
+--- preflight (attempt 1)
+== 1 switch gates
+   enabled 17, disabled 0, window diffs 0
+== 2 host shapers (taprio) and 3 flow rules
+   cnc: qdisc taprio, flow rules 33 (expected 33)
+   es2: qdisc taprio, flow rules 176 (expected 176)
+   rs: qdisc taprio, flow rules 0 (expected 0)
+== 4 PTP
+   cnc: RESULT: PASS (sub-microsecond)
+   es2: RESULT: PASS (sub-microsecond)
+   rs: RESULT: PASS (sub-microsecond)
+== 5 other sessions / leftovers (3 hosts; zombies '[tt_load] <defunct>' are not counted)
+   cnc: run scripts 0, live tt_load 0
+   es2: live tt_load 0
+   rs: live tt_load 0
+== 6 C-state cap (pm_latency.py alive; it holds /dev/cpu_dma_latency only for its argument's seconds - expired 2 min before run TBBIG2_15)
+   cnc: 1
+   es2: 1
+   rs: 1
+PREFLIGHT OK
+[PASS] preflight
+--- GCL re-installed (attempt 1): ports rc=0 17, window diffs 0
+--- switch class-7 gate map right before the run (probes bypassing the host shaper)
+  gate map probe skipped for BIG3 (no f_veh_sf hop to key on)
+[PASS] gate map
+--- run started 07:37:50, 480 s
+gid dump: ode.c:415")); fallback to an automatic index
+# 548 topics, 908 publishers, discovery wait 25 s
+4992 /tmp/gid_map_es2.txt
+gid map on ES1
+gid dump: ode.c:415")); fallback to an automatic index
+# 549 topics, 898 publishers, discovery wait 25 s
+4943 /tmp/gid_map_es2.txt
+gid map on ES1
+--- vehicle / nodes / config after the run
+laps None  engage None  node crashes 0  gates enabled after run 17  ES1 qdisc after run taprio  leftover nodes 0
+engage at None, first motion at None
+--- slot check (jobs after +40 s = engage + 5 s)
+total outside slot: ?
+--- flows (n / expected, arrival-planned median us; per producer job k: n, med, p99)
+  f_t2a_cruise    5914/ 6032  med   -739
+      per job (k: n, med, p99 us): 0: 2971, -862, -744  1: 2943, 163, 295
+  f_t2a_bvp       5914/ 6032  med   -698
+      per job (k: n, med, p99 us): 0: 2971, -842, -713  1: 2943, 171, 291
+  f_pv_cv         3005/ 3016  med    214
+  f_pv_pe         3005/ 3016  med    336
+  f_t2a_mvp       5914/ 6032  med  -3709
+      per job (k: n, med, p99 us): 0: 2971, -3860, -3718  1: 2943, 191, 315
+  f_t2a_ctrl      5914/ 6032  med  -9546
+      per job (k: n, med, p99 us): 0: 2970, -9602, -9551  1: 2944, -2523, -2465
+  f_sf_pv         5915/ 6032  med -17047
+      per job (k: n, med, p99 us): 0: 2943, -944, -783  1: 2972, -17197, -17050
+  f_sf_popt       5915/ 6032  med -17047
+      per job (k: n, med, p99 us): 0: 2943, -951, -781  1: 2972, -17195, -17054
+  f_sf_ss         5915/ 6032  med -16997
+      per job (k: n, med, p99 us): 0: 2943, -896, -724  1: 2972, -17136, -17002
+  f_sf_soc        5915/ 6032  med -16956
+      per job (k: n, med, p99 us): 0: 2943, -866, -694  1: 2972, -17084, -16962
+  f_sf_vs         5915/ 6032  med -17035
+      per job (k: n, med, p99 us): 0: 2943, -970, -811  1: 2972, -17190, -17040
+  f_sf_ebs        5915/ 6032  med -17068
+      per job (k: n, med, p99 us): 0: 2943, -972, -805  1: 2972, -17216, -17073
+  f_sf_cruise     5915/ 6032  med -17070
+      per job (k: n, med, p99 us): 0: 2943, -1009, -824  1: 2972, -17228, -17074
+  f_sf_mvp        5915/ 6032  med -17022
+      per job (k: n, med, p99 us): 0: 2943, -958, -794  1: 2972, -17168, -17028
+  f_pv_ctrl       3005/ 3016  med  -5162
+  f_sf_bvp        5915/ 6032  med -17093
+      per job (k: n, med, p99 us): 0: 2943, -988, -822  1: 2972, -17241, -17097
+  f_t2a_bpp       5914/ 6032  med   -947
+      per job (k: n, med, p99 us): 0: 2971, -830, -713  1: 2943, -20135, -20011
+  f_sf_omtm       5915/ 6032  med -44478
+      per job (k: n, med, p99 us): 0: 2943, -768, 144  1: 2972, -45397, -44485
+  f_sf_ldc        5915/ 6032  med -44543
+      per job (k: n, med, p99 us): 0: 2943, -800, 89  1: 2972, -45438, -44551
+  f_sf_cv         5915/ 6032  med -44552
+      per job (k: n, med, p99 us): 0: 2943, -795, 92  1: 2972, -45445, -44559
+  f_sf_pe         5915/ 6032  med -44573
+      per job (k: n, med, p99 us): 0: 2943, -796, 53  1: 2972, -45436, -44587
+  f_sf_ctrl       5915/ 6032  med -35712
+      per job (k: n, med, p99 us): 0: 2946, -6475, -6416  1: 2969, -35782, -35728
+  f_sf_bpp        5915/ 6032  med -17110
+      per job (k: n, med, p99 us): 0: 2943, -13926, -13763  1: 2972, -17258, -17113
+  f_vvc_dc_top    8786/ 6032  med -45515
+      per job (k: n, med, p99 us): 0: 4331, -958, -893  1: 4455, -45573, -45513
+  f_imu_dc_top    5963/ 6032  med -48393
+      per job (k: n, med, p99 us): 0: 2970, -908, -864  1: 2993, -48475, -48404
+  f_pred_bpp      3013/ 3016  med -18525
+  f_t2a_pe        5914/ 6032  med   1574
+      per job (k: n, med, p99 us): 0: 2944, 46133, 46189  1: 2970, 1495, 1561
+  f_pred_bvp      3013/ 3016  med -30333
+  f_pred_mvp      3013/ 3016  med -30462
+  f_pred_cruise   3013/ 3016  med -30533
+  f_pred_pe       3013/ 3016  med -42947
+--- JLD realization (consumer job l read producer job k or later: cycles ok / cycles analysed, oldest producer read)
+--- ES3->ES1 frames per producer job: left ES3 - planned send / arrived ES1 - planned arrival (us)
+  missing cap_cnc.txt
+  flow          job  n(left)  left-planned med/p99 us    n(arrived)  arrived-planned med/p99 us   verdict
+--- in-run SWITCH gate map from ES3 (PCP-7 probes bypassing the host shaper, port 7999, all phases 0.2..9.7 ms): per 10-s bin, delay per phase (us)
+  missing cap_cnc.txt
+  probe departures 5787  arrivals 0
+--- ES3 NIC queue hold (kernel trace, 20 s at +100 s): per frame length n / hold med p99 max us / frames held > 500 us
+  C:\Users\Kefan\AppData\Local\Programs\Python\Python311\python.exe: can't open file 'C:\\Users\\Kefan\\OneDrive - The Pennsylvania State University\\Do
+--- chains (n, median, max, violations, L)
+  E1   n= 3016 med  1772.24 max  4672.24 viol 3016 L 600
+  E2   n= 3016 med   872.24 max  5672.24 viol 3016 L 600
+  E3   n= 3016 med   155.24 max  4906.24 viol   33 L 600
+  E4   n= 6032 med   691.53 max  5341.02 viol 6032 L 600
+  E5   n= 3016 med   203.24 max  4903.24 viol   33 L 600
+  E6   n= 3016 med   252.24 max  4952.22 viol   34 L 600
+  E7   n= 3016 med    97.22 max   197.23 viol    0 L 600
+  E8   n= 3016 med    49.10 max  4749.06 viol   32 L 600
+  E9   n= 3016 med    52.24 max  4752.23 viol   32 L 600
+  E10  n= 3016 med    56.24 max    60.11 viol    0 L 600
+  E11  n= 3016 med    95.25 max   195.15 viol    0 L 400
+  E12  n= 3016 med    48.25 max  4748.18 viol   32 L 600
+  E13  n= 3016 med  1073.27 max  3773.42 viol 3016 L 400
+--- traffic classes in the tagged capture
+logs/dag/TBBIG3_37/pcp_cap.txt: 5262 VLAN-tagged packets (capture truncated at 160 B: only the first submessages are seen)
+  PCP 5  DATA       5262
+=== INVALID: run did not finish in time; vehicle did not complete a lap  (chain violations total 15276)
+report: C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\runs\TBBIG3_37\report.txt
+es2 logs fetched: 85 files
+analysed cycles: 3016
+chain      n   need   med ms   max ms   L ms   viol
+E1      3016   2714   1772.2   4672.2    600   3016
+E2      3016   2714    872.2   5672.2    600   3016
+E3      3016   2714    155.2   4906.2    600     33
+E4      6032   5428    691.5   5341.0    600   6032
+E5      3016   2714    203.2   4903.2    600     33
+E6      3016   2714    252.2   4952.2    600     34
+E7      3016   2714     97.2    197.2    600      0
+E8      3016   2714     49.1   4749.1    600     32
+E9      3016   2714     52.2   4752.2    600     32
+E10     3016   2714     56.2     60.1    600      0
+E11     3016   2714     95.2    195.2    400      0
+E12     3016   2714     48.2   4748.2    600     32
+E13     3016   2714   1073.3   3773.4    400   3016
+flows: 41 analysed, 6 below 90 %: f_occ_grid_mvp 1990/3016, f_occ_grid_bvp 1990/3016, f_occ_out_soc 1967/3016, f_occ_grid_bpp 1990/3016, f_occ_out_bvp 1967/3016, f_occ_out_mvp 1967/3016
+stream attribution: 40 of 41 chosen streams matched by producer GUID prefix, 1 not the producer
+=== BIG3 FAIL: 6 flows below 90 %; GID match 40/41
+

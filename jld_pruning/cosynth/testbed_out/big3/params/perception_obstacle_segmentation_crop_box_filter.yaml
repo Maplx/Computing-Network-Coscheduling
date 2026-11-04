@@ -1,0 +1,40 @@
+/perception/obstacle_segmentation/crop_box_filter:
+  ros__parameters:
+    approximate_sync: false
+    input_frame: base_link
+    latched_indices: false
+    max_queue_size: 5
+    max_x: 150.0
+    max_y: 70.0
+    max_z: 2.5
+    min_x: -100.0
+    min_y: -70.0
+    min_z: -2.5
+    negative: false
+    output_frame: base_link
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+      /perception/obstacle_segmentation/crop_box_filter/crop_box_polygon:
+        publisher:
+          depth: 10
+          history: keep_last
+          reliability: reliable
+      /perception/obstacle_segmentation/range_cropped/pointcloud:
+        publisher:
+          depth: 5
+          history: keep_last
+          reliability: best_effort
+    use_indices: false
+    use_sim_time: true
+

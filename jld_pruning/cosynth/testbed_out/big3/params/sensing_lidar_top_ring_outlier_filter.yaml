@@ -1,0 +1,45 @@
+/sensing/lidar/top/ring_outlier_filter:
+  ros__parameters:
+    approximate_sync: false
+    distance_ratio: 1.03
+    horizontal_bins: 36
+    input_frame: ''
+    latched_indices: false
+    max_azimuth_deg: 360.0
+    max_distance: 12.0
+    max_points_num_per_ring: 4000
+    max_queue_size: 5
+    max_rings_num: 128
+    min_azimuth_deg: 0.0
+    noise_threshold: 2
+    num_points_threshold: 4
+    object_length_threshold: 0.1
+    output_frame: velodyne_top
+    publish_outlier_pointcloud: false
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+      /sensing/lidar/top/debug/ring_outlier_filter:
+        publisher:
+          depth: 1
+          history: keep_last
+          reliability: reliable
+      /sensing/lidar/top/pointcloud_before_sync:
+        publisher:
+          depth: 5
+          history: keep_last
+          reliability: best_effort
+    use_indices: false
+    use_sim_time: true
+    vertical_bins: 128
+

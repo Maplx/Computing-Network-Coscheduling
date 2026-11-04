@@ -1,0 +1,21 @@
+theta/reach loop 0.0 s
+search nodes 1 checks 1 392.9 s
+         314412663 function calls (314412661 primitive calls) in 392.924 seconds
+
+   Ordered by: internal time
+   List reduced from 49 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       12  344.012   28.668  392.384   32.699 tsn_merge.py:225(merge_dp)
+314406924   48.371    0.000   48.371    0.000 {method 'get' of 'dict' objects}
+        1    0.538    0.538  392.923  392.923 tsn_merge.py:405(_run)
+     3043    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+      832    0.000    0.000    0.000    0.000 tsn_merge.py:69(hop)
+      583    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        1    0.000    0.000  392.923  392.923 tsn_merge.py:400(run)
+      274    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+       24    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+        1    0.000    0.000    0.000    0.000 tsn_merge.py:135(<dictcomp>)
+
+
+

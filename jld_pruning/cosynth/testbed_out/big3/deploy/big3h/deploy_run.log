@@ -1,0 +1,12 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1985, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3282, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 2050, host run scripts/probes/tcpdump 0
+[PASS] one claude.exe on this machine  found 1
+[PASS] no run script / live node on ES1  0 0
+[PASS] table md5 identical on 3 hosts  e902fff2 e902fff2 e902fff2 local e902fff2
+[PASS] cnc shaper + rules  taprio 100: root refcnt 9 tc 3 map 2 2 2 1 2 2 2 0 2 2 2 2 2 2 2 2 flow rules: 12  PCP-5 rules: 15  mark rules: 1 taprio
+[FAIL] es2 shaper + rules  Error: Invalid interval for schedule entry. flow rules: 35  PCP-5 rules: 35  mark rules: 3 mq
+[PASS] rs shaper + rules  taprio 100: root refcnt 9 tc 3 map 2 2 2 1 2 2 2 0 2 2 2 2 2 2 2 2 flow rules: 34  PCP-5 rules: 35  mark rules: 3 taprio
+   waiting 50 s for PTP to settle
+[PASS] PTP cnc  RESULT: PASS (sub-microsecond)
+[FAIL] PTP es2  RESULT: FAIL

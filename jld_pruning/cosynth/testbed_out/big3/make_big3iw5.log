@@ -1,0 +1,17 @@
+[PASS] run table  -Coscheduling\jld_pruning\cosynth\testbed_out\big3\deploy\big3iw5\tb.csv 26 rows
+[PASS] make_gcl.py  wrote C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network
+[PASS] make_cfg.py  rs flow rules: [('192.168.0.12', 7607, 'g_grid', 6), ('192.168.0.12', 7613, 'g_lidarpost_left', 6), 
+[PASS] make_host_tas.py  wrote host_tas_{cnc,es2,rs}.sh
+[PASS] manifest  {"core_load_wcet": {"es1:c1": 0.64, "es2:c1": 0.65, "es2:c2": 0.2, "es2:c3": 0.61, "es2:c4": 0.22, "es2:c5": 0.29, "es2:c6": 0.62, "es3:c2": 0.04, "es3:c3": 0.08, "es3:c4": 0.29, "es3:c5": 0.19}, "max_link_load": 0.2963, "rules": {"cnc": 12, "es2": 35, "rs": 34}, "jlds": 16}
+   192.168.0.1:sw0p2      c6: open 100.0%  c7: open   0.0%
+   192.168.0.1:sw0p4      c6: open  40.7%  c7: open  49.1%
+   192.168.0.1:sw0p5      c6: open 100.0%  c7: open   0.0%
+   192.168.0.2:sw0p2      c6: open 100.0%  c7: open   0.0%
+   192.168.0.2:sw0p5      c6: open   0.0%  c7: open  46.7%
+   192.168.0.5:sw0p2      c6: open  40.8%  c7: open  50.0%
+   192.168.0.5:sw0p4      c6: open 100.0%  c7: open   0.0%
+   192.168.0.6:sw0p2      c6: open 100.0%  c7: open   0.0%
+   192.168.0.6:sw0p4      c6: open  40.9%  c7: open  50.9%
+   192.168.0.8:sw0p2      c6: open  41.0%  c7: open  51.8%
+   192.168.0.8:sw0p4      c6: open 100.0%  c7: open   0.0%
+deploy folder: C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\deploy\big3iw5

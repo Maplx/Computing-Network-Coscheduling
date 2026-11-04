@@ -1,0 +1,74 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{End-to-end latency of cause-effect chains}
+The data age and the reaction time of a cause-effect chain were
+formalized by Feiertag et al.~\cite{feiertag2008} for the communication
+semantics of AUTOSAR~\cite{autosar}; G\"unzel et al.~\cite{gunzel2024tutorial}
+survey the metrics and the analyses. Analyses bound these quantities for
+a given system: for sporadic chains on distributed
+systems~\cite{durr2019tecs}, for periodic tasks on asynchronized ECUs by
+composing per-ECU results~\cite{gunzel2021rtas}, and through the data
+propagation tree of Becker et al.~\cite{becker2017jsa}. G\"unzel et
+al.~\cite{gunzel2023ecrts} prove that the maximum reaction time and the
+maximum data age of a chain are equal. In all these works, the producer
+job that a consumer job reads is the one that a given schedule induces:
+the analyses describe a system, they do not design it. This paper chooses
+the read relation, in the form of a set of JLDs, and bounds the data age
+of every schedule that respects the set.
+
+\paragraph{Reducing the data age by design}
+Two routes are established. The Logical Execution Time (LET) model fixes
+the reads and writes of a job at the boundaries of its execution interval,
+the release time and the deadline, which makes the data flow independent
+of the schedule at the cost of a pessimistic latency. Wang et
+al.~\cite{wang2024flet} shorten the interval by a virtual offset and a
+virtual deadline and optimize their assignment. The second route,
+synthesizing job-level dependencies, leaves the tasks unchanged. Becker et
+al.~\cite{becker2016rtcsa} introduced it: from periods and execution times
+alone, a greedy heuristic adds JLDs along the data propagation tree of a
+chain until no path violates the end-to-end latency bound. The method is
+independent of the scheduler; it returns one set of JLDs, an unsuccessful
+run does not establish that no valid set exists, and whether the returned
+set can be scheduled is not examined. Klaus et al.~\cite{klaus2021rtas}
+take the set of JLDs as given and transform the task set so that the
+dependencies are enforced on a multicore under partitioned EDF without
+explicit synchronization. Craciunas et al.~\cite{craciunas2026gnn} replace
+the search by a learned generator: a graph neural network proposes a set
+of JLDs for each chain, a data-age check and an EDF feasibility check on a
+single processor accept or reject it, and after a bounded number of
+attempts the best candidate seen is kept. Verucchi et
+al.~\cite{verucchi2020rtas} enumerate, for every edge, the admissible
+arrangements of producer and consumer jobs, combine them into candidate
+single-rate DAGs, and select, among the candidates that a multi-core list
+scheduler accepts, the one with the best latency. This paper keeps the
+notion of a JLD and the read and data intervals of~\cite{becker2016rtcsa},
+but constructs all minimal DA-guaranteed sets instead of returning one
+(Theorem~\ref{thm:minimal}), includes the network in the platform, and
+examines schedulability during the construction
+(Corollary~\ref{cor:reject}).
+
+\paragraph{TSN scheduling and task--network co-scheduling}
+Schedule synthesis for IEEE~802.1Qbv networks computes transmission times
+and GCLs for flows whose periods, sizes and deadlines are
+given~\cite{craciunas2016rtns,durr2016rtns}; Xue et al.~\cite{xue2024review}
+review the models. The FIFO queues are handled by isolation constraints,
+which admit at most one frame or one flow in a queue at a time, or by
+FIFO constraints, which require two frames in the same queue to arrive in
+the order in which the schedule transmits them~\cite{xue2024review}.
+Joint task and network scheduling computes task start times and frame
+transmission times together: for time-triggered
+systems~\cite{craciunas2016rts}, for ADAS platforms by metaheuristics that
+also assign tasks to cores~\cite{mclean2022frontiers}, and for task trees
+on a central computing platform by SMT~\cite{li2025indin}. These works
+take the precedence constraints between jobs as
+given~\cite{craciunas2016rts,li2025indin}, or require a flow to have the
+same period as its sender and its receiver task, so that every remote
+edge is single-rate and of a chain only one instance of every task
+executes in order within the latency bound~\cite{mclean2022frontiers};
+none of them selects JLDs. In this paper, the timing requirement of a
+frame is not an input but follows from the JLDs that the method chooses,
+and the order of two frames in a queue is derived by the check from the
+windows of the frames rather than imposed. To our knowledge, no previous
+work selects JLDs and decides their schedulability on the computing units
+and a TSN network together.

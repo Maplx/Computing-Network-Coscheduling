@@ -1,0 +1,5 @@
+switch Q DROP / tx_errors before: {'192.168.0.1:sw0p2:Q DROP': 23839, '192.168.0.1:sw0p4:Q DROP': 405104, '192.168.0.1:sw0p5:Q DROP': 10318271, '192.168.0.2:sw0p4:Q DROP': 277162, '192.168.0.2:sw0p5:Q DROP': 361299}
+--- pace 0 us between datagrams (0 = back to back), 3 bursts x 17 x 61000 B, expected 714 frames per burst
+  sender: burst 0: 17 x 61000 B = 1.04 MB handed to the stack in 0.9 ms | burst 1: 17 x 61000 B = 1.04 MB handed to the stack in 0.9 ms | burst 2: 17 x 61000 B = 1.04 MB handed to the stack in 0.9 ms
+  ES1: tcpdump: listening on enp1s0, link-type EN10MB (Ethernet), snapshot length 100 bytes | 2110 packets captured | 2110 packets received by filter | 0 packets dropped by kernel | == pcp | == untagged | 2110 | == first fragments / all frames | 50 | 2110
+  switch counters changed: none

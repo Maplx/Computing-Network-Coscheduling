@@ -1,0 +1,31 @@
+host,role,table,jld_offset,extra
+cnc,maps,-,,CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/maps.xml MAP=/exp/distributed_tt/map
+cnc,mission,100:50,,CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/mission.xml MAP=/exp/distributed_tt/map
+cnc,env,100:0,,CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/env.xml MAP=/exp/distributed_tt/map
+es2,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,olf,100:3,,"CYCLONEDDS_URI=file:///ws/cfg/olf.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,track,100:5,,"CYCLONEDDS_URI=file:///ws/cfg/track.xml TRACK_IN=/tt/objects_filtered TT_PRIO=80 RT=""taskset -c 2"""
+rs,pred,100:8,,"CYCLONEDDS_URI=file:///ws/cfg/pred.xml TT_PRIO=80 RT=""taskset -c 2"""
+cnc,bpp,100:11,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/bpp.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,bvp,100:20,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/bvp.xml BVP_MODULES=[autoware::behavior_velocity_planner::StopLineModulePlugin,autoware::behavior_velocity_planner::CrosswalkModulePlugin,autoware::behavior_velocity_planner::DetectionAreaModulePlugin,autoware::behavior_velocity_planner::NoStoppingAreaModulePlugin] TT_PRIO=80 RT=""taskset -c 1"""
+cnc,ebs,100:23,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/ebs.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,popt,100:31,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/popt.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,mvp,100:39,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/mvp.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,cruise,100:51,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/cruise.xml CRUISE_IN=/tt/traj_mvp TT_PRIO=80 RT=""taskset -c 1"""
+cnc,ss,100:54,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/ss.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,evls,100:30,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/evls.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,vs,100:56,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/vs.xml VS_IN=/tt/traj_ss TT_PRIO=80 RT=""taskset -c 1"""
+cnc,pv,100:62,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/pv.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,soc,100:29,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/soc.xml TT_PRIO=80 RT=""taskset -c 1"""
+rs,ctrl,"100:9,68",,"CYCLONEDDS_URI=file:///ws/cfg/ctrl.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,ldc,100:1,,"CYCLONEDDS_URI=file:///ws/cfg/ldc.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,aeb,100:2,,"CYCLONEDDS_URI=file:///ws/cfg/aeb.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,omtm,100:81,,"CYCLONEDDS_URI=file:///ws/cfg/omtm.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,gate2,100:82,,"CYCLONEDDS_URI=file:///ws/cfg/gate2.xml TT_PRIO=80 RT=""taskset -c 2"""
+cnc,sd,100:79,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sd.xml TT_PRIO=80 RT=""taskset -c 1"""
+rs,cv,100:72,,"CYCLONEDDS_URI=file:///ws/cfg/cv.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,pe,100:67,,"CYCLONEDDS_URI=file:///ws/cfg/pe.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,sim,"100:0,25,50,75",,"CYCLONEDDS_URI=file:///ws/cfg/sim.xml SIM_ODOM=/tt/odom_raw SIM_INIT=INITIAL_POSE_TOPIC TT_PRIO=80 RT=""taskset -c 2"""
+cnc,sf,"100:3,28,55,78",,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sf.xml TT_PRIO=80 RT=""taskset -c 1"""
+cnc,dag,-,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/dag.xml DAG_ROUTE=/exp/distributed_tt/map/route_map.csv DAG_FLAGS=""--no-gear --no-observe"" TT_PRIO=80 RT=""taskset -c 6"""

@@ -1,0 +1,156 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 45, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3462, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 88, host run scripts/probes/tcpdump 0
+ES1 
+root@100.82.143.113 
+root@100.101.106.88 
+run TBBIG3IW6_4  deployment big3iw6  made 2026-10-28 13:25:44  started 2026-10-28 14:34:06  length 180 s
+instance: 19 tasks 13 flows 38 chains 15 JLDs; core load (WCET) {'es1:c1': 0.77, 'es2:c1': 0.65, 'es2:c2': 0.2, 'es2:c3': 0.61, 'es2:c4': 0.22, 'es2:c5': 0.29, 'es2:c6': 0.62, 'es3:c2': 0.04, 'es3:c3': 0.08, 'es3:c4': 0.29, 'es3:c5': 0.19}; max link load 0.2963
+md5: {'tb.json': 'e6e953665caac2bf032a58db101e9bff', 'tb.csv': 'fdb05d4c0c6e26e93f935f963685cefc', 'gcl.json': '280d916dd17789e575dbcb6ee9aadf45'}
+   (ignoring known stale claude.exe PIDs ['21060', '19912', '27128'] per TB_IGNORE_PIDS)
+[PASS] one claude.exe  found 1
+--- preflight (attempt 1)
+== 1 switch gates
+   enabled 11, disabled 0, window diffs 0
+== 2 host shapers (taprio) and 3 flow rules
+   cnc: qdisc taprio, flow rules 12 (expected 12)
+   es2: qdisc taprio, flow rules 35 (expected 35)
+   rs: qdisc taprio, flow rules 34 (expected 34)
+== 4 PTP
+   cnc: RESULT: PASS (sub-microsecond)
+   es2: RESULT: PASS (sub-microsecond)
+   rs: RESULT: PASS (sub-microsecond)
+== 5 other sessions / leftovers (3 hosts; zombies '[tt_load] <defunct>' are not counted)
+   cnc: run scripts 0, live tt_load 0
+   es2: live tt_load 0
+   rs: live tt_load 0
+== 6 C-state cap (pm_latency.py alive; it holds /dev/cpu_dma_latency only for its argument's seconds - expired 2 min before run TBBIG2_15)
+   cnc: 1
+   es2: 1
+   rs: 1
+PREFLIGHT OK
+[PASS] preflight
+--- GCL re-installed (attempt 1): ports rc=0 11, window diffs 0
+--- switch class-7 gate map right before the run (probes bypassing the host shaper)
+  gate map probe skipped for BIG3 (no f_veh_sf hop to key on)
+[PASS] gate map
+--- run started 14:35:05, 180 s
+side capture: run tcpdump seen on ES2 after 86 s, starting NIC + lo captures (170 s)
+gid dump: # 329 topics, 418 publishers, discovery wait 25 s
+2336 /tmp/gid_map_es2.txt
+gid map on ES1
+udp counters: Udp: 2621276420 354983701 20255387 2623065973 20255387 7854758 0 657749 0 -> Udp: 2621811223 355058373 20255387 2623569548 20255387 7854758 0 657855 0
+g_grid socket: UNCONN 0      0            0.0.0.0:7607      0.0.0.0:*    users:(("tt_load",pid=2850372,fd=5))
+	 skmem:(r0,rb33554432,t0,tb33554432,f4096,w0,o0,bl0,d0)
+--- vehicle / nodes / config after the run
+laps None  engage None  node crashes 0  gates enabled after run 11  ES1 qdisc after run taprio  leftover nodes 0
+engage at None, first motion at None
+--- slot check (jobs after +40 s = engage + 5 s)
+total outside slot: ?
+--- flows (n / expected, arrival-planned median us; per producer job k: n, med, p99)
+  f_sf_ctrl        454/  456  med  -1145
+      per job (k: n, med, p99 us): 0: 228, -1061, -727  1: 226, -1147, -1110
+  f_t2a_ctrl       454/  456  med  -1134
+      per job (k: n, med, p99 us): 0: 228, -1068, -751  1: 226, -1147, -1043
+  f_imu_g_lidarpre_top   454/  456  med  -1143
+      per job (k: n, med, p99 us): 0: 227, -1144, -1136  1: 227, -1143, -144
+  f_t2a_g_plan     454/  456  med  -1202
+      per job (k: n, med, p99 us): 0: 228, 1736, 6076  1: 226, -1215, -1055
+  f_vvc_g_lidarpre_top   687/  456  med  -1076
+      per job (k: n, med, p99 us): 0: 355, -1016, -844  1: 332, -1142, -146
+  f_sf_g_plan      454/  456  med  -1127
+      per job (k: n, med, p99 us): 0: 228, 2037, 6521  1: 226, -1156, -973
+  f_g_det_g_plan   446/  228  med -20454
+--- JLD realization (consumer job l read producer job k or later: cycles ok / cycles analysed, oldest producer read)
+  e_ekf_sf      (1->1)   228/  228  oldest 1
+  e_g_grid_g_loc (0->0)   228/  228  oldest 0
+  e_g_lidarpost_left_g_grid (0->0)   228/  228  oldest 0
+  e_g_lidarpost_right_g_grid (0->0)   228/  228  oldest 0
+  e_g_lidarpre_top_rof_top (0->0)   228/  228  oldest 0
+  e_gyro_ekf    (0->1)   228/  228  oldest 1
+  e_gyro_t2a    (0->1)   228/  228  oldest 1
+  e_imu_gyro    (0->0)   228/  228  oldest 0
+  e_imu_gyro    (1->1)   228/  228  oldest 1
+  e_ndt_ekf     (0->1)   228/  228  oldest 0
+  e_occ_out_g_det (0->0)   228/  228  oldest 0
+  e_sf_t2a      (1->1)   228/  228  oldest 1
+  e_vvc_gyro    (0->0)   228/  228  oldest 0
+  f_dec_left_g_lidarpost_left (0->0)   228/  228  oldest 0
+  f_dec_right_g_lidarpost_right (0->0)   227/  228  oldest -1
+--- ES3->ES1 frames per producer job: left ES3 - planned send / arrived ES1 - planned arrival (us)
+  missing cap_cnc.txt
+  flow          job  n(left)  left-planned med/p99 us    n(arrived)  arrived-planned med/p99 us   verdict
+--- in-run SWITCH gate map from ES3 (PCP-7 probes bypassing the host shaper, port 7999, all phases 0.2..9.7 ms): per 10-s bin, delay per phase (us)
+  missing cap_cnc.txt
+  probe departures 2700  arrivals 0
+--- ES3 NIC queue hold (kernel trace, 20 s at +100 s): per frame length n / hold med p99 max us / frames held > 500 us
+  C:\Users\Kefan\AppData\Local\Programs\Python\Python311\python.exe: can't open file 'C:\\Users\\Kefan\\OneDrive - The Pennsylvania State University\\Do
+--- chains (n, median, max, violations, L)
+--- traffic classes in the tagged capture
+logs/dag/TBBIG3IW6_4/pcp_cap.txt: 21584 VLAN-tagged packets (capture truncated at 160 B: only the first submessages are seen)
+  PCP 5  DATA       5391
+  PCP 5  HB/ACK     16116
+  PCP 5  INFO-only  62
+  PCP 7  DATA       15
+=== INVALID: run did not finish in time; vehicle did not complete a lap  (chain violations total 0)
+report: C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\runs\TBBIG3IW6_4\report.txt
+es2 logs fetched: 45 files
+analysed cycles: 228   chain criterion: frac90
+chain      n   need   med ms   max ms   L ms   viol  within
+I01      456    410     19.2     69.5    250      0  100.0%
+I02      456    410    211.1    411.2    400      1   99.8%
+I03      456    410    161.2    411.2    300      3   99.3%
+I04      456    410     19.2     69.5    250      0  100.0%
+I05      456    410    161.2    411.2    300      3   99.3%
+I06      456    410     19.2     69.5    250      0  100.0%
+I07      456    410    161.2    411.2    300      3   99.3%
+L01      456    410    171.5    270.5    400      0  100.0%
+L02      456    410    371.5    612.2    500      3   99.3%
+L03      456    410    312.2    612.2    450      4   99.1%
+L04      456    410    171.5    270.5    400      0  100.0%
+L05      456    410    312.2    612.2    450      4   99.1%
+L06      456    410    212.2    413.4    400      2   99.6%
+L07      456    410    312.1    512.2    450      2   99.6%
+L08      456    410    312.2    513.3    400     19   95.8%
+R01      456    410    169.5    310.4    400      0  100.0%
+R02      456    410    369.5    610.2    500      4   99.1%
+R03      456    410    310.2    610.2    450      4   99.1%
+R04      456    410    169.5    310.4    400      0  100.0%
+R05      456    410    310.2    610.2    450      4   99.1%
+R06      456    410    210.2    411.4    400      2   99.6%
+R07      456    410    310.2    510.2    450      2   99.6%
+R08      456    410    310.2    511.3    400     20   95.6%
+T01      456    410    260.5    402.3    450      0  100.0%
+T02      456    410    460.5    701.2    600      4   99.1%
+T03      456    410    401.2    701.2    550      4   99.1%
+T04      456    410    260.5    402.3    450      0  100.0%
+T05      456    410    401.2    701.2    550      4   99.1%
+T06      456    410    301.2    502.4    450      4   99.1%
+T07      456    410    401.2    601.2    550      2   99.6%
+T08      456    410    401.2    602.3    500     20   95.6%
+V01      456    410     20.1     70.5    250      0  100.0%
+V02      456    410    212.1    412.2    400      1   99.8%
+V03      456    410    162.1    412.2    300      3   99.3%
+V04      456    410     20.1     70.5    250      0  100.0%
+V05      456    410    162.1    412.2    300      3   99.3%
+V06      456    410     20.1     70.5    250      0  100.0%
+V07      456    410    162.1    412.2    300      3   99.3%
+JLDs: 15 of 15 reported, realized 3419/3420 consumer jobs (100.0 %), 0 below 90 %
+flows: 13 analysed, 0 with network delivery below 90 % (seq-based)
+stream attribution: 13 of 13 chosen streams matched by producer GUID prefix, 0 not the producer
+=== BIG3 PASS
+
+run exit 0
+-rw-r--r-- 1 tcpdump tcpdump   1450008 Oct 28 14:38 /tmp/es2_lo.pcap
+-rw-r--r-- 1 tcpdump tcpdump 264023852 Oct 28 14:38 /tmp/es2_nic.pcap
+tcpdump: listening on lo, link-type EN10MB (Ethernet), snapshot length 80 bytes
+15104 packets captured
+30216 packets received by filter
+0 packets dropped by kernel
+  54872 /tmp/es2_nic_dg.txt
+  15104 /tmp/es2_lo_dg.txt
+  69976 total
+0 /tmp/probe_sub.txt
+[WARN] [1793212623.985842468] [probe_sub]: New publisher discovered on topic '/sensing/lidar/left/pointcloud_before_sync', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+[WARN] [1793212624.002071995] [probe_sub]: New publisher discovered on topic '/sensing/lidar/right/pointcloud_before_sync', offering incompatible QoS. No messages will be received from it. Last incompatible policy: RELIABILITY
+fetched datagram summaries + probe log into C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\runs\TBBIG3IW6_4

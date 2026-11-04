@@ -32,11 +32,14 @@ from paper45_core import (EPS, Edge, edge_jld_set, junc_span, junc_table,
                           pair_table, sec4_bounds, sec5_bounds,
                           sec5_bounds_junc, step_a, summaries, sweep_chain)
 
-# This battery verifies the PAPER's equations, so every module here must use the
-# paper's candidate space: no local-edge freshness floor on either side (ejld_core
-# ships with it ON by default). Without this the cross-check compares different sets
-# and the pair-slack report is measured over a different pair population.
+# This battery verifies the PAPER's equations, so every module here must be put in
+# the paper's own configuration — ejld_core ships with BOTH knobs set differently:
+#   * no local-edge freshness floor (ejld_core defaults to "loose"), otherwise the
+#     cross-check compares different candidate sets;
+#   * DA runs to the NEXT sink (ejld_core defaults to "sink"), otherwise eqs 5-8 and
+#     the 2W/2T junction constants are simply not what is being computed.
 ejld_core.FRESHNESS_POLICY = paper45_core.FRESHNESS_POLICY = "off"
+ejld_core.DA_SEMANTICS = paper45_core.DA_SEMANTICS = "next"
 
 
 def lcm(xs):

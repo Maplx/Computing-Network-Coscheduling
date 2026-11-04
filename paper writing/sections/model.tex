@@ -1,0 +1,189 @@
+% ============================================================================
+\section{System Model and Problem}
+\label{sec:model}
+
+This section defines the platform, the application, the schedule and the
+data age, and states the problem; Table~\ref{tab:notation} collects the
+notation and Figure~\ref{fig:system} shows an example.
+
+\begin{table}[t]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+$\tau_i$, $T_i$, $C_i$ & task, period, worst-case execution time \\
+$\tau_{i,k}$, $r_{i,k}$, $d_{i,k}$ & job $k$ of $\tau_i$, its release $kT_i$ and deadline $(k+1)T_i$ \\
+$H$, $n_i$ & hyperperiod, number of jobs of $\tau_i$ in $[0,H)$ \\
+$e=(\tau_i,\tau_j)$ & data edge from producer $\tau_i$ to consumer $\tau_j$; $k$ indexes jobs of $\tau_i$, $l$ jobs of $\tau_j$ \\
+$\phi_{e,k}$, $c_e$, $\rho_e$, $h_e$, $q_e$ & frame of $\tau_{i,k}$ on remote edge $e$; its transmission time on a link, its route, the number of links of the route, its queue \\
+$\lambda$ & a directed link \\
+$s_{i,k}$, $f_{i,k}$, $s^{\lambda}_{e,k}$ & start and finish of job $\tau_{i,k}$; start of frame $\phi_{e,k}$ on link $\lambda$ \\
+$\alpha_{e,k}$, $\underline{\alpha}_{e,k}$ & instant at which the output of $\tau_{i,k}$ is available to the consumer of $e$; the earliest value it can have \\
+$\rd_{\mathcal{S}}(e,l)$ & index of the job of $\tau_i$ whose output $\tau_{j,l}$ reads on $e$ in schedule $\mathcal{S}$; $-1$ if no output is available \\
+$E=(\tau_1\to\cdots\to\tau_n)$, $L_E$ & cause-effect chain and its data-age bound \\
+$\DA_{\mathcal{S}}(E,l)$ & data age of sink job $\tau_{n,l}$ in schedule $\mathcal{S}$ \\
+$\jld{\tau_i}{\tau_j}{k}{l}$ & JLD: $\tau_{j,l}$ uses the output of $\tau_{i,k}$ or of a later job \\
+$\Follows(e,l)$ & producer jobs whose output can be available before $\tau_{j,l}$ must start \\
+$\Psi$, $\Psi(e,l)$ & JLD set; the producer job it designates for $\tau_{j,l}$ on $e$, or $-1$ if $\tau_{j,l}$ has no JLD on $e$ \\
+$\gamma_\Psi(E,l)$, $\theta_E(l)$ & guaranteed source of sink job $\tau_{n,l}$ under $\Psi$; the index it must reach \\
+$\est(v)$, $\lst(v)$ & earliest and latest start of activity $v$ in the timing table (Section~\ref{sec:check}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_system.tex}
+\caption{An automated-driving function on a networked platform. ECU1 and
+ECU2 are zone controllers, ECU3 is a central computer with two CUs, ECU4
+is the vehicle-control ECU; $\lambda_1,\ldots,\lambda_6$ are directed
+links ($\lambda_4$ and $\lambda_5$ are the two directions of one link).
+Each task is drawn in the CU to which it is assigned and labelled
+$(T_i,C_i)$ in ms: camera sampling (CAM), perception (PER), localization
+(LOC), sensor fusion (FUS), motion planning (PLN) and vehicle control
+(CTL). Solid arrows are local edges. Dashed arrows are the flows of the
+three remote edges, drawn along their routes and labelled with the
+transmission time of their frames. All three flows use queue $q$, so the
+frames of $\mathrm{PER}\to\mathrm{FUS}$ and $\mathrm{LOC}\to\mathrm{PLN}$
+share the queue at the ports that transmit on $\lambda_3$ and
+$\lambda_4$.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Platform}
+
+The platform consists of ECUs and TSN switches connected by full-duplex
+Ethernet links. Each direction of a link is a \emph{directed link}; it
+transmits one frame at a time. We say \emph{link} when the direction is
+clear.
+
+An ECU hosts one or more \emph{computing units} (CUs), for example the
+cores of a multicore processor. A CU executes one job at a time, without
+preemption, following a time-triggered table that is computed offline and
+lists the start time of every job. 
+
+Every egress port of a
+switch has one FIFO queue per priority value in use, and each queue has a
+gate. The gate control list (GCL) of the egress port opens and closes the gates
+on a periodic schedule~\cite{ieee8021qbv}. A frame enters the queue of its
+next egress port when it has been completely received. When the gate of a
+queue is open and the link is idle, the frame at the \emph{head} of that
+queue is transmitted. All clocks are assumed to be synchronized in the system.
+
+\subsection{Application}
+
+The application is a directed acyclic graph $G=(\mathcal{T},\mathcal{E})$.
+A vertex $\tau_i\in\mathcal{T}$ is a periodic task with worst-case
+execution time $C_i$, period $T_i$ and relative deadline $D_i\le T_i$. All
+tasks are released synchronously at time $0$. All tasks are partitioned
+over the CUs of the platform: each task is statically assigned to one CU,
+all its jobs execute there, and the assignment is given. An edge
+$e=(\tau_i,\tau_j)\in\mathcal{E}$ states
+that $\tau_j$ reads data that $\tau_i$ produces. We call $\tau_i$ the
+\emph{producer} and $\tau_j$ the \emph{consumer} on $e$.
+
+The hyperperiod $H$ is the least common multiple of the periods. Task
+$\tau_i$ has $n_i=H/T_i$ jobs $\tau_{i,0},\ldots,\tau_{i,n_i-1}$ in
+$[0,H)$; job $\tau_{i,k}$ is released at $r_{i,k}=kT_i$ and has the
+deadline $d_{i,k}=(k+1)T_i$. 
+
+An edge whose two tasks run on the same ECU is a \emph{local} edge: the
+data passes through the shared memory of the ECU. An edge whose tasks run
+on different ECUs is a \emph{remote} edge: the data transmits through the network.
+A remote edge $e$ corresponds to a \emph{flow}, and every job $\tau_{i,k}$
+of its producer sends one frame $\phi_{e,k}$ that carries the output of
+that job. For every flow, the transmission time $c_e$ of its frames on a link
+($c_e\le T_i$), its route $\rho_e=(\lambda_1,\ldots,\lambda_{h_e})$ of
+$h_e$ directed links from the producer's ECU to the consumer's ECU, and
+the queue $q_e$ that its frames use at every switch port are given.
+
+\subsection{Communication Semantics}
+
+Tasks communicate through last-value registers in the style of AUTOSAR
+implicit communication~\cite{autosar}. A job reads all its inputs when it
+starts, and writes its output when it finishes. A register holds
+one value, which every next write overwrites, and a job reads whatever value the register holds when the job starts. On a \emph{local edge}, the output of
+$\tau_{i,k}$ overwrites the register when $\tau_{i,k}$ finishes. On a
+\emph{remote edge}, $\tau_{i,k}$ becomes
+visible to the consumer when frame $\phi_{e,k}$ has been completely
+received, and is overwritten when the next frame of the flow is received.
+In both cases we write $\alpha_{e,k}$ for the instant at which the output
+of $\tau_{i,k}$ becomes \emph{available} to the consumer of $e$: the
+finish time of the producer job on a local edge, the arrival time of the
+frame on a remote edge. 
+
+\subsection{Feasible Schedules}
+\label{subsec:schedule}
+
+An \emph{activity} is a job, or the transmission of one frame on one link
+of its route. A schedule $\mathcal{S}$ assigns a start time to every
+activity of the hyperperiod. Job $\tau_{i,k}$ starts at $s_{i,k}$ and
+finishes at $f_{i,k}=s_{i,k}+C_i$; frame $\phi_{e,k}$ starts on link
+$\lambda$ at $s^{\lambda}_{e,k}$ and occupies the link for $c_e$. Hence
+\[
+    \alpha_{e,k}=
+    \begin{cases}
+        f_{i,k} & \text{if $e$ is local,}\\
+        s^{\lambda_{h_e}}_{e,k}+c_e & \text{if $e$ is remote.}
+    \end{cases}
+\]
+
+A schedule is \emph{feasible} if
+\begin{itemize}
+    \item Every job starts at or after its release and finishes by its
+    deadline, $r_{i,k}\le s_{i,k}$ and $f_{i,k}\le d_{i,k}$;
+    \item Every frame is transmitted on the first link of its route after
+    its producer job has finished, on every further link after it has been
+    completely received by the switch, and is delivered within the
+    hyperperiod;
+    \item On every switch port, the frames of one queue are transmitted in
+    the order in which the switch received them.
+\end{itemize}
+
+The GCLs follow from a feasible schedule: at every port, the gate of a
+queue is open exactly while the schedule transmits a frame of that queue.
+
+\subsection{Chains and Data Age}
+\label{subsec:da}
+
+In a schedule $\mathcal{S}$, job $\tau_{j,l}$ reads on edge
+$e=(\tau_i,\tau_j)$ the output of the latest job of $\tau_i$ that is
+available when $\tau_{j,l}$ starts,
+$\rd_{\mathcal{S}}(e,l)=\max\{\,k \mid \alpha_{e,k}\le s_{j,l}\,\}$.
+
+A \emph{cause-effect chain} $E$ is a path in $G$ with a
+data-age bound $L_E$; we write it as $E=(\tau_1\to\cdots\to\tau_n)$ with
+its tasks in chain order, $e_q=(\tau_q,\tau_{q+1})$ for its edges, and
+call $\tau_1$ the \emph{source} and $\tau_n$ the \emph{sink}. The
+\emph{job chain} ending
+at a sink job $\tau_{n,l}$ is the sequence
+$\tau_{1,m_1}\to\cdots\to\tau_{n,m_n}$ of the jobs on whose outputs the
+result of $\tau_{n,l}$ depends,
+\[
+    m_n=l,\qquad m_q=\rd_{\mathcal{S}}(e_q,m_{q+1})\quad(q=n-1,\ldots,1),
+\]
+and its \emph{data age} is
+\[
+    \DA_{\mathcal{S}}(E,l)=f_{n,l}-s_{1,m_1},
+\]
+the time from the start of its source job to the completion of its sink
+job. The data-age bound of $E$ requires $\DA_{\mathcal{S}}(E,l)\le L_E$
+for every job chain of $E$.
+
+\subsection{Problem Statement}
+\label{subsec:problem}
+
+\emph{Given} the application $G$, the CU to which each task is assigned,
+the platform, for every flow its route, the transmission time of its
+frames and the queue they use, and for every chain its data-age bound,
+\emph{find} a feasible schedule $\mathcal{S}$ of all jobs and frames while $\DA_{\mathcal{S}}(E,l)\le L_E$ for every
+chain $E$ .
+
+A scheduler can enforce a constraint if the constraint refers to specific
+jobs or frames. The data-age bound refers to a sink job and its source
+job, but which job is the source job is determined by the schedule itself, so the bound cannot be enforced as it stands.
+Job-level dependencies, introduced in the next section, fix for a consumer
+job the oldest producer job whose output it can use. By designing JLDs, the
+data-age bound becomes a set of precedency constraints that can be enforced by a scheduler.

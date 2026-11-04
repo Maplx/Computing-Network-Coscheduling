@@ -1,0 +1,101 @@
+===== 192.168.0.1 sw0p5 (read 10-26 18:52)
+GatesEnabled:            YES
+ConfigPending:           NO
+ConfigChangeError:       6
+
+AdminCycleTime:          1/1250 sec
+AdminCycleTimeExtension: 0 nsec
+AdminControlListLength:  21 entries
+OperCycleTime:           1/1250 sec
+OperCycleTimeExtension:  0 nsec
+OperControlListLength:   21 entries
+
+CurrentTime (TAI):       2026-10-26 22:53:35.648141578 (1793055215.648141578)
+AdminBaseTime (TAI):     1970-01-01 00:00:00.000000000
+OperBaseTime (TAI):      1970-01-01 00:00:00.000000000
+ConfigChangeTime (TAI):  2026-10-26 16:52:46.163200000 
+
+SupportedCycleMax:       16000000/1000000000 sec
+SupportedIntervalMax:    20971200 nsec
+SupportedListMax:        255 entries
+TickGranularity:         3200 1/10 nsec
+
+portNumTrafficClasses:   8
+
+queueMaxSDUTable:
+TrafficClass   queueMaxSDU   TransmissionOverruns
+ 0                   1506   58
+ 1                   1506   58
+ 2                   1506   58
+ 3                   1506   58
+ 4                   1506   58
+ 5                   1506   58
+ 6                   1506   58
+ 7                   1506   58
+== rdocl
+sgs  8320  0x3F
+sgs  12480  0x80
+sgs  35200  0x7F
+sgs  12480  0x40
+sgs  14720  0xBF
+sgs  64000  0x40
+sgs  61120  0xBF
+sgs  12480  0x80
+sgs  35200  0x7F
+sgs  91200  0x40
+sgs  61120  0xBF
+sgs  12480  0x80
+sgs  35200  0x7F
+sgs  12480  0x40
+sgs  14720  0xBF
+sgs  64000  0x40
+sgs  61120  0xBF
+sgs  12480  0x80
+sgs  35200  0x7F
+sgs  82880  0x40
+sgs  61120  0xBF
+
+===== 192.168.0.2 sw0p5 (read 10-26 18:52)
+GatesEnabled:            YES
+ConfigPending:           NO
+ConfigChangeError:       8
+
+AdminCycleTime:          1/1250 sec
+AdminCycleTimeExtension: 0 nsec
+AdminControlListLength:  9 entries
+OperCycleTime:           1/1250 sec
+OperCycleTimeExtension:  0 nsec
+OperControlListLength:   9 entries
+
+CurrentTime (TAI):       2026-10-26 22:53:39.416561323 (1793055219.416561323)
+AdminBaseTime (TAI):     1970-01-01 00:00:00.000000000
+OperBaseTime (TAI):      1970-01-01 00:00:00.000000000
+ConfigChangeTime (TAI):  2026-10-26 16:52:46.260800000 
+
+SupportedCycleMax:       16000000/1000000000 sec
+SupportedIntervalMax:    20971200 nsec
+SupportedListMax:        255 entries
+TickGranularity:         3200 1/10 nsec
+
+portNumTrafficClasses:   8
+
+queueMaxSDUTable:
+TrafficClass   queueMaxSDU   TransmissionOverruns
+ 0                   1506   0
+ 1                   1506   0
+ 2                   1506   0
+ 3                   1506   0
+ 4                   1506   0
+ 5                   1506   0
+ 6                   1506   0
+ 7                   1506   0
+== rdocl
+sgs  12480  0x80
+sgs  19200  0x7F
+sgs  505920  0x40
+sgs  12480  0x7F
+sgs  49920  0xBF
+sgs  49920  0x7F
+sgs  50240  0xBF
+sgs  49920  0x7F
+sgs  49920  0xBF

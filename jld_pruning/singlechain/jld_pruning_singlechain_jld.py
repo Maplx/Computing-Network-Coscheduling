@@ -35,8 +35,10 @@ from jld_pruning_core import (
     mda_min_edge, rtas_arrangement_count,
 )
 
-HARM = [5, 10, 20, 40]
-NONHARM = [5, 10, 15, 20, 50]
+HARM = [5, 10, 20, 40]          # RETIRED 09-15: harmonic hp = max period <= sum(T)
+                                # makes the latency test vacuous (see CLAUDE.md)
+NONHARM = [10, 30, 50, 100]     # 09-15 user decision: the only pool from now on
+                                # (was [5, 10, 15, 20, 50])
 NS = list(range(2, 15))
 REPS = 1000
 SEED = 3

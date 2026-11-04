@@ -1,0 +1,26 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  es/.style={draw, rounded corners=2pt, fill=orange!15, minimum width=2.4cm, minimum height=0.9cm, align=center, inner sep=2pt},
+  esu/.style={draw, rounded corners=2pt, fill=gray!8, text=gray, minimum width=2.0cm, minimum height=0.8cm, align=center, inner sep=2pt},
+  sw/.style={draw, rounded corners=2pt, fill=gray!15, minimum width=0.95cm, minimum height=0.5cm},
+  swg/.style={sw, fill=green!20, thick},
+  lk/.style={thick}]
+\node[sw]  (s1) at (0,0)    {SW .1};
+\node[sw]  (s3) at (1.55,0) {SW .3};
+\node[sw]  (s5) at (3.1,0)  {SW .5};
+\node[sw]  (s7) at (4.65,0) {SW .7};
+\node[swg] (s8) at (6.2,0)  {SW .8};
+\node[swg] (s6) at (7.75,0) {SW .6};
+\node[swg] (s4) at (9.3,0)  {SW .4};
+\node[swg] (s2) at (10.85,0){SW .2};
+\foreach \a/\b in {s1/s3, s3/s5, s5/s7, s7/s8} \draw[lk, gray] (\a) -- (\b);
+\foreach \a/\b in {s8/s6, s6/s4, s4/s2} \draw[lk, green!50!black, very thick] (\a) -- (\b);
+\node[esu] (es2) at (0,1.5)     {ES2\\(no task in this instance)};
+\node[es] (es1) at (10.85,1.6) {ES1 core 1: 13 planning / localization tasks\\core 6: harness};
+\node[es] (es3) at (6.2,-1.6)  {ES3 core 2: vehicle, perception,\\control, monitoring (11 tasks)};
+\draw[lk, gray] (es2) -- (s1); \draw[lk, green!50!black, very thick] (es1) -- (s2); \draw[lk, green!50!black, very thick] (es3) -- (s8);
+\draw[<->, green!50!black, thick] (6.2,0.6) -- node[above, text=green!50!black] {ES3 $\leftrightarrow$ ES1: 4 switches, 8 gated ports, all 19 flows (48 frames per hyperperiod)} (10.85,0.6);
+\node[anchor=north west, align=left, text=gray!50!black] at (-1.0,-2.4)
+  {Hosts: Intel i7-7700 / i5-8500, Intel I210 1\,Gbit/s NIC, gPTP (offset $<1\,\mu$s), Ubuntu, ROS\,2 Humble + Cyclone DDS (unicast), software time-aware shaper (taprio) per host.\\
+   Switches: TTTech DE-IP TSN switches (kernel 5.15.24-tttech), 8 traffic classes, 802.1Qbv gate lists (cycle $\le 16$\,ms, 320\,ns tick), application traffic in classes 7 and 6 (VLAN PCP), all other traffic in class 5.};
+\end{tikzpicture}}

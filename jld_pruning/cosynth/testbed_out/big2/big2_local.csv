@@ -1,0 +1,28 @@
+host,role,table,jld_offset,extra
+cnc,maps,-,,MAP=/exp/distributed_tt/map
+cnc,mission,100:50,,
+cnc,sim,"100:0,25,50,75",,SIM_INIT=INITIAL_POSE_TOPIC SIM_ODOM=/tt/odom_raw
+cnc,sf,"100:1,26,51,76",,
+cnc,olf,100:2,,
+cnc,track,100:5,,TRACK_IN=/tt/objects_filtered
+cnc,pred,100:8,,
+cnc,soc,100:3,,
+cnc,evls,100:6,,
+cnc,bpp,100:12,,
+cnc,bvp,100:28,,
+cnc,ebs,100:35,,
+cnc,popt,100:40,,
+cnc,mvp,100:53,,
+cnc,cruise,100:57,,CRUISE_IN=/tt/traj_mvp
+cnc,ss,100:61,,
+cnc,vs,100:63,,VS_IN=/tt/traj_ss
+cnc,pv,100:70,,
+cnc,ctrl,"100:24,74",,
+cnc,gate2,100:79,,
+cnc,sd,100:80,,
+cnc,cv,100:80,,
+cnc,pe,100:82,,
+cnc,ldc,100:83,,
+cnc,aeb,100:84,,
+cnc,omtm,100:85,,
+cnc,dag,-,,"DAG_ROUTE=/exp/distributed_tt/map/route_map.csv DAG_FLAGS=""--no-gear --no-observe"""

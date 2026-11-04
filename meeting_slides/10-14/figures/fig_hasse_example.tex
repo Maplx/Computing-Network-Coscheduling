@@ -1,0 +1,39 @@
+% Hasse diagram of JLD sets on the chain A -> B -> C (same example as fig_minimal_example,
+% all WCETs 1).  Entries (Psi(e_AB,0), Psi(e_AB,1), Psi(e_BC,0)) with Psi(e_AB,0) in {-1,0,1},
+% Psi(e_AB,1) in {1,2}, Psi(e_BC,0) in {0,1}; an edge = one entry increased by one (fresher).
+% green = DA-guaranteed (gamma >= theta = 1), red border = minimal DA-guaranteed.
+% Not shown: Psi(e_AB,1) <= 0 or Psi(e_BC,0) = -1 (never DA-guaranteed); Psi(e_AB,1) = 3 (above).
+\begin{tikzpicture}[font=\scriptsize, >=Latex,
+  n/.style={draw, fill=gray!10, align=left, inner sep=3pt, rounded corners=1pt},
+  g/.style={n, fill=green!18, draw=green!50!black},
+  m/.style={g, draw=red!80!black, line width=1.6pt},
+  e/.style={gray!60}]
+\node[n] (n_m110) at (0,0)      {$\Psi(e_{AB},0)=-1$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=0$};
+\node[n] (n_010)  at (-3.4,1.6) {$\Psi(e_{AB},0)=0$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=0$};
+\node[n] (n_m120) at (0,1.6)    {$\Psi(e_{AB},0)=-1$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=0$};
+\node[m] (n_m111) at (3.4,1.6)  {$\Psi(e_{AB},0)=-1$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=1$};
+\node[m] (n_110)  at (-5.1,3.2) {$\Psi(e_{AB},0)=1$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=0$};
+\node[n] (n_020)  at (-1.7,3.2) {$\Psi(e_{AB},0)=0$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=0$};
+\node[g] (n_011)  at (1.7,3.2)  {$\Psi(e_{AB},0)=0$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=1$};
+\node[g] (n_m121) at (5.1,3.2)  {$\Psi(e_{AB},0)=-1$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=1$};
+\node[g] (n_120)  at (-3.4,4.8) {$\Psi(e_{AB},0)=1$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=0$};
+\node[g] (n_111)  at (0,4.8)    {$\Psi(e_{AB},0)=1$\\$\Psi(e_{AB},1)=1$\\$\Psi(e_{BC},0)=1$};
+\node[g] (n_021)  at (3.4,4.8)  {$\Psi(e_{AB},0)=0$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=1$};
+\node[g] (n_121)  at (0,6.4)    {$\Psi(e_{AB},0)=1$\\$\Psi(e_{AB},1)=2$\\$\Psi(e_{BC},0)=1$};
+% cover relations
+\draw[e] (n_m110) -- (n_010); \draw[e] (n_m110) -- (n_m120); \draw[e] (n_m110) -- (n_m111);
+\draw[e] (n_010) -- (n_110);  \draw[e] (n_010) -- (n_020);   \draw[e] (n_010) -- (n_011);
+\draw[e] (n_m120) -- (n_020); \draw[e] (n_m120) -- (n_m121);
+\draw[e] (n_m111) -- (n_011); \draw[e] (n_m111) -- (n_m121);
+\draw[e] (n_110) -- (n_120);  \draw[e] (n_110) -- (n_111);
+\draw[e] (n_020) -- (n_120);  \draw[e] (n_020) -- (n_021);
+\draw[e] (n_011) -- (n_111);  \draw[e] (n_011) -- (n_021);
+\draw[e] (n_m121) -- (n_021);
+\draw[e] (n_120) -- (n_121);  \draw[e] (n_111) -- (n_121); \draw[e] (n_021) -- (n_121);
+% axis
+\draw[->, thick] (-7.2,-0.3) -- (-7.2,6.7) node[midway, rotate=90, above] {stronger (fresher entries)};
+% legend
+\node[g, anchor=west] at (-7.0,7.3) {DA-guaranteed};
+\node[m, anchor=west] at (-4.2,7.3) {minimal DA-guaranteed};
+\node[n, anchor=west] at (-0.6,7.3) {not DA-guaranteed};
+\end{tikzpicture}

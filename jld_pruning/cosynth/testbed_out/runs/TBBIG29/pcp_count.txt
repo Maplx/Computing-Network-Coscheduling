@@ -1,0 +1,7 @@
+runs/TBBIG29/pcp_sample_es1.txt: 24961 VLAN-tagged packets (capture truncated at 160 B: only the first submessages are seen)
+  PCP 5  DATA       1149
+  PCP 5  HB/ACK     5698
+  PCP 5  non-RTPS   58
+  PCP 6  DATA       10157
+  PCP 7  DATA       7305
+  PCP 7  HB/ACK     594

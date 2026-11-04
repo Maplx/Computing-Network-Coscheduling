@@ -85,6 +85,33 @@ W = 1.0
 #   "off"    legacy behaviour (no floor).
 FRESHNESS_POLICY = "loose"
 
+# ---------------------------------------------------------------------------------
+# DATA-AGE SEMANTICS
+# ---------------------------------------------------------------------------------
+# "sink" (DEFAULT since 09-14): DA = f(C_j) - s(P_i) -- source starts, the sink job
+#     that consumes its value finishes. "the input was at most L old when the output
+#     was COMPUTED".
+# "next" (legacy, = Gunzel's full MDA): DA = f(C_{j+1}) - s(P_i) -- runs on to the
+#     NEXT sink job, because the output stays the currently-effective one until it is
+#     recomputed. "at any instant, the effective output rests on input at most L old".
+#
+# Why the switch exists at all: the compositional identity for a chain A_i->B_j->C_k
+#     seg1 + seg2 = [whole chain] + [junction term]
+# has junction term  f(B_{j+1}) - s(B_j) under "next"  -- spans TWO consecutive B
+# jobs, so it is only bounded to [2Wb, 2Tb], and the two-sided tests must subtract
+# 2W on the UB side and 2T on the LB side (that asymmetry is what made LB-side
+# pruning structurally dead: the deduction 2*sum(T) ~ 2L never shrinks);
+# whereas under "sink" it is  f(B_j) - s(B_j) = Wb  EXACTLY -- one job's own
+# execution. Same constant on both sides, and the residual per-junction composition
+# slack halves (2(T-W) -> (T-W); what is left is "max of a sum != sum of maxima",
+# which is exactly what the pair-level analysis removes).
+#
+# NOT a free win: "sink" breaks the MRT = MDA equivalence (Gunzel ECRTS'23 is proved
+# for the full definition) and answers a DIFFERENT requirement -- if the chain's L is
+# specified AUTOSAR/Feiertag style (age of the data behind the currently-held output)
+# then certifying under "sink" is NOT sound. Pick the one the requirement means.
+DA_SEMANTICS = "sink"
+
 
 @dataclass(frozen=True)
 class DataEdge:
@@ -149,7 +176,44 @@ class EJLD:
     reads: tuple
 
     @cached_property
+    def _ls(self):
+        """{producer index -> its latest start}. A producer shared by several
+        consumers has ONE latest start, bound by its EARLIEST reader."""
+        Tp, Tc = self.edge.Tp, self.edge.Tc
+        Wp, Wc = self.edge.Wp, self.edge.Wc
+        first = {}
+        for j, i in enumerate(self.reads):
+            first.setdefault(i, j)                       # earliest reader of each producer
+        return {i: min((i + 1) * Tp, (first[i] + 1) * Tc - Wc) - Wp
+                for i in set(self.reads)}
+
+    @cached_property
     def _chains(self):
+        if DA_SEMANTICS == "sink":
+            return self._chains_sink
+        return self._chains_next
+
+    @cached_property
+    def _chains_sink(self):
+        """((DA_UB_j, DA_LB_j) per consumer j) under DA = f(C_j) - s(P_i).
+
+        UB: source starts at its release, sink finishes at its deadline.
+        LB: DA(s) = EF(C_j; s) - s with EF(C_j; s) = max(r(C_j), s + Wp) + Wc is
+            non-increasing in s, so the minimum over schedules sits at s = LS(P_i).
+            Floor Wp + Wc = P_i and C_j back to back (only TWO jobs are involved
+            here, unlike the three of the "next" semantics)."""
+        Tp, Tc = self.edge.Tp, self.edge.Tc
+        Wp, Wc = self.edge.Wp, self.edge.Wc
+        ls = self._ls
+        rows = []
+        for j, i in enumerate(self.reads):
+            da_ub = (j + 1) * Tc - i * Tp                 # d(C_j) - r(P_i)
+            da_lb = max(j * Tc - ls[i], Wp) + Wc          # EF(C_j; LS) - LS
+            rows.append((da_ub, da_lb))
+        return tuple(rows)
+
+    @cached_property
+    def _chains_next(self):
         """((DA_UB_j, DA_LB_j) for every consumer j of this edge).
 
         DA_LB accounts for (user-caught corrections):
@@ -163,11 +227,7 @@ class EJLD:
         Tp, Tc, hp = self.edge.Tp, self.edge.Tc, self.edge.hp
         Wp, Wc = self.edge.Wp, self.edge.Wc
         m_c = self.edge.m_c
-        first = {}
-        for j, i in enumerate(self.reads):
-            first.setdefault(i, j)                       # earliest reader of each producer
-        ls = {i: min((i + 1) * Tp, (first[i] + 1) * Tc - Wc) - Wp
-              for i in set(self.reads)}
+        ls = self._ls
         floor3 = Wp + 2 * Wc                             # P_i -> C_j -> C_{j+1} back to back
         rows = []
         for j, i in enumerate(self.reads):
@@ -192,11 +252,19 @@ class EJLD:
 
     @cached_property
     def junc_span(self):
-        """(junc_lb, junc_ub): per-ejld bounds on the junction overlap
-        f(C_{q+1}) − s(C_q) between CONSECUTIVE jobs of this edge's CONSUMER task
-        (= the junction task when this edge is the upstream side of a junction).
+        """(junc_lb, junc_ub): per-ejld bounds on the junction term of the
+        compositional identity, for this edge's CONSUMER task (= the junction task
+        when this edge is the upstream side of a junction).
 
-        Replaces the generic [2·Wc, 2·Tc] (user's 08-04 insight): under this ejld,
+        Under DA_SEMANTICS="sink" the junction term is f(C_q) − s(C_q), i.e. the
+        junction job's OWN execution, so it is the EXACT constant Wc — the interval
+        collapses to a point and both sides of the two-sided test subtract the same
+        thing. (This is the whole reason the "sink" semantics helps: under "next" the
+        term spans two consecutive jobs and is only pinned to [2Wc, 2Tc].)
+
+        Under DA_SEMANTICS="next" the term is f(C_{q+1}) − s(C_q) and this returns
+        the per-ejld bounds below, which replace the generic [2·Wc, 2·Tc]
+        (user's 08-04 insight): under this ejld,
         junction job C_q cannot start before its OWN producer finishes, so
             s(C_q)     ≥ ES_q  = max(r(C_q), r(P_reads[q]) + Wp)
             s(C_q)     ≤ LS_q  = d(C_q) − Wc
@@ -208,6 +276,8 @@ class EJLD:
         Tp, Tc, hp = self.edge.Tp, self.edge.Tc, self.edge.hp
         Wp, Wc = self.edge.Wp, self.edge.Wc
         m_c = self.edge.m_c
+        if DA_SEMANTICS == "sink":
+            return (Wc, Wc)                              # f(C_q) - s(C_q), exact
         lo, hi = float("inf"), 0.0
         for q in range(m_c):
             es_q = max(q * Tc, self.reads[q] * Tp + Wp)
@@ -429,6 +499,39 @@ def ejld_hist(ejlds: list) -> dict:
     return dict(h)
 
 
+def _edge_triple_histogram_sink(edge: DataEdge) -> dict:
+    """DP twin of ejld_hist(build_ejld_set(edge)) under DA_SEMANTICS="sink".
+
+    Far simpler than the "next" variant: chain j depends only on reads[j] and on
+    LS(reads[j]), and LS of a producer is fixed by its FIRST reader — so chain j
+    settles the instant consumer j chooses, there is no pending chain and no wrap.
+        state = (last read, LS of that producer's group, running maxUB/maxLB/minLB)"""
+    Tp, Tc = edge.Tp, edge.Tc
+    Wp, Wc = edge.Wp, edge.Wc
+    dp = defaultdict(int)
+    for i in range(edge.p_oldest(0), edge.p_latest(0) + 1):
+        ls = min((i + 1) * Tp, Tc - Wc) - Wp             # consumer 0 is i's first reader
+        ub = Tc - i * Tp
+        lb = max(-ls, Wp) + Wc                           # j = 0
+        dp[(i, ls, ub, lb, lb)] += 1
+    for j in range(1, edge.m_c):
+        lat, old = edge.p_latest(j), edge.p_oldest(j)
+        nd = defaultdict(int)
+        for (last, ls_last, mub, mlb, mnlb), cnt in dp.items():
+            for i in range(max(last, old), lat + 1):
+                # a NEW producer's LS is set by consumer j (its first reader)
+                ls_i = ls_last if i == last else min((i + 1) * Tp,
+                                                     (j + 1) * Tc - Wc) - Wp
+                ub = (j + 1) * Tc - i * Tp
+                lb = max(j * Tc - ls_i, Wp) + Wc
+                nd[(i, ls_i, max(mub, ub), max(mlb, lb), min(mnlb, lb))] += cnt
+        dp = nd
+    hist = defaultdict(int)
+    for (_i, _ls, mub, mlb, mnlb), cnt in dp.items():
+        hist[(mub, mlb, mnlb)] += cnt
+    return dict(hist)
+
+
 def edge_triple_histogram(edge: DataEdge) -> dict:
     """Same histogram as ejld_hist(build_ejld_set(edge)) but WITHOUT enumeration.
 
@@ -439,6 +542,8 @@ def edge_triple_histogram(edge: DataEdge) -> dict:
     Prefixes with identical state merge, so the cost stays polynomial while the
     counted set can be astronomical. Verified bucket-identical to the explicit
     enumeration (see __main__ / verify script)."""
+    if DA_SEMANTICS == "sink":
+        return _edge_triple_histogram_sink(edge)
     Tp, Tc, hp = edge.Tp, edge.Tc, edge.hp
     Wp, Wc = edge.Wp, edge.Wc
     m_c = edge.m_c
@@ -541,6 +646,12 @@ def count_singlechain_hist(hists_in_order: list, chain: Chain):
 
 
 if __name__ == "__main__":
+    # The anchors below ((60,42,3) etc.) are the LEGACY-semantics reference values
+    # from the 07-28 slides, so this self-test runs at DA_SEMANTICS="next". The
+    # "sink" semantics has its own ground-truth battery: it is checked against
+    # exhaustive schedule enumeration, not against fixed anchors.
+    DA_SEMANTICS = "next"
+
     # --- Example 1: the shared-producer example (Tp=Tc=20, hp=40) ---------------
     e = DataEdge(20, 20, 40)
     print("edge 20->20, hp=40:")

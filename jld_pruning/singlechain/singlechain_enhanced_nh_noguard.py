@@ -41,6 +41,14 @@ from ejld_core import (DataEdge, EPS, build_ejld_set, count_ejlds,
                        edge_triple_histogram)
 from ejld_pair import pair_chain_bounds, pair_feasible
 from ejld_pair_hist import StateExplosion, pair_hists_dp
+
+import ejld_core
+# Pinned to the LEGACY data-age semantics (DA = f(C_{j+1}) - s(P_i)): the pair
+# histogram DP twin this script depends on is not ported to the "sink" semantics yet
+# (it settles a chain one placement LATE and finalises a wrap chain, neither of which
+# exists there), and pinning keeps the recorded run reproducible. Port
+# ejld_pair_hist._sweep to lift this.
+ejld_core.DA_SEMANTICS = "next"
 from jld_pruning_core import rtas_arrangement_count
 from jld_pruning_singlechain_jld import SEED, _lcm
 from singlechain_enhanced_n5_10 import POSS_DEF, SAFE_DEF, _gmean_floor, surv_dp_step

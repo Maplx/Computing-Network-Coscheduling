@@ -1,0 +1,15 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1663, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 2367, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 1603, host run scripts/probes/tcpdump 0
+[PASS] one claude.exe on this machine  found 1
+[PASS] no run script / live node on ES1  0 0
+[PASS] table md5 identical on 3 hosts  b0bd5529 b0bd5529 b0bd5529 local b0bd5529
+[PASS] cnc shaper + rules  unchanged since last install, skipped
+[PASS] es2 shaper + rules  unchanged since last install, skipped
+[PASS] rs shaper + rules  unchanged since last install, skipped
+   no shaper reinstalled: PTP was not restarted, settle + verify skipped (the run's preflight checks PTP)
+[PASS] PTP cnc  PASS (not restarted)
+[PASS] PTP es2  PASS (not restarted)
+[PASS] PTP rs  PASS (not restarted)
+[PASS] GCL  identical to the installed one, read-back 0 DIFF: install skipped
+DEPLOY PASS big3y

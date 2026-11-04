@@ -1,0 +1,46 @@
+% one hyperperiod of the synthesized compute schedule of the BIG2 instance (deploy big2a); x in ms
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=0.12cm, y=0.62cm]
+\newcommand{\job}[5]{\draw[fill=#5, draw=black!60] (#2,#1-0.3) rectangle (#2+#3,#1+0.3); \node[anchor=south, inner sep=0.5pt, font=\tiny] at (#2+#3/2,#1+0.3) {#4};}
+\newcommand{\jobB}[5]{\draw[fill=#5, draw=black!60] (#2,#1-0.3) rectangle (#2+#3,#1+0.3); \node[anchor=north, inner sep=0.5pt, font=\tiny] at (#2+#3/2,#1-0.3) {#4};}
+\newcommand{\jobEB}[5]{\draw[fill=#5, draw=red!70!black, very thick] (#2,#1-0.3) rectangle (#2+#3,#1+0.3); \node[anchor=north, inner sep=0.5pt, font=\tiny] at (#2+#3/2,#1-0.3) {#4};}
+\newcommand{\jobE}[5]{\draw[fill=#5, draw=red!70!black, very thick] (#2,#1-0.3) rectangle (#2+#3,#1+0.3); \node[anchor=south, inner sep=0.5pt, font=\tiny] at (#2+#3/2,#1+0.3) {#4};}
+\node[anchor=east] at (-1,2) {ES1 core 6 (harness)}; \draw[gray!30] (0,2) -- (100,2);
+\node[anchor=east] at (-1,1) {ES1 core 1 (13 tasks)}; \draw[gray!30] (0,1) -- (100,1);
+\node[anchor=east] at (-1,0) {ES3 core 2 (11 tasks)}; \draw[gray!30] (0,0) -- (100,0);
+\foreach \x in {0,10,...,100} {\draw[gray!50] (\x,-0.6) -- (\x,2.7); \node[anchor=north] at (\x,-0.6) {\x};}
+\node[anchor=north] at (50,-1.2) {time in the hyperperiod (ms), $H = 100$\,ms};
+\jobE{2}{0}{1}{dag}{blue!15}
+\job{1}{3}{1}{sf}{green!25}
+\jobE{1}{11}{9}{bpp}{orange!30}
+\jobE{1}{20}{3}{bvp}{orange!30}
+\jobE{1}{23}{5}{ebs}{orange!30}
+\job{1}{28}{1}{sf}{green!25}
+\jobB{1}{29}{1}{soc}{green!25}
+\job{1}{30}{1}{evls}{green!25}
+\jobE{1}{31}{8}{popt}{orange!30}
+\jobE{1}{39}{12}{mvp}{orange!30}
+\jobE{1}{51}{3}{cruise}{orange!30}
+\jobE{1}{54}{1}{ss}{orange!30}
+\jobB{1}{55}{1}{sf}{green!25}
+\jobE{1}{56}{6}{vs}{orange!30}
+\jobE{1}{62}{3}{pv}{orange!30}
+\job{1}{78}{1}{sf}{green!25}
+\jobB{1}{79}{1}{sd}{green!25}
+\job{0}{0}{1}{veh}{blue!15}
+\jobB{0}{1}{1}{ldc}{green!25}
+\job{0}{2}{1}{aeb}{green!25}
+\jobE{0}{3}{2}{olf}{orange!30}
+\jobE{0}{5}{3}{track}{orange!30}
+\jobEB{0}{8}{1}{pred}{orange!30}
+\jobE{0}{9}{4}{ctrl}{orange!30}
+\jobB{0}{25}{1}{veh}{blue!15}
+\job{0}{50}{1}{veh}{blue!15}
+\jobB{0}{67}{1}{pe}{green!25}
+\jobE{0}{68}{4}{ctrl}{orange!30}
+\jobB{0}{72}{1}{cv}{green!25}
+\job{0}{75}{1}{veh}{blue!15}
+\jobB{0}{81}{1}{omtm}{green!25}
+\jobE{0}{82}{2}{gate}{orange!30}
+\node[anchor=north west, align=left, font=\tiny] at (0,-1.9) {red outline = jobs of the longest chain E1 (harness $\to$ \dots $\to$ gate, 15 tasks, planned data age 82\,ms); blue = source tasks; box length = WCET $C$.};
+\end{tikzpicture}}

@@ -1,0 +1,138 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1995, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3312, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 8, host run scripts/probes/tcpdump 0
+ES1 
+root@100.82.143.113 
+root@100.101.106.88 
+run TBBIG3I_1  deployment big3i  made 2026-10-26 18:55:34  started 2026-10-26 19:21:00  length 180 s
+instance: 19 tasks 13 flows 38 chains 16 JLDs; core load (WCET) {'es1:c1': 0.46, 'es2:c1': 0.65, 'es2:c2': 0.2, 'es2:c3': 0.61, 'es2:c4': 0.22, 'es2:c5': 0.2, 'es2:c6': 0.62, 'es3:c2': 0.04, 'es3:c3': 0.08, 'es3:c4': 0.29, 'es3:c5': 0.15}; max link load 0.2963
+md5: {'tb.json': 'f1fc9e5542709b738822cabe960e545a', 'tb.csv': 'd599932f3a8543eb05c9bb0aaffb700c', 'gcl.json': 'be65dc309442537094946afab1f2cc6c'}
+   (ignoring known stale claude.exe PIDs ['11328', '13268'] per TB_IGNORE_PIDS)
+[PASS] one claude.exe  found 1
+--- preflight (attempt 1)
+== 1 switch gates
+   enabled 11, disabled 0, window diffs 0
+== 2 host shapers (taprio) and 3 flow rules
+   cnc: qdisc taprio, flow rules 12 (expected 12)
+   es2: qdisc taprio, flow rules 35 (expected 35)
+   rs: qdisc taprio, flow rules 34 (expected 34)
+== 4 PTP
+   cnc: RESULT: PASS (sub-microsecond)
+   es2: RESULT: PASS (sub-microsecond)
+   rs: RESULT: PASS (sub-microsecond)
+== 5 other sessions / leftovers (3 hosts; zombies '[tt_load] <defunct>' are not counted)
+   cnc: run scripts 0, live tt_load 0
+   es2: live tt_load 0
+   rs: live tt_load 0
+== 6 C-state cap (pm_latency.py alive; it holds /dev/cpu_dma_latency only for its argument's seconds - expired 2 min before run TBBIG2_15)
+   cnc: 1
+   es2: 1
+   rs: 1
+PREFLIGHT OK
+[PASS] preflight
+--- GCL re-installed (attempt 1): ports rc=0 11, window diffs 0
+--- switch class-7 gate map right before the run (probes bypassing the host shaper)
+  gate map probe skipped for BIG3 (no f_veh_sf hop to key on)
+[PASS] gate map
+--- run started 19:22:03, 180 s
+gid dump: # 130 topics, 123 publishers, discovery wait 25 s
+650 /tmp/gid_map_es2.txt
+gid map on ES1
+--- vehicle / nodes / config after the run
+laps None  engage None  node crashes 0  gates enabled after run 11  ES1 qdisc after run taprio  leftover nodes 0
+engage at None, first motion at None
+--- slot check (jobs after +40 s = engage + 5 s)
+total outside slot: ?
+--- flows (n / expected, arrival-planned median us; per producer job k: n, med, p99)
+  f_sf_ctrl        474/  478  med  -1133
+      per job (k: n, med, p99 us): 0: 237, -1045, -714  1: 237, -1135, -1099
+  f_t2a_ctrl       474/  478  med  -1133
+      per job (k: n, med, p99 us): 0: 237, -1086, -818  1: 237, -1134, -1127
+  f_imu_g_lidarpre_top   474/  478  med  -1128
+      per job (k: n, med, p99 us): 0: 237, -1129, -1091  1: 237, -1128, -798
+  f_sf_g_plan      474/  478  med  -1137
+      per job (k: n, med, p99 us): 0: 237, 2732, 6877  1: 237, -1148, -992
+  f_t2a_g_plan     474/  478  med  -1212
+      per job (k: n, med, p99 us): 0: 237, 2453, 7316  1: 237, -1214, -1053
+  f_vvc_g_lidarpre_top   693/  478  med  -1129
+      per job (k: n, med, p99 us): 0: 251, -2062, -1859  1: 442, -1120, -914
+  f_g_det_g_plan   419/  239  med -29026
+--- JLD realization (consumer job l read producer job k or later: cycles ok / cycles analysed, oldest producer read)
+  e_ekf_sf      (1->1)   239/  239  oldest 1
+  e_g_grid_g_loc (0->0)   239/  239  oldest 0
+  e_g_lidarpost_left_g_grid (0->0)   239/  239  oldest 0
+  e_g_lidarpost_right_g_grid (0->0)   239/  239  oldest 0
+  e_g_lidarpre_top_rof_top (0->0)   239/  239  oldest 0
+  e_gyro_ekf    (0->1)   239/  239  oldest 1
+  e_imu_gyro    (0->0)   239/  239  oldest 0
+  e_imu_gyro    (1->1)   239/  239  oldest 1
+  e_ndt_ekf     (0->1)   239/  239  oldest 0
+  e_occ_out_g_det (0->0)   239/  239  oldest 0
+  e_sf_t2a      (1->1)   239/  239  oldest 1
+  e_vvc_gyro    (0->0)   239/  239  oldest 0
+  e_vvc_gyro    (1->1)   239/  239  oldest 1
+  f_dec_left_g_lidarpost_left (0->0)   238/  239  oldest -1
+  f_dec_right_g_lidarpost_right (0->0)   236/  239  oldest -2
+  f_g_plan_ctrl (0->1)   233/  239  oldest -1   <-- NOT realized
+--- ES3->ES1 frames per producer job: left ES3 - planned send / arrived ES1 - planned arrival (us)
+  missing cap_cnc.txt
+  flow          job  n(left)  left-planned med/p99 us    n(arrived)  arrived-planned med/p99 us   verdict
+--- in-run SWITCH gate map from ES3 (PCP-7 probes bypassing the host shaper, port 7999, all phases 0.2..9.7 ms): per 10-s bin, delay per phase (us)
+  missing cap_cnc.txt
+  probe departures 3084  arrivals 0
+--- ES3 NIC queue hold (kernel trace, 20 s at +100 s): per frame length n / hold med p99 max us / frames held > 500 us
+  C:\Users\Kefan\AppData\Local\Programs\Python\Python311\python.exe: can't open file 'C:\\Users\\Kefan\\OneDrive - The Pennsylvania State University\\Do
+--- chains (n, median, max, violations, L)
+--- traffic classes in the tagged capture
+logs/dag/TBBIG3I_1/pcp_cap.txt: 3658 VLAN-tagged packets (capture truncated at 160 B: only the first submessages are seen)
+  PCP 5  DATA       2225
+  PCP 5  HB/ACK     1433
+=== INVALID: run did not finish in time; vehicle did not complete a lap; JLDs not realized: f_g_plan_ctrl (0->1) 233/239  (chain violations total 0)
+report: C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\runs\TBBIG3I_1\report.txt
+es2 logs fetched: 45 files
+analysed cycles: 239   chain criterion: frac90
+chain      n   need   med ms   max ms   L ms   viol  within
+I01      478    430     19.2    119.5    250      0  100.0%
+I02      478    430    211.2    312.5    350      0  100.0%
+I03      478    430    161.2    262.5    300      0  100.0%
+I04      478    430     19.2    119.5    250      0  100.0%
+I05      478    430    161.2    262.5    300      0  100.0%
+I06      478    430     19.2    119.5    250      0  100.0%
+I07      478    430    161.2    262.5    300      0  100.0%
+L01      478    430    167.6    266.5    400      0  100.0%
+L02      478    430    367.6    509.5    500      7   98.5%
+L03      478    430    308.2    409.5    450      0  100.0%
+L04      478    430    167.6    266.5    400      0  100.0%
+L05      478    430    308.2    409.5    450      0  100.0%
+L06      478    430    208.4    409.5    350      4   99.2%
+L07      478    430    308.2    409.5    450      0  100.0%
+L08      478    430    308.4    508.4    400     33   93.1%
+R01      478    430    164.6    405.4    400      1   99.8%
+R02      478    430    364.6    605.4    500     11   97.7%
+R03      478    430    305.2    505.4    450      2   99.6%
+R04      478    430    164.6    405.4    400      1   99.8%
+R05      478    430    305.2    505.4    450      2   99.6%
+R06      478    430    205.4    406.5    350      4   99.2%
+R07      478    430    305.2    505.4    450      2   99.6%
+R08      478    430    305.4    505.4    400     34   92.9%
+T01      478    430    284.2    385.5    450      0  100.0%
+T02      478    430    484.2    585.5    550     23   95.2%
+T03      478    430    384.2    485.6    500      0  100.0%
+T04      478    430    284.2    385.5    450      0  100.0%
+T05      478    430    384.2    485.6    500      0  100.0%
+T06      478    430    284.4    485.5    400      2   99.6%
+T07      478    430    384.2    485.6    500      0  100.0%
+T08      478    430    384.4    485.6    450     33   93.1%
+V01      478    430     20.2    120.5    250      0  100.0%
+V02      478    430    212.2    313.5    350      0  100.0%
+V03      478    430    162.2    263.5    300      0  100.0%
+V04      478    430     20.2    120.5    250      0  100.0%
+V05      478    430    162.2    263.5    300      0  100.0%
+V06      478    430     20.2    120.5    250      0  100.0%
+V07      478    430    162.2    263.5    300      0  100.0%
+JLDs: 16 of 16 reported, realized 3814/3824 consumer jobs (99.7 %), 0 below 90 %
+flows: 13 analysed, 2 below 90 %: f_occ_out_g_plan 214/239, f_g_grid_g_plan 214/239
+stream attribution: 13 of 13 chosen streams matched by producer GUID prefix, 0 not the producer
+=== BIG3 FAIL: 2 flows below 90 %
+
+RUN EXIT 1

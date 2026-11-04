@@ -1,0 +1,19 @@
+host,role,table,jld_offset,extra
+cnc,maps,-,,MAP=/exp/distributed_tt/map
+cnc,mission,100:50,,
+cnc,sim,"100:0,25,50,75",,"SIM_INIT=INITIAL_POSE_TOPIC SIM_ODOM=/tt/odom_raw TT_PRIO=80 RT=""taskset -c 2"""
+cnc,sf,"100:1,26,51,76",,"TT_PRIO=80 RT=""taskset -c 1"""
+cnc,olf,100:2,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,track,100:5,,"TRACK_IN=/tt/objects_filtered TT_PRIO=80 RT=""taskset -c 2"""
+cnc,pred,100:8,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,g_plan,100:12,,"BVP_MODULES=[autoware::behavior_velocity_planner::StopLineModulePlugin,autoware::behavior_velocity_planner::CrosswalkModulePlugin,autoware::behavior_velocity_planner::DetectionAreaModulePlugin,autoware::behavior_velocity_planner::NoStoppingAreaModulePlugin] CRUISE_IN=/tt/traj_mvp VS_IN=/tt/traj_ss TT_PRIO=80 TT_SPIN_ALL_MS=90 RT=""taskset -c 1"""
+cnc,evls,100:6,,"TT_PRIO=80 RT=""taskset -c 1"""
+cnc,ctrl,"100:24,74",,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,gate2,100:79,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,sd,100:80,,"TT_PRIO=80 RT=""taskset -c 1"""
+cnc,cv,100:80,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,pe,100:82,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,ldc,100:83,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,aeb,100:84,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,omtm,100:85,,"TT_PRIO=80 RT=""taskset -c 2"""
+cnc,dag,-,,"DAG_ROUTE=/exp/distributed_tt/map/route_map.csv DAG_FLAGS=""--no-gear --no-observe"" TT_PRIO=80 RT=""taskset -c 6"""

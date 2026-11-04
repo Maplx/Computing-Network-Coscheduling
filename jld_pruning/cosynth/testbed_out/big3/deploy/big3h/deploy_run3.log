@@ -1,0 +1,7 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1990, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3297, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 0, host run scripts/probes/tcpdump 0
+   (ignoring known stale claude.exe PIDs ['11328'] per TB_IGNORE_PIDS)
+   (ignoring known stale claude.exe PIDs ['11328'] per TB_IGNORE_PIDS)
+[FAIL] one claude.exe on this machine  found 2
+DEPLOY EXIT 1

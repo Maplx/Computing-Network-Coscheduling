@@ -1,0 +1,46 @@
+/perception/object_recognition/detection/obstacle_pointcloud_based_validator_node:
+  ros__parameters:
+    enable_debugger: false
+    max_points_num:
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    min_points_and_distance_ratio:
+    - 800.0
+    - 800.0
+    - 800.0
+    - 800.0
+    - 800.0
+    - 800.0
+    - 800.0
+    - 800.0
+    min_points_num:
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    use_sim_time: true
+    using_2d_validator: true
+

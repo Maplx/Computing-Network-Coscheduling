@@ -1,0 +1,54 @@
+/perception/obstacle_segmentation/common_ground_filter:
+  ros__parameters:
+    approximate_sync: false
+    center_pcl_shift: 0.0
+    detection_range_z_max: 2.5
+    elevation_grid_mode: true
+    front_overhang: 1.0
+    global_slope_max_angle_deg: 10.0
+    gnd_grid_buffer_size: 4
+    grid_mode_switch_radius: 20.0
+    grid_size_m: 0.1
+    input_frame: base_link
+    latched_indices: false
+    left_overhang: 0.128
+    local_slope_max_angle_deg: 13.0
+    low_priority_region_x: -20.0
+    max_queue_size: 5
+    max_steer_angle: 0.7
+    non_ground_height_threshold: 0.2
+    output_frame: base_link
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+      /perception/obstacle_segmentation/single_frame/pointcloud:
+        publisher:
+          depth: 5
+          history: keep_last
+          reliability: best_effort
+    radial_divider_angle_deg: 1.0
+    rear_overhang: 1.1
+    right_overhang: 0.128
+    split_height_distance: 0.2
+    split_points_distance_tolerance: 0.2
+    use_indices: false
+    use_lowest_point: true
+    use_recheck_ground_cluster: true
+    use_sim_time: true
+    use_virtual_ground_point: true
+    vehicle_height: 2.5
+    wheel_base: 2.79
+    wheel_radius: 0.383
+    wheel_tread: 1.64
+    wheel_width: 0.235
+

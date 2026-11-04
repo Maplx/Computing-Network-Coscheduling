@@ -1,0 +1,5 @@
+\beamer@sectionintoc {1}{System model}{3}{0}{1}
+\beamer@sectionintoc {2}{Job-level dependencies}{8}{0}{2}
+\beamer@sectionintoc {3}{Minimal DA-guaranteed JLD sets}{12}{0}{3}
+\beamer@sectionintoc {4}{Method}{16}{0}{4}
+\beamer@sectionintoc {5}{The schedulability check}{22}{0}{5}

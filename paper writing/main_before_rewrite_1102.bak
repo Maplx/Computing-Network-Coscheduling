@@ -1,0 +1,1419 @@
+\documentclass[10pt, conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{textcomp}
+\usepackage{xspace}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{soul}
+\usepackage{tabularx}
+
+\IEEEoverridecommandlockouts
+\setcounter{secnumdepth}{3}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+\newcommand{\jld}[4]{#1\xrightarrow{(#3,#4)}#2}
+\newcommand\tz{\color{blue}}
+
+\DeclareMathOperator{\est}{est}
+\DeclareMathOperator{\lst}{lst}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\Follows}{Follows}
+\DeclareMathOperator{\DA}{DA}
+
+% algorithm2e
+\SetAlFnt{\small}
+\SetAlCapFnt{\small}
+\SetAlCapNameFnt{\small}
+\DontPrintSemicolon
+\SetKwComment{Comment}{$\triangleright$\ }{}
+\SetKwFunction{Search}{Search}
+\SetKwFunction{Check}{Check}
+\SetKwFunction{Propagate}{Propagate}
+\SetKwProg{Proc}{Procedure}{}{}
+
+\begin{document}
+
+\title{Compute--Network Co-Scheduling for Data-Age-Constrained DAG Applications}
+
+
+\maketitle
+
+\ifdefined\FINAL
+\else
+\thispagestyle{plain}
+\pagestyle{plain}
+\fi
+
+\begin{abstract}
+Many distributed real-time applications—such as those in vehicles, robotics, aircraft, and industrial automation systems—are structured as multi-rate cause-effect chains subject to data-age constraints. Tasks of these applications execute on multiple computing nodes interconnected by Time-Sensitive Networking (TSN). In a multi-rate cause-effect chain, data age is determined by which specific job of a producer task is read by a consumer job. An effective approach to enforce these constraints is the use of "Job-Level Dependencies" (JLDs), which establish execution-order requirements—for instance, stipulating that the $l$-th job of a consumer task must execute after the $k$-th job of a producer task. By incorporating a set of JLDs and ensuring their enforcement through the scheduler, designers can guarantee that data-age constraints are met, regardless of the specific schedule generated. However, existing methods for synthesizing JLDs fail to account for the schedulability on networked platforms. Meanwhile, current approaches for the joint scheduling of tasks and network traffic in TSN environments typically treat job-level data flows as given. In networked platforms, there has been no prior research into which JLDs should be introduced, nor whether such constraints can remain schedulable within an environment where computing nodes and the network operate in coordination. This paper proposes an integrated method for cause-effect chains running across computing nodes and a TSN network that synthesizes a set of JLDs that satisfy all specified data-age constraints, while simultaneously determining the computational schedule, frame transmission timings, and Gate Control Lists (GCLs).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Vehicles, robots, and other cyber-physical systems (CPS) increasingly implement their functionalities as software running on distributed platforms. Autonomous driving functions, for instance, are collections of cooperating tasks: these include camera tasks for image acquisition, perception tasks for identifying objects, fusion tasks for integrating perception results with radar readings, planning tasks for computing trajectories, and control tasks for translating trajectories into steering and braking commands~\cite{wu2026survey,kramer2015waters}. While executing at different rates, these tasks exchange data based on their functional dependencies. Cameras output an image frame every 33 ms and radars perform a scan every 50 ms, the perception tasks synchronize their execution rates with the cameras; fusion and planning tasks run more slowly (typically every 100 ms) as they must process multiple samples simultaneously; conversely, control tasks run rapidly (every 10 ms or less) because actuators require continuous command updates~\cite{wu2026survey,kramer2015waters}. These tasks are deployed across multiple electronic control units (ECUs)—in modern zonal or centralized vehicle architectures, a function might originate at a zonal controller near the sensors and terminate at a central computer~\cite{craciunas2026gnn}—with ECUs interconnected via in-vehicle networks. Such applications are typically modeled as directed acyclic graphs (DAGs): vertices represent tasks, and edges pointing from one task to another indicate the data dependency that the latter task consumes data produced by the former task ~\cite{kramer2015waters,verucchi2020rtas}. We refer to the two tasks connected by an edge as the "producer" and the "consumer," respectively. The the sequence of functional tasks extending from sensor to actuator constitutes a path within the graph.
+
+Ethernet with Time-Sensitive Networking (TSN) capabilities is widely regarded as the network backbone for next-generation vehicles~\cite{xue2024review,craciunas2016rtns}. TSN is a collective term for a set of IEEE 802.1 standards that introduce mechanisms to provide Ethernet with controllable latency and transmission determinism. This paper primarily utilizes two of these standards: the IEEE 802.1AS clock synchronization mechanism, which establishes a unified time reference across the entire network~\cite{ieee8021as}, and the Time-Aware Shaper (TAS) defined in the IEEE 802.1Qbv standard~\cite{ieee8021qbv}. Under the Time-Aware Shaper mechanism, each egress port on a switch maintains separate queues for different traffic classes. A periodic schedule—known as a Gate Control List (GCL)—synchronized with the network-wide time reference, governs the opening and closing of the "gates" for these queues. Data frames can only be transmitted when the gate for their respective queue is open. With a properly configured GCL, every frame of time-sensitive traffic can be transmitted at a predetermined time; the end-to-end latency is not only controllable and deterministic during the system design phase, but also remains unaffected by other traffic within the network.
+
+The timing requirements for such functions are end-to-end in nature. Beyond meeting the deadlines for individual tasks, the function requires that its output be produced based on sufficiently fresh input. The sequence of tasks through which data propagates from the first to the last is known as a "cause-effect chain." The time elapsed from the start of the job in the first task (which generates the data) to the completion of the job in the last task (which relies on that data) defines the "data age" of the cause-effect chain \cite{feiertag2008,gunzel2024tutorial}. Since the quality of control or perception functions degrades as data age increases, the data age of each cause-effect chain is subject to an upper bound. %%This needs careful rewrite, cause effect chains and job chains
+
+In multi-rate cause-effect chains, data age is determined by the schedule at the individual job level. When two adjacent tasks in the chain operate at different periods, there is no unique producer job corresponding to a specific consumer job at the moment of data reading: if the producer runs faster, multiple outputs it generates may be overwritten before the consumer reads them; conversely, if the producer runs slower, multiple consumer jobs may read the same output. Which producer job's output a specific consumer job reads depends on the start times assigned to these jobs by the scheduling scheme. Consequently, even if two scheduling schemes both satisfy all deadline requirements, the resulting data ages may differ.
+
+
+Two approaches to controlling the job-level data flow were established. The
+Logical Execution Time (LET) model fixes jobs'
+reads and writes to the boundaries of their releases and deadlines, which makes the data
+flow independent of the schedule, but at the cost of a pessimistic data age and
+of a modification of the tasks themselves~\cite{maia2024erts,wang2024flet}.
+\emph{Job-level dependencies} (JLDs), introduced by Becker et
+al.~\cite{becker2016rtcsa}, add execution-order
+constraints between specific jobs: the JLD $\jld{\tau_i}{\tau_j}{k}{l}$
+requires that job $l$ of the consumer $\tau_j$ execute after job $k$ of the
+producer $\tau_i$ has finished. The consumer job then reads the output of job $k$ or of a later
+job, never an older one, so that a suitably chosen set of JLDs bounds the
+data age of every schedule that respects them. A designer, or a tool,
+synthesizes the JLDs from the data-age bounds, and the scheduler enforces
+them as precedence constraints~\cite{klaus2021rtas,craciunas2026gnn}.
+Two problems of JLD synthesis remain open (Section~\ref{sec:related}).
+The first is completeness: the existing methods return one set of JLDs,
+found by a greedy search of the data propagation
+tree~\cite{becker2016rtcsa} or proposed by a learned model within a
+bounded number of attempts~\cite{craciunas2026gnn}, and a failure does
+not establish that no suitable set exists. The second is schedulability:
+the added JLDs are constraints that the scheduler has to enforce, and
+whether it can is  not examined on a networked platform.
+
+On a networked platform the second problem becomes harder in a way that is
+easy to overlook. When the producer and the consumer of an edge run on
+different ECUs, the output of a producer job travels as a frame over several
+links and switches, and a JLD on that edge means that the consumer job waits
+until the frame of the designated producer job has arrived. The existing
+work on joint task and network scheduling for
+TSN~\cite{craciunas2016rts,mclean2022frontiers,li2025indin} schedules tasks
+and frames together, but it takes the job-level data flow as given: the
+precedence constraints between jobs are inputs, or the sender and the
+receiver of a flow have the same period. It therefore never decides which
+JLDs to add. Moreover, the schedulability of a set of JLDs depends on a
+property of TSN that a network whose switch ports may transmit the waiting
+frames in any order---a \emph{free-order network} in the following---does
+not have. On such a network, a JLD between two tasks on different ECUs
+would only require that a frame arrive before a job starts, a constraint of
+the same kind as the order between two jobs.
+On TSN, however, the GCL of a port selects which \emph{queue} opens next,
+and within a queue the frames are transmitted in the order in which they
+arrived; frames of one queue therefore cannot overtake each other on the
+ports they share. Schedule synthesis for TSN avoids this effect by
+isolation constraints that keep frames of different flows out of the same
+queue at the same time~\cite{craciunas2016rtns,xue2024review}; this
+restricts the solution space, and its
+consequence for sets of JLDs has not been examined. 
+
+This paper synthesizes, for cause-effect chains on ECUs connected by a TSN
+network, a set of JLDs together with a schedule of all jobs and all frames,
+from which the GCLs follow, such that every chain meets its data-age bound.
+The set of JLDs is the design object. It has to meet two requirements: it
+must be \emph{DA-guaranteed}, meaning that every schedule that realizes it
+meets the data-age bound for every chain, and it must be \emph{schedulable} 
+on the platform, meaning that at least one such schedule exists: a schedule 
+of all jobs and all frames that meets every deadline, no two jobs execute 
+simultaneously on the same computing unit, no two frames are transmitted 
+simultaneously on the same link, frames in the same queue of a switch port 
+are transmitted in the order of their arrival, and in which every consumer 
+job constrained by a JLD starts only after the data of the designated producer 
+job is available to it. Whether a set of JLDs is DA-guaranteed can be decided 
+from the release times and deadlines of the jobs alone (Section~\ref{sec:jld}). 
+Whether it is schedulable can, in general, only be decided by constructing a 
+schedule, which is NP-hard. Our method therefore generates candidate sets from 
+the first requirement and discards candidates by means of a necessary condition 
+for the second, so that a schedule is constructed only for the candidates that remain. 
+
+
+This paper makes the following contributions.
+\begin{enumerate}
+    \item \textbf{A characterization of the sets of JLDs that need to be
+    examined.} We prove that strengthening a \emph{DA-guaranteed} JLD set---requiring, for
+    some consumer job, the data of a more recent producer job---preserves
+    the DA guarantee, and that weakening it preserves schedulability. From
+    these two properties we derive that a DA-guaranteed and schedulable set
+    exists if and only if one of the \emph{minimal} DA-guaranteed JLD sets is
+    schedulable, and that if all \emph{minimal} DA-guaranteed JLD sets are not schedulable, 
+    then no DA-guaranteed JLD set
+    is schedulable either (Theorem~\ref{thm:minimal},
+    Corollary~\ref{cor:reject}). The search can therefore be restricted to
+    the \emph{minimal} DA-guaranteed JLD sets.
+    \item \textbf{A direct construction of the minimal sets.} We give an
+    algorithm that constructs the minimal DA-guaranteed sets without
+    enumerating the data propagation tree. It translates the data-age bound
+    of a chain, for every job of the sink task, into a lower bound on the
+    index of the source job on whose output that job must depend,
+    propagates this requirement from the sink toward the source, and
+    enumerates the producer jobs through which the requirement can be met;
+    a test for minimality discards the sets that are not minimal. If no set
+    of JLDs meets the bounds, the algorithm reports so
+    (Algorithm~\ref{alg:generate}).
+    \item \textbf{A schedulability check for sets of JLDs on TSN-based platforms.} We
+    identify the FIFO queues of TSN switches as the property that makes the
+    schedulability of a set of JLDs on TSN differ from that on a free-order
+    network; the evaluation confirms that sets of JLDs exist which are
+    schedulable on a free-order network and unschedulable on TSN. We
+    present a check that decides, without
+    constructing a schedule, whether a set of JLDs is certainly
+    unschedulable on the platform. The check maintains the earliest and
+    latest start time of every job and of every frame on every link, and
+    tightens them with the orders in which the activities of each link and
+    each computing unit can be executed and with the order that the FIFO queues
+    impose along shared ports. We prove that a rejection by the check is
+    always correct (Section~\ref{sec:check}).
+    \item \textbf{An evaluation.} 
+\end{enumerate}
+
+Section~\ref{sec:related} discusses related work, and
+Section~\ref{sec:model} states the model. Section~\ref{sec:jld} defines
+JLDs and the data-age guarantee of a JLD set, Section~\ref{sec:why-first}
+shows that only the minimal DA-guaranteed sets need to be examined, and
+Section~\ref{sec:method} presents the method: the construction of the
+minimal sets and the schedulability check, which accounts for the FIFO
+queues of TSN. Section~\ref{sec:eval} reports the evaluation, and
+Section~\ref{sec:conclusion} gives the conclusion of this paper.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{End-to-end latency of cause-effect chains}
+The data age and the reaction time of a cause-effect chain were
+formalized by Feiertag et al.~\cite{feiertag2008} for the communication
+semantics of AUTOSAR~\cite{autosar}; G\"unzel et al.~\cite{gunzel2024tutorial}
+survey the metrics and the analyses. Analyses bound these quantities for
+a given system: for sporadic chains on distributed
+systems~\cite{durr2019tecs}, for periodic tasks on asynchronized ECUs by
+composing per-ECU results~\cite{gunzel2021rtas}, and through the data
+propagation tree of Becker et al.~\cite{becker2017jsa}. G\"unzel et
+al.~\cite{gunzel2023ecrts} prove that the maximum reaction time and the
+maximum data age of a chain are equal. In all these works, the job that a 
+consumer job reads from is
+the one that the schedule induces. This paper synthesizes the read
+relation, in the form of a set of JLDs, and bounds the data age of every
+schedule that realizes the set.
+
+\paragraph{Reducing the data age by design}
+Two routes are established. The Logical Execution Time (LET) model fixes
+the reads and writes of a job at at the boundary of its execution interval,
+the release time and deadline, which
+makes the data flow independent of the schedule at the cost of a
+pessimistic latency. Wang et al.~\cite{wang2024flet} shorten the interval
+by a virtual offset and a virtual deadline and optimize their assignment;
+In another approach, synthesizing job-level dependencies (JLDs) leave the tasks unchanged.
+Becker et al.~\cite{becker2016rtcsa} introduced the synthesis of JLDs:
+from periods and execution times alone, a greedy heuristic adds JLDs
+along the data propagation tree of a chain until no path violates the end-to-end
+latency
+bound. The method is independent of the scheduler, returns one set of
+JLDs, an unsuccessful run does not establish that no valid set exists,
+and whether the returned set can be scheduled is not examined. Klaus et
+al.~\cite{klaus2021rtas} take the set of JLDs as given and transform the
+task set so that the dependencies are enforced on a multicore under
+partitioned EDF without explicit synchronization. Craciunas et
+al.~\cite{craciunas2026gnn} replace the search by a learned generator: a
+graph neural network proposes a set of JLDs for each chain, a data-age
+check and an EDF feasibility check on a single processor accept or reject
+it, and after a bounded number of attempts the best candidate seen is
+kept. Verucchi et al.~\cite{verucchi2020rtas} enumerate, for every edge,
+the admissible arrangements of producer and consumer jobs, combine them
+into candidate single-rate DAGs, and select, among the candidates that a
+multi-core list scheduler accepts, the one with the best latency. This paper
+builds on the read and data intervals of~\cite{becker2016rtcsa}, but
+constructs all minimal DA-guaranteed sets of JLDs instead of returning
+one (Theorem~\ref{thm:minimal}), includes the network in the platform,
+and examines schedulability during the synthesis
+(Corollary~\ref{cor:reject}).
+
+\paragraph{TSN scheduling and task--network co-scheduling}
+Schedule synthesis for IEEE~802.1Qbv networks computes transmission times
+and GCLs for flows whose periods, sizes and deadlines are
+given~\cite{craciunas2016rtns,durr2016rtns}; Xue et al.~\cite{xue2024review}
+review the models. The FIFO queues are handled by isolation constraints,
+which admit at most one frame or one flow in a queue at a time, or by
+FIFO constraints, which require two frames in the same queue to arrive in
+the order in which the schedule transmits them~\cite{xue2024review}. 
+Joint task and network scheduling computes task
+start times and frame transmission times together: for time-triggered
+systems~\cite{craciunas2016rts}, for ADAS platforms by metaheuristics that
+also assign tasks to cores~\cite{mclean2022frontiers}, and for task trees
+on a central computing platform by SMT~\cite{li2025indin}. These works
+take the precedence constraints between jobs as
+given~\cite{craciunas2016rts,li2025indin}, or require a flow to have the
+same period as its sender and its receiver task, so that every remote
+edge is single-rate, and of a chain only that one instance of every task
+executes in order within the latency bound~\cite{mclean2022frontiers};
+none of them selects JLDs. In
+this paper, the timing requirement of a frame is not an input but follows
+from the JLDs that the method chooses, and the order of two frames in a
+queue is derived by the check from the windows of the frames rather than
+imposed. To our knowledge, no previous work selects JLDs and decides
+their schedulability on the computing units and a TSN network together.
+
+% ============================================================================
+\section{System Model}
+\label{sec:model}
+
+This section defines the platform, the application, the communication
+semantics, the notion of a schedule, and the data-age metric. The input of the problem is
+an application deployed on a platform, together with a set of cause-effect
+chains and their data-age bounds; the output is a schedule of all jobs and of
+all frames,  which the gate control lists follow. Table~\ref{tab:notation}
+collects the notation; Figure~\ref{fig:system} shows an example of a platform and an application graph of automotive driving deployed on that platform.
+
+\begin{table}[t]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+$\tau_i$, $T_i$, $C_i$ & task, period, worst-case execution time \\
+$\tau_{i,k}$, $r_{i,k}$, $d_{i,k}$ & job $k$ of $\tau_i$, its release $kT_i$ and deadline $(k+1)T_i$ \\
+$\tau_{i,k-n_i}$ & job $\tau_{i,k}$ of the preceding hyperperiod, released at $r_{i,k}-H$ \\
+$H$, $n_i$ & hyperperiod, number of jobs of $\tau_i$ in $[0,H)$ \\
+$e=(\tau_i,\tau_j)$ & data edge from producer $\tau_i$ to consumer $\tau_j$; $k$ indexes jobs of $\tau_i$, $l$ jobs of $\tau_j$ \\
+$\phi_{e,k}$, $c_e$, $\rho_e$, $q_e$ & frame of $\tau_{i,k}$ on remote edge $e$; its transmission time, route, queue \\
+$\lambda$ & a directed link \\
+$s_{i,k}$, $f_{i,k}$ & start and finish of job $\tau_{i,k}$ \\
+$s^{\lambda}_{e,k}$ & start of frame $\phi_{e,k}$ on link $\lambda$ \\
+$\est(v)$, $\lst(v)$ & earliest and latest start time of activity $v$ in the timing table (Section~\ref{subsec:construct}) \\
+$\alpha_{e,k}$ & instant at which the output of $\tau_{i,k}$ is available to the consumer of $e$ \\
+$\rd_{\mathcal{S}}(e,l)$ & index $k$ of the job of $\tau_i$ whose output $\tau_{j,l}$ reads on $e=(\tau_i,\tau_j)$ in schedule $\mathcal{S}$ \\
+$\jld{\tau_i}{\tau_j}{k}{l}$ & JLD: $\tau_{j,l}$ uses the output of $\tau_{i,k}$ or of a later job \\
+$\Psi$, $\Psi(e,l)$ & JLD set; its entry for $\tau_{j,l}$: the $k$ of $\jld{\tau_i}{\tau_j}{k}{l}\in\Psi$, or $-1$ if none \\
+$\gamma_\Psi(E,l)$, $\theta_E(l)$ & guaranteed source of sink job $\tau_{n,l}$ under $\Psi$; the index it must reach \\
+$E=(\tau_1\to\cdots\to\tau_n)$, $L_E$ & cause-effect chain and its data-age bound \\
+$\DA_{\mathcal{S}}(E,l)$ & data age of sink job $\tau_{n,l}$ in schedule $\mathcal{S}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_system.tex}
+\caption{The example used throughout the paper: an automated-driving
+function. (a)~Two zone controllers, a central computer and the
+vehicle-control ECU, connected by two switches. (b)~Camera sampling
+(CAM), perception (PER), localization (LOC), sensor fusion (FUS), motion
+planning (PLN) and vehicle control (CTL); times in ms. Dashed edges are
+remote and labelled with the transmission time of their frames and their
+queue; the frames of $\mathrm{PER}\to\mathrm{FUS}$ and
+$\mathrm{LOC}\to\mathrm{PLN}$ share the queue $q$ on the ports of
+$\lambda_3$ and $\lambda_4$.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Platform}
+
+The platform consists of ECUs and TSN switches connected by full-duplex
+Ethernet links. Each direction of a link is a \emph{directed link}, and a
+directed link carries one frame at a time; we simply say \emph{link} when
+the direction is clear.
+
+An ECU hosts one or more \emph{computing units} (CUs), for example the cores
+of a multicore processor. A CU executes one job at a time, without
+preemption, according to a time-triggered table that is computed offline and
+lists the start time of every job. The instant at which each frame produced on
+an ECU is transmitted on the outgoing link of the ECU is part of the
+schedule; the ECU imposes no constraint on the order in which its frames
+are transmitted.
+
+A switch operates in \emph{store-and-forward} mode: it receives a frame
+completely before it begins to transmit it on the next link. Every egress
+port of a switch has one FIFO queue per priority value in use, and each
+queue is guarded by a gate. The gate control list (GCL) of the port, as
+defined by IEEE~802.1Qbv~\cite{ieee8021qbv}, opens and closes the gates on a
+cyclic schedule. A frame enters the queue of its next port when it has been
+completely received; whenever the gate of a queue is open and the link is
+idle, the frame at the \emph{head} of that queue is transmitted. The queue a
+frame uses is determined by its priority value, which is assumed to be given.
+All clocks in the network are synchronized.
+
+Routes are given: every pair of ECUs that communicate has one fixed path
+through the network. 
+
+\subsection{Application}
+
+The application is a directed acyclic graph $G=(\mathcal{T},\mathcal{E})$.
+A vertex $\tau_i\in\mathcal{T}$ is a periodic task with worst-case execution
+time $C_i$ and period $T_i$. All tasks are released synchronously at time
+$0$ and have an implicit deadline equal to their period. Every task is
+assigned to one CU, on which all its jobs execute; this assignment is part
+of the input. An edge
+$e=(\tau_i,\tau_j)\in\mathcal{E}$ means that $\tau_j$ reads data that
+$\tau_i$ produces; we call $\tau_i$ the \emph{producer} and $\tau_j$ the
+\emph{consumer} of $e$. 
+
+The hyperperiod $H$ is the least common multiple of all tasks' periods; after $H$
+the release pattern of the tasks repeats. Task $\tau_i$ has $n_i=H/T_i$ jobs
+$\tau_{i,0},\ldots,\tau_{i,n_i-1}$ in $[0,H)$. Job $\tau_{i,k}$ is released
+at $r_{i,k}=kT_i$ and has the deadline $d_{i,k}=(k+1)T_i$. The same schedule
+is executed in every hyperperiod. We analyze one hyperperiod of this periodic
+operation and refer to the jobs of the preceding hyperperiod by negative
+indices: $\tau_{i,k-n_i}$ denotes job $\tau_{i,k}$ of the preceding
+hyperperiod, released at $r_{i,k}-H$; in particular, $\tau_{i,-1}$ is the
+last job of $\tau_i$ before the hyperperiod under analysis.
+
+An edge whose two tasks run on the same ECU is a \emph{local} edge: the data is
+passed through the shared memory of that ECU. An edge whose tasks run on different
+ECUs is a \emph{remote} edge: the data has to cross the network. A remote edge $e$
+corresponds to a \emph{flow}, and every job $\tau_{i,k}$ of its producer
+sends one frame $\phi_{e,k}$ that carries the output of that job. For every
+flow the following is part of the input and is not changed by the synthesis:
+\begin{itemize}
+    \item the transmission time $c_e$ of its frames on a link, determined by
+          the frame size and the link rate;
+    \item its route $\rho_e=(\lambda_1,\ldots,\lambda_{h_e})$, the sequence
+          of directed links from the producer's ECU to the consumer's ECU;
+    \item its priority value, and thereby the queue $q_e$ that its frames use
+          at every switch port of the route.
+\end{itemize}
+Since every producer job sends a frame, the load of every link is known from
+the input alone; it does not depend on the decisions made in this paper.
+
+\subsection{Communication Semantics}
+
+Tasks communicate through last-value registers in the style of AUTOSAR
+implicit communication~\cite{autosar}: a job reads all its inputs when it
+starts, computes, and writes its output when it finishes. A register holds a
+single value, which the next write overwrites, and neither reading nor
+writing waits for the other side: a job reads whatever value the register
+holds when the job starts.
+\begin{itemize}
+    \item On a \emph{local edge}, the output of $\tau_{i,k}$ overwrites the
+    register when $\tau_{i,k}$ finishes.
+    \item On a \emph{remote edge}, the consumer's ECU keeps the payload of
+    the most recently received frame of the flow. The output of
+    $\tau_{i,k}$ becomes visible to the consumer when frame $\phi_{e,k}$
+    has been completely received, and it is overwritten when the next frame
+    of the flow is received.
+\end{itemize}
+In both cases we write $\alpha_{e,k}$ for the instant at which the output of
+$\tau_{i,k}$ becomes available to the consumer of $e$. On a local edge
+$\alpha_{e,k}$ is the finish time of the producer job. On a remote edge it is
+the arrival time of a frame.
+
+\subsection{Schedules}
+\label{subsec:schedule}
+
+An \emph{activity} is a job, or the transmission of one frame on one link of
+its route. A schedule $\mathcal{S}$ assigns a start time to every activity of
+one hyperperiod. Job $\tau_{i,k}$ starts at $s_{i,k}$ and finishes at
+$f_{i,k}=s_{i,k}+C_i$; frame $\phi_{e,k}$ starts on link $\lambda$ at
+$s_{e,k}^{\lambda}$ and occupies the link for $c_e$. Thus
+\[
+    \alpha_{e,k}=
+    \begin{cases}
+        f_{i,k} & \text{if $e$ is local,}\\
+        s_{e,k}^{\lambda_{h_e}}+c_e & \text{if $e$ is remote.}
+    \end{cases}
+\]
+A schedule is \emph{feasible} if it satisfies the following four
+constraints.
+\begin{description}
+    \item[(S1) Release times and deadlines.] Every job starts after its release and finishes by
+    its deadline: $r_{i,k}\le s_{i,k}$ and $f_{i,k}\le d_{i,k}$. Every frame
+    is delivered within the hyperperiod.
+    \item[(S2) Mutual exclusion.] Activities on the same CU, or on the same directed
+    link, do not overlap in time.
+    \item[(S3) Store-and-forward.] A frame starts on its first link after its
+    producer job has finished, and on each further link after it has been
+    completely transmitted on the previous one. On every link of the route,
+    the frames of one flow are transmitted in the order of their producer
+    jobs: $\phi_{e,k}$ is transmitted before $\phi_{e,k+1}$.
+    \item[(S4) FIFO queues.] For any two frames that use the
+    same queue on a common sequence of switch ports, the frame that is
+    completely received first by the first of these switches is transmitted
+    first on every port of the sequence.
+\end{description}
+
+Constraints (S1)--(S3) hold on any store-and-forward network; (S4) is
+specific to the FIFO queues of a TSN switch. The GCLs are derived directly
+from a feasible schedule: at every port, the gate of a queue is open
+exactly during the transmission of a frame of that queue. An open gate
+releases the frame at the head of its queue, and by (S4) this frame is the
+one that the schedule transmits at that instant; hence the GCLs reproduce
+the schedule. In the following, a network in which (S4) is not required, so
+that a switch port may transmit its waiting frames in any order, is called
+a \emph{free-order network}. It does not model an 802.1Q switch; it serves as the
+reference for comparison in the evaluation.
+
+
+\subsection{Chains and Data Age}
+\label{subsec:da}
+
+\paragraph{What a job reads}
+In a schedule $\mathcal{S}$, job $\tau_{j,l}$ reads on edge
+$e=(\tau_i,\tau_j)$ the output of the latest job of $\tau_i$ whose output
+is available when $\tau_{j,l}$ starts:
+\[
+    \rd_{\mathcal{S}}(e,l)=\max\{\,k \mid \alpha_{e,k}\le s_{j,l}\,\},
+\]
+where $k$ ranges over the jobs of $\tau_i$ of the current and of the
+preceding hyperperiod, with $\alpha_{e,k-n_i}=\alpha_{e,k}-H$. The set is
+never empty: by (S1), the output of $\tau_{i,-1}$ is available at the latest
+at time $0$. For a consumer job of the preceding hyperperiod,
+$\rd_{\mathcal{S}}(e,l-n_j)=\rd_{\mathcal{S}}(e,l)-n_i$, since the schedule
+is periodic. Which producer job a consumer job reads thus depends on the
+start times of the jobs on the schedule.
+
+\paragraph{Cause-effect chains}
+A cause-effect chain $E=(\tau_1\to\tau_2\to\cdots\to\tau_n)$ is a path in
+$G$ with a data-age bound $L_E$. The chains' data-age
+bounds are part of the input. Within a chain we renumber the tasks
+$1,\ldots,n$ and write $e_q$ for the edge $(\tau_q,\tau_{q+1})$; $\tau_1$ is
+the \emph{source} and $\tau_n$ the \emph{sink} of the chain. For a job
+$\tau_{n,l}$ of the sink, tracing backward which job it read, which job that
+job read, and so on, gives its \emph{job chain}
+\[
+    m_n=l,\qquad m_q=\rd_{\mathcal{S}}(e_q,m_{q+1})\quad(q=n-1,\ldots,1).
+\]
+The job chain ends at a source job $\tau_{1,m_1}$, possibly of a preceding
+hyperperiod, and the \emph{data age} of the sink job is
+\[
+    \DA_{\mathcal{S}}(E,l)=f_{n,l}-s_{1,m_1},
+\]
+that is, the time from the start of the source job on whose output the
+result of the sink job depends to the completion of the sink job. The
+requirement for chain $E$ is
+\[
+    \DA_{\mathcal{S}}(E,l)\le L_E\qquad\text{for every sink job }\tau_{n,l}.
+\]
+
+\subsection{Problem Statement}
+\label{subsec:problem}
+
+\emph{Given} the application $G$, the CU to which each task is assigned,
+the system platform, for every flow its route, the transmission time of its frames
+and the queue they use, and for every chain its data-age bound, \emph{find}
+a feasible
+schedule $\mathcal{S}$ of all jobs and frames, and thereby the GCLs, such
+that $\DA_{\mathcal{S}}(E,l)\le L_E$ for every chain $E$ and every sink job
+$\tau_{n,l}$. The next section introduces the
+job-level dependencies by which this decision is made before the schedule
+is constructed.
+
+
+% ============================================================================
+\section{Job-Level Dependencies}
+\label{sec:jld}
+
+By Section~\ref{subsec:da}, the producer job that a consumer job reads, and hence the data age of a sink job, is determined by the schedule. Before a schedule is determined, job-level dependencies (JLDs) impose constraints that requires a consumer job to start only after the output of a designated producer job is available.
+Section~\ref{subsec:jldset} defines job-level dependencies (JLDs) and the JLD set.
+Section~\ref{subsec:daguar} derives from the JLD set alone an upper bound on the data age of every job chains that holds in every feasible schedule realizing the set.
+
+\subsection{JLDs and JLD Sets}
+\label{subsec:jldset}
+
+\begin{definition}[JLD]
+A job-level dependency (JLD) on edge $e=(\tau_i,\tau_j)$ is written
+$\jld{\tau_i}{\tau_j}{k}{l}$, with $-1\le k<n_i$ and $0\le l<n_j$. A
+schedule \emph{realizes} it if consumer job $\tau_{j,l}$ does not start
+before the output of producer job $\tau_{i,k}$ is available to it,
+\[
+    \alpha_{e,k}\le s_{j,l},
+\]
+that is, if $\rd_{\mathcal{S}}(e,l)\ge k$.
+\end{definition}
+
+A JLD thus states that $\tau_{j,l}$ uses the output of $\tau_{i,k}$ or of
+a later job of $\tau_i$. It is enforced as a precedence constraint: on a
+local edge between the two jobs, on a remote edge between the last
+transmission of frame $\phi_{e,k}$ and $\tau_{j,l}$. 
+% The notation is that
+% of Becker et al.~\cite{becker2016rtcsa}, e.g.\ $\jld{A}{B}{1}{0}$ for
+% ``$B_0$ uses the output of $A_1$ or of a later job of $A$''
+% (Figure~\ref{fig:jld}); unlike in~\cite{becker2016rtcsa}, a JLD here
+% constrains the two named jobs only and does not repeat with the period
+% $\operatorname{lcm}(T_i,T_j)$. 
+
+
+\begin{figure}[t]
+    \centering
+    \input{figures/fig_jld.tex}
+    \caption{A JLD on a local edge $A\to B$. Both placements of $B_0$ meet its
+    deadline; the JLD determines which producer job it reads.}
+    \label{fig:jld}
+\end{figure}
+\begin{definition}[JLD set]
+\label{def:jldset}
+A \emph{JLD set} $\Psi$ contains, for every edge $e=(\tau_i,\tau_j)$ and
+every consumer job $\tau_{j,l}$, exactly one JLD
+$\jld{\tau_i}{\tau_j}{k}{l}$. We write $\Psi(e,l)=k$ and call it the
+\emph{entry} of $\Psi$ for $\tau_{j,l}$ on $e$, and require
+$\Psi(e,l)\le\Psi(e,l+1)$. A schedule \emph{realizes} $\Psi$ if it is
+feasible and realizes every JLD in $\Psi$; $\Psi$ is \emph{schedulable} if
+some schedule realizes it.
+\end{definition}
+
+
+The value $k=-1$ states that no constraint is imposed: the output of
+$\tau_{i,-1}$ is available to every job of $\tau_j$ in any case. By the
+two definitions, every schedule $\mathcal{S}$ that realizes $\Psi$
+satisfies, for every edge $e$ and consumer job $\tau_{j,l}$:
+\begin{equation}
+\label{eq:rd-lb}
+    \rd_{\mathcal{S}}(e,l)\ \ge\ \Psi(e,l);
+\end{equation}
+
+
+\subsection{Data-Age Guarantee of a JLD Set}
+\label{subsec:daguar}
+
+A JLD set does not determine which producer job a consumer job reads; that
+is decided by the schedule. It determines the lower bound~\eqref{eq:rd-lb},
+and these bounds are followed backward along a chain
+$E=(\tau_1\to\cdots\to\tau_n)$. Consider a sink job $\tau_{n,l}$. On the
+last edge $e_{n-1}$, $\Psi$ guarantees that $\tau_{n,l}$ reads
+$\tau_{n-1,k_{n-1}}$ or a later job, where $k_{n-1}=\Psi(e_{n-1},l)$. On
+the edge before, $\Psi$ guarantees that $\tau_{n-1,k_{n-1}}$ reads
+$\tau_{n-2,k_{n-2}}$ or a later job, where $k_{n-2}=\Psi(e_{n-2},k_{n-1})$;
+a later job of $\tau_{n-1}$ reads a job of $\tau_{n-2}$ with an index at
+least as large, since $\Psi(e_{n-2},\cdot)$ is non-decreasing. Continuing
+to the source task gives
+\[
+    k_n=l,\qquad k_q=\Psi(e_q,k_{q+1})\quad(q=n-1,\ldots,1).
+\]
+An index may become negative; it then denotes a job of the preceding
+hyperperiod, and $\Psi(e,l-n_j)=\Psi(e,l)-n_i$, as for $\rd_{\mathcal{S}}$.
+The index reached at the source task, $\gamma_\Psi(E,l)=k_1$, is the
+\emph{guaranteed source} of $\tau_{n,l}$: in every schedule that realizes
+$\Psi$, the result of $\tau_{n,l}$ depends on the output of
+$\tau_{1,\gamma_\Psi(E,l)}$ or of a later job of $\tau_1$
+(Lemma~\ref{lem:bound}).
+
+\begin{lemma}[Schedule-independent bound on data age]
+\label{lem:bound}
+If $\mathcal{S}$ realizes $\Psi$, then the job chain of $\tau_{n,l}$ ends
+at the source job $\tau_{1,\gamma_\Psi(E,l)}$ or at a later one, and
+\[
+    \DA_{\mathcal{S}}(E,l)\le d_{n,l}-r_{1,\gamma_\Psi(E,l)},
+\]
+where $r_{1,k}=kT_1$ also for $k<0$.
+\end{lemma}
+
+\begin{proof}
+Let $m_n=l$ and $m_q=\rd_{\mathcal{S}}(e_q,m_{q+1})$ for $q=n-1,\ldots,1$
+be the indices of the jobs actually read in $\mathcal{S}$, that is, the
+job chain of $\tau_{n,l}$ (Section~\ref{subsec:da}); its source job is
+$\tau_{1,m_1}$. The indices $k_q$ are those guaranteed by $\Psi$. We first
+show that the job actually read is never older than the job guaranteed,
+$m_q\ge k_q$ for $q=n,\ldots,1$. For $q=n$ both indices equal $l$. Let
+$q<n$ and assume $m_{q+1}\ge k_{q+1}$. Then
+\begin{align*}
+    m_q &= \rd_{\mathcal{S}}(e_q,m_{q+1})
+        && \text{\small(definition of the job chain)}\\
+        &\ge \Psi(e_q,m_{q+1})
+        && \text{\small(\eqref{eq:rd-lb}, as $\mathcal{S}$ realizes $\Psi$)}\\
+        &\ge \Psi(e_q,k_{q+1})
+        && \text{\small($\Psi(e_q,\cdot)$ non-decreasing, $m_{q+1}\ge k_{q+1}$)}\\
+        &= k_q.
+\end{align*}
+In particular $m_1\ge k_1=\gamma_\Psi(E,l)$: the job chain ends at
+$\tau_{1,\gamma_\Psi(E,l)}$ or at a later source job. For the data age,
+$\DA_{\mathcal{S}}(E,l)=f_{n,l}-s_{1,m_1}$, where $f_{n,l}\le d_{n,l}$ by
+(S1), and $s_{1,m_1}\ge r_{1,m_1}\ge r_{1,\gamma_\Psi(E,l)}$, because a
+job starts at or after its release and release times increase with the job
+index. Hence $\DA_{\mathcal{S}}(E,l)\le d_{n,l}-r_{1,\gamma_\Psi(E,l)}$.
+\end{proof}
+
+The bound depends only on release times and deadlines. Network delays are
+covered because they lie within the interval between the release of the
+source job and the deadline of the sink job.
+
+\begin{definition}[DA-guaranteed]
+A JLD set $\Psi$ is \emph{DA-guaranteed} if, for every chain $E$ and every
+sink job $\tau_{n,l}$,
+\[
+    d_{n,l}-r_{1,\gamma_\Psi(E,l)}<L_E .
+\]
+\end{definition}
+
+By Lemma~\ref{lem:bound}, every schedule that realizes a DA-guaranteed JLD
+set meets every data-age bound. Since $r_{1,k}=kT_1$, the condition is a
+threshold on the guaranteed source:
+\begin{equation}
+\label{eq:threshold}
+    \gamma_\Psi(E,l)\ \ge\ \theta_E(l)
+    :=\left\lfloor\frac{d_{n,l}-L_E}{T_1}\right\rfloor+1.
+\end{equation}
+The threshold may be negative. A sink job whose threshold is met by the
+guaranteed source of the empty JLD set requires no JLD; for a chain of two
+tasks this is the case if and only if $\theta_E(l)\le-1$.
+
+% ============================================================================
+\section{Minimal DA-Guaranteed JLD Sets}
+\label{sec:why-first}
+
+A JLD set decouples the two requirements of the problem. By
+Section~\ref{sec:jld}, whether a JLD set is DA-guaranteed is determined by
+the release times and deadlines of the jobs, and the guarantee holds for
+every schedule that realizes the set. Whether a JLD set is schedulable is a
+feasibility problem under precedence constraints. The effort of any method
+that examines JLD sets is the number of JLD sets examined times the cost
+of deciding the schedulability of one JLD set, and the second factor is
+the cost of an NP-hard problem. This section
+reduces the first factor: we show that only the minimal DA-guaranteed JLD
+sets need to be examined. Section~\ref{sec:check} addresses the second
+factor.
+
+\begin{definition}[Order on JLD sets]
+For JLD sets $\Psi$ and $\Psi'$, we write $\Psi\preceq\Psi'$, and call
+$\Psi'$ \emph{at least as strong} as $\Psi$, if $\Psi(e,l)\le\Psi'(e,l)$
+for every edge $e$ and every consumer job $\tau_{j,l}$ of $e$. The relation
+$\preceq$ is a partial order on JLD sets.
+\end{definition}
+
+\begin{lemma}[Monotonicity of the DA guarantee]
+\label{lem:up}
+Let $\Psi\preceq\Psi'$. If $\Psi$ is DA-guaranteed, then $\Psi'$ is
+DA-guaranteed.
+\end{lemma}
+
+\begin{proof}
+Let $E=(\tau_1\to\cdots\to\tau_n)$ be a chain and $\tau_{n,l}$ a sink job.
+The guaranteed source $\gamma_\Psi(E,l)$ is obtained by applying the
+functions $\Psi(e_{n-1},\cdot),\ldots,\Psi(e_1,\cdot)$ in turn, starting
+from $l$; under $\Psi'$, the functions $\Psi'(e_q,\cdot)$ are applied
+instead. Let $k_q$ and $k'_q$ denote the index obtained after the step for
+edge $e_q$ under $\Psi$ and under $\Psi'$, respectively, with
+$k_n=k'_n=l$. We show $k'_q\ge k_q$ by induction from $q=n-1$ down to
+$1$. If $k'_{q+1}\ge k_{q+1}$, then
+\[
+    k'_q=\Psi'(e_q,k'_{q+1})\ \ge\ \Psi'(e_q,k_{q+1})\ \ge\ \Psi(e_q,k_{q+1})=k_q,
+\]
+where the first inequality holds because $\Psi'(e_q,\cdot)$ is
+non-decreasing and $k'_{q+1}\ge k_{q+1}$, and the second because
+$\Psi\preceq\Psi'$. For $q=1$ this yields
+$\gamma_{\Psi'}(E,l)=k'_1\ge k_1=\gamma_\Psi(E,l)\ge\theta_E(l)$, so that
+$\Psi'$ satisfies~\eqref{eq:threshold} for every chain and every sink job.
+\end{proof}
+
+\begin{lemma}[Monotonicity of schedulability]
+\label{lem:down}
+Let $\Psi\preceq\Psi'$. Every schedule that realizes $\Psi'$ also realizes
+$\Psi$. In particular, if $\Psi'$ is schedulable, then $\Psi$ is
+schedulable.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{S}$ realize $\Psi'$. By~\eqref{eq:rd-lb} and
+$\Psi\preceq\Psi'$, $\rd_{\mathcal{S}}(e,l)\ge\Psi'(e,l)\ge\Psi(e,l)$ for
+every edge $e$ and every consumer job $\tau_{j,l}$. Hence for every JLD
+$\jld{\tau_i}{\tau_j}{k}{l}\in\Psi$, $\rd_{\mathcal{S}}(e,l)\ge k$, that
+is, $\mathcal{S}$ realizes it. Hence
+$\mathcal{S}$ realizes $\Psi$.
+\end{proof}
+
+\begin{definition}[Minimal DA-guaranteed JLD set]
+\label{def:minimal}
+A DA-guaranteed JLD set $\Psi$ is \emph{minimal} if there is no
+DA-guaranteed JLD set $\Psi'\ne\Psi$ with $\Psi'\preceq\Psi$.
+\end{definition}
+
+\begin{theorem}[Minimal DA-guaranteed sets suffice]
+\label{thm:minimal}
+There exists a JLD set that is DA-guaranteed and schedulable if and only
+if there exists a minimal DA-guaranteed JLD set that is schedulable.
+\end{theorem}
+
+\begin{proof}
+A minimal DA-guaranteed JLD set that is schedulable is in particular a
+DA-guaranteed and schedulable JLD set. Conversely, let $\Psi'$ be
+DA-guaranteed and schedulable. Since the JLD sets are finitely many and
+$\preceq$ is a partial order, there exists a minimal DA-guaranteed JLD set
+$\Psi$ with $\Psi\preceq\Psi'$, and $\Psi$ is schedulable by
+Lemma~\ref{lem:down}.
+\end{proof}
+
+\begin{corollary}[Rejection propagates upward]
+\label{cor:reject}
+If a JLD set $\Psi$ is not schedulable, then no JLD set $\Psi'$ with
+$\Psi\preceq\Psi'$ is schedulable. In particular, if no minimal
+DA-guaranteed JLD set is schedulable, then no DA-guaranteed JLD set is
+schedulable.
+\end{corollary}
+
+\begin{proof}
+The first statement is the contrapositive of Lemma~\ref{lem:down}; the
+second follows from Theorem~\ref{thm:minimal}.
+\end{proof}
+
+\paragraph{Scope}
+The decomposition is conservative: a JLD set that is not DA-guaranteed may
+nevertheless satisfy every data-age bound under some particular schedule.
+Such solutions are outside the scope of the method. In return, every
+solution the method returns satisfies the data-age bounds under every
+schedule that realizes its JLD set.
+
+% ============================================================================
+\section{Methodology}
+\label{sec:method}
+
+The input of the method is the application, the platform and the chains
+with their data-age bounds (Section~\ref{subsec:problem}); its output is a
+DA-guaranteed JLD set together with a feasible schedule that realizes it,
+so that every data-age bound is met (Lemma~\ref{lem:bound}), or the
+statement that no DA-guaranteed JLD set is schedulable.
+Section~\ref{subsec:construct} constructs the minimal DA-guaranteed JLD
+sets one JLD at a time, and Section~\ref{sec:check} presents the check
+that rejects partial JLD sets whose JLDs cannot be scheduled together.
+The constructed sets that the check does not reject are passed, in turn,
+to an exact scheduler for constraints (S1)--(S4) and the JLDs of the set,
+with the windows of the timing table (Section~\ref{sec:check}) as the
+domains of the start times; the first schedule found is returned together
+with the GCLs derived from it (Section~\ref{subsec:schedule}).
+Section~\ref{subsec:overview} states the correctness of the method.
+
+\subsection{Constructing the Minimal DA-Guaranteed JLD Sets}
+\label{subsec:construct}
+
+By Eq.~\eqref{eq:threshold}, a JLD set $\Psi$ is DA-guaranteed if and
+only if, for every chain $E$ and every sink job $\tau_{n,l}$,
+\begin{equation}
+\label{eq:goal}
+    \gamma_\Psi(E,l)\ \ge\ \theta_E(l).
+\end{equation}
+For a given $\Psi$, $\gamma_\Psi(E,l)$ is the index of the source job at
+the end of the path that starts at $\tau_{n,l}$ and follows the entries
+of $\Psi$: $\tau_{n,l}$ is assigned $\tau_{n-1,k_{n-1}}$ with
+$k_{n-1}=\Psi(e_{n-1},l)$, that job is assigned $\tau_{n-2,k_{n-2}}$ with
+$k_{n-2}=\Psi(e_{n-2},k_{n-1})$, and so on (Section~\ref{sec:jld}). The
+construction of a DA-guaranteed $\Psi$ therefore decides the entries
+from the sink task toward the source task: the entry of a consumer job
+determines the next job on the path, and \eqref{eq:goal} requires the
+path to end at a source job with index at least $\theta_E(l)$. We say
+that every job on the path of $\tau_{n,l}$ \emph{carries the requirement}
+$\theta_E(l)$, and write $\mathrm{req}_E(\tau_{q,k})$ for the largest
+requirement that $\tau_{q,k}$ carries in chain $E$; a job carries one
+requirement per chain through it. If an entry is $-1$, the path
+continues at the last job of $\tau_{q-1}$ in the preceding hyperperiod;
+since JLDs are placed on jobs of the current hyperperiod only, the
+requirement $\theta$ on that job is restated as the requirement
+$\theta+n_1$ on $\tau_{q-1,n_{q-1}-1}$ of the current hyperperiod.
+
+When constructing a minimal DA-guaranteed JLD set, entries are chosen for
+one consumer job at a time, from the sink task of a chain toward its
+source task and, within a task, in increasing job index. In this order, a job
+receives requirements only from jobs whose entries are already determined, so that
+$\mathrm{req}_E(\tau_{q,k})$ is final when the entry $\Psi(e,k)$ of
+$\tau_{q,k}$ on the chain edge $e=(\tau_{q-1},\tau_q)$ is chosen, and the
+entry $\Psi(e,k-1)$ of $\tau_{q,k-1}$ on the same edge is already known.
+By Definition~\ref{def:jldset}, $\Psi(e,k-1)$ is the smallest value that
+$\Psi(e,k)$ may take; for $k=0$ the smallest value is $-1$, and we write
+$\Psi(e,-1)=-1$ for it in this section. Choosing $\Psi(e,k)=\Psi(e,k-1)$
+adds no further constraint for $\tau_{q,k}$. In the remainder of
+this section, the entry of a job always refers to the edge $e$ of the
+chain under consideration.
+
+\paragraph{Candidates}
+Two conditions restrict the entries worth considering for any consumer job $\tau_{q,k}$.
+First, the JLD $\jld{\tau_{q-1}}{\tau_q}{k'}{k}$ must be realizable by some
+feasible schedule, since otherwise every JLD set containing it is
+unschedulable. The JLD requires $\tau_{q,k}$ to start after the output of
+$\tau_{q-1,k'}$  is realizable if and only if the earliest
+instant at $\tau_{q-1,k'}$' output can be available is not later than the
+latest instant at which $\tau_{q,k}$ can start. The latter is
+$d_{q,k}-C_q$ by (S1). The former is the earliest completion of
+$\tau_{q-1,k'}$ on a local edge and, on a remote edge, the earliest
+completion of the transmission of its frame over all links of the route,
+one link after the other (S3). The \emph{timing table} introduced next
+computes these instants for all jobs and frames; the check of
+Section~\ref{sec:check} uses it as well.
+
+Let $\mathcal{A}$ denote the set of \emph{activities}
+(Section~\ref{subsec:schedule}): the jobs of all tasks and, for every frame
+$\phi_{e,k}$ and every link $\lambda$ of its route, the transmission of
+$\phi_{e,k}$ on $\lambda$, denoted $\phi^{\lambda}_{e,k}$. The
+\emph{duration} $\delta(v)$ of an activity $v$ is the execution time of a
+job or the transmission time of a frame. Constraints (S1) and (S3) impose
+on every feasible schedule that (a) job $\tau_{i,k}$ starts within
+$[r_{i,k},\,d_{i,k}-C_i]$, and $\tau_{i,k+1}$ starts after $\tau_{i,k}$ has
+completed; (b) every frame transmission starts within $[0,H]$, the
+transmission on the last link of the route within $[0,\,H-c_e]$, the
+transmission on the first link starts after the producer job has
+completed, and the transmission on every further link after the
+transmission on the preceding link has completed; (c) on every link, the
+frames of a flow are transmitted in index order. The timing table
+records these facts as a window $[\est(v),\lst(v)]$ of start times for
+every activity $v\in\mathcal{A}$ and a set $P$ of \emph{precedence
+constraints}, where a precedence constraint is an ordered pair $(u,v)$
+stating that $v$ must start after $u$ has completed under any feasible schedule following the
+windows specified in the current 
+timing table, $s_v\ge s_u+\delta(u)$.
+Initially, the windows are the intervals in (a)--(b) and $P$ contains
+exactly the pairs in (a)--(c). \emph{Propagation} tightens the windows
+until a fixpoint is reached: for every $(u,v)\in P$,
+$\est(v)\leftarrow\max\{\est(v),\est(u)+\delta(u)\}$ and
+$\lst(u)\leftarrow\min\{\lst(u),\lst(v)-\delta(u)\}$. Thereafter,
+$\est(v)$ and $\lst(v)$ are the earliest and the latest start time of $v$
+in any schedule that satisfies $P$; if some window is empty, no such
+schedule exists, and the table is called \emph{inconsistent}. The order
+of two activities whose windows overlap is known only if $P$ contains a
+constraint between them.
+
+Let $\underline{\alpha}_{e,k'}$ denote the earliest availability of the
+output of $\tau_{q-1,k'}$ according to the table without JLDs:
+$\underline{\alpha}_{e,k'}=\est(\tau_{q-1,k'})+C_{q-1}$ on a local edge
+and $\underline{\alpha}_{e,k'}=\est(\phi^{\lambda_{h_e}}_{e,k'})+c_e$ on a
+remote edge, where $\lambda_{h_e}$ is the last link of the route; for
+the last job of the preceding hyperperiod,
+$\underline{\alpha}_{e,-1}=\underline{\alpha}_{e,n_{q-1}-1}-H\le 0$. The
+values of the entry $\Psi(e,k)$ that are realizable are
+\begin{equation}
+\label{eq:follows}
+    \Follows(e,k)=\{-1\le k'<n_{q-1}\mid
+    \underline{\alpha}_{e,k'}\le\lst(\tau_{q,k})\};
+\end{equation}
+the value $-1$ imposes no constraint and is always realizable. An entry
+is \emph{admissible} if it lies in $\Follows(e,k)$, and a JLD set is
+admissible if all its entries are; every schedulable JLD set is
+admissible. Since $\underline{\alpha}_{e,k'}$ is non-decreasing in $k'$,
+$\Follows(e,k)=\{-1,0,\ldots,m\}$ for some $m\ge-1$, denoted
+$\max\Follows(e,k)$. The $\Follows$ relation of Becker et al.~\cite{becker2016rtcsa} additionally
+requires that the output of $\tau_{q-1,k'}$ is not overwritten before the
+earliest start of $\tau_{q,k}$; this is not needed here, because by
+Lemma~\ref{lem:down} a JLD with an older producer job is realized by
+every schedule that realizes a JLD with a more recent one.
+
+If $\Psi(e,k)=k'$, then $\tau_{q-1,k'}$ carries the requirement
+of $\tau_{q,k}$ and must be able to meet it; otherwise the candidate leads
+to no DA-guaranteed set. Let
+$\mathrm{reach}_E(\tau_{q,k})$ denote the freshest guaranteed source of
+$\tau_{q,k}$ in chain $E$ under any admissible JLD set. Since the
+guaranteed source is non-decreasing in the entry (Lemma~\ref{lem:up}), the entry
+is largest for the freshest admissible entry:
+\begin{align*}
+    \mathrm{reach}_E(\tau_{1,k})&=k,\\
+    \mathrm{reach}_E(\tau_{q,k})&=\mathrm{reach}_E\bigl(\tau_{q-1,\max\Follows(e_{q-1},k)}\bigr)
+    \quad(q\ge 2),
+\end{align*}
+and $\mathrm{reach}_E(\tau_{q,k})=\mathrm{reach}_E(\tau_{q,k+n_q})-n_1$ for
+$k<0$. If $\theta_E(l)>\mathrm{reach}_E(\tau_{n,l})$ for some sink job, no
+admissible JLD set is DA-guaranteed, hence no DA-guaranteed JLD set is
+schedulable. The \emph{candidates} for $\Psi(e,k)$ are the values
+$k'\in\Follows(e,k)$ with $k'\ge\Psi(e,k-1)$ and
+$\mathrm{reach}_E(\tau_{q-1,k'})\ge\mathrm{req}_E(\tau_{q,k})$ for every
+chain $E$ through $e$.
+
+\paragraph{Choice}
+The construction algorithm needs to output every minimal DA-guaranteed JLD set
+(Proposition~\ref{prop:construct}). We use the following criterion to check if a JLD set $\Psi$ is minimal: 
+if decreasing one entry of $\Psi$, with all other entries unchanged, yields a
+DA-guaranteed JLD set, then $\Psi$ is not a minimal DA-guaranteed JLD set.
+(Definition~\ref{def:minimal}). Three cases arise when determining an entry $\Psi(e,k)$:
+\begin{enumerate}
+    \item[(i)] The requirement is met with $\Psi(e,k)=\Psi(e,k-1)$: the path from
+    $\tau_{q,k}$ under the entries decided so far, with every entry not yet
+    chosen at the smallest value it may take, ends at a source job with index at least
+    $\mathrm{req}_E(\tau_{q,k})$ for every chain $E$ through $e$. Then
+    $\Psi(e,k)=\Psi(e,k-1)$, and no other candidate is explored. Entries not
+    yet chosen can only increase later, which preserves the requirement by
+    Lemma~\ref{lem:up}. Hence, in every completed set obtained with a
+    candidate $k'>\Psi(e,k-1)$, decreasing $\Psi(e,k)$ to $\Psi(e,k-1)$
+    yields a
+    DA-guaranteed set: the requirements of $\tau_{q,k}$ remain met, and
+    the requirements of all sink jobs whose paths pass through
+    $\tau_{q,k}$ are contained in them. Such a set is therefore not
+    minimal.
+    \item[(ii)] The requirement is not met with $\Psi(e,k)=\Psi(e,k-1)$, and $\tau_{q-1}$ is
+    the source task. Then the entry is the smallest candidate. A job of
+    the source task passes no requirement on, so that the candidates
+    differ only in $\Psi(e,k)$; decreasing it to the
+    smallest candidate, whose index meets the requirement, yields a
+    DA-guaranteed set, and every larger candidate yields a non-minimal
+    set.
+    \item[(iii)] The requirement is not met with $\Psi(e,k)=\Psi(e,k-1)$, and
+    $\tau_{q-1}$ is an intermediate task. Then the construction branches:
+    for every candidate $k'$, in increasing order, a separate JLD set is
+    built in which $\Psi(e,k)=k'$, $\tau_{q-1,k'}$ carries the requirements
+    of $\tau_{q,k}$, and the remaining entries are chosen by the same
+    rules. No candidate can be omitted: with the candidate $k'$, the JLDs
+    that meet the requirement are placed on $\tau_{q-1,k'}$ and its
+    predecessors, so that the sets built for different candidates differ
+    in several entries; at the time of
+    branching, none of them can be shown to be non-minimal. Whether a
+    constructed set is minimal is decided afterwards by the minimality
+    test of Lemma~\ref{lem:mintest}.
+\end{enumerate}
+
+After every added JLD, the schedulability check of
+Section~\ref{sec:check} is invoked. Let $\Psi_0$ denote the entries chosen
+before $\tau_{q,k}$, and let $k'_1<k'_2<\cdots$ be the candidates of
+$\tau_{q,k}$. Trying the candidate $k'_i$ means adding the entry
+$\Psi(e,k)=k'_i$ to $\Psi_0$ and checking the result. If the check
+rejects $\Psi_0$ with $\Psi(e,k)=k'_i$, then for every $j>i$ the set
+$\Psi_0$ with $\Psi(e,k)=k'_j$ has the same entries except a larger one
+for $\tau_{q,k}$; it is at least as strong and therefore unschedulable as
+well (Corollary~\ref{cor:reject}). Hence the candidates
+$k'_{i+1},k'_{i+2},\ldots$ are not tried.
+
+\paragraph{Constructed sets}
+Every constructed set is DA-guaranteed, since every requirement is passed
+along the chosen entries to a source job that meets it. It is not
+necessarily minimal: in case~(iii), the entries chosen later for the
+jobs of $\tau_{q-1}$ may meet the requirement also through
+$\tau_{q-1,k'-1}$, which cannot be known when $\tau_{q,k}$ is decided. The
+following lemma decides minimality once a JLD set is fully constructed; sets that
+fail the test are discarded. 
+
+\begin{lemma}[Minimality test]
+\label{lem:mintest}
+A DA-guaranteed JLD set $\Psi$ is minimal if and only if no JLD set
+obtained from $\Psi$ by decreasing a single entry by one is
+DA-guaranteed.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\Psi$ is not minimal, and let $\Psi'\ne\Psi$ be a
+DA-guaranteed JLD set with $\Psi'\preceq\Psi$. Choose an edge $e$ on
+which $\Psi'$ and $\Psi$ differ and the smallest index $l$ with
+$\Psi'(e,l)<\Psi(e,l)$, and let $\Psi^{-}$ be obtained from $\Psi$ by
+decreasing $\Psi(e,l)$ by one. Then $\Psi^{-}$ is a JLD set and
+$\Psi'\preceq\Psi^{-}\preceq\Psi$; hence $\Psi^{-}$ is DA-guaranteed by
+Lemma~\ref{lem:up}. The converse implication holds by
+Definition~\ref{def:minimal}.
+\end{proof}
+
+Algorithm~\ref{alg:generate} states the construction: a depth-first
+search over the consumer jobs in the order given above, in which every
+job is given its entry according to the three cases, the check is
+invoked after every added JLD, and the sets completed are subjected to
+the minimality test.
+
+\begin{algorithm}[t]
+\caption{\textsc{Generate}: enumeration of the minimal DA-guaranteed JLD sets}
+\label{alg:generate}
+\KwIn{the chains $E$ with their thresholds $\theta_E(l)$; $\Follows$ and
+  $\mathrm{reach}_E$; the timing table without JLDs}
+\KwOut{$\mathit{OUT}$: the JLD sets of Proposition~\ref{prop:construct}}
+$\Psi(e,l)\gets-1$ for every edge $e$ and consumer job $l$;
+  $\mathit{OUT}\gets\emptyset$\;
+$\mathrm{req}_E(\tau_{n,l})\gets\theta_E(l)$ for every chain $E$ and sink job
+  $\tau_{n,l}$; every other requirement $\gets-\infty$\;
+$\mathit{JOBS}\gets$ the consumer jobs of all chains in the order of decision
+  (Section~\ref{subsec:construct}), each job listed once\;
+\Search{$1$}\;
+remove from $\mathit{OUT}$ every set that fails the test of
+  Lemma~\ref{lem:mintest}\;
+\BlankLine
+\Proc(\Comment*[f]{$i$: position in $\mathit{JOBS}$}){\Search{$i$}}{
+  \If{$i>|\mathit{JOBS}|$}{add a copy of $\Psi$ to $\mathit{OUT}$; \Return{}}
+  $j=\tau_{q,k}\gets\mathit{JOBS}[i]$;\quad $e\gets(\tau_{q-1},\tau_q)$
+    \Comment*[r]{$\Psi(e,-1)=-1$}
+  \If(\Comment*[f]{case (i)}){with $\Psi(e,k)=\Psi(e,k-1)$, the guaranteed
+    source of $j$ is at least $\mathrm{req}_E(j)$ for every chain $E$
+    through $e$}{
+     $\Psi(e,k)\gets\Psi(e,k-1)$; \Search{$i+1$}; \Return{}
+  }
+  \ForAll(\Comment*[f]{cases (ii) and (iii)}){candidates $k'$ of $j$
+    (Section~\ref{subsec:construct}) in increasing order}{
+     $\Psi(e,k)\gets k'$\;
+     \If(\Comment*[f]{larger $k'$ yield stronger sets (Corollary~\ref{cor:reject})}){$k'>\Psi(e,k-1)$ \textnormal{\textbf{and}} \Check{$\Psi$} rejects}{
+        $\Psi(e,k)\gets\Psi(e,k-1)$; \Return{}
+     }
+     pass $\mathrm{req}_E(j)$ to $\tau_{q-1,k'}$ for every chain $E$ through
+       $e$, keeping the maximum
+       \Comment*[r]{to $\tau_{q-1,n_{q-1}-1}$ with $\mathrm{req}_E(j)+n_1$ if $k'=-1$}
+     \Search{$i+1$}\;
+     undo the passing of requirements; $\Psi(e,k)\gets\Psi(e,k-1)$\;
+     \If(\Comment*[f]{case (ii)}){$\tau_{q-1}$ is the source task of every
+       chain through $e$}{\Return{}}
+  }
+}
+\end{algorithm}
+
+\subsection{The Schedulability Check}
+\label{sec:check}
+
+The windows of the timing table without JLDs (Section~\ref{subsec:construct})
+contain the start times that every feasible schedule admits, independently
+of the data-age bounds. The set $P$ of precedence constraints records
+every order between two activities that is known to hold in every
+schedule under consideration: initially the dependencies of (S1) and
+(S3), then the added JLDs, and finally the orders derived by the two
+rules below. A JLD $\jld{\tau_i}{\tau_j}{k}{l}$ adds the constraint
+$(\phi^{\lambda_{h_e}}_{e,k},\tau_{j,l})$ on a remote edge and
+$(\tau_{i,k},\tau_{j,l})$ on a local edge, and propagation narrows the
+windows accordingly: $\tau_{j,l}$ can no longer start before the output's earliest 
+arrival time, and $\tau_{i,k}$ or the transmissions of $\phi_{e,k}$ can
+no longer complete after $\tau_{j,l}$'s latest start time. Narrower windows have
+two further consequences. First,
+a link transmits one frame at a time and a CU executes one job at a time
+(S2); when the windows of the activities on a resource are narrow, some
+pairs of them can be executed in only one order under every schedule, and
+this order narrows the windows further. Second, if such a pair
+consists of two frames in the same queue, the FIFO queues of TSN (S4)
+impose the same order on every port that the two frames share, which
+narrows the windows on those links as well. The schedulability check adds the
+constraint of the new JLD, propagates, and applies the two rules until
+the table no longer changes. If a window becomes empty, no schedule
+satisfies all constraints, and the partial JLD set is rejected.
+
+The check is invoked after every added JLD, on the partial JLD set, and
+answers ``certainly not schedulable'' or ``not rejected''. A rejected
+partial set is abandoned together with every JLD set that contains it,
+since such a set is at least as strong as the partial set
+(Corollary~\ref{cor:reject}). A JLD set that is not rejected is not thereby
+known to be schedulable; the exact scheduler decides this in the end.
+
+\paragraph{Rule 1: orders forced on a resource}
+Let $R$ be a \emph{resource}, a directed link or a CU, and
+$\mathcal{A}_R\subseteq\mathcal{A}$ the activities assigned to it: all
+transmissions on the link, regardless of the queues of the frames, or all
+jobs executed on the CU. By (S2), the activities in $\mathcal{A}_R$ are
+executed one after the other. Rule 1 considers every order in which they
+can be executed one after the other such that every start time lies
+within its window and every constraint in $P$ between two of them holds.
+If there is no such order, the table is inconsistent. Otherwise, the
+window of every activity is narrowed to the start times it can have in
+some such order, that is, its earliest start becomes the earliest start
+it has in any of these orders and its latest start the latest in any of these orders
+; and for
+every pair of activities whose order is the same in all of these orders,
+that order is added to $P$ as a constraint. 
+
+\paragraph{Rule 2: queue order equals arrival order}
+On a free-order network, an order of two frames forced on one link says
+nothing about other links. On TSN, the order of two frames in the same
+queue is the order of their arrival at the switch and is the same on
+every port they share (S4); an order forced on one port therefore holds
+on the other shared ports as well, where it narrows the windows further.
+Let $x$ and $y$ be two frames that use the same queue on a
+common sequence of switch ports $p_1,\ldots,p_m$, let $w$ be the switch of
+$p_1$, and let the \emph{arrival} of a frame at $w$ be the completion of
+its transmission on its link into $w$, whose window yields an earliest
+and a latest arrival. (a)~If the latest arrival of $x$ at $w$ is earlier
+than the earliest arrival of $y$, then $x$ precedes $y$ on $p_1$: the
+constraint $(x,y)$ between their transmissions on $p_1$ is added to $P$.
+(b)~If $P$ states that $x$ precedes $y$ on one of $p_1,\ldots,p_m$, then
+$x$ precedes $y$ on all of them; the missing constraints are added.
+(c)~If $x$ and $y$ are sent by the same ECU over the same link into
+$w$, then their order on that link and their order on $p_1$ coincide:
+whichever of the two is known is added for the other. Part~(c) is not
+covered by (b), since the sending port of an ECU has no queue and is not
+among $p_1,\ldots,p_m$; it holds because the link transmits one frame at
+a time, so that the order of transmission on the link is the order of
+arrival at $w$ and, by (S4), the order in the queue. Frames in different
+queues are not subject to Rule 2, since the GCL is part of the output and
+either queue may be served first.
+
+
+Windows are shared by the whole table and affect other resources through
+propagation; an order is a property of one resource and is transferred
+to another resource only by Rule 2. Algorithm~\ref{alg:check} states the
+complete check; since all previously added JLDs are already in the
+table, only the constraint of the most recent one has to be added.
+
+\begin{algorithm}[t]
+\caption{\textsc{Check}: a sound test for the unschedulability of a JLD set}
+\label{alg:check}
+\KwIn{the timing table, windows $[\est(v),\lst(v)]$ for $v\in\mathcal{A}$
+  and the set $P$, with the JLDs of $\Psi$ except the most recently added
+  one}
+\KwOut{``certainly not schedulable'' or ``not rejected''}
+add the constraint of the most recently added JLD to $P$; \Propagate{}\;
+\lIf{the table is inconsistent}{\Return{``certainly not schedulable''}}
+\Repeat{\textnormal{not} $\mathit{changed}$}{
+  $\mathit{changed}\gets\mathbf{false}$\;
+  \ForAll(\Comment*[f]{Rule 1}){resources $R$}{
+     $\mathit{ORDERS}\gets$ every order in which the activities in
+       $\mathcal{A}_R$ can be executed one after the other such that every
+       start time lies in its window and every constraint in $P$ between
+       two of them holds\;
+     \lIf{$\mathit{ORDERS}=\emptyset$}{\Return{``certainly not schedulable''}}
+     for every $v\in\mathcal{A}_R$: $\est(v)\gets$ the earliest start of $v$
+       in any order in $\mathit{ORDERS}$, $\lst(v)\gets$ the latest\;
+     for every $u,v\in\mathcal{A}_R$ with $u$ before $v$ in every order in
+       $\mathit{ORDERS}$: add $(u,v)$ to $P$\;
+     \lIf{a window or $P$ changed}{$\mathit{changed}\gets\mathbf{true}$;
+       \Propagate{}}
+  }
+  \ForAll(\Comment*[f]{Rule 2}){frames $x,y$ of different flows in the same
+    queue}{
+     (a) \lIf{the latest arrival of $x$ at the switch of their first common
+       port $p_1$ is earlier than the earliest arrival of $y$}{add $(x,y)$
+       on $p_1$ to $P$}
+     (b) \lIf{$(x,y)$ on some common port is in $P$}{add $(x,y)$ on every
+       common port $p_1,\ldots,p_m$ to $P$}
+     (c) \lIf{$x$ and $y$ are sent by the same ECU over the same link into
+       the switch of $p_1$ and $(x,y)$ on that link or on $p_1$ is in
+       $P$}{add the other to $P$}
+     \lIf{$P$ changed}{$\mathit{changed}\gets\mathbf{true}$; \Propagate{}}
+  }
+  \lIf{the table is inconsistent}{\Return{``certainly not schedulable''}}
+}
+\Return{``not rejected''}\;
+\BlankLine
+\Proc{\Propagate{}}{
+  \Repeat{no window changes}{
+    \ForEach{$(u,v)\in P$}{
+      $\est(v)\gets\max\{\est(v),\est(u)+\delta(u)\}$;\quad
+      $\lst(u)\gets\min\{\lst(u),\lst(v)-\delta(u)\}$\;
+    }
+  }
+}
+\end{algorithm}
+
+\begin{theorem}[Soundness]
+\label{thm:sound}
+If the check rejects a JLD set, then the set is not schedulable.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Every window and every constraint in the table is satisfied by every
+schedule that realizes the JLD set: this holds for the initial table by
+(S1) and (S3) and for the constraints of the JLDs by the definition of
+realization, and propagation preserves it. For Rule 1, a feasible schedule executes the activities of a resource in
+one of the orders considered, by (S2); its start times lie within the
+narrowed windows, and every pair ordered alike in all of these orders is
+ordered so in the schedule. Rule 2 restates (S4); part~(c) combines
+(S4) with (S2) on the common incoming link. An inconsistent table
+therefore contradicts the existence of a realizing schedule.
+\end{proof}
+
+The check is not complete. Rule 1 examines one resource at a time, and
+the only information one resource conveys to the others is a window per
+activity: when a resource admits several orders, the window of an
+activity is the union of its start times over all of them, and the
+information as to which start times are attained in the same order is
+lost. A JLD set that fits on every resource separately but on no
+combination of orders is therefore not rejected. Detecting such cases
+requires fixing an order on one resource and following its consequences
+on the others, which amounts to search; one level of search (assuming one
+order for one undecided pair, applying the rules, and rejecting if both
+orders lead to an inconsistent table) detects some of these cases. An
+unschedulable set that is not rejected is not accepted erroneously, since
+the exact scheduler finds no schedule for it; incompleteness costs
+computation time, not correctness.
+
+\subsection{Correctness}
+\label{subsec:overview}
+
+\begin{proposition}[Output of the construction]
+\label{prop:construct}
+Every JLD set in $\mathit{OUT}$ is a minimal DA-guaranteed JLD set.
+Conversely, every admissible minimal DA-guaranteed JLD set is either in
+$\mathit{OUT}$ or unschedulable.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+The first statement holds by Section~\ref{subsec:construct} and
+Lemma~\ref{lem:mintest}. For the second, let $\Psi^\ast$ be an
+admissible minimal DA-guaranteed JLD set, and follow the decisions of
+Algorithm~\ref{alg:generate} with the entries of $\Psi^\ast$. At every
+job, the entry of $\Psi^\ast$ is among the candidates considered: in
+cases~(i) and~(ii), any other entry would make $\Psi^\ast$ non-minimal;
+in case~(iii), the entry of $\Psi^\ast$ meets the requirement through a
+job of $\tau_{q-1}$ and therefore satisfies the condition on
+$\mathrm{reach}_E$. The branch that follows $\Psi^\ast$ is abandoned only
+if the check rejects a JLD set $\Psi\preceq\Psi^\ast$, in which case
+$\Psi^\ast$ is unschedulable by Corollary~\ref{cor:reject}.
+\end{proof}
+
+Together with Theorem~\ref{thm:minimal}, Proposition~\ref{prop:construct}
+yields the correctness of the method: if any DA-guaranteed JLD set is
+schedulable, then some set in $\mathit{OUT}$ is schedulable, and the exact
+scheduler finds a schedule for it. For a chain of two tasks, case~(iii)
+never arises and $\mathit{OUT}$ contains exactly one set; for longer
+chains the number of minimal DA-guaranteed JLD sets grows, in the worst
+case, exponentially with the length of the chain, since the requirement of
+a sink job can be met through different jobs of every intermediate task.
+
+% ============================================================================
+\section{Preliminary Evaluation}
+\label{sec:eval}
+
+% ============================================================================
+% ============================================================================
+\section{Conclusion and Future Works}
+\label{sec:conclusion}
+
+
+
+
+% ============================================================================
+% Entries verified against Crossref / publisher records on 2026-10-11.
+\begin{thebibliography}{99}
+
+\bibitem{becker2016rtcsa}
+M.~Becker, D.~Dasari, S.~Mubeen, M.~Behnam, and T.~Nolte.
+\newblock Synthesizing job-level dependencies for automotive multi-rate
+effect chains.
+\newblock In \emph{IEEE Int.\ Conf.\ on Embedded and Real-Time Computing
+Systems and Applications (RTCSA)}, pages 159--169, 2016.
+
+\bibitem{becker2017jsa}
+M.~Becker, D.~Dasari, S.~Mubeen, M.~Behnam, and T.~Nolte.
+\newblock End-to-end timing analysis of cause-effect chains in automotive
+embedded systems.
+\newblock \emph{Journal of Systems Architecture}, 80:104--113, 2017.
+
+\bibitem{verucchi2020rtas}
+M.~Verucchi, M.~Theile, M.~Caccamo, and M.~Bertogna.
+\newblock Latency-aware generation of single-rate DAGs from multi-rate task
+sets.
+\newblock In \emph{IEEE Real-Time and Embedded Technology and Applications
+Symposium (RTAS)}, pages 226--238, 2020.
+
+\bibitem{craciunas2016rtns}
+S.~S. Craciunas, R.~Serna~Oliver, M.~Chmel\'{\i}k, and W.~Steiner.
+\newblock Scheduling real-time communication in IEEE 802.1Qbv Time
+Sensitive Networks.
+\newblock In \emph{Int.\ Conf.\ on Real-Time Networks and Systems (RTNS)},
+pages 183--192, 2016.
+
+\bibitem{craciunas2016rts}
+S.~S. Craciunas and R.~Serna~Oliver.
+\newblock Combined task- and network-level scheduling for distributed
+time-triggered systems.
+\newblock \emph{Real-Time Systems}, 52(2):161--200, 2016.
+
+\bibitem{durr2016rtns}
+F.~D\"urr and N.~G. Nayak.
+\newblock No-wait packet scheduling for IEEE Time-Sensitive Networks (TSN).
+\newblock In \emph{Int.\ Conf.\ on Real-Time Networks and Systems (RTNS)},
+pages 203--212, 2016.
+
+\bibitem{ieee8021qbv}
+IEEE.
+\newblock IEEE Std 802.1Qbv-2015: Enhancements for scheduled traffic.
+\newblock 2015.
+
+\bibitem{ieee8021as}
+IEEE.
+\newblock IEEE Std 802.1AS-2020: Timing and synchronization for
+time-sensitive applications.
+\newblock 2020.
+
+\bibitem{feiertag2008}
+N.~Feiertag, K.~Richter, J.~Nordlander, and J.~Jonsson.
+\newblock A compositional framework for end-to-end path delay calculation
+of automotive systems under different path semantics.
+\newblock In \emph{Workshop on Compositional Theory and Technology for
+Real-Time Embedded Systems (CRTS)}, 2008.
+
+\bibitem{durr2019tecs}
+M.~D\"urr, G.~von~der Br\"uggen, K.-H. Chen, and J.-J. Chen.
+\newblock End-to-end timing analysis of sporadic cause-effect chains in
+distributed systems.
+\newblock \emph{ACM Trans.\ on Embedded Computing Systems}, 18(5s):58:1--58:24,
+2019.
+
+\bibitem{gunzel2021rtas}
+M.~G\"unzel, K.-H. Chen, N.~Ueter, G.~von~der Br\"uggen, M.~D\"urr, and
+J.-J. Chen.
+\newblock Timing analysis of asynchronized distributed cause-effect chains.
+\newblock In \emph{IEEE Real-Time and Embedded Technology and Applications
+Symposium (RTAS)}, pages 40--52, 2021.
+
+\bibitem{gunzel2023ecrts}
+M.~G\"unzel, H.~Teper, K.-H. Chen, G.~von~der Br\"uggen, and J.-J. Chen.
+\newblock On the equivalence of maximum reaction time and maximum data age
+for cause-effect chains.
+\newblock In \emph{Euromicro Conf.\ on Real-Time Systems (ECRTS)}, volume 262
+of \emph{LIPIcs}, pages 10:1--10:22, 2023.
+
+\bibitem{gunzel2024tutorial}
+M.~G\"unzel, H.~Teper, G.~von~der Br\"uggen, and J.-J. Chen.
+\newblock End-to-end latency of cause-effect chains: A tutorial.
+\newblock \emph{ACM Trans.\ on Embedded Computing Systems}, 24(1):22:1--22:18,
+2024.
+
+\bibitem{autosar}
+AUTOSAR.
+\newblock Specification of RTE Software, AUTOSAR Classic Platform,
+document identification no.\ 84.
+\newblock Release R23-11, 2023.
+
+
+\bibitem{craciunas2026gnn}
+S.~S. Craciunas, C.~Hakert, J.-J. Chen, Z.~Hanz\'alek, and P.~Pop.
+\newblock Schedulable job-level dependencies for cause-effect chains via graph
+neural networks.
+\newblock arXiv:2607.02624, 2026.
+
+\bibitem{klaus2021rtas}
+T.~Klaus, M.~Becker, W.~Schr\"oder-Preikschat, and P.~Ulbrich.
+\newblock Constrained data-age with job-level dependencies: How to reconcile
+tight bounds and overheads.
+\newblock In \emph{IEEE Real-Time and Embedded Technology and Applications
+Symposium (RTAS)}, pages 66--79, 2021.
+
+\bibitem{maia2024erts}
+L.~Maia and G.~Fohler.
+\newblock Reducing end-to-end latencies of multi-rate cause-effect chains in
+safety critical embedded systems.
+\newblock In \emph{European Congress on Embedded Real Time Software and
+Systems (ERTS)}, 2024.
+
+\bibitem{wang2024flet}
+S.~Wang, D.~Li, A.~Sifat, S.-Y. Huang, X.~Deng, C.~Jung, R.~Williams, and
+H.~Zeng.
+\newblock Optimizing logical execution time model for both determinism and
+low latency.
+\newblock In \emph{IEEE Real-Time and Embedded Technology and Applications
+Symposium (RTAS)}, pages 135--148, 2024.
+
+\bibitem{li2025indin}
+L.~Li, H.~Zhu, P.~Wang, and Y.~Zuo.
+\newblock TSN-based scheduling of task-network co-scheduling on in-vehicle
+multi-core system.
+\newblock In \emph{IEEE Int.\ Conf.\ on Industrial Informatics (INDIN)},
+pages 1--7, 2025.
+
+\bibitem{mclean2022frontiers}
+S.~D. McLean, E.~A. Juul~Hansen, P.~Pop, and S.~S. Craciunas.
+\newblock Configuring ADAS platforms for automotive applications using
+metaheuristics.
+\newblock \emph{Frontiers in Robotics and AI}, 8:762227, 2022.
+
+\bibitem{xue2024review}
+C.~Xue, T.~Zhang, Y.~Zhou, M.~Nixon, A.~Loveless, and S.~Han.
+\newblock Real-time scheduling for 802.1Qbv time-sensitive networking (TSN):
+A systematic review and experimental study.
+\newblock In \emph{IEEE Real-Time and Embedded Technology and Applications
+Symposium (RTAS)}, pages 108--121, 2024.
+
+\bibitem{kramer2015waters}
+S.~Kramer, D.~Ziegenbein, and A.~Hamann.
+\newblock Real world automotive benchmarks for free.
+\newblock In \emph{6th Int.\ Workshop on Analysis Tools and Methodologies
+for Embedded and Real-time Systems (WATERS)}, 2015.
+
+\bibitem{wu2026survey}
+T.~Wu and W.~Shi.
+\newblock Real-time guarantee of autonomous driving systems: State of the art
+and challenges.
+\newblock \emph{ACM Trans.\ on Internet of Things}, 2026.
+
+\end{thebibliography}
+
+
+
+\end{document}

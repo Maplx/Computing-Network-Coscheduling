@@ -1,0 +1,1715 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand\tz{\color{blue}}
+
+\title{Compute–Network Co-Scheduling for Data-Age-Constrained DAG Applications}
+\author{Kefan Wu}
+
+\begin{document}
+
+\maketitle
+
+\section{Application Model}
+
+{\tz Better to have a real-world application example as the motivation for studying this Data-Age-Constrained DAG model.}
+
+\subsection{Multi-Rate Task DAG}
+
+The application is modeled as a directed acyclic graph (DAG)
+\[
+    G_A = (\mathcal{T}, \mathcal{E}_A),
+\]
+where $\mathcal{T}$ is the set of periodic tasks and $\mathcal{E}_A$ is the set of task-level data dependencies. {\tz Why having this subscript $_A$?}
+
+Each vertex $\tau_i \in \mathcal{T}$ represents a periodic task with worst-case execution time $\mathrm{WCET}_i$ and period $T_i$:
+\[
+    \tau_i = (\mathrm{WCET}_i,T_i).
+\]
+We assume implicit deadlines, so the relative deadline of every task equals its period.
+The application is multi-rate because different tasks may have different periods.
+
+The directed edge from task $\tau_i$ to task $\tau_j$ is denoted by
+\[
+    e_{i,j}
+    =
+    (\tau_i,\tau_j)
+    \in \mathcal{E}_A.
+\]
+The existence of $e_{i,j}$ means that task $\tau_j$ consumes data produced by task $\tau_i$. The edge describes a task-level data-flow relation only. It does not yet specify which job instance of $\tau_i$ provides data to which job instance of $\tau_j$.
+
+The graph is acyclic: following the direction of the data dependencies cannot lead back to an earlier task. This ensures that the application has a well-defined forward data-flow structure.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        task/.style={draw, circle, minimum size=1.05cm, font=\small},
+        chain/.style={draw=blue!70!black, fill=blue!10, very thick},
+        normaledge/.style={->, thick, gray!65},
+        chainedge/.style={->, very thick, blue!70!black},
+        node distance=1.4cm and 2.0cm
+    ]
+        \node[task, chain] (a) {$\tau_A$};
+        \node[task, below=of a] (b) {$\tau_B$};
+        \node[task, chain, right=of a] (c) {$\tau_C$};
+        \node[task, right=of b] (e) {$\tau_E$};
+        \node[task, chain, right=of c] (d) {$\tau_D$};
+
+        \draw[chainedge] (a) -- (c);
+        \draw[normaledge] (b) -- (c);
+        \draw[chainedge] (c) -- (d);
+        \draw[normaledge] (b) -- (e);
+        \draw[normaledge] (e) -- (d);
+
+        \node[chain, rounded corners, right=1.0cm of d, align=center, inner sep=5pt]
+            {highlighted cause-effect chain\\$\overrightarrow{\mathcal{C}}=\langle\tau_A,\tau_C,\tau_D\rangle$};
+    \end{tikzpicture}
+    \caption{Example of a multi-rate task DAG. Vertices are periodic tasks and arrows are task-level data dependencies. The blue path is one cause-effect chain. {\tz How many cause-effect chains in this example? Three? How to determine?}}
+    \label{fig:task-dag-chain}
+\end{figure}
+
+\subsection{Cause-Effect Chain}
+
+A cause-effect chain is an ordered sequence of tasks that forms a directed path in the task DAG. It represents how data is produced, transformed, and propagated through the application. A cause-effect chain containing $n$ tasks is denoted by
+\[
+    \overrightarrow{\mathcal{C}}
+    =
+    \left\langle
+        \tau_{i_1},
+        \tau_{i_2},
+        \ldots,
+        \tau_{i_n}
+    \right\rangle.
+\] {\tz Do others use $\tau_{i_1}...$ to denote tasks in cause-effect chain?}
+The angle brackets emphasize that the order of the tasks is part of the chain
+definition. The $q$-th edge of the chain is
+\[
+    e_q
+    =
+    e_{i_q,i_{q+1}}
+    =
+    (\tau_{i_q},\tau_{i_{q+1}})
+    \in \mathcal{E}_A,
+    \qquad q=1,\ldots,n-1.
+\]
+
+The first task $\tau_{i_1}$ is the source of the chain, and the last task $\tau_{i_n}$ is the sink. Intermediate tasks consume upstream data, perform computation, and produce new data for the next task.
+
+For example, the highlighted path in Figure~\ref{fig:task-dag-chain} is
+\[
+    \overrightarrow{\mathcal{C}}
+    =
+    \left\langle
+        \tau_A,
+        \tau_C,
+        \tau_D
+    \right\rangle.
+\]
+Task $\tau_A$ produces the original data, $\tau_C$ processes that data, and $\tau_D$ produces the final chain output.
+
+Each cause-effect chain is associated with an end-to-end timing requirement,
+such as a data-age or reaction-time bound. At this stage, the chain is defined
+only at the task level; its concrete job instances are introduced next.
+
+\subsection{Job Chain}
+\label{subsec:job-chain}
+
+Each periodic task generates a sequence of job instances. The $k$-th job of
+task $\tau_i$ is denoted by $\tau_i^k$. Its release time, absolute deadline,
+start time, and finish time are denoted by $r_i^k$, $d_i^k$, $s_i^k$, and
+$f_i^k$, respectively.
+
+Given a cause-effect chain
+\[
+    \overrightarrow{\mathcal{C}}
+    =
+    \left\langle
+        \tau_{i_1},
+        \tau_{i_2},
+        \ldots,
+        \tau_{i_n}
+    \right\rangle,
+\]
+the jobs released over the analysis horizon may form more than one job chain. For each sink job, we trace the data it consumes backward along $\overrightarrow{\mathcal{C}}$. The resulting sequence of jobs is called an \emph{immediate backward chain}.
+
+For sink job $\tau_{i_n}^{k_n}$ on cause-effect chain $\overrightarrow{\mathcal{C}}$, the resulting job chain is denoted by
+\[
+    \overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}})
+    =
+    \left\langle
+        \tau_{i_1}^{k_1},
+        \tau_{i_2}^{k_2},
+        \ldots,
+        \tau_{i_{n-1}}^{k_{n-1}},
+        \tau_{i_n}^{k_n}
+    \right\rangle.
+\] {\tz Again, these notations are very confusing. Check how others define the symbols, if there's already a rich literature on this topic.}
+The chain is constructed backward from the sink job. For each chain edge $e_q$, considered in the order $q=n-1,n-2,\ldots,1$, the predecessor $\tau_{i_q}^{k_q}$ is the last job of task $\tau_{i_q}$ whose output is written before job $\tau_{i_{q+1}}^{k_{q+1}}$ reads its input. {\tz This sentence is confusing.} In the current execution model, a job reads its input when it starts and writes its output
+when it finishes. Therefore,
+\[
+    k_q
+    =
+    \max\left\{
+        k
+        \;\middle|\;
+        f_{i_q}^k \le s_{i_{q+1}}^{k_{q+1}}
+    \right\}.
+\] {\tz I really don't understand this part. Does this equation mean that each job in a job chain reads the most recent data from its predecessor task's job? So, job chains are completely specified by the schedule?}
+This backward construction traces the exact data consumed by the sink job through all tasks in the selected cause-effect chain until it reaches the corresponding source job. Consequently, one cause-effect chain generally induces multiple job chains over the analysis horizon---one for each job of its sink task. The same sink job may belong to different job chains if its sink task appears in multiple cause-effect chains. The notation $\overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}})$ records both the selected cause-effect chain $\overrightarrow{\mathcal{C}}$ and the sink-job index $k_n$. The left arrow emphasizes that the chain is constructed backward from the sink job to the source job.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        dependency/.style={->, very thick, blue!70!black},
+        timeline/.style={->, thick, gray!70},
+        font=\small
+    ]
+        \draw[timeline] (0,4.0) -- (10.2,4.0) node[right] {time};
+        \draw[timeline] (0,2.0) -- (10.2,2.0) node[right] {time};
+        \draw[timeline] (0,0) -- (10.2,0) node[right] {time};
+        \node[left] at (0,4.0) {source task $\tau_A$};
+        \node[left] at (0,2.0) {intermediate task $\tau_C$};
+        \node[left] at (0,0) {sink task $\tau_D$};
+
+        \draw[fill=blue!10, rounded corners=2pt] (0.8,4.1) rectangle (1.9,4.7);
+        \node at (1.35,4.4) {$\tau_A^1$};
+        \draw[fill=blue!10, rounded corners=2pt] (4.0,4.1) rectangle (5.1,4.7);
+        \node at (4.55,4.4) {$\tau_A^2$};
+        \draw[fill=blue!10, rounded corners=2pt] (7.4,4.1) rectangle (8.5,4.7);
+        \node at (7.95,4.4) {$\tau_A^3$};
+
+        \draw[fill=green!10, rounded corners=2pt] (2.5,2.1) rectangle (3.6,2.7);
+        \node at (3.05,2.4) {$\tau_C^1$};
+        \draw[fill=green!10, rounded corners=2pt] (5.7,2.1) rectangle (6.8,2.7);
+        \node at (6.25,2.4) {$\tau_C^2$};
+        \draw[fill=green!10, rounded corners=2pt] (8.8,2.1) rectangle (9.9,2.7);
+        \node at (9.35,2.4) {$\tau_C^3$};
+
+        \draw[fill=orange!12, rounded corners=2pt] (4.2,0.1) rectangle (5.3,0.7);
+        \node at (4.75,0.4) {$\tau_D^1$};
+        \draw[fill=orange!12, rounded corners=2pt] (7.4,0.1) rectangle (8.5,0.7);
+        \node at (7.95,0.4) {$\tau_D^2$};
+
+        \draw[dependency] (1.9,4.4) -- (2.5,2.4);
+        \draw[dependency] (3.6,2.4) -- node[left, align=right] {$\overleftarrow{\mathit{ibc}}_1(\overrightarrow{\mathcal{C}})$} (4.2,0.4);
+        \draw[dependency] (5.1,4.4) -- (5.7,2.4);
+        \draw[dependency] (6.8,2.4) -- node[left, align=right] {$\overleftarrow{\mathit{ibc}}_2(\overrightarrow{\mathcal{C}})$} (7.4,0.4);
+
+        \draw[dashed, green!55!black] (0.8,4.0) -- (0.8,-0.8);
+        \draw[dashed, green!55!black] (8.5,0) -- (8.5,-0.8);
+        \node[above left, green!45!black] at (0.8,4.7) {$s_A^1$};
+        \node[above right, green!45!black] at (8.5,0.7) {$f_D^2$};
+        \draw[<->, very thick, green!55!black]
+            (0.8,-0.65)
+            -- node[below] {$\operatorname{DA}\!\left(\overleftarrow{\mathit{ibc}}_1(\overrightarrow{\mathcal{C}}),\mathcal{S}\right)$}
+            (8.5,-0.65);
+
+        \node at (5.1,5.35) {$\overrightarrow{\mathcal{C}}=\langle\tau_A,\tau_C,\tau_D\rangle$};
+    \end{tikzpicture}
+    \caption{Two job chains of the highlighted cause-effect chain from Figure~\ref{fig:task-dag-chain}. The green interval shows the data age of the first chain, measured from the start of $\tau_A^1$ to the finish of the next sink job $\tau_D^2$. {\tz For an illustrative example, it should be as general as possible. This example is too special (the periods and executions are equally separated), it doesn't help a lot in clarifying the definitions.}}
+    \label{fig:job-chain}
+\end{figure}
+
+Figure~\ref{fig:job-chain} uses the same cause-effect chain highlighted in Figure~\ref{fig:task-dag-chain}:
+\[
+    \overrightarrow{\mathcal{C}}=\langle\tau_A,\tau_C,\tau_D\rangle.
+\]
+The two illustrated sink jobs induce two job chains,
+\[
+    \overleftarrow{\mathit{ibc}}_1(\overrightarrow{\mathcal{C}})
+    =
+    \langle\tau_A^1,\tau_C^1,\tau_D^1\rangle,
+    \qquad
+    \overleftarrow{\mathit{ibc}}_2(\overrightarrow{\mathcal{C}})
+    =
+    \langle\tau_A^2,\tau_C^2,\tau_D^2\rangle.
+\]
+If the same sink job $\tau_D^k$ is also the endpoint of another cause-effect chain $\overrightarrow{\mathcal{C}}'$, tracing backward along $\overrightarrow{\mathcal{C}}'$ produces a different immediate backward chain $\overleftarrow{\mathit{ibc}}_k(\overrightarrow{\mathcal{C}}')$.
+
+\subsection{Data Age}
+
+Consider a fixed schedule $\mathcal{S}$. The schedule determines the start and finish times of all jobs and therefore determines the immediate backward chains of a cause-effect chain $\overrightarrow{\mathcal{C}}$.
+
+Let
+\[
+    \overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}})
+    =
+    \left\langle
+        \tau_{i_1}^{k_1},
+        \ldots,
+        \tau_{i_n}^{k_n}
+    \right\rangle
+\]
+be the immediate backward chain ending at sink job $\tau_{i_n}^{k_n}$. Its data age under schedule $\mathcal{S}$ is
+\[
+    \operatorname{DA}
+    \!\left(
+        \overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}}),
+        \mathcal{S}
+    \right)
+    =
+    f_{i_n}^{k_n+1}
+    -
+    s_{i_1}^{k_1},
+\]
+where $s_{i_1}^{k_1}$ is the start time of the source job and $f_{i_n}^{k_n+1}$ is the finish time of the next sink job. The next sink job is used because the data produced through $\overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}})$ remains the latest chain output until that next sink job finishes.
+
+Figure~\ref{fig:job-chain} illustrates this definition for $\overleftarrow{\mathit{ibc}}_1(\overrightarrow{\mathcal{C}})$. Its data age begins when $\tau_A^1$ starts and ends when the next sink job $\tau_D^2$ finishes.
+
+The maximum data age of cause-effect chain $\overrightarrow{\mathcal{C}}$ under schedule $\mathcal{S}$ is the largest data age among all of its immediate backward chains:
+\[
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    =
+    \max_{k_n}
+    \operatorname{DA}
+    \!\left(
+        \overleftarrow{\mathit{ibc}}_{k_n}(\overrightarrow{\mathcal{C}}),
+        \mathcal{S}
+    \right).
+\]
+
+\subsection{Job-Level Dependency}
+\label{subsec:jld}
+
+A task-level data edge specifies which tasks exchange data, but not which
+producer job supplies each consumer job. Job-level dependencies make these
+choices explicit.
+
+\paragraph{Edge JLD.}
+Let $H$ be the hyperperiod and let
+\[
+    e_{i,j}=(\tau_i,\tau_j)
+\]
+be a task-level data edge. Denote the jobs of $\tau_j$ released within $H$ by
+\[
+    \mathcal{J}_j(H)
+    =
+    \left\{
+        \tau_j^{\ell}
+        \;\middle|\;
+        r_j^{\ell}\in[0,H)
+    \right\}.
+\]
+An \emph{edge job-level dependency}, denoted by $\mathrm{JLD}_{e_{i,j}}$, specifies one producer job for every consumer job in $\mathcal{J}_j(H)$:
+\[
+    \mathrm{JLD}_{e_{i,j}}
+    =
+    \left\{
+        \tau_j^{\ell}\leftarrow\tau_i^k
+    \right\}_{\tau_j^{\ell}\in\mathcal{J}_j(H)}.
+\]
+Here, $\tau_j^{\ell}\leftarrow\tau_i^k$ means that consumer job $\tau_j^{\ell}$ obtains its input from producer job $\tau_i^k$. The selected value of $k$ may be different for different consumer jobs. Thus, one $\mathrm{JLD}_{e_{i,j}}$ is a complete data-source assignment for the single edge $e_{i,j}$.
+Its assignment is denoted by
+\[
+    \operatorname{pred}_{e_{i,j}}(\ell)=k
+    \quad\Longleftrightarrow\quad
+    \tau_j^\ell\leftarrow\tau_i^k
+    \text{ belongs to }\mathrm{JLD}_{e_{i,j}}.
+\]
+The map $\operatorname{pred}_{e_{i,j}}$ therefore depends on the selected
+edge JLD. Throughout the paper it is used only after that edge JLD has been
+fixed, either directly or as part of a fixed graph JLD.
+
+\paragraph{Edge JLD set.}
+A data edge may admit several different edge JLDs. The \emph{edge JLD set},
+denoted by $\mathbb{JLD}_{e_{i,j}}$, contains all candidate data-source
+assignments for edge $e_{i,j}$. Two edge JLDs are different if at least one
+consumer job obtains data from a different producer job.
+
+\paragraph{Graph JLD.}
+A \emph{graph JLD}, denoted by $\mathrm{JLD}_{G_A}$, assigns one edge JLD to
+every application edge:
+\[
+    \mathrm{JLD}_{G_A}
+    =
+    \left(
+        \mathrm{JLD}_{e}
+    \right)_{e\in\mathcal{E}_A},
+\]
+where
+\[
+    \mathrm{JLD}_{e}
+    \in
+    \mathbb{JLD}_{e},
+    \qquad e\in\mathcal{E}_A.
+\]
+Thus, an edge JLD describes one data edge, whereas a graph JLD gives a complete job-level dependency selection for the entire application.
+
+\paragraph{Graph JLD set.}
+The \emph{graph JLD set}, denoted by $\mathbb{JLD}_{G_A}$, contains every graph JLD that can be formed by selecting one member from each edge JLD set. Therefore,
+\[
+    \mathbb{JLD}_{G_A}
+    =
+    \prod_{e\in\mathcal{E}_A}
+    \mathbb{JLD}_{e}.
+\]
+Before pruning, its size is
+\[
+    |\mathbb{JLD}_{G_A}|
+    =
+    \prod_{e\in\mathcal{E}_A}
+    |\mathbb{JLD}_{e}|.
+\]
+Two graph JLDs are different if there exists at least one data edge to which they assign different edge JLDs.
+
+\paragraph{Example.}
+Consider the application graph in Figure~\ref{fig:jld-application-example}. It contains three tasks and two data edges:
+\[
+    \mathcal{T}=\{\tau_A,\tau_B,\tau_C\},
+    \qquad
+    \mathcal{E}_A=\{e_{A,C},e_{B,C}\}.
+\]
+Both $\tau_A$ and $\tau_B$ produce data consumed by $\tau_C$. Within one hyperperiod $H$, the tasks release the following jobs:
+\[
+    \mathcal{J}_A(H)=\{\tau_A^1,\tau_A^2,\tau_A^3\},
+    \qquad
+    \mathcal{J}_B(H)=\{\tau_B^1,\tau_B^2\},
+    \qquad
+    \mathcal{J}_C(H)=\{\tau_C^1,\tau_C^2\}.
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        taskbox/.style={
+            draw,
+            rounded corners=3pt,
+            minimum width=3.1cm,
+            minimum height=1.25cm,
+            align=center,
+            font=\small
+        },
+        dataedge/.style={->, very thick, blue!70!black}
+    ]
+        \node[taskbox] (a) at (0,1.7)
+            {$\tau_A$\\$\mathcal{J}_A(H)=\{\tau_A^1,\tau_A^2,\tau_A^3\}$};
+        \node[taskbox] (b) at (0,-0.3)
+            {$\tau_B$\\$\mathcal{J}_B(H)=\{\tau_B^1,\tau_B^2\}$};
+        \node[taskbox] (c) at (6.2,0.7)
+            {$\tau_C$\\$\mathcal{J}_C(H)=\{\tau_C^1,\tau_C^2\}$};
+
+        \draw[dataedge] (a.east) -- node[above, sloped] {$e_{A,C}$} (c.west);
+        \draw[dataedge] (b.east) -- node[below, sloped] {$e_{B,C}$} (c.west);
+    \end{tikzpicture}
+    \caption{Example task graph and the jobs released by each task within one hyperperiod.}
+    \label{fig:jld-application-example}
+\end{figure}
+
+An edge JLD for $e_{A,C}$ must select one job of $\tau_A$ for each of the two
+consumer jobs $\tau_C^1$ and $\tau_C^2$. We represent it compactly by its
+assignment tuple
+\[
+    \left(
+        \operatorname{pred}_{e_{A,C}}(1),
+        \operatorname{pred}_{e_{A,C}}(2)
+    \right).
+\]
+Restricting the example to order-preserving assignments, the two producer-job
+indices are nondecreasing. Hence,
+\[
+    \mathbb{JLD}_{e_{A,C}}
+    =
+    \{(1,1),(1,2),(1,3),(2,2),(2,3),(3,3)\},
+\]
+and therefore $|\mathbb{JLD}_{e_{A,C}}|=6$.
+
+Similarly, an edge JLD for $e_{B,C}$ is represented by
+\[
+    \left(
+        \operatorname{pred}_{e_{B,C}}(1),
+        \operatorname{pred}_{e_{B,C}}(2)
+    \right).
+\]
+Because this tuple is nondecreasing and $\tau_B$ has two jobs,
+\[
+    \mathbb{JLD}_{e_{B,C}}
+    =
+    \{(1,1),(1,2),(2,2)\},
+\]
+so $|\mathbb{JLD}_{e_{B,C}}|=3$.
+
+For example, selecting $(1,1)$ for $e_{A,C}$ and $(1,2)$ for $e_{B,C}$ gives
+\[
+    \mathrm{JLD}_{e_{A,C}}
+    =
+    \{\tau_C^1\leftarrow\tau_A^1,
+      \tau_C^2\leftarrow\tau_A^1\},
+\]
+\[
+    \mathrm{JLD}_{e_{B,C}}
+    =
+    \{\tau_C^1\leftarrow\tau_B^1,
+      \tau_C^2\leftarrow\tau_B^2\},
+\]
+and the resulting graph JLD is
+\[
+    \mathrm{JLD}_{G_A}
+    =
+    \left(
+        \mathrm{JLD}_{e_{A,C}},
+        \mathrm{JLD}_{e_{B,C}}
+    \right).
+\]
+Since a graph JLD independently selects one candidate from each edge JLD set, the graph JLD set contains
+\[
+    |\mathbb{JLD}_{G_A}|
+    =
+    |\mathbb{JLD}_{e_{A,C}}|
+    \cdot
+    |\mathbb{JLD}_{e_{B,C}}|
+    =6\cdot3=18
+\]
+different graph JLDs.
+
+\section{Extended Compositional Property}
+\label{sec:extended-composition}
+
+This section develops an exact decomposition of the data age of a cause-effect
+chain into the data ages of its producer--consumer job pairs. Consecutive pairs
+share an intermediate task, and the decomposition accounts for this overlap.
+The decomposition is stated for a graph JLD and for schedules that realize the
+selected job-level dependencies. All results rely on the following assumptions.
+
+\subsection{Assumptions and JLD-Induced Chains}
+
+\begin{description}
+    \item[\textbf{A1 (synchronous periodic releases).}]
+    The release time and absolute deadline of every job are
+    \[
+        r_i^k=(k-1)T_i,
+        \qquad
+        d_i^k=r_i^k+T_i.
+    \]
+
+    \item[\textbf{A2 (job execution).}]
+    Every job of $\tau_i$ executes for $\mathrm{WCET}_i$ time units within its start--finish interval; in particular,
+    \[
+        f_i^k\ge s_i^k+\mathrm{WCET}_i.
+    \]
+
+    \item[\textbf{A3 (per-task sequential order).}]
+    Jobs of the same task execute in index order:
+    \[
+        f_i^k\le s_i^{k+1}.
+    \]
+
+    \item[\textbf{A4 (deadline compliance).}]
+    Every schedule considered by the analysis is deadline meeting:
+    \[
+        f_i^k\le d_i^k.
+    \]
+    A schedule that misses a deadline is not a valid realization. Consequently, the latency certificates developed below are conditional on schedulability.
+
+    \item[\textbf{A5 (periodic schedule and extension).}]
+    The schedule repeats with hyperperiod $H$, and task $\tau_i$ releases
+    $m_i=H/T_i$ jobs per hyperperiod. A job released one hyperperiod later
+    starts and finishes exactly $H$ time units later. Job indices beyond one
+    hyperperiod denote these periodic copies. In particular,
+    $\tau_i^{m_i+1}$ is the periodic copy of $\tau_i^1$, with
+    \[
+        s_i^{m_i+1}=s_i^1+H,
+        \qquad
+        f_i^{m_i+1}=f_i^1+H.
+    \]
+
+    \item[\textbf{A6 (JLD-consistent realization).}]
+    A schedule $\mathcal{S}$ is a \emph{realization} of a graph JLD if A1--A5 hold and, for every assigned dependency
+    \[
+        \tau_j^\ell\leftarrow\tau_i^k,
+    \]
+    the consumer reads the assigned producer's output only after that output
+    has become available. In particular, because the producer writes when it
+    finishes and the consumer reads when it starts, JLD consistency requires
+    \[
+        f_i^k
+        \le
+        s_j^\ell.
+    \]
+    For a remote dependency, the assigned output must additionally complete
+    all required network transmissions before $s_j^\ell$.
+\end{description}
+
+Under A6, the graph JLD fixes the producer whose data is consumed by every
+job. Therefore, it fixes the predecessor job on every edge and the IBC
+associated with every sink job. The realizing schedule determines execution
+and communication times but does not change these producer--consumer job
+identities. The schedule-derived rule in
+Section~\ref{subsec:job-chain} is the special case in which each consumer is
+assigned the latest producer that finishes before the consumer starts.
+
+The next three definitions introduce only the objects needed to decompose a
+full-chain data age into per-edge terms.
+
+\paragraph{D1 (IBC induced by a graph JLD).}
+A graph JLD specifies the producer job used by every consumer job. Therefore, it directly determines the IBC ending at each sink job.
+
+Consider
+\[
+    \overrightarrow{\mathcal{C}}
+    =\langle\tau_{i_1},\ldots,\tau_{i_n}\rangle.
+\]
+For each chain edge $e_q$, the map
+$\operatorname{pred}_{e_q}$ defined in Section~\ref{subsec:jld} returns the
+producer-job index assigned to each consumer-job index.
+
+For a sink job $\tau_{i_n}^{k_n}$, trace these assignments backward:
+\[
+    k_q=\operatorname{pred}_{e_q}(k_{q+1}),
+    \qquad q=n-1,\ldots,1.
+\]
+The resulting IBC is
+\[
+    \overleftarrow{\mathit{ibc}}^{\mathrm{JLD}_{G_A}}_{k_n}(\overrightarrow{\mathcal{C}})
+    =\langle\tau_{i_1}^{k_1},\ldots,\tau_{i_n}^{k_n}\rangle.
+\]
+
+\paragraph{D2 (producer--consumer pair data ages along a cause-effect chain).}
+For the selected dependency
+\[
+    \tau_{i_{q+1}}^\ell
+    \leftarrow
+        \tau_{i_q}^{\operatorname{pred}_{e_q}(\ell)},
+\]
+define the data age of this producer--consumer job pair by
+\[
+    \operatorname{DA}_{e_q}(\ell,\mathcal{S})
+    =f_{i_{q+1}}^{\ell+1}
+     -s_{i_q}^{\operatorname{pred}_{e_q}(\ell)}.
+\]
+It runs from the selected producer's start to the \emph{next} consumer's finish.
+For a complete JLD-induced IBC ending at sink job $\tau_{i_n}^{k_n}$, the
+producer--consumer pair on edge $e_q$ has consumer index $k_{q+1}$, where all
+job indices are obtained by the backward recursion in D1. Define
+\[
+    \operatorname{DAmax}_{e_q}
+    (\overrightarrow{\mathcal{C}},\mathcal{S})
+    =
+    \max_{k_n=1,\ldots,m_{i_n}}
+        \operatorname{DA}_{e_q}(k_{q+1},\mathcal{S}),
+    \qquad
+    \operatorname{DAmin}_{e_q}
+    (\overrightarrow{\mathcal{C}},\mathcal{S})
+    =
+    \min_{k_n=1,\ldots,m_{i_n}}
+        \operatorname{DA}_{e_q}(k_{q+1},\mathcal{S}).
+\]
+Thus, the maximum and minimum range only over producer--consumer pairs that
+actually occur in complete job chains of $\overrightarrow{\mathcal{C}}$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        job/.style={draw, circle, minimum size=0.78cm, font=\small},
+        used/.style={->, very thick, blue!70!black},
+        unused/.style={->, thick, dashed, red!70!black},
+        font=\small
+    ]
+        \node at (0,3.8) {$\tau_A$};
+        \node at (3.0,3.8) {$\tau_C$};
+        \node at (6.0,3.8) {$\tau_D$};
+
+        \node[job] (a1) at (0,3.0) {$\tau_A^1$};
+        \node[job] (a2) at (0,1.8) {$\tau_A^2$};
+        \node[job] (a3) at (0,0.6) {$\tau_A^3$};
+        \node[job] (c1) at (3.0,3.0) {$\tau_C^1$};
+        \node[job] (c2) at (3.0,1.8) {$\tau_C^2$};
+        \node[job] (c3) at (3.0,0.6) {$\tau_C^3$};
+        \node[job] (d1) at (6.0,3.0) {$\tau_D^1$};
+        \node[job] (d2) at (6.0,0.6) {$\tau_D^2$};
+
+        \draw[used] (a1) -- (c1);
+        \draw[unused] (a2) -- (c2);
+        \draw[used] (a3) -- (c3);
+        \draw[used] (c1) -- (d1);
+        \draw[used] (c3) -- (d2);
+
+        \node[align=left, anchor=west] at (6.8,2.75)
+            {blue: appears in a complete IBC\\
+             red dashed: selected pair not in a complete IBC};
+        \node[align=left, anchor=west] at (6.8,1.25)
+            {$\operatorname{DAmax}_{e_{A,C}}
+                (\overrightarrow{\mathcal{C}},\mathcal{S})$\\
+             $=\max\{\operatorname{DA}_{e_{A,C}}(1,\mathcal{S}),
+                        \operatorname{DA}_{e_{A,C}}(3,\mathcal{S})\}$};
+    \end{tikzpicture}
+    \caption{Producer--consumer job pairs on the first edge of a three-task
+    chain. The edge JLD contains the dashed pair ending at $\tau_C^2$, but no
+    sink job traces backward through $\tau_C^2$. Hence
+    $\operatorname{DA}_{e_{A,C}}(2,\mathcal{S})$ is excluded from
+    $\operatorname{DAmax}_{e_{A,C}}
+    (\overrightarrow{\mathcal{C}},\mathcal{S})$, even if it is the largest
+    pair data age specified by that edge JLD.}
+    \label{fig:used-producer-consumer-pairs}
+\end{figure}
+
+\paragraph{D3 (job span).}
+For any job $\tau_i^k$, define
+\[
+    \operatorname{span}_i(k,\mathcal{S})
+    =f_i^{k+1}-s_i^k.
+\]
+It is the interval from the start of $\tau_i^k$ to the finish of the next job $\tau_i^{k+1}$.
+
+\subsection{Exact Decomposition and Two-Sided Bound}
+
+\begin{lemma}[Exact decomposition]
+\label{lem:exact-decomposition}
+For every deadline-meeting schedule $\mathcal{S}$ that realizes the selected graph JLD and every sink-job index $k_n$,
+\[
+    \operatorname{DA}
+    \!\left(
+        \overleftarrow{\mathit{ibc}}^{\mathrm{JLD}_{G_A}}_{k_n}(\overrightarrow{\mathcal{C}}),
+        \mathcal{S}
+    \right)
+    =
+    \sum_{q=1}^{n-1}
+        \operatorname{DA}_{e_q}(k_{q+1},\mathcal{S})
+    -
+    \sum_{q=2}^{n-1}
+        \operatorname{span}_{i_q}(k_q,\mathcal{S}).
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the producer--consumer pair data ages gives
+\begin{align*}
+    \sum_{q=1}^{n-1}
+        \operatorname{DA}_{e_q}(k_{q+1},\mathcal{S})
+    &=\sum_{q=1}^{n-1}
+        \left(
+            f_{i_{q+1}}^{k_{q+1}+1}
+            -s_{i_q}^{k_q}
+        \right)\\
+    &=\left(f_{i_n}^{k_n+1}-s_{i_1}^{k_1}\right)
+      +\sum_{q=2}^{n-1}
+        \left(f_{i_q}^{k_q+1}-s_{i_q}^{k_q}\right)\\
+    &=\operatorname{DA}
+      \!\left(
+        \overleftarrow{\mathit{ibc}}^{\mathrm{JLD}_{G_A}}_{k_n}(\overrightarrow{\mathcal{C}}),
+        \mathcal{S}
+      \right)
+      +\sum_{q=2}^{n-1}
+        \operatorname{span}_{i_q}(k_q,\mathcal{S}).
+\end{align*}
+Rearranging proves the identity.
+\end{proof}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        timeline/.style={->, thick, gray!70},
+        job/.style={draw, rounded corners=2pt, minimum height=0.55cm, font=\small},
+        full/.style={<->, very thick, green!55!black},
+        segone/.style={<->, very thick, blue!70!black},
+        segtwo/.style={<->, very thick, orange!80!black},
+        overlap/.style={<->, very thick, purple!70!black},
+        font=\small
+    ]
+        \draw[timeline] (0,4.5) -- (10.2,4.5) node[right] {time};
+        \draw[timeline] (0,2.8) -- (10.2,2.8) node[right] {time};
+        \draw[timeline] (0,1.1) -- (10.2,1.1) node[right] {time};
+        \node[left] at (0,4.5) {$\tau_A$};
+        \node[left] at (0,2.8) {$\tau_C$};
+        \node[left] at (0,1.1) {$\tau_D$};
+
+        \node[job, minimum width=1.2cm] (a) at (1.5,4.85) {$\tau_A^{k_1}$};
+        \node[job, minimum width=1.2cm] (c) at (4.1,3.15) {$\tau_C^{k_2}$};
+        \node[job, minimum width=1.35cm] (cn) at (5.9,3.15) {$\tau_C^{k_2+1}$};
+        \node[job, minimum width=1.2cm] (d) at (7.0,1.45) {$\tau_D^{k_3}$};
+        \node[job, minimum width=1.35cm] (dn) at (9.0,1.45) {$\tau_D^{k_3+1}$};
+
+        \draw[dashed, gray] (0.9,4.5) -- (0.9,-1.9);
+        \draw[dashed, gray] (3.5,2.8) -- (3.5,-1.3);
+        \draw[dashed, gray] (6.575,2.8) -- (6.575,-0.7);
+        \draw[dashed, gray] (9.675,1.1) -- (9.675,-1.9);
+
+        \draw[segone] (0.9,-0.05) -- node[below]
+            {$\operatorname{DA}_{e_{A,C}}(k_2,\mathcal{S})$} (6.575,-0.05);
+        \draw[segtwo] (3.5,-0.65) -- node[below]
+            {$\operatorname{DA}_{e_{C,D}}(k_3,\mathcal{S})$} (9.675,-0.65);
+        \draw[overlap] (3.5,-1.25) -- node[below]
+            {$\operatorname{span}_C(k_2,\mathcal{S})
+              \in[2\mathrm{WCET}_C,2T_C]$} (6.575,-1.25);
+        \draw[full] (0.9,-1.85) -- node[below]
+            {full-chain data age} (9.675,-1.85);
+    \end{tikzpicture}
+    \caption{Exact decomposition for the three-task chain
+    $\langle\tau_A,\tau_C,\tau_D\rangle$. The two pair-data-age intervals
+    overlap on intermediate task $\tau_C$, so the overlap must be subtracted
+    once.}
+    \label{fig:extended-composition-identity}
+\end{figure}
+
+\begin{lemma}
+\label{lem:overlap-sandwich}
+For every deadline-meeting schedule $\mathcal{S}$ and every intermediate task $\tau_{i_q}$,
+\[
+    2\mathrm{WCET}_{i_q}
+    \le
+    \operatorname{span}_{i_q}(k_q,\mathcal{S})
+    \le
+    2T_{i_q}.
+\]
+\end{lemma}
+
+\begin{proof}
+For the lower bound, A2 and A3 imply
+\begin{align*}
+    f_{i_q}^{k_q+1}
+    &\ge s_{i_q}^{k_q+1}+\mathrm{WCET}_{i_q}\\
+    &\ge f_{i_q}^{k_q}+\mathrm{WCET}_{i_q}\\
+    &\ge s_{i_q}^{k_q}+2\mathrm{WCET}_{i_q}.
+\end{align*}
+Therefore, $\operatorname{span}_{i_q}(k_q,\mathcal{S})\ge2\mathrm{WCET}_{i_q}$.
+
+For the upper bound, A1 and A4 give
+\[
+    f_{i_q}^{k_q+1}
+    \le d_{i_q}^{k_q+1}
+    =r_{i_q}^{k_q+1}+T_{i_q}
+    =r_{i_q}^{k_q}+2T_{i_q}.
+\]
+Since a job cannot start before its release, $s_{i_q}^{k_q}\ge r_{i_q}^{k_q}$. Subtraction yields $\operatorname{span}_{i_q}(k_q,\mathcal{S})\le2T_{i_q}$.
+\end{proof}
+
+\begin{theorem}[Extended compositional property]
+\label{thm:extended-composition}
+For every deadline-meeting schedule $\mathcal{S}$ that realizes a graph JLD and every cause-effect chain $\overrightarrow{\mathcal{C}}$,
+\begin{equation}
+\label{eq:composition-ub}
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \le
+    \sum_{q=1}^{n-1}
+        \operatorname{DAmax}_{e_q}
+        (\overrightarrow{\mathcal{C}},\mathcal{S})
+    -2\sum_{q=2}^{n-1}\mathrm{WCET}_{i_q}.
+\end{equation}
+For every edge $e_p$ of the chain,
+\begin{equation}
+\label{eq:composition-lb}
+\begin{split}
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \ge{}&
+    \operatorname{DAmax}_{e_p}
+        (\overrightarrow{\mathcal{C}},\mathcal{S})
+    +\sum_{\substack{q=1\\q\ne p}}^{n-1}
+        \operatorname{DAmin}_{e_q}
+        (\overrightarrow{\mathcal{C}},\mathcal{S})\\
+    &-2\sum_{q=2}^{n-1}T_{i_q}.
+\end{split}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose a JLD-induced backward chain whose data age equals
+$D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})$.
+Lemma~\ref{lem:exact-decomposition} expresses its age as the sum of its
+producer--consumer pair data ages minus its intermediate-task spans. Every pair
+data age is at most the corresponding
+$\operatorname{DAmax}_{e_q}(\overrightarrow{\mathcal{C}},\mathcal{S})$, and every
+span is at least $2\mathrm{WCET}_{i_q}$ by
+Lemma~\ref{lem:overlap-sandwich}. Substitution proves~\eqref{eq:composition-ub}.
+
+For~\eqref{eq:composition-lb}, choose a sink-job index whose IBC attains
+$\operatorname{DAmax}_{e_p}(\overrightarrow{\mathcal{C}},\mathcal{S})$ on edge
+$e_p$. Lemma~\ref{lem:exact-decomposition} applies to that IBC. Its
+$e_p$-pair contribution is $\operatorname{DAmax}_{e_p}
+(\overrightarrow{\mathcal{C}},\mathcal{S})$, every other producer--consumer
+pair is at least its chain-specific minimum
+$\operatorname{DAmin}_{e_q}(\overrightarrow{\mathcal{C}},\mathcal{S})$, and every
+job span is at most $2T_{i_q}$ by Lemma~\ref{lem:overlap-sandwich}. The
+resulting lower bound applies to this IBC, and
+$D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})$ is no smaller than its
+data age.
+\end{proof}
+
+
+\section{Schedule-Independent Bounds for an Edge JLD}
+\label{sec:edge-jld-bounds}
+
+This section bounds the pair data age associated with each consumer job of an
+edge JLD, without constructing a schedule. It then summarizes those
+consumer-specific pair bounds by the three per-edge values used in
+Section~\ref{sec:pruning}: an upper bound on the maximum pair data age, a
+lower bound on the maximum, and a lower bound on the minimum.
+
+Fix an edge
+\[
+    e=(\tau_i,\tau_j),
+\]
+where $\tau_i$ is the producer task and $\tau_j$ is the consumer task. Also fix
+one candidate $\mathrm{JLD}_e\in\mathbb{JLD}_e$. For every consumer job
+$\tau_j^\ell$ in one hyperperiod,
+\[
+    \operatorname{pred}_e(\ell)=k
+\]
+means that $\tau_j^\ell$ reads the output of producer job $\tau_i^k$.
+
+For the pair ending at the last consumer in the hyperperiod, define the next
+consumer and its producer by periodic extension:
+\[
+    \operatorname{pred}_e(m_j+1)
+    =
+    \operatorname{pred}_e(1)+m_i.
+\]
+Thus, $\tau_j^{m_j+1}$ is the next-hyperperiod copy of $\tau_j^1$, and its
+assigned producer $\tau_i^{\operatorname{pred}_e(m_j+1)}$ is the
+next-hyperperiod copy of the producer assigned to $\tau_j^1$. By A1 and A5,
+their releases and deadlines are shifted by $H$. The same periodic extension
+is used whenever a later copy of a consumer or producer job is referenced.
+
+Consider a producer job $\tau_i^k$ that is selected by at least one consumer.
+Its latest possible start, considering its own deadline and the deadlines of
+all consumers assigned to it, is
+\begin{equation}
+\label{eq:producer-latest-start}
+\begin{split}
+    \operatorname{LS}(k)
+    =\min\Biggl\{&
+        d_i^k-\mathrm{WCET}_i,\\
+        &\min_{\substack{\ell=1,\ldots,m_j\\
+                         \operatorname{pred}_e(\ell)=k}}
+        \left(d_j^\ell-\mathrm{WCET}_j-\mathrm{WCET}_i\right)
+    \Biggr\}.
+\end{split}
+\end{equation}
+Every deadline-meeting realization satisfies
+\begin{equation}
+\label{eq:producer-start-valid}
+    s_i^k\le\operatorname{LS}(k)
+\end{equation}
+because the producer must meet its own deadline and finish before each
+assigned consumer starts, while each consumer must leave
+$\mathrm{WCET}_j$ time before its deadline.
+
+For consumer index $\ell$, the realized pair data age from D2 is
+\[
+    \operatorname{DA}_e(\ell,\mathcal{S})
+    =
+    f_j^{\ell+1}
+    -s_i^{\operatorname{pred}_e(\ell)}.
+\]
+Its schedule-independent upper bound is
+\begin{equation}
+\label{eq:pair-da-upper-bound}
+    \operatorname{DA}_{e}^{\mathrm{UB}}
+        (\ell;\mathrm{JLD}_e)
+    =
+    d_j^{\ell+1}
+    -r_i^{\operatorname{pred}_e(\ell)}.
+\end{equation}
+
+The lower bound has three cases. If $\ell<m_j$ and the next consumer reuses
+the same producer job, define
+\begin{equation}
+\label{eq:pair-da-lower-bound-reuse}
+    \operatorname{DA}_{e}^{\mathrm{LB}}
+        (\ell;\mathrm{JLD}_e)
+    =
+        r_j^{\ell+1}+\mathrm{WCET}_j
+        -\operatorname{LS}(\operatorname{pred}_e(\ell)).
+\end{equation}
+
+If either $\ell<m_j$ and the next consumer uses a different producer job, or
+$\ell=m_j$ and
+$\operatorname{pred}_e(m_j)\ne\operatorname{pred}_e(1)$, define
+\begin{equation}
+\label{eq:pair-da-lower-bound}
+\begin{split}
+    \operatorname{DA}_{e}^{\mathrm{LB}}
+        (\ell;\mathrm{JLD}_e)
+    =\max\Bigl\{&
+        r_j^{\ell+1}+\mathrm{WCET}_j
+        -\operatorname{LS}(\operatorname{pred}_e(\ell)),\\
+        &r_i^{\operatorname{pred}_e(\ell+1)}
+        +\mathrm{WCET}_i+\mathrm{WCET}_j
+        -\operatorname{LS}(\operatorname{pred}_e(\ell))
+    \Bigr\}.
+\end{split}
+\end{equation}
+Finally, when $\ell=m_j$ and
+\[
+    \operatorname{pred}_e(m_j)=\operatorname{pred}_e(1),
+\]
+the next consumer uses the next-hyperperiod copy of the current producer, so
+define
+\begin{equation}
+\label{eq:pair-da-lower-bound-coupled}
+\begin{split}
+    \operatorname{DA}_{e}^{\mathrm{LB}}
+        (m_j;\mathrm{JLD}_e)
+    =\max\Bigl\{&
+        r_j^{m_j+1}+\mathrm{WCET}_j
+        -\operatorname{LS}(\operatorname{pred}_e(m_j)),\\
+        &H+\mathrm{WCET}_i+\mathrm{WCET}_j
+    \Bigr\}.
+\end{split}
+\end{equation}
+
+\begin{lemma}[Validity of the pair bounds]
+\label{lem:pair-bounds-valid}
+For every consumer index $\ell$ and every deadline-meeting schedule
+$\mathcal{S}$ that realizes $\mathrm{JLD}_e$,
+\[
+    \operatorname{DA}_{e}^{\mathrm{LB}}(\ell;\mathrm{JLD}_e)
+    \le
+    \operatorname{DA}_e(\ell,\mathcal{S})
+    \le
+    \operatorname{DA}_{e}^{\mathrm{UB}}(\ell;\mathrm{JLD}_e).
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from
+$f_j^{\ell+1}\le d_j^{\ell+1}$ and
+$s_i^{\operatorname{pred}_e(\ell)}
+\ge r_i^{\operatorname{pred}_e(\ell)}$.
+
+For the first lower-bound term, A1, A2, and
+Equation~\eqref{eq:producer-start-valid} give
+\[
+\begin{split}
+    f_j^{\ell+1}
+    -s_i^{\operatorname{pred}_e(\ell)}
+    \ge{}&
+    r_j^{\ell+1}+\mathrm{WCET}_j\\
+    &-\operatorname{LS}(\operatorname{pred}_e(\ell)).
+\end{split}
+\]
+Moreover, because the current consumer is assigned to this producer,
+\[
+    \operatorname{LS}(\operatorname{pred}_e(\ell))
+    \le d_j^\ell-\mathrm{WCET}_j-\mathrm{WCET}_i.
+\]
+Under A1, $d_j^\ell=r_j^{\ell+1}$, so the first lower-bound term is already
+at least $\mathrm{WCET}_i+2\mathrm{WCET}_j$; no separate term for this
+execution sequence is needed.
+When the next consumer uses a different producer job,
+A2 and A6 give
+\[
+    f_j^{\ell+1}
+    \ge
+    r_i^{\operatorname{pred}_e(\ell+1)}
+    +\mathrm{WCET}_i+\mathrm{WCET}_j.
+\]
+Combining it with~\eqref{eq:producer-start-valid} proves the second term.
+If $\ell=m_j$ and
+$\operatorname{pred}_e(m_j)=\operatorname{pred}_e(1)$, A5 says that the producer
+assigned to $\tau_j^{m_j+1}$ starts exactly $H$ time units after the current
+producer. A2 and A6 then give
+\[
+    f_j^{m_j+1}
+    \ge
+    s_i^{\operatorname{pred}_e(m_j)}
+    +H+\mathrm{WCET}_i+\mathrm{WCET}_j,
+\]
+which proves the additional coupled term in
+Equation~\eqref{eq:pair-da-lower-bound-coupled}.
+\end{proof}
+
+Section~\ref{sec:pruning} retains the following three per-edge summary values
+for $\mathrm{JLD}_e$:
+\[
+    \operatorname{DAmax}_{e}^{\mathrm{UB}}(\mathrm{JLD}_e)
+    =
+    \max_{\ell=1,\ldots,m_j}
+    \operatorname{DA}_{e}^{\mathrm{UB}}(\ell;\mathrm{JLD}_e),
+\]
+\[
+    \operatorname{DAmax}_{e}^{\mathrm{LB}}(\mathrm{JLD}_e)
+    =
+    \max_{\ell=1,\ldots,m_j}
+    \operatorname{DA}_{e}^{\mathrm{LB}}(\ell;\mathrm{JLD}_e),
+    \qquad
+    \operatorname{DAmin}_{e}^{\mathrm{LB}}(\mathrm{JLD}_e)
+    =
+    \min_{\ell=1,\ldots,m_j}
+    \operatorname{DA}_{e}^{\mathrm{LB}}(\ell;\mathrm{JLD}_e).
+\]
+They range over all consumer jobs of edge $e$. For any cause-effect chain
+$\overrightarrow{\mathcal{C}}$ that uses edge $e$,
+\[
+    \operatorname{DAmax}_{e}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \le
+    \operatorname{DAmax}_{e}^{\mathrm{UB}}(\mathrm{JLD}_{e}),
+\]
+and
+\[
+    \operatorname{DAmin}_{e}^{\mathrm{LB}}(\mathrm{JLD}_{e})
+    \le
+    \operatorname{DAmin}_{e}(\overrightarrow{\mathcal{C}},\mathcal{S}).
+\]
+
+
+\subsection{Worked Example}
+\label{subsec:edge-bound-example}
+
+Consider one edge $e=(\tau_i,\tau_j)$ with
+\[
+    T_i=T_j=20,
+    \qquad
+    \mathrm{WCET}_i=\mathrm{WCET}_j=1,
+    \qquad
+    H=40.
+\]
+Both tasks release jobs at times $0$ and $20$, with deadlines $20$ and
+$40$, respectively. The periodic extension gives
+$\operatorname{pred}_e(3)=3$. The calculations are summarized below. In the
+pair-bound rows, the edge-JLD argument is identified by the column and is
+therefore omitted.
+\[
+\begin{array}{c|c|c}
+    &\mathrm{JLD}_e=(1,1)&\mathrm{JLD}_e=(1,2)\\ \hline
+    (\operatorname{pred}_e(1),\operatorname{pred}_e(2),
+     \operatorname{pred}_e(3))
+        &(1,1,3)&(1,2,3)\\
+    \text{latest starts}
+        &\operatorname{LS}(1)=18
+        &\operatorname{LS}(1)=18,\ \operatorname{LS}(2)=38\\
+    \bigl(\operatorname{DA}_{e}^{\mathrm{UB}}(1),
+          \operatorname{DA}_{e}^{\mathrm{UB}}(2)\bigr)
+        &(40,60)&(40,40)\\
+    \bigl(\operatorname{DA}_{e}^{\mathrm{LB}}(1),
+          \operatorname{DA}_{e}^{\mathrm{LB}}(2)\bigr)
+        &(3,42)&(4,4)\\
+    \text{final three values}
+        &(60,42,3)&(40,4,4)
+\end{array}
+\]
+The final row is ordered as
+$(\operatorname{DAmax}_{e}^{\mathrm{UB}},
+\operatorname{DAmax}_{e}^{\mathrm{LB}},
+\operatorname{DAmin}_{e}^{\mathrm{LB}})$.
+For $\mathrm{JLD}_e=(1,1)$, the value $42$ comes from the
+next-hyperperiod consumer waiting for the next-hyperperiod copy of the
+producer:
+$H+\mathrm{WCET}_i+\mathrm{WCET}_j=42$.
+For $\mathrm{JLD}_e=(1,2)$, consecutive consumers use consecutive producer
+jobs, giving the smaller lower bounds $4$.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        axis/.style={->, thick, gray!70},
+        job/.style={draw, rounded corners=1pt, minimum width=0.85cm,
+                    minimum height=0.48cm, inner sep=1pt, font=\scriptsize},
+        producer/.style={job, fill=blue!10},
+        consumer/.style={job, fill=orange!12},
+        ubproducer/.style={producer, draw=red!70!black, very thick},
+        ubconsumer/.style={consumer, draw=red!70!black, very thick},
+        lbproducer/.style={producer, draw=green!55!black, very thick},
+        lbconsumer/.style={consumer, draw=green!55!black, very thick},
+        ubcopyproducer/.style={ubproducer, dashed},
+        ubcopyconsumer/.style={ubconsumer, dashed},
+        lbcopyproducer/.style={lbproducer, dashed},
+        lbcopyconsumer/.style={lbconsumer, dashed},
+        upper/.style={<->, very thick, red!70!black},
+        lower/.style={<->, very thick, green!55!black},
+        font=\small
+    ]
+        \node[anchor=west] at (0.80,9.70)
+            {Pair $\ell=1$: $\operatorname{pred}_e(1)=
+             \operatorname{pred}_e(2)=1$};
+
+        \node[anchor=east, red!70!black] at (0.55,9.00) {UB};
+        \draw[axis] (0.80,9.00) -- (9.15,9.00) node[right] {time};
+        \foreach \x/\t in {0.80/0,1.70/1,7.40/39,8.30/40} {
+            \draw (\x,8.92) -- (\x,9.08);
+            \node[above] at (\x,9.08) {$\t$};
+        }
+        \node at (4.55,9.00) {$\cdots$};
+        \node[ubproducer] at (1.25,8.35) {$\tau_i^1$};
+        \node[ubconsumer] at (7.85,8.35) {$\tau_j^2$};
+        \draw[upper] (0.80,7.70) -- node[above]
+            {$d_j^2-r_i^1=40-0=40$} (8.30,7.70);
+
+        \node[anchor=east, green!55!black] at (0.55,6.95) {LB};
+        \draw[axis] (0.80,6.95) -- (5.00,6.95) node[right] {time};
+        \foreach \x/\t in {0.80/18,1.70/19,2.60/20,3.50/21} {
+            \draw (\x,6.87) -- (\x,7.03);
+            \node[above] at (\x,7.03) {$\t$};
+        }
+        \node[lbproducer] at (1.25,6.30) {$\tau_i^1$};
+        \node[lbconsumer] at (3.05,6.30) {$\tau_j^2$};
+        \draw[lower] (0.80,5.65) -- node[below]
+            {$21-\operatorname{LS}(1)=21-18=3$} (3.50,5.65);
+
+        \node[anchor=west] at (0.80,4.75)
+            {Pair $\ell=2$: $\tau_j^2$ reads $\tau_i^1$, while
+             $\tau_j^3$ reads the periodic copy $\tau_i^3$};
+
+        \node[anchor=east, red!70!black] at (0.55,4.05) {UB};
+        \draw[axis] (0.80,4.05) -- (9.15,4.05) node[right] {time};
+        \foreach \x/\t in {0.80/0,1.70/1,4.20/40,5.10/41,7.40/59,8.30/60} {
+            \draw (\x,3.97) -- (\x,4.13);
+            \node[above] at (\x,4.13) {$\t$};
+        }
+        \node at (2.95,4.05) {$\cdots$};
+        \node at (6.25,4.05) {$\cdots$};
+        \node[ubproducer] at (1.25,3.40) {$\tau_i^1$};
+        \node[ubcopyproducer] at (4.65,3.40) {$\tau_i^3$};
+        \node[ubcopyconsumer] at (7.85,3.40) {$\tau_j^3$};
+        \draw[upper] (0.80,2.55) -- node[above]
+            {$d_j^3-r_i^1=60-0=60$} (8.30,2.55);
+
+        \node[anchor=east, green!55!black] at (0.55,2.00) {LB};
+        \draw[axis] (0.80,2.00) -- (8.25,2.00) node[right] {time};
+        \foreach \x/\t in {0.80/18,1.70/19,5.60/58,6.50/59,7.40/60} {
+            \draw (\x,1.92) -- (\x,2.08);
+            \node[above] at (\x,2.08) {$\t$};
+        }
+        \node at (3.65,2.00) {$\cdots$};
+        \node[lbproducer] at (1.25,1.35) {$\tau_i^1$};
+        \node[lbcopyproducer] at (6.05,1.35) {$\tau_i^3$};
+        \node[lbcopyconsumer] at (6.95,1.35) {$\tau_j^3$};
+        \draw[lower] (0.80,0.70) -- node[below]
+            {$60-\operatorname{LS}(1)=60-18=42$} (7.40,0.70);
+    \end{tikzpicture}
+    \caption{Pair bounds for $\mathrm{JLD}_e=(1,1)$. Red rows show upper-bound
+    constructions, green rows show lower-bound constructions, and dashed boxes
+    denote next-hyperperiod copies.}
+    \label{fig:edge-jld-11-example}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        >=Latex,
+        axis/.style={->, thick, gray!70},
+        job/.style={draw, rounded corners=1pt, minimum width=0.85cm,
+                    minimum height=0.48cm, inner sep=1pt, font=\scriptsize},
+        producer/.style={job, fill=blue!10},
+        consumer/.style={job, fill=orange!12},
+        ubproducer/.style={producer, draw=red!70!black, very thick},
+        ubconsumer/.style={consumer, draw=red!70!black, very thick},
+        lbproducer/.style={producer, draw=green!55!black, very thick},
+        lbconsumer/.style={consumer, draw=green!55!black, very thick},
+        ubcopyproducer/.style={ubproducer, dashed},
+        ubcopyconsumer/.style={ubconsumer, dashed},
+        lbcopyproducer/.style={lbproducer, dashed},
+        lbcopyconsumer/.style={lbconsumer, dashed},
+        upper/.style={<->, very thick, red!70!black},
+        lower/.style={<->, very thick, green!55!black},
+        font=\small
+    ]
+        \node[anchor=west] at (0.80,9.70)
+            {Pair $\ell=1$: $\tau_j^1$ reads $\tau_i^1$, while
+             $\tau_j^2$ reads $\tau_i^2$};
+
+        \node[anchor=east, red!70!black] at (0.55,9.00) {UB};
+        \draw[axis] (0.80,9.00) -- (9.15,9.00) node[right] {time};
+        \foreach \x/\t in {0.80/0,1.70/1,6.50/38,7.40/39,8.30/40} {
+            \draw (\x,8.92) -- (\x,9.08);
+            \node[above] at (\x,9.08) {$\t$};
+        }
+        \node at (4.10,9.00) {$\cdots$};
+        \node[ubproducer] at (1.25,8.35) {$\tau_i^1$};
+        \node[ubproducer] at (6.95,8.35) {$\tau_i^2$};
+        \node[ubconsumer] at (7.85,8.35) {$\tau_j^2$};
+        \draw[upper] (0.80,7.70) -- node[above]
+            {$d_j^2-r_i^1=40-0=40$} (8.30,7.70);
+
+        \node[anchor=east, green!55!black] at (0.55,6.95) {LB};
+        \draw[axis] (0.80,6.95) -- (6.20,6.95) node[right] {time};
+        \foreach \x/\t in {0.80/18,1.70/19,2.60/20,3.50/21,4.40/22} {
+            \draw (\x,6.87) -- (\x,7.03);
+            \node[above] at (\x,7.03) {$\t$};
+        }
+        \node[lbproducer] at (1.25,6.30) {$\tau_i^1$};
+        \node[lbproducer] at (3.05,6.30) {$\tau_i^2$};
+        \node[lbconsumer] at (3.95,6.30) {$\tau_j^2$};
+        \draw[lower] (0.80,5.65) -- node[below]
+            {$22-\operatorname{LS}(1)=22-18=4$} (4.40,5.65);
+
+        \node[anchor=west] at (0.80,4.75)
+            {Pair $\ell=2$: $\tau_j^2$ reads $\tau_i^2$, while
+             $\tau_j^3$ reads the periodic copy $\tau_i^3$};
+
+        \node[anchor=east, red!70!black] at (0.55,4.05) {UB};
+        \draw[axis] (0.80,4.05) -- (9.15,4.05) node[right] {time};
+        \foreach \x/\t in {0.80/20,1.70/21,6.50/58,7.40/59,8.30/60} {
+            \draw (\x,3.97) -- (\x,4.13);
+            \node[above] at (\x,4.13) {$\t$};
+        }
+        \node at (4.10,4.05) {$\cdots$};
+        \node[ubproducer] at (1.25,3.40) {$\tau_i^2$};
+        \node[ubcopyproducer] at (6.95,3.40) {$\tau_i^3$};
+        \node[ubcopyconsumer] at (7.85,3.40) {$\tau_j^3$};
+        \draw[upper] (0.80,2.75) -- node[above]
+            {$d_j^3-r_i^2=60-20=40$} (8.30,2.75);
+
+        \node[anchor=east, green!55!black] at (0.55,2.00) {LB};
+        \draw[axis] (0.80,2.00) -- (6.20,2.00) node[right] {time};
+        \foreach \x/\t in {0.80/38,1.70/39,2.60/40,3.50/41,4.40/42} {
+            \draw (\x,1.92) -- (\x,2.08);
+            \node[above] at (\x,2.08) {$\t$};
+        }
+        \node[lbproducer] at (1.25,1.35) {$\tau_i^2$};
+        \node[lbcopyproducer] at (3.05,1.35) {$\tau_i^3$};
+        \node[lbcopyconsumer] at (3.95,1.35) {$\tau_j^3$};
+        \draw[lower] (0.80,0.70) -- node[below]
+            {$42-\operatorname{LS}(2)=42-38=4$} (4.40,0.70);
+    \end{tikzpicture}
+    \caption{Pair bounds for $\mathrm{JLD}_e=(1,2)$. Red rows show upper-bound
+    constructions, green rows show lower-bound constructions, and dashed boxes
+    denote next-hyperperiod copies.}
+    \label{fig:edge-jld-12-example}
+\end{figure}
+
+
+\section{Compositional JLD Pruning}
+\label{sec:pruning}
+
+For every cause-effect chain $\overrightarrow{\mathcal{C}}$, let
+$L_{\overrightarrow{\mathcal{C}}}$ denote its data-age bound. The required
+inequality is strict:
+\[
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    <
+    L_{\overrightarrow{\mathcal{C}}}.
+\]
+
+Before pruning, for each edge $e=(\tau_i,\tau_j)$ retain only edge JLDs
+satisfying
+\[
+    \operatorname{pred}_e(1)
+    \le\cdots\le
+    \operatorname{pred}_e(m_j)
+\]
+and
+\[
+    r_i^{\operatorname{pred}_e(\ell)}+\mathrm{WCET}_i
+    \le
+    d_j^\ell-\mathrm{WCET}_j,
+    \qquad \ell=1,\ldots,m_j.
+\]
+The first condition preserves job order. The second removes an assignment if
+the producer cannot finish before the consumer's latest possible start even
+without interference.
+
+The pruning pipeline first removes impossible edge JLDs, then forms graph JLDs
+from the remaining choices and classifies them using the graph bounds below.
+Only surviving candidates are passed to the schedule-construction stage.
+
+A graph JLD is \emph{latency-safe} if every deadline-meeting schedule that
+realizes it satisfies every chain bound. Equivalently, if the graph JLD is
+schedulable, then it satisfies all latency requirements. This definition does
+not assert that a deadline-meeting realization exists.
+
+A graph JLD is \emph{latency-possible} if the lower-bound test does not prove
+that it violates a latency requirement. This term is deliberately weaker than
+feasibility. A latency-possible graph JLD may still be unrealizable, or every
+one of its realizations may violate a latency requirement that the conservative
+lower bound is too weak to detect.
+
+\subsection{Schedule-Independent Graph Bounds}
+
+Consider a cause-effect chain
+\[
+    \overrightarrow{\mathcal{C}}=\langle\tau_{i_1},\ldots,\tau_{i_n}\rangle
+\]
+and the fixed graph JLD $\mathrm{JLD}_{G_A}$. For every chain edge
+$e_q=(\tau_{i_q},\tau_{i_{q+1}})$, $\mathrm{JLD}_{e_q}$ is the edge JLD
+selected by $\mathrm{JLD}_{G_A}$. All quantities in this subsection refer to
+this fixed graph JLD. The bounds below use only the three per-edge summary
+values from
+Section~\ref{sec:edge-jld-bounds}; no IBC is explicitly traced.
+
+\paragraph{Upper bound.}
+Define
+\begin{equation}
+\label{eq:graph-upper-bound}
+    U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    =
+    \sum_{q=1}^{n-1}
+        \operatorname{DAmax}_{e_q}^{\mathrm{UB}}
+            (\mathrm{JLD}_{e_q})
+    -2\sum_{q=2}^{n-1}\mathrm{WCET}_{i_q}.
+\end{equation}
+It sums the edge-JLD upper bounds and subtracts the minimum overlap contributed
+by the intermediate tasks.
+
+\paragraph{Lower bound.}
+For this chain, define the lower-bound contribution of edge $e_q$ by
+\[
+    \operatorname{contrib}_{q}(\mathrm{JLD}_{e_q})
+    =
+    \begin{cases}
+        \operatorname{DAmin}_{e_q}^{\mathrm{LB}}
+            (\mathrm{JLD}_{e_q}),
+            & q=1,\ldots,n-2,\\[2mm]
+        \operatorname{DAmax}_{e_{n-1}}^{\mathrm{LB}}
+            (\mathrm{JLD}_{e_{n-1}}),
+            & q=n-1.
+    \end{cases}
+\]
+The last edge uses its maximum lower bound because every consumer on that edge
+is a sink job. Hence the pair attaining this maximum always terminates a
+complete IBC. The preceding edges use their minimum lower bounds: whichever
+pairs occur earlier in that IBC, their lower bounds cannot be smaller than the
+all-consumer minima. This argument lower-bounds at least one complete IBC
+without identifying that IBC's job indices.
+
+Define
+\begin{equation}
+\label{eq:graph-lower-bound}
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    =
+    \sum_{q=1}^{n-1}
+        \operatorname{contrib}_{q}(\mathrm{JLD}_{e_q})
+    -2\sum_{q=2}^{n-1}T_{i_q}.
+\end{equation}
+
+
+\begin{corollary}[Schedule-independent compositional bounds]
+\label{cor:graph-bounds}
+Every deadline-meeting schedule $\mathcal{S}$ that realizes
+$\mathrm{JLD}_{G_A}$ satisfies
+\[
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \le
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \le
+    U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A}).
+\]
+\end{corollary}
+
+\begin{proof}
+For the upper bound, apply~\eqref{eq:composition-ub} and replace every
+$\operatorname{DAmax}_{e_q}(\overrightarrow{\mathcal{C}},\mathcal{S})$ by the
+valid edge-JLD upper bound
+$\operatorname{DAmax}_{e_q}^{\mathrm{UB}}(\mathrm{JLD}_{e_q})$ from
+Section~\ref{sec:edge-jld-bounds}.
+
+For the lower bound, set $p=n-1$ in~\eqref{eq:composition-lb}. On the last
+edge, every consumer is a sink job, so Section~\ref{sec:edge-jld-bounds} gives
+\[
+    \operatorname{DAmax}_{e_{n-1}}
+        (\overrightarrow{\mathcal{C}},\mathcal{S})
+    \ge
+    \operatorname{DAmax}_{e_{n-1}}^{\mathrm{LB}}
+        (\mathrm{JLD}_{e_{n-1}}).
+\]
+For every preceding edge $e_q$, the all-consumer minimum satisfies
+\[
+    \operatorname{DAmin}_{e_q}
+        (\overrightarrow{\mathcal{C}},\mathcal{S})
+    \ge
+    \operatorname{DAmin}_{e_q}^{\mathrm{LB}}
+        (\mathrm{JLD}_{e_q}).
+\]
+Substitution into~\eqref{eq:composition-lb} proves
+$D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})\ge
+B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})$.
+\end{proof}
+
+\begin{theorem}[Latency-safe certificate]
+\label{thm:latency-safe}
+If
+\[
+    U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    <L_{\overrightarrow{\mathcal{C}}}
+\]
+for every cause-effect chain $\overrightarrow{\mathcal{C}}$, then
+$\mathrm{JLD}_{G_A}$ is latency-safe.
+\end{theorem}
+
+\begin{proof}
+For every deadline-meeting schedule $\mathcal{S}$ that realizes
+$\mathrm{JLD}_{G_A}$,
+Corollary~\ref{cor:graph-bounds} gives
+\[
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \le U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    <L_{\overrightarrow{\mathcal{C}}}
+\]
+for every chain. Hence schedulability implies satisfaction of all latency requirements.
+\end{proof}
+
+\begin{theorem}[Latency-impossibility certificate]
+\label{thm:latency-impossible}
+If
+\[
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \ge L_{\overrightarrow{\mathcal{C}}}
+\]
+for at least one cause-effect chain $\overrightarrow{\mathcal{C}}$, then no
+deadline-meeting schedule $\mathcal{S}$ that realizes
+$\mathrm{JLD}_{G_A}$ satisfies that chain's strict latency requirement. Hence
+$\mathrm{JLD}_{G_A}$ can be pruned from the latency search.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:graph-bounds} gives
+\[
+    D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+    \ge B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \ge L_{\overrightarrow{\mathcal{C}}}
+\]
+for every deadline-meeting schedule $\mathcal{S}$ that realizes
+$\mathrm{JLD}_{G_A}$. This
+contradicts the strict requirement
+$D_{\max}(\overrightarrow{\mathcal{C}},\mathcal{S})
+<L_{\overrightarrow{\mathcal{C}}}$.
+\end{proof}
+
+A graph JLD is called \emph{latency-possible} in this pruning procedure if it
+does not trigger Theorem~\ref{thm:latency-impossible}; equivalently,
+\[
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    <L_{\overrightarrow{\mathcal{C}}}
+\]
+for every chain. This term means only that the lower-bound test does not rule
+out $\mathrm{JLD}_{G_A}$; it does not imply that
+$\mathrm{JLD}_{G_A}$ has a deadline-meeting realization or that all such
+realizations satisfy the latency requirements.
+
+\subsection{Step A: Edge-Level Pruning}
+
+During the fixpoint iteration, let
+$\mathbb{JLD}_{e}^{\mathrm{cur}}$ denote the current surviving set for edge
+$e$, initialized as
+$\mathbb{JLD}_{e}^{\mathrm{cur}}=\mathbb{JLD}_{e}^{(0)}$.
+
+For chain edge $e_p$, define its current latency budget by
+\begin{equation}
+\label{eq:edge-budget}
+\begin{split}
+    \operatorname{Budget}_{e_p}^{\mathrm{cur}}
+        (\overrightarrow{\mathcal{C}})
+    ={}&L_{\overrightarrow{\mathcal{C}}}
+    +2\sum_{q=2}^{n-1}T_{i_q}\\
+    &-\sum_{\substack{q=1\\q\ne p}}^{n-1}
+        \min_{\widetilde{\mathrm{JLD}}_{e_q}\in
+              \mathbb{JLD}_{e_q}^{\mathrm{cur}}}
+            \operatorname{contrib}_{q}
+                (\widetilde{\mathrm{JLD}}_{e_q}).
+\end{split}
+\end{equation}
+This is the largest contribution that edge $e_p$ may have after every other
+edge is given its smallest currently available contribution. For an earlier
+edge, the candidate contribution is its
+$\operatorname{DAmin}^{\mathrm{LB}}$; for the last edge, it is its
+$\operatorname{DAmax}^{\mathrm{LB}}$.
+
+\begin{theorem}[Sound edge-level pruning]
+\label{thm:edge-pruning}
+Let $\widehat{\mathrm{JLD}}_{e_p}
+\in\mathbb{JLD}_{e_p}^{\mathrm{cur}}$ be a candidate on any edge $e_p$ of
+$\overrightarrow{\mathcal{C}}$. If
+\begin{equation}
+\label{eq:edge-pruning}
+    \operatorname{contrib}_{p}(\widehat{\mathrm{JLD}}_{e_p})
+    \ge
+    \operatorname{Budget}_{e_p}^{\mathrm{cur}}
+        (\overrightarrow{\mathcal{C}}),
+\end{equation}
+then no graph JLD formed from the current edge sets and selecting
+$\widehat{\mathrm{JLD}}_{e_p}$ on $e_p$ is latency-possible. Hence this
+candidate may be deleted from $\mathbb{JLD}_{e_p}^{\mathrm{cur}}$.
+\end{theorem}
+
+\begin{proof}
+Consider any graph JLD $\mathrm{JLD}_{G_A}$ formed from the current edge sets
+with $\mathrm{JLD}_{e_p}=\widehat{\mathrm{JLD}}_{e_p}$. Every other selected
+edge JLD satisfies
+\[
+    \operatorname{contrib}_{q}(\mathrm{JLD}_{e_q})
+    \ge
+    \min_{\widetilde{\mathrm{JLD}}_{e_q}\in
+          \mathbb{JLD}_{e_q}^{\mathrm{cur}}}
+        \operatorname{contrib}_{q}
+            (\widetilde{\mathrm{JLD}}_{e_q}).
+\]
+Equations~\eqref{eq:edge-budget} and~\eqref{eq:edge-pruning} therefore imply
+\[
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \ge L_{\overrightarrow{\mathcal{C}}}.
+\]
+Theorem~\ref{thm:latency-impossible} then proves that every such graph JLD is
+not latency-possible.
+\end{proof}
+
+If an edge belongs to multiple cause-effect chains, it receives one budget
+from each chain and is removed when it violates any one of them. Removing a
+candidate can only increase the minima in~\eqref{eq:edge-budget}, thereby
+decreasing or preserving the remaining budgets. Consequently, repeated
+application to a fixpoint remains sound. Step A is a set-level application of
+the graph lower-bound test, not a separate latency criterion.
+
+\subsection{Step B: Graph-Level Classification}
+
+After Step A reaches a fixpoint, form the surviving graph JLD set
+\[
+    \mathbb{JLD}_{G_A}^{\mathrm{cur}}
+    =
+    \prod_{e\in\mathcal{E}_A}\mathbb{JLD}_{e}^{\mathrm{cur}}.
+\]
+For each surviving graph JLD, evaluate $B$ and $U$ for every cause-effect
+chain, and classify the graph JLD as follows:
+\begin{itemize}
+    \item If
+    $B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \ge L_{\overrightarrow{\mathcal{C}}}$ for at least one chain, prune it.
+    \item Otherwise, if
+    $U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    < L_{\overrightarrow{\mathcal{C}}}$ for every chain, classify it as safe.
+    \item Otherwise, classify it as undetermined.
+\end{itemize}
+
+Including graph JLDs eliminated transitively through Step A, the initial graph
+JLD set is therefore partitioned as
+\[
+    \mathbb{JLD}_{G_A}^{(0)}
+    =
+    \mathrm{Pruned}
+    \uplus
+    \mathrm{Undetermined}
+    \uplus
+    \mathrm{Safe},
+\]
+with
+\[
+    \mathrm{LatencyPossible}
+    =
+    \mathrm{Undetermined}
+    \uplus
+    \mathrm{Safe}.
+\]
+Here, $\mathrm{Pruned}$ contains graph JLDs eliminated through Step A or
+rejected by the graph-level lower-bound test in Step B. The other two classes
+are subsets of $\mathbb{JLD}_{G_A}^{\mathrm{cur}}$.
+
+The inclusion $\mathrm{Safe}\subseteq\mathrm{LatencyPossible}$ is structural.
+For every edge, its lower-bound contribution is no larger than
+$\operatorname{DAmax}_{e_q}^{\mathrm{UB}}(\mathrm{JLD}_{e_q})$. Together
+with $T_{i_q}\ge\mathrm{WCET}_{i_q}$, this gives
+\[
+    B(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A})
+    \le
+    U(\overrightarrow{\mathcal{C}},\mathrm{JLD}_{G_A}).
+\]
+A graph JLD certified safe therefore cannot simultaneously trigger the
+latency-impossibility test.
+
+Pruned graph JLDs are discarded. Safe graph JLDs need only a schedulability
+check. Undetermined graph JLDs require schedule construction and exact latency
+evaluation. Neither $\mathrm{Safe}$ nor $\mathrm{LatencyPossible}$ guarantees
+that a deadline-meeting realization exists.
+
+The two tests are conservative in opposite directions: the upper test may fail
+to certify a truly safe graph JLD, and the lower test may fail to prune a truly
+violating graph JLD. In particular, the upper bound may combine per-edge
+maxima attained by different IBCs, while the lower bound replaces the
+preceding pairs of one IBC by per-edge minima. Section~\ref{sec:profile-bounds}
+tightens both constructions by retaining the consumer-job correspondence.
+
+
+
+\section{Consumer-Job-Aware Compositional Bounds -- Not finalized yet}
+\label{sec:profile-bounds}
+
+Section~\ref{sec:extended-composition} decomposes each JLD-induced IBC into
+the producer--consumer pair data ages that occur on that same IBC. The exact
+decomposition therefore preserves which consumer job selects which producer
+job on every edge. Section~\ref{sec:pruning}, however, replaces all
+consumer-specific bounds of an edge JLD by three per-edge summary values
+before composing the edges. This section instead keeps the per-consumer
+bounds until after composition. The resulting graph bounds are never weaker
+than those in Section~\ref{sec:pruning}, and they can be evaluated without
+constructing or storing complete IBC sequences.
+
+\subsection{Limitation of Per-Edge Summary Values}
+\label{subsec:scalar-extrema-limitation}
+
+Consider a chain
+\[
+    \overrightarrow{\mathcal{C}}
+    =\langle\tau_{i_1},\ldots,\tau_{i_n}\rangle
+\]
+and a sink job $\tau_{i_n}^{k_n}$. Under a fixed graph JLD, D1 determines the
+indices on its IBC through
+\[
+    k_q=\operatorname{pred}_{e_q}(k_{q+1}),
+    \qquad q=n-1,\ldots,1.
+\]
+Consequently, the pair used on edge $e_q$ is the pair ending at consumer job
+$\tau_{i_{q+1}}^{k_{q+1}}$. This pair cannot be chosen independently of the
+pair on the next edge because the predecessor selected on $e_{q+1}$
+determines $k_{q+1}$.
+
+The upper bound in~\eqref{eq:graph-upper-bound} does not preserve this
+correspondence. It first takes the largest pair upper bound on each edge and
+then adds these independently selected maxima. A simple three-task example
+illustrates the loss. Let
+\[
+    \overrightarrow{\mathcal{C}}
+    =\langle\tau_A,\tau_B,\tau_C\rangle
+\]
+and suppose the selected edge JLDs give
+\[
+    \operatorname{DA}_{e_{A,B}}^{\mathrm{UB}}
+        (1;\mathrm{JLD}_{e_{A,B}})=30,
+    \qquad
+    \operatorname{DA}_{e_{A,B}}^{\mathrm{UB}}
+        (2;\mathrm{JLD}_{e_{A,B}})=10,
+\]
+while
+\[
+\begin{array}{c|c|c}
+    \text{sink job} & \text{selected predecessor} &
+    \text{pair upper bound on }e_{B,C}\\ \hline
+    \tau_C^1 & \tau_B^1 & 10\\
+    \tau_C^2 & \tau_B^2 & 30
+\end{array}
+\]
+Thus,
+\[
+    \operatorname{pred}_{e_{B,C}}(1)=1,
+    \qquad
+    \operatorname{pred}_{e_{B,C}}(2)=2.
+\]
+The per-edge summary construction gives
+\[
+    30+30-2\mathrm{WCET}_B.
+\]
+No IBC contains both $30$-valued pairs. The IBC ending at $\tau_C^1$ uses
+the combination $30+10$, whereas the IBC ending at $\tau_C^2$ uses
+$10+30$. A correspondence-preserving upper bound therefore gives
+\[
+    \max\{30+10,10+30\}-2\mathrm{WCET}_B,
+\]
+which is strictly smaller in this example. Thus, Section~\ref{sec:pruning}
+summarizes each edge first and then composes the summaries, whereas the tighter
+construction below first composes mutually compatible consumer-specific
+bounds and only then takes a maximum. The conservatism comes from discarding
+the job correspondence before composition, not from the exact decomposition
+in Lemma~\ref{lem:exact-decomposition}.
+
+The lower bound in Section~\ref{sec:pruning} loses the same information in the
+opposite direction. It selects a large lower-bound contribution on the last
+edge but replaces every preceding contribution by that edge's minimum lower
+bound. Once the sink-job index is fixed, however, the predecessor maps already
+determine the consumer job, and therefore the pair lower bound, on every
+preceding edge. Replacing these determined values by unrelated per-edge
+minima is sound but unnecessarily weak.
+
+
+\end{document}

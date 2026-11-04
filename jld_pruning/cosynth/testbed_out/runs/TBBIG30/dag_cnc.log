@@ -1,0 +1,32 @@
+mlockall: Cannot allocate memory
+dag_driver: stimulus at 0 ms, 60 s, reference /exp/distributed_tt/map/route_real.csv (104 points)
+[cycle    0] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle   20] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle   40] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle   60] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle   80] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  100] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  120] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  140] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  160] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  180] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  200] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  220] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  240] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  260] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  280] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  300] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  320] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  340] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  360] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  380] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  400] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  420] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  440] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  460] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  480] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  500] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  520] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  540] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  560] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0
+[cycle  580] ego x=0.0 m v=0.00 m/s  odom=0 arrivals=0

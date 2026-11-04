@@ -1,0 +1,28 @@
+/sensing/lidar/top/velodyne_driver_ros_wrapper_node:
+  ros__parameters:
+    calibration_file: /opt/autoware/share/nebula_decoders/calibration/velodyne/VLS128.yaml
+    cloud_max_angle: 360
+    cloud_min_angle: 0
+    frame_id: velodyne_top
+    max_range: 250.0
+    min_range: 0.5
+    qos_overrides:
+      /clock:
+        subscription:
+          depth: 1
+          durability: volatile
+          history: keep_last
+          reliability: best_effort
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    return_mode: SingleStrongest
+    scan_phase: 300.0
+    sensor_model: VLS128
+    use_sim_time: true
+    view_direction: 0.0
+    view_width: 6.283185307179586
+

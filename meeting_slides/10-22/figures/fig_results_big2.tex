@@ -1,0 +1,12 @@
+% measured data age per chain, run TBBIG2_22 (1319 hyperperiods, 150 s), vs the bound
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=7pt, width=0.96\textwidth, height=5.6cm, ymin=0, ymax=215, ylabel={ms},
+  symbolic x coords={E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12}, xtick=data, enlarge x limits=0.05,
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, font=\tiny, draw=none},
+  nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west}, tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[fill=blue!70, draw=blue!60!black] coordinates {(E1,82.18) (E2,32.17) (E3,82.17) (E4,32.17) (E5,14.17) (E6,10.16) (E7,17.37) (E8,59.37) (E9,82.17) (E10,2.21) (E11,51.07) (E12,32.17)};
+\addplot[fill=blue!25, draw=blue!40!black] coordinates {(E1,182.19) (E2,32.22) (E3,182.18) (E4,32.22) (E5,73.17) (E6,110.19) (E7,17.45) (E8,59.46) (E9,182.18) (E10,2.41) (E11,51.15) (E12,32.22)};
+\addplot[fill=red!25, draw=red!60!black] coordinates {(E1,150) (E2,175) (E3,175) (E4,125) (E5,150) (E6,150) (E7,125) (E8,100) (E9,175) (E10,125) (E11,125) (E12,125)};
+\legend{measured median DA, measured max DA (all sink jobs), bound $L_E$}
+\end{axis}
+\end{tikzpicture}

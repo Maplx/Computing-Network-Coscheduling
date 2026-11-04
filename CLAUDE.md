@@ -159,6 +159,21 @@ From the user's 07-28 meeting slides (`07-28.pdf`), implemented in **`jld_prunin
 - **⚠ LOCAL-EDGE FRESHNESS FLOOR (`DataEdge.p_oldest`, `ejld_core.FRESHNESS_POLICY`, added 09-14 on the user's observation "we generate many pairs that can't be realized — P_0 feeding the last consumer, that data is long overwritten"). The set construction was ONE-SIDED**: `p_latest` only asked "can P_k finish before C_l's latest start", never "is P_k's value still THERE". On a local (same-ECU) edge the value lives in a shared register and dies when P_{k+1} writes, at the latest at its deadline; the consumer reads at its start, at the earliest at its release ⇒ **realizable only if `(k+2)·Tp ≥ l·Tc`** (`>` under `"strict"`). Independent of the WCETs, and **no JLD can rescue a violation** (P_{k+1} cannot be pushed past its own deadline) ⇒ sound. This is exactly Becker RTCSA'16 Eq. (1)'s second conjunct (`Rmin(C_l) < Dmax(P_k)`), which we had never implemented. **Policy knob `FRESHNESS_POLICY`: `"loose"` (DEFAULT, keeps the `=` tie — never discards a realizable ejld, and if the consumer in fact latches the newer value the true age is only smaller so every DA_UB stays sound) / `"strict"` / `"off"` (legacy).** The tie matters enormously on harmonic edges (every comparison there IS a tie): 10→10 @hp300 = 3.8e15 (off) / 9.6e11 (loose) / 5.4e8 (strict). **Per-edge locality lives on `DataEdge.local` (default True); REMOTE edges must use `local=False`/"off"** — there the consumer's copy is refreshed on FRAME ARRIVAL, so the overwrite instant is `f(P_{k+1}) + network delay`, unknown at set-build time. The three `gcl_*` scripts set `FRESHNESS_POLICY="off"` module-wide (their chains are remote; `seg_two`/`seg_one` don't take locality yet) and still reproduce raw=294. `paper45_core` carries an independent mirror defaulting to `"off"` (paper fidelity); `verify_paper45.py` forces both modules to `"off"` — without that its cross-check compares different sets and the pair-slack report shifts (+14.0/+16.0 → +13.8/+15.9).
   - **Verified:** independent brute force ≡ `count_ejlds`/`build_ejld_set` on 13 edges × 3 policies (39/39); `edge_triple_histogram` DP twin bucket-identical 13/13; `ejld_pair_hist` pair DP twin bucket-identical 20/20; `verify_paper45` ALL PASSED; 47 pytest OK. Threaded into `count_ejlds`, `build_ejld_set`, `edge_triple_histogram`, `ejld_pair_hist._sweep` (both `old1` on reads1 and `old2[k] ≤ j` on consumer placement).
   - **Per-consumer window width becomes ≈ Tc/Tp + 2, BOUNDED — it no longer grows with HP.** That is the same physical quantity as RTAS's `Q_s ∈ {q, q+1}` and Becker's `b_i = ⌈(2Tp−Wp)/Tc⌉+1` ("two periods of overlap"), so a chunk of the long-standing "JLD space is inherently bigger than RTAS" gap was this artifact, not heterogeneous-vs-homogeneous. Harmonic raw JLD used to cross ABOVE RTAS at N=8 (1.58×) and N=11 (1.27×); with the floor it sits below at every N (0.59× / 0.35×). Non-harmonic still ~50 orders above RTAS (HP-explosion, orthogonal).
+- **⛔⛔ THE HP-BOUNDARY CLAMP INVALIDATES EVERY "latency-safe" NUMBER UNDER `DA_SEMANTICS="sink"` (found 09-15, the user asked "为啥百分之百的gjld都safe 这不正常吧" and was right).** `DataEdge.p_oldest` ends in `return max(0, i)`: producer indices are clamped at 0, so a consumer job near t=0 is FORCED to read this hyperperiod's job 0 (release 0) instead of the previous hyperperiod's job that the register physically holds. Chasing that back along a chain pins every source near index 0, so under "sink" (`DA = d(sink) − r(source)`) **the computed age can never exceed hp** — and since a harmonic pool has `hp = max period ≤ Σ periods = L`, EVERY harmonic candidate comes out trivially latency-safe at α = 1, for every method. Measured with previous-HP (negative-index) reads allowed, the true max age exceeds L on 10/10 sample chains: (10,20,40) 40 → **100** vs L=70; (40,40,40) 40 → **200** vs L=120; (40,20,40,40,20) 40 → **300** vs L=160.
+  - **This is not only a bound error — the candidate SPACE is wrong**: the "reads the previous HP's producer" candidates are never generated at all, so raw counts are understated too.
+  - **Consequently DO NOT quote**: the "safe explodes 0.00075 → 0.49" result, the 71–94 % safe columns of the three-way comparison, the "Sec.5 propagated → 100 % safe" measurement, or any harmonic safe number at α = 1. What those tables actually measured is **each method's own composition slack against a degenerate ground truth of 100 %**. The α-sweep's safe column is only meaningful below `α* = hp / Σ periods` (≈ 0.53 for harmonic N=5 — which is exactly where that table's safe fraction starts falling).
+  - The **prune** side and **dead-pair** numbers are far less affected (they do not depend on reaching back past t=0 the same way), and the closed-form finding that Sec-5's UB slack is exactly `Σ_junc (T − W)` was verified per chain and stands.
+  - The old `"next"` semantics hides this: it extends the SINK across the boundary (`next sink = next-HP C_0`, `+hp`), which partly compensates. The SOURCE side is clamped in both.
+  - **⚠ USER RULING 09-15: this is NOT a bug and must NOT be "fixed" by allowing previous-HP reads** ("不允许读上个hyperperiod的"). The model is ONE hyperperiod from t=0 with no history; the clamp is the model. Consequence, stated honestly: under this model + `"sink"` every candidate's age is `≤ hp` **by construction**, so the latency test is VACUOUS whenever `L ≥ hp`, i.e. for `α ≥ α* = hp / Σ periods`. Do not touch `p_oldest`.
+  - **USER DECISION 09-15: harmonic cases are RETIRED; the only pool from now on is `NONHARM = [10, 30, 50, 100]`** (`jld_pruning_singlechain_jld.py`; was `[5,10,15,20,50]`; `HARM` left defined because everything imports it, but do not run it). Rationale: harmonic hp = max period ≤ ΣT always ⇒ always vacuous. **BUT the new pool only escapes the vacuous regime for SHORT chains** (`scratchpad/pool_check.py`, 2000 draws/N, hp ∈ {10..300}): fraction of chains with `hp > ΣT` (α=1 meaningful) = N=3 47 %, N=4 57 %, N=5 49 %, N=6 36 %, N=7 19 %, N=8 11 %, N≥9 ≤ 3 %, N≥11 0 % — hp is capped at 300 while ΣT ≈ 47.5·N. And the explicit-enumeration size guards (`SET_CAP=2000`, `PAIR_CAP=3e6`) reject exactly the hp=300-with-period-10 chains, so AMONG GUARD-ACCEPTED chains the meaningful fraction is N=3 43 %, N=4 45 %, N=5 16 %, N≥6 ≈ 0 %. ⇒ any α=1 safe-side experiment on this pool must (a) stay at N ≤ 5 or use α < hp/ΣT per chain, and (b) use the DP twins, not explicit enumeration, or it is measuring the vacuous regime again.
+  - **USER DECISION 09-15 (not yet applied to code): `L = α · Σ(DISTINCT periods)` (the WATERS convention; max 190 on this pool, does not grow with N) and experiments go up to N = 7 only.** Every driver still uses `sum(per)`; switch them when the next experiment is written.
+- **⚠ DATA-AGE SEMANTICS SWITCHED (`ejld_core.DA_SEMANTICS`, 09-14, user-directed "现在就把DA的定义改了吧"). DEFAULT IS NOW `"sink"`: `DA = f(C_j) − s(P_i)`** (source starts → the sink job that consumes its value finishes) instead of the legacy `"next"`: `DA = f(C_{j+1}) − s(P_i)` (Günzel's full MDA, which runs on to the NEXT sink because the output stays the effective one until recomputed).
+  - **Why it matters — the junction term collapses from an interval to a point.** For chain `A_i→B_j→C_k`, `seg1 + seg2 = [whole chain] + [junction term]` with junction term `f(B_{j+1}) − s(B_j)` under "next" (spans TWO consecutive B jobs ⇒ only pinned to `[2W, 2T]` ⇒ the UB side subtracts 2W and the LB side 2T, and that asymmetry is what made LB pruning structurally dead) but `f(B_j) − s(B_j) = W_B` **EXACTLY** under "sink" — one job's own execution. Same constant both sides. Residual per-junction composition slack halves, `2(T−W) → (T−W)`; what remains is "max of a sum ≠ sum of maxima" (B_j cannot both start as early and finish as late as possible), which is precisely what the pair-level analysis removes. Worked anchor, chain (10,10,20) L=40, gjld B0←A0/B1←A1/C0←B1: true max 30 vs Sec5 48 (slack 18 = 2(T−W)) under "next"; true max 10 vs Sec5 19 (slack 9 = T−W) under "sink".
+  - **VERIFIED AGAINST EVERY SCHEDULE, not just against the old code** (`scratchpad/verify_da_semantics.py`): exhaustive integer-grid enumeration of all schedules of small edges/pairs, true min/max DA per job chain vs the analytic (LB, UB). **Both semantics: 0 unsound, and 100% TIGHT** — 47 edge chains + 115 pair chains, every LB and UB actually attained by some schedule. Also: edge DP twin (`_edge_triple_histogram_sink`) bucket-identical to explicit enumeration 14/14 under both; `junc_span` returns `(Wc, Wc)` under "sink".
+  - **Result on the enhanced main experiment (identical chains, α=1; `scratchpad/da_semantics_effect.py`): the SAFE side explodes, the PRUNE side does not move at all.** safe/raw harmonic N=5..12: 0.19→0.56, 0.04→0.54, 0.056→0.74, 0.0028→0.56, 0.094→0.40, 0.0075→0.61, 0.039→0.37, **0.00075→0.49 (650×)**; non-harmonic N=10: **6.3e-8 → 0.016 (2.5e5×)**, N=6 chains-with-safe 90%→100%. I.e. at N=12 harmonic roughly **half of the entire raw candidate space is now certified latency-safe at α=1**, versus 0.075% before. BUT possible/raw is unchanged to three significant figures in almost every row (71.0→71.0, 86.8→86.8, 64.8→64.8, …).
+  - **⚠ That kills an earlier prediction of mine (recorded here so it is not repeated): I expected the LB/prune side to "revive" because the deduction drops from `2·Σ_junc T ≈ 2L` to `Σ_junc W ≈ N`. It does not.** The LB *evidence* shrinks by about the same amount — the large LB values came precisely from the next-sink coupling (the "42"), which "sink" removes. Net wash. All the pruning in the enhanced ladder is dead pairs, and dead pairs are DA-definition-independent.
+  - **Cost (NOT settled — the user has not chosen):** "sink" breaks **MRT = MDA** (Günzel ECRTS'23 is proved for the full definition; reaction time then needs its own treatment), and it answers a different requirement — "the input was at most L old when the output was COMPUTED" vs AUTOSAR/Feiertag's "at any instant the currently-effective output rests on input at most L old". **If the chain's L is specified the AUTOSAR way, certifying under "sink" is NOT sound.**
+  - **Ported:** `ejld_core` (`_chains_sink`, `junc_span`, `_edge_triple_histogram_sink`), `ejld_pair._pair_rows`, `paper45_core` (`pair_table`, `junc_table`, new `junc_consts`, eqs 14/17 — note **Sec 5 and Sec 5+junction become IDENTICAL under "sink"**, the per-job junction table has nothing left to sharpen). `paper45_core.DA_SEMANTICS` defaults to `"next"` (paper fidelity) and `verify_paper45.py` forces both modules to `"next"` + freshness `"off"`. **NOT ported: `ejld_pair_hist._sweep` (the pair histogram DP twin)** — it settles a chain one placement late and finalises a wrap chain, neither of which exists under "sink"; it raises `NotImplementedError` there, and `singlechain_enhanced_nh_noguard.py` + `gcl_enh_table.py` are pinned to `"next"` so their recorded runs stay reproducible. Porting `_sweep` is the open item.
   - **Effect on the enhanced main experiment (IDENTICAL chains — drawn with "off" so the size guard admits the same population; `scratchpad/freshness_effect.py`): raw gjld × 0.84→0.40 (harmonic) and × 0.53→0.12 (non-harmonic), shrinking MORE as N grows; possible/raw improves modestly (non-harm N=12 41.6%→32.4%), safe/raw improves 1.1–8× (non-harm N=12 3.1e-9→2.4e-8); chains-with-safe unchanged (100%).** Net at non-harm N=12: latency-possible candidates 3.0e13 → 2.9e12 (10×). NOTE these are the SIZE-GUARDED chains (small HP); the floor's big wins (10→10@300: 4000×) live in exactly the chains the guard rejects, so on the no-guard population the gain should be far larger, and some previous `StateExplosion` / `|set|>cap` chains may now be computable. Recorded tables in this file were produced WITHOUT the floor; re-run before quoting them together.
 - **Per-ejld JUNCTION bounds (user's 08-04-night idea, implemented + verified): `EJLD.junc_span = (junc_lb, junc_ub)`.** The junction overlap `f(C_{q+1})−s(C_q)` is NOT free in `[2Wc, 2Tc]` — under an ejld the junction job can't start before its own producer finishes (`ES_q = max(r(C_q), r(P_reads[q])+Wp)`), so per-ejld: `junc_ub = max_q [d(C_{q+1})−ES_q] ≤ 2Tc`, `junc_lb = min_q [EF_{q+1}−(d(C_q)−Wc)] ≥ 2Wc` (wrap pair included). New tests `gjld_impossible_junc`/`gjld_certified_junc` subtract the CHOSEN upstream ejld's junc terms (non-last edges on the chain) instead of the generic constants. Soundness invariants asserted per-gjld across all probe runs: old-impossible ⊆ new-impossible, old-certified ⊆ new-certified, cert∩imp=∅ — all held. **Probe results (`singlechain/ejld_junction_probe.py`, brute-force small chains): certified side benefits most — first certifications appear at α=1.2 (W=1) and even α=1.0 (W=T//3, chains (10,20,40)/(5,10,20)) where the generic constants provably certify nothing; (10,15,20) W=1 α=1.5: certified 5→14. Impossible side gains small (a few extra prunes; evidence still capped ~HP).** Also: **WCET is a two-sided knob** — larger W raises LB evidence (impossible fires more, e.g. (5,10,15): T//2 prunes 24→11 raw-to-surviving) but shrinks feasibility windows so freshest reads get older (certified min ΣUB rises: 40→45→55 for W=1→T//3→T//2). `singlechain/ejld_junction_sweep.py` = α* grid + pool-wide aggregate. DP-twin support for junc_span NOT yet implemented (explicit sets only; small chains).
 - **PAIR-level zero-slack analysis (user-directed, 08-04/05; `jld_pruning/ejld_pair.py` + `singlechain/ejld_pair_probe.py`): the breakthrough.** For adjacent edges the (p1,p2) pair pins every 3-job E-chain `A_i→B_j→C_k` concretely, so NO junction sandwich is needed: `pair_bounds` computes per-chain `DA_LB = EF(next sink; s=LS(A_i)) − LS(A_i)` (EF forward pass through the next sink's own stack AND its predecessor C, with source-coupling `s+Wa` wherever A_i appears, wrap via periodic shift; DA(s)=EF(s)−s non-increasing ⇒ evaluating at LS is sound) and `DA_UB = d(C_{k+1}) − r(A_i)`; PAIR_LB/UB = max over chains. **`pair_feasible` (ASAP pass) found a NEW prune class: DEAD pairs** — chained waits (C waits B waits A + same-task sequencing) miss a deadline even though every single read is pairwise feasible (12/150 at W=1); for feasible pairs LB≤UB guaranteed (assert). **Results on (5,10,15), α=1: generic and junction tests prune/certify 0/0; PAIR prunes 73 + 12 dead = 85/150 unusable and certifies 14 (undecided 150→51). Certified α* ladder: generic 1.27 → junction 1.07 → PAIR 1.0. Edge-set deletions at α=1 (user's goal): A-B 2/30, B-C 2/5 ejlds have NO usable partner → deleted; T//3: A-B 10/30, B-C 1/3. Zero inversions observed (decoupled junction test never over-claimed vs exact pair LB — loose but safe in these runs; its pivot-chain-not-in-image soundness concern remains theoretical).** Pair analysis = the "coarser segmentation" middle layer: prunes ejld-PAIRS before gjld enumeration (a dead/impossible pair kills every gjld containing it), and single ejlds via empty compatibility. For chains >3 tasks: pair covers adjacent 2-edge segments; full-gjld EST/LS trace is the zero-slack top layer (not yet built).
@@ -258,6 +273,476 @@ RTAS candidate count = `∏_edges (per-edge arrangement count)`. Per edge `Tx≤
 - `compare.py` is the live figure; verdict still pool-sensitive. Next candidates: a **JLD÷RTAS ratio panel** (ref line at 1.0) and a **sweep over several non-harmonic pools** to test robustness.
 - WATERS multi-chain (`jld_pruning_waters.py`) is parked until a single shared-task-pool model is defined.
 - No commit/push unless the user asks.
+
+## `jld_pruning/cosynth/` — exact JLD + schedule co-synthesis (09-15, fresh-eyes method — in scope)
+
+The user asked (09-15): "forget my method; starting from ejld→gjld, how would YOU get a gjld that
+meets latency AND is schedulable (compute + TSN, fixed GCL)? Explore until it is paper-grade."
+Answer = `jld_pruning/cosynth/` (own README with model, theory notes, all numbers). **Requires
+`ortools` (pip-installed 09-15).** Do not confuse with the counting framework: this one PRODUCES a
+gjld + full time-triggered schedule, never enumerates.
+
+- **Model (`cosynth.py`, CP-SAT):** one integer var `sigma[e][l]` per consumer job (domain = analytic
+  window, order-preserving); job starts with NoOverlap per CU; unit frames per remote producer job
+  with hop start `o+q_off+n·TG+ofs` inside the fixed GCL window, store-and-forward, NoOverlap per
+  link **mod hp**; precedence `s ≥ avail[sigma]` (element); implicit comm `s ≤ avail[sigma+1]`
+  (not-yet-overwritten, = "loose" freshness) or buffered (A6); DA per chain via **source-start
+  propagation** (`da_encoding="propagate"`, default; `"index"` = nested index elements, same
+  optimum, ~1.5× slower); objectives none / `min_maxda` / `min_slack`. `verify()` re-checks
+  every solution independently. **Periodic steady state by default (`wrap_reads=True`: reads may
+  reach the previous HP, index −1,−2,… = job k+n shifted −hp).** `wrap_reads=False` = the counting
+  model (one-shot, clamp 0) — kept for apples-to-apples only. `capacity_cuts` = per-(link,queue)
+  #frames ≤ slots/HP (precheck under send=all, cardinality under send=read).
+- **Findings (all verified, see README §4):**
+  1. Exact solve is cheap at the counting experiments' scale: single chains N=3..12, hp≤300,
+     10^45 raw gjlds → feasible gjld+schedule in ≤18 s, optimum DA* proved in ≤67 s, 100 % of
+     chains feasible at α=1 (L=Σ distinct periods) for N≥4; mean DA*/L ≈ 0.3–0.65.
+  2. **⚠ ANY-PIVOT LOWER BOUND IS UNSOUND.** `gjld_impossible`, `count_singlechain`,
+     `count_singlechain_hist`, the enhanced `surv` DP and `paper45` Sec-4 LB all take the pivot
+     segment from any position; an interior pivot chain can be skipped downstream (consumer job
+     not in the image of the sink's backward chains). Counterexample `[100,100,10,50]`
+     (S1,S1,S1,S2): LB 85 vs true optimum 44; 617/1702 schedulable gjlds over-bounded in the
+     [10,20,30] ground truth. **Last-segment pivot: 0 violations.** The "latency-possible" counts
+     recorded above are therefore UNDER-counts (they prune realizable gjlds) — fix before quoting.
+  3. Dead pairs and the GCL solo test are sound and (dead pairs) exact vs ground truth.
+  4. The one-shot model (no history) makes 17/48 random chains and whole small instances
+     infeasible purely from the t=0 artifact; the periodic model solves all of them.
+  5. Freshest gjld minimises every UB term ⇒ latency-safe set non-empty iff the freshest gjld is
+     safe (O(1) check). The safe threshold sits at α≈0.66→1.9 (N=3→8) while DA* stays 0.2–0.6.
+  6. Constructive baselines (Layer-1 data-aware EDF + greedy GCL, rules latest-release /
+     freshest / induced) meet α=1 on 0/10 chains from N=8 while exact meets 10/10; induced-JLD
+     EDF is always deadline-feasible but its DA is 3–4.5× DA*.
+  7. DAG scale (`exp_scalable_br.json`, layered DAGs up to 30 tasks / 400 jobs / 60 chains,
+     util ≤ 0.68, buffered/read frames, propagate encoding): monolithic CP-SAT DECIDES every
+     instance (13 feasible+verified, 5 proved infeasible) in ≤ 37 s; warm start (induced-EDF
+     hint), GCL domain pruning and a two-phase relaxed-network→fix-σ decomposition bring NO gain
+     (`scalable.py`). The earlier "hard" cases (index encoding, send=all) were **link
+     over-capacity** (e.g. 126 frames > 120 slots on sw03→RS q4) which NoOverlap-mod-hp cannot
+     prove — the capacity precheck proves it instantly. This is the analytic layer's real job:
+     sound necessary conditions the solver cannot derive, not candidate counting. DAG
+     `min_slack` OPTIMISATION does leave gaps at 120 s from ~16 tasks (frontier harder than
+     feasibility).
+- **⛔ PROBLEM SEMANTICS AS THE USER DEFINED THEM (09-16, corrects my model — read before touching
+  cosynth/dacalc):**
+  1. **Remote edge flows are JLD-DESIGNATED, not per producer job.** Only a producer job that some
+     consumer reads produces a flow, ONE frame shared by all its readers: `p1→c1, p1→c2, p3→c3` =
+     two flows, p2 sends nothing. Link load is therefore a function of the gjld, and a remote
+     consumer simply reads its designated flow (no "overwritten by the next frame" constraint on
+     remote edges). My `send="all"` + remote overwrite modelling was WRONG for this problem.
+     `cosynth.py` now defaults to `send="read"` and applies the register-overwrite constraint to
+     LOCAL edges only; `heuristic.py` transmits only designated producers (patched 09-16).
+     **⚠ 09-28 USER RULING REVERSES THIS FOR THE NETWORK-METHOD LINE: the network task of a remote
+     edge is a PERIODIC task with the producer's period, EVERY producer job sends one frame (job N_k
+     carries A_k's data, fixed 1:1 dependency A_k → N_k), the chain is A → N → B and the JLD choice is
+     "B_l after N_k". Link load is then JLD-independent (capacity = GCL precheck). Also: do not use the
+     word "floor" with the user; say "B_l after A_k" (= B_l uses data of A_k or a later job). See
+     `jld_pruning/cosynth/NETWORK_THEORY.md` §1, §10 and `NETWORK_METHOD.md`.**
+  2. **Compute side: free start times, anything finishing by the deadline is fine** (offline table,
+     not EDF) — my CP model is the right setting for this; CU contention may be analysed.
+  3. **No reads of the previous hyperperiod** (one HP from t=0, no history); a consumer whose
+     window is empty reads the initial value and carries no chain / no age. NOT YET applied to
+     the code defaults: `Options.wrap_reads` is still `True` and an empty window still marks the
+     model infeasible. The prepared patch (`wrap_reads=False` default, `sigma=None` = reads
+     nothing, `dacalc` skipping such reads) is in the session scratchpad
+     `patch_semantics.py`; the user stopped me before applying/re-running.
+  4. Local edge = shared register: consumer reads the value present at its start, overwritten at
+     the next producer's finish. **09-21 USER RULING: at a tie the NEW value is kept** (Becker's
+     strict rule; supersedes the 09-16 "tie keeps the old value"), so the freshness floor is
+     STRICT: P_k readable by C_l iff `l*Tc < (k+2)*Tp` (`FRESHNESS_POLICY="strict"`; the loose
+     default of `ejld_core` still keeps the tie -- switch it for the antichain work; older
+     recorded numbers used loose). Window `[p_oldest, p_latest] ∩ [0, n_p)`.
+  5. **09-21 USER DECISION: FLOOR SEMANTICS.** A JLD read is a freshness LOWER BOUND (consumer
+     starts after the designated producer finished; reading a fresher value by accident is
+     fine). No "not yet overwritten" constraint. `cosynth`/`dacalc` `comm="buffered"` is this
+     semantics; the `comm="implicit"` default was NOT switched (recorded experiments depend on it).
+  6. **09-21 PROCESS RULING: "你先搞理论再弄代码"** -- settle the theory (ANTICHAIN.md) before
+     touching code; do not launch reruns on a modelling change before the write-up reflects it.
+  ⇒ Every cosynth/theory number recorded below was produced under `send=all` + periodic wrap +
+  remote overwrite and must be re-run under these semantics before being quoted.
+- **⛔ USER'S METHODOLOGICAL REQUIREMENT (09-16): total cost = (#candidates) × (per-candidate
+  analysis); a theory that only makes per-candidate analysis exact/cheap (0.5 ms) is NOT what is
+  needed — the paper's theory must REDUCE THE NUMBER OF CANDIDATES (set-level pruning / dominance
+  without enumerating gjlds). The difference-constraint calculus below attacks the per-candidate
+  factor and the tightness of bounds; its B&B still visits candidates. Treat it as a tool for
+  exactness, not as the answer to the user's question.
+- **SET-LEVEL PRUNING: ENVELOPE TEST + ORACLE CEILING (09-16, `envelope.py`, `exp_envelope.py`,
+  `figures/exp_envelope.json`; 30 small chains, pools [10,20,30]/[10,30,50,100], N=3..5, every gjld
+  enumerated under the CORRECTED semantics: one-shot, local register, JLD-designated remote flows via
+  GCL, no contention).** Envelope test = for ejld p of edge e, ONE constraint graph where every other
+  edge is replaced by its set envelope (precedence rows: stalest read; overwrite rows: freshest read;
+  age rows: freshest composed source) — infeasible ⇒ p dead in every completion, D* ≥ L ⇒ p
+  impossible in every completion; witness "p + freshest others" with D^max < L ⇒ p in a certified
+  gjld. Cost Σ|S_e| Bellman-Fords. **Results over 781 ejlds: oracle-dead 324 = envelope-dead 324;
+  oracle-impossible 361 vs envelope 353 (98 %); Step A (junction-aware, sink) 36 and UNSOUND (11
+  deletions of ejlds that sit in a possible gjld — interior pivot again); certified-membership
+  witness 107 vs oracle 267.** ⇒ set-level deletion is essentially SOLVED by the envelope (≈ the
+  oracle), BUT the oracle ceiling itself is low: among the 19 instances that have any realizable
+  gjld only 18 % of ejlds are deletable at all; the raw→possible reduction (1 %–100 % of raw,
+  typically 20–60 %) lives at the COMBINATION level, not in the edge sets. So the candidate-count
+  theory the user wants must classify combinations without enumerating them (DP over the chain
+  with per-job state), not delete ejlds.
+- **`PRUNING_THEORY.md` (09-17) = the self-contained write-up of the candidate-reduction theory**
+  (four classes, Lemma 1 envelope soundness, Lemma 2 witness, Lemmas A/B monotonicity, the
+  minimal-certified-antichain theorem, procedure, comparison table vs compositional).
+  `exp_prune_main.py` re-runs the user's main experiment (identical `draw_chain` draws, NONHARM,
+  all-local, L = Σ distinct) with envelope + exact classes + minimal antichain, compositional on the
+  same gjlds → `figures/exp_prune_main.json` / `.log`.
+- **MAIN EXPERIMENT REDONE WITH THE NEW PRUNING (09-17, `exp_prune_main.py`, same draws as
+  `singlechain_enhanced_n5_10`, NONHARM, all-local, L=Σdistinct, 10 chains/N, exact ≤5e4 else 5000
+  samples): after-envelope/raw 46/21/14/16 % (N=5..8) vs compositional possible 46/26/31/43 %;
+  exact POSS/raw 16/9/5/0.03 %; CERT/raw 4/2.4/0.3/≈0 %; chains with a certified gjld 10/10, 10/10,
+  9/10, 5/10 vs compositional 5/10, 2/10, 1/10, 0/10; minimal certified antichain median 1, max 9.**
+  Table in `PRUNING_THEORY.md` §5. **`--net` variant (random placement + designated flows through a
+  fixed GCL, one-shot):** envelope alone cuts raw 1.4e5/6.1e4/3.1e4/4.9e7 → 4.6e3/47/59/342 (≈ the
+  exact REAL counts 6.1e3/46/60/315); compositional possible still keeps 24–45 % of raw (ignores the
+  network) and claims safe gjlds in chains with NO realizable gjld; 3–7 of 10 chains have no
+  realizable gjld at all under one-shot (t=0 effect). `exp_prune_main_net.json`, §5.1.
+- **⭐ FRESHNESS-ORDER STRUCTURE = THE CANDIDATE-REDUCTION THEORY (09-16, `exp_order.py`,
+  `figures/exp_order.json`, 30 fully enumerated chains, corrected semantics, no contention).**
+  Order: g ≤ h iff every read of h is at least as fresh. Measured: (A) certified (D^max < L) is an
+  UP-SET among realizable gjlds (8 violating pairs out of millions, all from the local-register
+  overwrite row); (B) realizable is a DOWN-SET (0 violations in 29/30 instances; 408 pairs in
+  [10,30,20,30], again the overwrite row); possible (D* < L) is neither. Both A and B are provable
+  under designated-flow / buffered semantics (fresher ⇒ later source; staler ⇒ looser precedence).
+  **Corollary: ∃ certified ∧ realizable gjld ⇔ some MINIMAL element of the certified up-set is
+  realizable** (h ≤ g minimal, B gives realizable). Held 30/30. Sizes: raw 21,284 → certified
+  1,375 → minimal certified 64 (0.3 % of raw). Minimal = every read as stale as it can be while
+  still certified = loosest precedence = most likely schedulable. This is the answer to "final gjld
+  set small and classified": check the antichain of minimal certified elements first; the rest of
+  the up-set is certified and realizable-by-monotonicity below any realizable element; possible
+  \ certified needs exact checks (suffix B&B); impossible is deleted by the envelope.
+  OPEN: direct (non-enumerative) generation + counting of the minimal elements (per-sink source
+  thresholds θ_m, stalest-read backward construction); handling of the register-overwrite corner
+  cases in the proofs.
+- **⛔ NEGATIVE RESULT 09-21 — GCL SLOT-CAPACITY PRUNING DOES NOT BITE ON SINGLE CHAINS
+  (`exp_capacity.py`, `figures/exp_capacity.json`).** Idea: JLD-designated flows ⇒ #flows of an ejld =
+  #distinct reads; per (link, queue) frames-to-slots is a convex bipartite matching (EDF over slots
+  exact per link, necessary across hops); demand is ADDITIVE over edges ⇒ exact Step-A-style set
+  deletion / convolution counting on the network dimension. Measured on the 40 --net chains
+  (TG=5, OPEN=2, hp≤300 ⇒ 120 slots per (link,queue) per HP): 0 of 29,860 ejlds deleted at set level,
+  and every contention-free realizable gjld also passes the per-link slot matching (20/20 chains with
+  REAL>0). Reason: one chain loads a link to at most 3–33 % of its slots even if every ejld reads the
+  maximum number of distinct producers. Capacity can only matter for multi-chain DAGs, much narrower
+  windows, or multi-slot frames — not in the user's single-chain setup. Do not re-try there.
+- **⛔ USER VERDICT 09-21: "等于 0 理论贡献".** Per-gjld analysis = Verucchi EST/LFT; envelope =
+  singleton consistency; freshness lemmas = folklore; GCL contention unused. Status: NO paper-grade
+  pruning theory exists yet. Remaining candidates: (1) direct construction + count of the minimal
+  certified antichain with a proof (generation without enumeration); (2) complexity result
+  (poly special case or NP-hardness of certified+realizable gjld search); (3) contention-aware
+  exact pruning for multi-chain DAGs where link capacity actually binds.
+- **BECKER ET AL. RTCSA'16 ("Synthesizing Job-Level Dependencies for Automotive Multi-Rate Effect
+  Chains") = THE CLOSEST PRIOR WORK TO THE CERTIFIED / MINIMAL-ELEMENT IDEA (user brought the PDF
+  09-21, asked "does our theory contain their D'/R' quantities?"). Mapping, checked against the paper:**
+  Eq. (1) `Follows` = our per-consumer window (1st conjunct = `p_latest` timing feasibility, 2nd =
+  `p_oldest` freshness floor); `D'_min(k,l | i,j) = max(D_min(i,j)+C_k, D_min(k,l))` (path-local
+  earliest finish given the chosen predecessor) = the forward pass of `dacalc` (P rows) — **NOT in
+  `build_ejld_set`'s per-edge windows, which use the producer's RELEASE: that is exactly why dead
+  pairs exist; the envelope / pair / gjld levels recover it**; `R'_min`/`R'_max` (JLD-imposed earliest
+  consumer start / latest producer start, min over the producer's JLD consumers) = precedence rows +
+  ALAP pass = the user's `LS_i = min(d(P_i)−W, d(C_first)−2W)`; "changing `R'_max(i,j)` shrinks
+  `D_max(i,j−1)`" = the register overwrite row (I) combined with the backward pass; the "logical
+  boundary" = designated read; `maxLatency = R_max(leaf)+C − R_min(root) = d(leaf) − r(root)` = the
+  certificate quantity (T5 on a local single chain); `minLatency` uses ONE hop of coupling only
+  (looser than the exact D*); `lmax` of a constrained system = worst age of the FLOOR gjld, because
+  the constrained propagation tree is the up-set generated by Ψ (Lemma A). Their Lemma 1 (latency
+  monotone in the consumer index for a fixed producer) is the dual of the per-sink threshold θ_m.
+  **Sec. VI synthesis heuristic** (add JLD `(k+1,l)` at the highest node with mixed valid/invalid
+  children = force one read one step fresher) = greedy ascent in the freshness order into the
+  certified up-set; its stated objective "all age constraints met while the introduced constraints
+  are minimized" IS a minimal certified element. It returns ONE solution, "unsuccessful" does not
+  prove infeasibility (their footnote 1), schedulability and the network are ignored, and the model
+  is periodic (job set extends past the HP boundary; ours is one-shot). ⇒ **Positioning for the
+  antichain direction:** exact characterization + construction/count of ALL minimal certified JLD
+  sets (Becker's target object) + the theorem that schedulability (CU contention + fixed GCL) needs
+  checking only there. Candidate experiment (NOT run, user is still in clarification mode): Becker's
+  "constrained latency" frontier (their Fig. 9) vs the exact certifiability frontier on identical
+  chains — how often their "unsuccessful" is wrong, and how far their single solution is from the
+  antichain.
+- **THEORY LAYER (09-15, user asked for "a strong, computationally efficient theory"; `THEORY.md`,
+  `dacalc.py`, `exp_theory.py`): a difference-constraint calculus for JLDs.** T1: for a fixed gjld,
+  realizations with age bound D = solutions of a monotone system (lattice, ASAP/ALAP extremes; GCL as
+  a monotone map; zero node pinned to 0). T2: `D*(g)` = max cycle ratio (fixed weight / #age edges)
+  of the constraint graph — compositional bounds are ratios of cycles confined to a segment, interior
+  pivots have no age edge (the unsound term explained). T3: induced ("latest available") reads
+  dominate every JLD a schedule realizes ⇒ in TT settings the JLD is an output. T4: suffix
+  relaxations + prefix ΣC are admissible/monotone/exact at w=N−1 ⇒ sink-to-source B&B (optimum ==
+  CP-SAT 36/36; nodes 286 vs 7.6e3 raw at N=8). **T5: worst-case age over all deadline-feasible
+  realizations = longest path in the graph without age edges — the EXACT certificate** (0 mismatches
+  vs CP per-sink maximisation, 0.16 ms/gjld). Validation: 1497 (no net) + 624 (GCL) + 587 (worst
+  case) gjlds, 0 mismatches vs CP-SAT. Effect at α=1: compositional certificate certifies 0 gjlds
+  for N≥6, exact certifies 48/1128 (N=6) … 2040/2374 (N=8); compositional slack above the exact
+  worst case grows 0→1.9 α while the exact interval `[D*, D^max]` stays 0.3–0.6 α. Critical cycle
+  had k=1 age edge in every measured case (multi-sink cycles exist but were never critical).
+  ⚠ T3-descent (schedule→induced reads→optimal schedule→…) is only LOCAL: hits the CP optimum on
+  14/36 chains, far above it otherwise (202 vs 6) — the calculus makes evaluation and bounds exact
+  and polynomial; the SEARCH is still B&B (T4) or CP. Single-chain contention-free optimum
+  complexity: open.
+  Freshest gjld minimises the compositional UB but is DEAD in 18/30 chains — the compositional
+  "safe exists" can rest on a candidate with no realization.
+- Scripts: `exp_scaling.py` (N sweep, `w1|t4`, `wrap|oneshot`), `exp_groundtruth{,2}.py` (per-gjld
+  exact vs analytic), `exp_frontier.py` (α frontier), `exp_heuristic.py` (baselines vs exact),
+  `exp_dag.py` (DAG scaling), `exp_scalable.py` (full/hint/prune/twophase on DAGs), `plots.py`
+  (→ `figures/fig_*.png`), `heuristic.py`, `scalable.py`, `dag.py`. W=T/4 runs use random
+  placement and reach CU utilisation >1 at N≥8 — instance-generator artefact, not a solver result.
+
+### ⛔ 09-30 → 10-05 PIVOT: GCL is CO-SYNTHESIZED; the TSN challenge is the FIFO queue (read before the 09-28 material)
+
+- **Advisor ruling (09-30):** a GIVEN GCL is not the setting. Output = JLDs + compute schedule + network
+  schedule + GCL. Frame sizes and PCP (queue) per flow stay GIVEN — never present changing them (or
+  splitting frames) as a fix. Every producer job sends one frame; one send time per frame (not one
+  periodic offset per flow) is the default (user, 10-05). The 09-28 fixed-GCL framing
+  (`NETWORK_THEORY.md` / `NETWORK_METHOD.md`, arrival step functions) is superseded as the problem
+  statement; its monotonicity lemmas still hold.
+- **What makes a link different from a CU:** a TT table on a CU picks a JOB; a GCL picks a QUEUE, inside
+  a queue the order is FIFO, closing a gate holds the whole queue. So frames of one queue cannot
+  overtake along shared hops. With equal-size frames and idle links FIFO loses nothing; it bites with
+  unequal frame sizes or contention.
+- **Counterexample (figures + notes in `meeting_slides/09-30/`):** A→B (frame f 3 ms), C→D (frame g 1 ms),
+  A (C=1), C (C=3) on CU1, B (C=1), D (C=3) on CU2, all T=d=10, one FIFO queue at SW1, idle links.
+  JLDs {(A0,B0), (C0,D0)} are schedulable on a plain network and NOT on TSN for any compute table.
+- **Vocabulary fixed by the user:** "invalid" = "not schedulable" = no feasible schedule (deadlines +
+  every dependency realized). Do not rename. The user dislikes "JLD_G": use Becker RTCSA'16's form — a
+  JLD (k,l) is between two COMPUTE jobs ("l uses data of k or later"), the design object is a SET of
+  added JLDs, as few / as weak as possible; network jobs belong to how a remote JLD is realized. A full
+  per-consumer assignment is only an internal normal form. Do not use "due", "floor", "disjunctive
+  graph", "state-augmented" with the user; say "must arrive by t", "earliest/latest start".
+- **Method direction (agreed at high level):** keep Becker's interval calculus (Rmin/Rmax = earliest /
+  latest start, Follows = candidate list, a JLD adjusts intervals), extended by (1) rows for network
+  jobs (frame on a link), (2) a same-queue rule: for two frames of DIFFERENT flows in one queue, try
+  both orders; fix an order only when the other has become impossible; on TSN one order holds for the
+  whole shared path (impossible on any shared port ⇒ impossible) and also for the enqueue instants at
+  the first shared port; both impossible ⇒ the JLD cannot be added. **Terminology (user, 10-05):
+  "Follows" stays PAIRWISE and requirement-independent (can this consumer job read this producer
+  job; TSN enters it only via transmission time). The FIFO effect is NOT part of Follows: it is the
+  check that a SET of JLDs can be scheduled together, run each time a JLD is added. Never say
+  "Follows depends on the JLDs already added".** (`TSN_TABLE_EXAMPLE.md` and `candidates()` in the
+  example still compute the list on the current table and word it the old way — reword if revised.)
+  JLD selection stays sink-to-source (minimal safe). Schedule afterwards: decide the
+  remaining pairs earliest-first, start = earliest start; CP-SAT only as fallback (`cosynth.py` would
+  first need FIFO, free frame times, all-send).
+- **Worked example (10-05):** `tsn_table_example.py` (table engine: arcs + propagation, pair probing,
+  `fifo=True/False`, schedule + independent `verify`), `tsn_table_example_figs.py`,
+  `TSN_TABLE_EXAMPLE.md` (step-by-step, 11 figures `figures/tsn_ex_*.png`). 3 ECUs / 2 switches, flows f
+  (3 ms, from ECU1) and g (1 ms, from ECU2) merge at SW1 and share L3, L4; S(10,2)→A(20,4)→F(20,3),
+  B(10,1)→H(10,5), hp 40. Main run (both L=25): JLDs (S2,A1), (A1,F1), (B1,H2), (B2,H3); the pair
+  (g2,f1) is fixed by L4 while both orders were possible on L3; verified schedule, ages 18 and 15.
+  What-if L(B→H)=15: on TSN B3 is not on H3's candidate list (g3 is behind f1, arrives 36 > 35) ⇒ no
+  solution; on a plain network (`fifo=False`) a schedule exists (g3 overtakes f1 on L4). This is a
+  single-example prototype, not a general implementation: CU pairs are left to the scheduler, the
+  sink-to-source selection is hard-wired to the two chains, no experiments yet.
+- **⛔ USER RULING 10-05: the two-frame (pair) rule is NOT a methodology** ("巨大漏洞"; exact only for
+  two frames; equal-length frames is not an assumption; several queues exist). Do not build further
+  on toy-only rules.
+- **GENERAL CHECK (10-05): `tsn_merge.py`.** Input = a set of JLDs `(edge, k, l)` (edge = flow name
+  or a local edge in `Instance.locals`); output = "certainly not schedulable" or "not rejected"
+  (necessary condition only). Table rows = compute job / frame on a link with earliest + latest
+  start. `Checker` is INCREMENTAL: `add_jld()` adds one JLD (arc + propagation), `run()` iterates
+  the rules to a fixpoint, `copy()` for try-and-undo, `trace=[]` records every step with the table
+  at that moment; `check()` is the from-scratch wrapper. **Rule 1** = per resource (link OR CU)
+  the streams (flows / tasks) are ordered chains; a table over "how many rows of each stream are
+  done" enumerates ALL fitting arrangements EXACTLY for that resource (any frame lengths, all
+  queues of the link in one table) and returns exact earliest/latest starts + every always-true
+  order (`merge_dp`, equal to brute force on 3000 random resources: `exp_tsn_merge.py selftest`).
+  **Rule 2 (TSN)** = same-queue frames: a frame that surely reaches the first shared port first is
+  ahead, and an order holds on every port of the contiguous shared path. `pairs=True` = the OLD
+  pair probing, kept only as a baseline. `exact()` = CP-SAT referee of the same model (FIFO
+  boolean per same-queue frame pair; `compact=True` = smallest sum of starts);
+  `exp_tsn_merge.py anchor` = the 09-30 counterexample (pair rule does NOT reject it; rule 1 on
+  links + rule 2 do). Refactor regression: 38,676 stored verdicts reproduced, 0 mismatches.
+  **Results (`TSN_QUEUE_CHECK_EXPERIMENTS.md`; `exp_tsn_merge{,_stress,_scale}.py` →
+  `figures/exp_tsn_merge*.{json,log}`): 7,321 random JLD sets, 2,748 not schedulable, 0 wrong
+  rejections at every level.** Two rules catch 2,722 (99.1 %); old pair rule alone 1,274 (46 %);
+  two rules + pair probing 2,739. Split: plain-network failures (link + CU capacity) 2,646, two
+  rules catch 2,638; **FIFO-only failures 102, two rules catch 84 (82 %), + pair probing 101.**
+  So (a) the bulk of unschedulable sets is capacity, FIFO-only is < 4 % (0.2–0.4 % of the
+  plain-schedulable sets in the random profile, 4.5–6.2 % in the stress profile); (b) of the 26
+  misses 18 are FIFO-only, and pair probing recovers 17 of them, because it is one level of "try
+  an order and propagate across all links" — exactly what per-link tables lack. ⚠ I first told the
+  user the pair rule was "basically useless" (17 of 2,748); that is true overall but wrong for the
+  TSN-specific class, and I corrected it. OPEN DECISION (user's): keep "try one level" as a third
+  rule, or build a joint table over a shared multi-hop segment. Per profile: random (4–6 flows,
+  1/2/3 queues, hp 60) pairs 54/24/7 %, rule 1 links only 67/75/71 %, + rule 2 67/76/75 %, two
+  rules 100/100/100 %; stress (own CU per task, frame lengths 1–6, 1/2 queues) two rules 99/98 %,
+  FIFO-only 85/76 % (pairs alone 73/2 %); 8/10/12 flows (2 queues, 119–176 rows) two rules
+  98/100/100 %, links only 60/76/48 %, 34/72/164 ms per set vs referee 125/131/164 ms.
+  Caveats: instances are independent two-task edges, JLD sets are random (not produced by the
+  latency construction), ≤ 12 flows, "0 wrong" is relative to a referee that shares the model; in
+  `exp_tsn_merge_scale.log` the rows "table only" and "interleavings per link, link as a plain
+  resource" were not run and print 0.
+- **CONSOLIDATED DOC (10-06, user-requested) = `jld_pruning/cosynth/METHOD_WALKTHROUGH.md` (Chinese, the user keeps it) + `METHOD_WALKTHROUGH_EN.md` (English, for the advisor; same structure and numbers, keep both in sync)**: JLD → set → DA-guaranteed → schedulable (FIFO counterexample) → two facts / minimal sets / theorem → GENERATE (pseudocode + full trace on A5→B10→C20) → CHECK (table, PROPAGATE, Rule 1, Rule 2, pseudocode, full run on the f/g/h example incl. the rejected 4th JLD) → why it misses → both experiment tables → open items → index. Chinese, plain words, every step with an example; figures are relative links into `meeting_slides/10-07/`, `meeting_slides/09-30/` and `figures/`. Keep it in sync when the method or numbers change.
+- **WALK-THROUGH DOC = `TSN_QUEUE_CHECK.md` + `tsn_merge_example.py` (→ `figures/tsn_walk_*.png`).**
+  ⛔ User feedback 10-05 on my first two versions: "还是太跳", "完全想不清楚", "不要默认 jld 给定了,
+  直接从生成 jld 这一步, 我一步步过完了才能懂". The doc therefore starts at the latency requirement
+  and is strictly linear: (1) table, every number derived; (2) Follows, pairwise; (3) latency bound
+  → "at least which producer job" (+ every consumer job reads real data if its list is non-empty;
+  weakest JLD; skip a JLD already guaranteed by the previous job) → JLD list; (4) the two rules;
+  (5) rules on the table without JLD; (6–8) add one JLD at a time = direct effect, then rules;
+  (9) JLD set + schedule (CP-SAT) + independent verification; (10) tighter bound → 4th JLD rejected.
+  Example: f: A→B 3 ms q0, g: C→D 1 ms q0 (ECU1/ECU2→SW1→SW2→SW3→ECU4), h: E→F 4 ms q1
+  (ECU3→SW2→SW3→ECU4), hp 20, own CU per task. L = 30 everywhere ⇒ JLDs (A0,B0), (E0,F0), (C0,D0),
+  all accepted, schedule exists. Key deductions: step 5 f0 surely enters SW1's queue before g1 ⇒
+  ahead on three ports; step 7 the SW3>ECU4 table (f0, h0 of the other queue, g1) ⇒ g1 cannot
+  start before 17 (pairwise it could start at 14); step 8 g0 before f0. L(C→D) = 20 ⇒ D1 needs C1;
+  Follows(D1) contains C1, but adding (C1, D1) empties D1's row (g1 arrives 18, D1 latest start 17)
+  ⇒ no JLD set meets the bounds on TSN; on a plain network a schedule exists (g1 overtakes f0 at
+  SW3); the old pair rule reports nothing (it never looks at h). NOT in the example: CU sharing,
+  chains of 3 tasks (the "hand the requirement back, retry on rejection" loop is not yet written
+  on top of `Checker`), a rejection followed by an alternative JLD.
+  OPEN: sink-to-source construction for longer chains / DAGs on `Checker`, the third-rule decision
+  above, table size (cap 4e5 states never hit yet), formal proof.
+- **⛔ PAPER MODEL IS PERIODIC (10-11, user's choice; supersedes the 09-16 "no previous-hyperperiod
+  reads" ruling FOR THE PAPER `paper writing/main.tex`):** same schedule every hyperperiod, every
+  job and frame confined to one hyperperiod, a read may refer to the preceding hyperperiod
+  (negative index, `alpha_{e,k-n_i} = alpha_{e,k} - H`, available by t=0 by (S1)). Hence every
+  consumer job reads something and every sink job has a data age; guaranteed read `g_Psi` has
+  baseline −1 (no ⊥, no exemptions), `g_Psi(e,l) = g_Psi(e,l+n_j) − n_i` for l<0; threshold
+  `theta_E(l)` is unclamped (negative allowed; two-task chain needs no JLD iff theta ≤ −1); JLDs
+  only on current-hyperperiod jobs (a JLD on job −1 is realized by every feasible schedule);
+  Follows lists k ≥ 0 only. **JLD-SET FORM (user decision, 10-11 evening): a JLD set is COMPLETE
+  — at most one JLD per consumer job, entry `Ψ(e,l)` = its producer index or −1 (= no constraint),
+  `Ψ(e,·)` non-decreasing (normal form; equivalent to any sparse Becker-style set by carrying JLDs
+  over to later jobs). Individual JLDs keep Becker's arrow notation `τ_i →^{(k,l)} τ_j` (macro
+  `\jld`); the triple (e,k,l), `g_Ψ`, and the Inheritance lemma are GONE (eq. `rd_S(e,l) ≥ Ψ(e,l)`
+  replaces them).** **PAPER STRUCTURE 10-12: 3 JLDs → 4 Minimal DA-Guaranteed JLD Sets (lead +
+  order + 2 monotonicity lemmas + theorem + corollary + Scope) → 5 Methodology (5.1 Overview, 5.2
+  Timing table + Follows, 5.3 Construction + Lemma "Minimality test" (one-step lowering, proved via
+  Lemma up) + Proposition "Output of the construction" + Algorithm Generate, 5.4 Check: adding a JLD,
+  Rule 1, Rule 2, fixpoint + Algorithm Check, Soundness, Incompleteness) → 6 Evaluation → 7 Related
+  Work → 8 Open Issues. The FIFO section and the counterexample were DELETED (user: evaluation's
+  FIFO-only counts are the evidence). In the PAPER `Follows` has ONE condition (earliest
+  availability ≤ consumer's latest start; Becker's overwrite condition dropped because an older
+  producer is a weaker JLD) — the CODE (`tsn_merge.candidates`) still uses both conditions.
+  Construction cases: (i) inherited entry already meets req ⇒ no alternative; (ii) all k ∈ {c} ∪
+  Follows>c with reach ≥ req, increasing, requirements passed to τ_{q-1,k} (shift +n_1 if k=−1),
+  source task ⇒ only smallest; outputs filtered by the minimality test. User style rulings: no
+  "lies strictly below"-type casual phrases; proofs short but every step justified; Ψ' not Ψ''.**
+  Check and experiments unchanged. ALL examples were deleted from the
+  paper on the user's order (red `	odo` placeholders remain; `fig:jld` kept); write new ones
+  only when asked. `tsn_merge_example.py` / `TSN_QUEUE_CHECK.md` / 10-07 slides still use the
+  first-hyperperiod model.
+
+- **TESTBED VALIDATION DONE (10-19, `jld_pruning/cosynth/TESTBED_PLAN.md` §4b–4d = the record).** The method
+  (Generate + Check + CP-SAT, `testbed_pipeline.py --big`) was run on the real testbed (3 ES, chain of 8 DE-IP
+  switches, `Remote Runbook.md`): **14 real Autoware tasks, 17 flows (frame sizes = max UDP datagram measured in a
+  capture, incl. the harness→planning_evaluator reference trajectory 9.3 KB), 9 chains, L = Σ distinct periods; the
+  simulator is modelled as the vehicle (source task `veh`, gate→vehicle = actuator output) so the task graph is
+  acyclic** (user rulings: Autoware tasks only, no synthetic tasks, keep all 8 switches, no cycles). Synthesized
+  GCL (`testbed_out/make_gcl.py --cycle=10000`, class-6 windows `[t_hop−(WCET_src+150 µs), t_hop+len+200 µs]`):
+  14/14 JLDs realized every cycle, 9/9 bounds met, measured max DA within 1 ms of the model's prediction (final run
+  TBBIG7, 398 hyperperiods; the earlier all-open and half-cycle-shifted comparison runs are recorded in TESTBED_PLAN
+  but the user ruled out doing more of them). Hardware facts: **DE-IP class queue = 31 frames** (`tx_errors` =
+  `Q DROP`); hosts are unshaped (publish anywhere in [start, finish]) so narrow windows overflow it; GCL cycle
+  must divide 100 ms and be ≤ 16 ms (10 ms); `~/` remaps in `chain_node.sh` are shell-expanded — use absolute
+  names. Pipeline fixes made for the big instance: an entry fixed by an earlier chain is RAISED when a later
+  chain needs more (then lowered to minimal); send-at-finish is a burst window when a job has several flows.
+  Switches' original state is GatesEnabled: NO (restore with `tools/disable_gates.py`). Analysis: `analyze_big.py`
+  (walk through measured reads; the old harness-stamp shortcut was wrong for E1). **Two traffic classes also work
+  (TBBIG11, identical results): queue by CONSUMER task (`Q7_CONSUMERS`), fixed Cyclone ParticipantIndex per
+  process (`testbed_out/make_cfg.py` → cfg xml + `tsn_q7_<host>.sh` tc rules), two-class GCL. Traps: tc flower
+  cannot see ports of IP fragments → Cyclone MaxMessageSize 1450B (DDS-level fragmentation); address-only peers
+  probe ~100 ports at start-up and the 31-frame queue drops the pings → peers with explicit ports + SPDPInterval 5 s.**
+  Paper evaluation section not yet written from these tables.
+  **10-19 late night (TESTBED_PLAN §4f–4g):** observers removed (passive capture `run_tb_cap.sh` + `analyze_cap.py`);
+  stalls root-caused (per-job log `write()` blocking in D state → 8 MB in-memory log; reliable-ACK waits → Cyclone
+  heartbeat 10 ms; DDS threads at FIFO → job thread only; `ctrl_period` 20 ms); **host-side time-aware shaping**
+  (`make_host_tas.py` → software taprio per NIC with the schedule's first-hop windows; txtime-assist/etf unusable);
+  switch windows narrowed to `--hostshaped` −150/+200 µs (class gates open 15 %). Final runs TBBIG26 (±700 µs) and
+  TBBIG28 (−150/+200): 14/14 JLDs, 9/9 bounds, 0 jobs outside slot. Three causes of "late frames", none the method:
+  host/GCL artefacts from different schedule versions (redeploy everything after regenerating), probing an idle host
+  without the C-state cap (+100–200 µs RX wake-up), GCL installed before PTP settled (install it last). **Two Claude
+  sessions must never drive the testbed / this working directory at the same time** (it happened 10-19 19:17–19:44).
+- **TESTBED, FINAL STATE (10-19 night, TESTBED_PLAN §4f, final run TBBIG26 = the numbers in `meeting_slides/10-21`).**
+  (1) **Host-side shaping is done** (user: "主机这个肯定要做的"): `testbed_out/make_host_tas.py` → `host_tas_<host>.sh
+  on|off` = Linux software `taprio` per host NIC (CLOCK_TAI, cycle 100 ms, base = a TAI second = hyperperiod start),
+  class 7 → tc0/queue 0, class 6 → tc1/queue 1, rest always open; windows = the schedule's first-hop instants
+  `[s, s+len+200 µs]`; `make_cfg.py` rules now `skbedit priority 7/3` + VLAN PCP; `DDS_TX` 25 → 300 µs. Hardware
+  launch time (taprio txtime-assist + I210 etf offload) was tried and DROPPED (every packet incl. PTP gets a launch
+  time; etf expiry drops; the offload toggle resets the NIC/PHC → GM ptp4l FAULTY). `on/off` restart PTP like
+  `tsn-gptp launchtime` (GM = ES1 first, then ES2/ES3, verify PASS). (2) **Stalls eliminated** (user: "彻底杜绝"):
+  the 123/20 ms stalls were the job thread's line-buffered log `write()` blocking in D state (trace-cmd on the task
+  cores); `tt_load.cpp` now `setvbuf(_IOFBF, 8 MB)` + mlockall; TBBIG23–26: 0 jobs outside their slot, max
+  start−planned 16 µs, 0 D-state switch-outs. Also: `-p=ctrl_period:=0.02` (the controller publishes from a 30 ms
+  timer, otherwise its second job published in only 2/3 of the hyperperiods); stop_filter legitimately publishes
+  3×/hyperperiod (job at 0 has no new odometry). (3) **Measurement = passive capture** (`run_tb_cap.sh` +
+  `analyze_cap.py`, observers removed; RTPS parsing, stream→flow matching by consumer port + planned phase + size
+  + rate; `f_sd` is 104 B, the 988 B was rosout). (4) **The DE-IP switches' gate cycle keeps a 0.7–3 ms phase
+  offset against the hosts after any PTP disturbance** (GM restart, ES3's chronic ~300/day announce timeouts)
+  while `deptp_tool` reports ns offsets; re-installing the GCL re-aligns it. Hence `make_gcl.py --hostshaped
+  --early=700 --late=700` (`gcl_tb_big_hosttas.json`) and **install the GCL LAST, after PTP has settled**
+  (TBBIG25 violated this → ES3 frames +3.1 ms; TBBIG26 obeyed it → all on time). `GUARD` 300 → 1000 µs (one
+  missed read with 425 µs real slack). Final schedule: olf 3, track 7, pred 10, cruise 13, vs 16, pv 22, ctrl 27/50,
+  gate 31, veh 0/25/50/75, sf 0/25/50/78, sd 56, cv 33, pe 13; cores ES1 c1 pv,sd / c2 vs / c3 cruise,sf, ES2 c2
+  track / c3 pred,cv, ES3 c2 ctrl / c3 olf,gate / c4 veh,pe. Testbed restored at the end (gates NO, original
+  mqprio+etf, PTP PASS ×3, tc rules removed).
+  **10-20 (TESTBED_PLAN §4h, `TBBIG29`/`TBBIG30`):** `make_cfg.py` now sends every non-flow IP datagram to a peer to
+  PCP 5 (per-peer catch-all, pref 1201..) so classes 6/7 carry only scheduled frames (residual: Cyclone HEARTBEATs to
+  class-7 consumer data ports, same port as DATA). TBBIG29 failed with all ES3 flows +3.6 ms although `gcl_verify` was
+  0 DIFF — the switches' gate cycle PHASE was off after the first GCL install (ES3 had been GM for 2 s during its
+  `host_tas on`); re-installing the GCL fixed it (PCP-7 probe ES3→ES1 arrival −departure 0.8–2.9 ms → 50–180 µs).
+  **New pipeline step: after the GCL install, probe ES3→ES1 with PCP-7 UDP and require < 200 µs, else re-install.**
+  TBBIG30: 14/14 JLDs, 9/9 bounds, max DAs = TBBIG28 to 0.1 ms. Chain figures (planned vs measured, one hyperperiod,
+  `testbed_out/plot_chains_tb.py` → `runs/TBBIG28/figs/`) show why measured DA ≈ planned (−(WCET−exec) of the sink):
+  a time-triggered table starts every job at its planned instant whatever the utilization.
+- **BIG2 (10-21, user: "先把眼下这个跑通") = the WHOLE periodic data path of the planning simulator, 25 real Autoware
+  tasks on 2 cores, our schedule executed on the testbed — DONE in two valid gated runs (`TBBIG2_9`, `TBBIG2_12`).**
+  `testbed_out/big2_instance.py [2cores|3cores] [gen_s] [cp_s] [--nocheck] [--one-to-one]` (instance, loads, Generate +
+  CP-SAT, JSON + run table; reads measured WCETs from `big2_wcet.json`), plan `testbed_out/BIG2_PLAN.md`, run record
+  `TESTBED_PLAN.md` §4i, testbed files `testbed_out/big2/` (chain_node entries, env helper, local bring-up, stats,
+  `big2_preflight.sh`, `out/` deploy artefacts, `runs/TBBIG2_{9,12}/` logs). Placement 2cores: ES1 cpu1 = 13 planning
+  tasks 57 %, ES3 cpu2 = 11 tasks 25 %, harness ES1 cpu6; Generate 90 nodes 0 s + CP-SAT OPTIMAL 2-3 s, 34 JLDs; the full
+  Check offline (86 nodes, 36 checks, 2 rejected, 540 s) accepts the SAME set. **Result (both runs; 1098 / 1078
+  hyperperiods): car engaged, 3 laps; 5 / 4 jobs outside slot (lap-restart re-plans); every flow matched, arrival−planned
+  36–86 µs (class 7) … ~1 ms (class 6 from ES3); 11/11 measurable chains within L (E1 82 ms measured vs 84 planned vs L
+  150; violations only at lap restarts); sequence-number attribution 0 gaps.** Measured WCETs (ms): bpp 8.8, bvp 2.2 (4
+  modules via `BVP_MODULES`; the 7 defaults cost 50–95 ms), ebs 4.7, popt 7.2, mvp 11.6, monitors ≤ 1.
+  **Load-bearing findings:** (1) `tsn_merge.Checker.copy()` built a base `Checker`, so a copied `TableChecker` ran the
+  full Rule 1 (`merge_dp`, 29 s per 14-stream core) — "no schedule in 900 s"; fixed with `type(self).__new__(type(self))`
+  (the sim's `ours_table` rows have the same bug: mislabelled, `ours` unaffected). (2) **A constant 10.85 ms per bvp job
+  (bpp +3, mvp +2 ms) on the shared FIFO core = Autoware's 10-ms transform-lookup timeout** on the "now"-stamped dummy
+  pointcloud/grid of the env helper (the TF buffer is fed by a normal-priority listener thread starved under the FIFO
+  jobs). Two fixes verified: the core split (`tt_load` `TT_JOB_CPU`: job thread on the compute core, middleware threads
+  on the sibling hyperthread — run 9) or dummies stamped 50 ms in the past with plain pinning (runs 10/12, deployed
+  config). (3) **DDS control submessages (HEARTBEAT/ACKNACK/GAP go to the reader's DATA port) in class 7 overflowed the
+  31-frame switch queue** (run 11: ES3→ES1 odometry gone 3.7 s, 309k Q DROP) → `make_cfg.py` u32 rules on the first RTPS
+  submessage id (offset 48, prefs 901..) send them to class 5; class 7/6 then carry DATA only (rule counts cnc 56, es2 0,
+  rs 42). (4) **The 13:26 VS Code extension restart left the previous claude.exe alive: it ran TBBIG2_9, restored the
+  testbed at 13:36 and wrote records while the new process continued (its runs 9/10 were ungated).** Before any run:
+  `tools/big2_preflight.sh <gcl.json> 56,0,42` must print PREFLIGHT OK (gates 8/8 + 0 diffs, taprio ×3, rule counts, PTP
+  ×3, no run scripts) and `tasklist` must show ONE claude.exe.
+  **Other rules learned the hard way:** ONE map loader (three crash bpp on the 2nd setMap) and
+  `make_cfg.AUTO_INDICES["cnc"]=[0,1]` (else the cnc loaders are in no peer list, the map never arrives and the mission
+  planner answers "route cannot be set in the current state" — not a mode problem); never `dag_driver --no-mode` (the
+  transition manager's own transition times out after 10 s and the gate stops the car; A/B B8 vs B9); re-publish
+  `/initialpose` every 2 s until odometry flows; the scenario lives in the MAP frame (route lanelets 9235…9205,
+  `map/route_map.csv`, `map/poses.json`, lap loop by teleport within 12 m of the goal, longest forward lanelet path only
+  128 m); E10 uses veh→aeb (AEB reads the sim's VelocityReport locally; instance fixed, deployment not regenerated);
+  mvp/soc cost 25–30 ms when the car sits near the goal. **Probe the ES3→ES1 class-7 phase right before every run**
+  (`phase_sweep.py 7 192.168.0.10 7457 1.32 76.32 25` on ES3 + tcpdump on ES1 started 3 s earlier; arrival−send
+  ≈ 0.03–0.3 ms): the gate phase drifted twice today and ES3's clock sat ~49 ms off once right after a rebuild there.
+  Rebuilds: ES1 colcon in `ws/`; ES3 = tarball staged from `ws/src/dist_pkg` + `big2/patch_cmake.py` (dag_driver optional)
+  + `rs_build.sh`. `analyze_cap.py` derives roles/files from the JSON and ignores short streams; `slot_check_big2.py`
+  generic. Residual in run 12: class-7 odometry frames from ES3 vanish from the ES1 capture at +95 s while the class-6
+  copies and the car continue (VLAN-tagged capture to settle). **Testbed left DEPLOYED at 14:45** (gates YES, taprio ×3,
+  rules ×3). Open: regenerate with veh→aeb, 3-core placement, paper figures from `runs/TBBIG2_12` (+ `_9`), BIG3 (rosbag).
+- **SIMULATION EVALUATION (10-20/21, `jld_pruning/cosynth/sim/`, own README) = ours vs three baselines under ONE
+  referee, judged by success rate + time only (user: Becker/Verucchi treat every hop as a computing job, Becker's
+  set scheduled by our CP-SAT, Verucchi's own list scheduler, McLean/TTTech Frontiers'22 as published without JLDs).**
+  `common.py` instances (testbed style, `frame_mult` = network load), `verifier.py` (validity + GCL derived from the
+  schedule + 6-hp DES with class FIFOs; `fifo=False` = plain network; same-µs arrivals broken ADVERSARIALLY),
+  `method_{ours,becker,verucchi,mclean}.py`, `run_sim.py --exp alpha|load|size|hops` (jsonl, `--resume`, parallel,
+  `tp.CP_WORKERS`), `plot_sim.py`. Protocol: `ok` = the method's own output passes, `time` = time to it, `ok_any` =
+  any self-declared solution passes. **Corrections it forced:** (1) `Generator._search` case (i) used the freshest
+  upstream reach instead of the paper's "smallest value not yet chosen" → construction incomplete, α-non-monotone;
+  fixed (`Generator.guaranteed`), inherited entry is a case-(iii) candidate, `order="old"|"fresh"` (keep "old");
+  (2) FIFO arrival order must be STRICT (+1 µs) in `tsn_merge.order_arcs` and the CP model — ties gave referee
+  backlog; (3) the Check costs 4–5 s per node on 12-task/95-frame instances (Rule-1 tables ~1e5 states) while
+  CP-SAT solves in 1–2 s → `ours_table` (propagation-only pruning) / `ours_nocheck` variants, and the budget now
+  bounds generation; (4) McLean receiver rule for multi-rate flows; (5) the 09-30 counterexample INSTANCE is
+  feasible (D before C each period, DA = 10) — only the JLD set {(A0,B0),(C0,D0)} is not; JLD-based methods cannot
+  certify it, McLean finds it. Structural finding: at α < 1 JLD-based methods (window bounds, source may start at
+  release) lose to direct schedule synthesis at light load; Becker's one-JLD-per-pair heuristic is "unsuccessful"
+  on most multi-rate chains with network tasks. Numbers: `sim/figures/sim_*_table.md` (never quote
+  `sim_alpha_v0_old_referee.jsonl`).
 
 ## `multirate_dag/` — RTAS'20 paper reproduction (in scope, no networking)
 

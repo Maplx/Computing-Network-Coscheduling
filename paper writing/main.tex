@@ -1,0 +1,107 @@
+\documentclass[10pt, conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{textcomp}
+\usepackage{xspace}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{soul}
+\usepackage{tabularx}
+
+\IEEEoverridecommandlockouts
+\setcounter{secnumdepth}{3}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+\newcommand{\jld}[4]{#1\xrightarrow{(#3,#4)}#2}
+\newcommand\tz{\color{blue}}
+
+\DeclareMathOperator{\est}{est}
+\DeclareMathOperator{\lst}{lst}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\Follows}{Follows}
+\DeclareMathOperator{\DA}{DA}
+
+% algorithm2e
+\SetAlFnt{\small}
+\SetAlCapFnt{\small}
+\SetAlCapNameFnt{\small}
+\DontPrintSemicolon
+\SetKwComment{Comment}{$\triangleright$\ }{}
+\SetKwFunction{Search}{Search}
+\SetKwFunction{Check}{Check}
+\SetKwFunction{Propagate}{Propagate}
+\SetKwProg{Proc}{Procedure}{}{}
+
+\begin{document}
+
+\title{Compute--Network Co-Scheduling for Data-Age-Constrained DAG Applications}
+
+\maketitle
+
+\ifdefined\FINAL
+\else
+\thispagestyle{plain}
+\pagestyle{plain}
+\fi
+
+\begin{abstract}
+Applications such as automated driving consist of tasks with different
+periods, deployed on several ECUs that are connected by a Time-Sensitive
+Networking (TSN) network, and subject to end-to-end data-age bounds on
+their cause-effect chains. Finding a schedule for such an application is
+hard because the data age is not a constraint on any single job: it
+depends on which output each job reads, and that is decided by the
+schedule as a whole---by the start times of the jobs, by the arrival
+times of the frames and, on TSN, by the order in which frames leave a
+FIFO queue. This paper schedules the computing units and the network
+together by means of job-level dependencies (JLDs). A JLD requires a
+consumer job to use the output of a given producer job or of a later one.
+It is a precedence constraint that any scheduler enforces, and whether a
+set of JLDs guarantees the data-age bounds is decided by the release times
+and deadlines of the jobs alone. We prove that only the minimal
+DA-guaranteed sets---the weakest sets that guarantee the bounds---have to
+be examined for schedulability, we construct all of them directly from the
+bounds, we reject during the construction, without constructing a
+schedule, the sets that are certainly not schedulable on TSN, where the
+FIFO queues make the schedulability of a set differ from that on a network
+without queue order, and we construct a schedule and the gate control
+lists for the sets that remain. On a TSN testbed, 55 Autoware components
+in 19 tasks on three ECUs executed the schedule of the method: the 38
+cause-effect chains from the sensors to the controller stayed within
+their data-age bounds in 96.7--100\,\% of their job chains, and the
+remaining violations originate in the ROS\,2 middleware, not in the
+schedule. In simulation the method solves more instances than three
+published methods under one common referee.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/model}
+\input{sections/jld}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/bibliography}
+
+\end{document}

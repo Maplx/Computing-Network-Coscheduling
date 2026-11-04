@@ -1,0 +1,52 @@
+[B] chain N=5 per=[10, 50, 10, 50, 100] L=160 hp=100 jobs=25: raw=1e4.1 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[100, 100, 100, 100, 30] L=130 hp=300 jobs=22: raw=1e3.5 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[30, 50, 100, 50, 100] L=180 hp=300 jobs=28: raw=1e6.7 minimal=34 cand=73 0.01s
+[B] chain N=5 per=[100, 50, 100, 30, 50] L=180 hp=300 jobs=28: raw=1e6.7 minimal=50 cand=54 0.01s
+[B] chain N=5 per=[10, 50, 30, 50, 10] L=90 hp=150 jobs=41: raw=1e6.3 minimal=116 cand=821 0.14s
+[B] chain N=5 per=[100, 100, 10, 50, 10] L=160 hp=100 jobs=24: raw=1e2.3 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[10, 10, 10, 10, 30] L=40 hp=30 jobs=13: raw=1e2.6 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[50, 50, 50, 30, 100] L=180 hp=300 jobs=31: raw=1e8.5 minimal=258 cand=310 0.04s
+[B] chain N=5 per=[100, 100, 100, 10, 50] L=160 hp=100 jobs=15: raw=1e1.5 minimal=1 cand=1 0.00s
+[B] chain N=5 per=[100, 30, 50, 100, 50] L=180 hp=300 jobs=28: raw=1e6.7 minimal=53 cand=55 0.01s
+[B] chain N=6 per=[50, 50, 10, 100, 50, 10] L=160 hp=100 jobs=27: raw=1e2.9 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[50, 50, 100, 50, 50, 30] L=180 hp=300 jobs=37: raw=1e9.0 minimal=135 cand=635 0.09s
+[B] chain N=6 per=[50, 30, 50, 50, 50, 50] L=80 hp=150 jobs=20: raw=1e4.4 minimal=11 cand=21 0.00s
+[B] chain N=6 per=[50, 100, 50, 100, 50, 100] L=150 hp=100 jobs=9: raw=1e0.9 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[50, 30, 10, 50, 10, 30] L=90 hp=150 jobs=46: raw=1e10.8 minimal=1568 cand=2640 0.41s
+[B] chain N=6 per=[10, 30, 30, 50, 30, 10] L=90 hp=150 jobs=48: raw=1e9.7 minimal=553 cand=6317 0.99s
+[B] chain N=6 per=[10, 50, 100, 100, 50, 50] L=160 hp=100 jobs=18: raw=1e2.1 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[100, 100, 10, 100, 10, 50] L=160 hp=100 jobs=25: raw=1e2.5 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[100, 50, 100, 100, 100, 10] L=160 hp=100 jobs=16: raw=1e0.3 minimal=1 cand=1 0.00s
+[B] chain N=6 per=[10, 100, 10, 100, 10, 50] L=160 hp=100 jobs=34: raw=1e3.5 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[10, 50, 10, 100, 10, 100, 50] L=160 hp=100 jobs=36: raw=1e4.3 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[10, 50, 50, 100, 50, 50, 10] L=160 hp=100 jobs=29: raw=1e3.2 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[50, 100, 50, 30, 100, 100, 50] L=180 hp=300 jobs=37: raw=1e8.8 minimal=166 cand=1091 0.16s
+[B] chain N=7 per=[50, 10, 100, 100, 100, 50, 50] L=160 hp=100 jobs=19: raw=1e2.1 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[10, 50, 50, 50, 50, 30, 10] L=90 hp=150 jobs=47: raw=1e8.1 minimal=64 cand=1714 0.28s
+[B] chain N=7 per=[50, 10, 50, 50, 50, 10, 10] L=60 hp=50 jobs=19: raw=1e2.2 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[100, 50, 100, 50, 10, 100, 50] L=160 hp=100 jobs=19: raw=1e2.1 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[100, 100, 30, 100, 100, 50, 50] L=180 hp=300 jobs=34: raw=1e7.7 minimal=75 cand=144 0.03s
+[B] chain N=7 per=[100, 10, 50, 50, 10, 100, 10] L=160 hp=100 jobs=36: raw=1e3.6 minimal=1 cand=1 0.00s
+[B] chain N=7 per=[30, 30, 10, 30, 30, 10, 10] L=40 hp=30 jobs=13: raw=1e1.2 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[30, 100, 50, 100, 50, 30, 100, 50] L=180 hp=300 jobs=47: raw=1e11.1 minimal=666 cand=9202 1.44s
+[B] chain N=8 per=[50, 10, 100, 50, 100, 100, 50, 50] L=160 hp=100 jobs=21: raw=1e2.4 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[10, 50, 100, 10, 50, 100, 100, 100] L=160 hp=100 jobs=28: raw=1e3.7 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[50, 100, 30, 100, 100, 30, 50, 30] L=180 hp=300 jobs=51: raw=1e12.3 minimal=1617 cand=50001 TRUNC 7.96s
+[B] chain N=8 per=[100, 50, 50, 50, 50, 50, 50, 50] L=150 hp=100 jobs=15: raw=1e1.8 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[50, 100, 30, 100, 50, 30, 100, 10] L=190 hp=300 jobs=71: raw=1e12.5 minimal=2083 cand=26779 4.77s
+[B] chain N=8 per=[100, 50, 10, 50, 50, 50, 100, 100] L=160 hp=100 jobs=21: raw=1e3.2 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[10, 100, 30, 100, 50, 30, 100, 30] L=190 hp=300 jobs=75: raw=1e13.5 minimal=1598 cand=50001 TRUNC 8.24s
+[B] chain N=8 per=[10, 50, 50, 50, 100, 50, 10, 100] L=160 hp=100 jobs=30: raw=1e4.2 minimal=1 cand=1 0.00s
+[B] chain N=8 per=[30, 50, 30, 30, 30, 50, 50, 50] L=80 hp=150 jobs=32: raw=1e8.1 minimal=91 cand=689 0.09s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=32 hp=300: raw=1e9.1 components=3 factor sizes=[4, 16, 16] product=1.02e+03 cand=36 0.00s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=79 hp=300: raw=1e26.9 components=3 factor sizes=[3125, 100, 19683] product=6.15e+09 cand=22908 3.90s
+[B] dag (1, 3, 1) tasks=5 edges=6 chains=3 jobs=35 hp=300: raw=1e14.3 components=3 factor sizes=[72, 16, 8] product=9.22e+03 cand=96 0.01s
+[B] dag (2, 2, 2) tasks=6 edges=6 chains=4 jobs=41 hp=300: raw=1e12.2 components=2 factor sizes=[19, 72] product=1.37e+03 cand=1747 0.21s
+[B] dag (2, 2, 2) tasks=6 edges=5 chains=3 jobs=89 hp=300: raw=1e16.9 components=2 factor sizes=[100, 1] product=100 cand=101 0.02s
+[B] dag (2, 2, 2) tasks=6 edges=6 chains=4 jobs=109 hp=300: raw=1e32.6 components=2 factor sizes=[675, 20] product=1.35e+04 cand=1655 0.45s
+[B] dag (2, 3, 3, 2) tasks=10 edges=13 chains=7 jobs=131 hp=300: raw=1e40.5 components=1 factor sizes=[1048] product=1.05e+03 cand=50001 TRUNC 28.04s
+[B] dag (2, 3, 3, 2) tasks=10 edges=12 chains=6 jobs=98 hp=300: raw=1e34.9 components=1 factor sizes=[196] product=196 cand=50001 TRUNC 18.72s
+[B] dag (2, 3, 3, 2) tasks=10 edges=12 chains=6 jobs=81 hp=300: raw=1e19.9 components=1 factor sizes=[256] product=256 cand=256 0.21s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=15 jobs=116 hp=300: raw=1e47.4 components=1 factor sizes=[352] product=352 cand=50001 TRUNC 37.02s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=15 jobs=151 hp=300: raw=1e60.4 components=1 factor sizes=[6] product=6 cand=50001 TRUNC 46.86s
+[B] dag (3, 3, 3, 3) tasks=12 edges=16 chains=14 jobs=131 hp=300: raw=1e47.3 components=2 factor sizes=[4, 51] product=204 cand=100002 TRUNC 55.25s

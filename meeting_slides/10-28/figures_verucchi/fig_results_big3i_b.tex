@@ -1,0 +1,17 @@
+% run TBBIG3VER_A1, chains I01..V07: job chains (one per sink job, 228 hyperperiods) within / outside the bound
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, bar width=4pt, width=6.6cm, height=3.7cm, xmin=0, xmax=456, clip=false,
+  y dir=reverse, ytick=data, symbolic y coords={I01,I02,I03,I04,I05,I06,I07,V01,V02,V03,V04,V05,V06,V07}, yticklabels={E25\,(250),E26\,(400),E27\,(300),E28\,(250),E29\,(300),E30\,(250),E31\,(300),E32\,(250),E33\,(400),E34\,(300),E35\,(250),E36\,(300),E37\,(250),E38\,(300)},
+  enlarge y limits=0.04, xtick={0,100,...,400}, xlabel={job chains in the analysed window (one per sink job)},
+  tick label style={font=\tiny}, label style={font=\tiny}, axis line style={gray!60}, xmajorgrids, grid style={gray!20},
+  legend style={at={(0,1.01)}, anchor=south west, legend columns=2, font=\tiny, draw=none, /tikz/every even column/.append style={column sep=4pt}},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.25cm,0.08cm);}]
+\addplot[fill=blue!65, draw=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.style={anchor=east, font=\tiny, text=white, inner sep=0.5pt, xshift=-1pt}]
+  coordinates {(456,I01) [] (456,I02) [] (452,I03) [4 outside (0.9\,\%)] (456,I04) [] (452,I05) [4 outside (0.9\,\%)] (456,I06) [] (452,I07) [4 outside (0.9\,\%)] (456,V01) [] (456,V02) [] (453,V03) [3 outside (0.7\,\%)] (456,V04) [] (453,V05) [3 outside (0.7\,\%)] (456,V06) [] (453,V07) [3 outside (0.7\,\%)]};
+\addplot[fill=red!75!orange, draw=none, nodes near coords, point meta=explicit symbolic,
+  every node near coord/.style={anchor=east, font=\tiny, text=white, inner sep=0.5pt, xshift=-1pt}]
+  coordinates {(0,I01) [] (0,I02) [] (4,I03) [] (0,I04) [] (4,I05) [] (0,I06) [] (4,I07) [] (0,V01) [] (0,V02) [] (3,V03) [] (0,V04) [] (3,V05) [] (0,V06) [] (3,V07) []};
+\legend{within the bound ($\mathrm{DA} \le L$), outside the bound ($\mathrm{DA} > L$)}
+\end{axis}
+\end{tikzpicture}

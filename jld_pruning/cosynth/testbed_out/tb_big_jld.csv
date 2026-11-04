@@ -1,0 +1,17 @@
+host,role,table,jld_offset,extra
+es2,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,maps,-,,CYCLONEDDS_URI=file:///ws/cfg/maps.xml MAP=/ws/map
+rs,olf,100:3,,"CYCLONEDDS_URI=file:///ws/cfg/olf.xml TT_PRIO=80 RT=""taskset -c 3"""
+es2,track,100:7,,"CYCLONEDDS_URI=file:///ws/cfg/track.xml TRACK_IN=/tt/objects_filtered TT_PRIO=80 RT=""taskset -c 2"""
+es2,pred,100:10,,"CYCLONEDDS_URI=file:///ws/cfg/pred.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,cruise,100:13,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/cruise.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,vs,100:16,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/vs.xml VS_IN=/tt/traj_cruise TT_PRIO=80 RT=""taskset -c 2"""
+cnc,pv,100:22,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/pv.xml TT_PRIO=80 RT=""taskset -c 1"""
+rs,ctrl,"100:27,50",,"CYCLONEDDS_URI=file:///ws/cfg/ctrl.xml TT_PRIO=80 RT=""taskset -c 2"""
+rs,gate2,100:31,,"CYCLONEDDS_URI=file:///ws/cfg/gate2.xml TT_PRIO=80 RT=""taskset -c 3"""
+rs,sim,"100:0,25,50,75",,"CYCLONEDDS_URI=file:///ws/cfg/sim.xml SIM_ODOM=/tt/odom_raw TT_PRIO=80 RT=""taskset -c 4"""
+cnc,sf,"100:0,25,50,78",,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sf.xml TT_PRIO=80 RT=""taskset -c 3"""
+cnc,sd,100:56,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/sd.xml TT_PRIO=80 RT=""taskset -c 1"""
+es2,cv,100:33,,"CYCLONEDDS_URI=file:///ws/cfg/cv.xml TT_PRIO=80 RT=""taskset -c 3"""
+rs,pe,100:13,,"CYCLONEDDS_URI=file:///ws/cfg/pe.xml TT_PRIO=80 RT=""taskset -c 4"""
+cnc,dag,-,,"CYCLONEDDS_URI=file:///exp/distributed_tt/cfg/dag.xml DAG_ROUTE=/exp/distributed_tt/map/route_real.csv DAG_FLAGS=""--no-gear --no-observe"" TT_PRIO=80 RT=""taskset -c 6"""

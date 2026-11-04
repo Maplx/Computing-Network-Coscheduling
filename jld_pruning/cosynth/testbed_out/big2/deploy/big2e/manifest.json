@@ -1,0 +1,33 @@
+{
+ "tag": "big2e",
+ "made": "2026-10-21 14:43:45",
+ "placement": "2cores",
+ "args": [
+  "--nocheck",
+  "--one-to-one"
+ ],
+ "tasks": 25,
+ "flows": 19,
+ "chains": 12,
+ "jlds": 34,
+ "core_load_wcet": {
+  "es1:c1": 0.57,
+  "es1:c6": 0.01,
+  "es3:c2": 0.25
+ },
+ "max_link_load": 0.0048,
+ "rules": {
+  "cnc": 77,
+  "es2": 0,
+  "rs": 66
+ },
+ "md5": {
+  "tb.json": "3230be84495c1650eac9849e39852283",
+  "tb.csv": "f5a09271fb9644f64dea2384542bc42e",
+  "gcl.json": "74a23ed635a8ea15ee05f9e5600dffe2"
+ },
+ "rules_note": "INFO_DST rule refined (second submessage) 15:40",
+ "note": "big2c + gate cycle 1 ms, guards -150/+250 us (the 256-s switch event does not move 1-ms lists)",
+ "guard_us": 150,
+ "gcl_cycle_us": 1000
+}

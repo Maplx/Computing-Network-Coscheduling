@@ -1,0 +1,57 @@
+placement 2cores: 25 tasks, 20 flows, 28 local edges, 48 frames/hp, 12 chains
+core load: {'es1:c0': '1%', 'es1:c1': '60%', 'es3:c1': '26%'}
+busiest links: [('es1>s2', '0.5%'), ('s2>s4', '0.5%'), ('s4>s6', '0.5%'), ('s6>s8', '0.5%'), ('s8>es3', '0.5%')]
+  E1: L=150 ms  dag->olf->track->pred->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E2: L=175 ms  veh->sf->ctrl->gate
+  E3: L=175 ms  veh->sf->bpp->bvp->ebs->popt->mvp->cruise->ss->vs->pv->ctrl->gate
+  E4: L=125 ms  veh->sd->gate
+  E5: L=150 ms  ctrl->sd->gate
+  E6: L=150 ms  pv->ctrl->cv
+  E7: L=125 ms  veh->sf->pe
+  E8: L=100 ms  pred->pe
+  E9: L=175 ms  veh->sf->soc->evls->vs->pv->ctrl->gate
+  E10: L=125 ms  veh->sf->aeb
+  E11: L=125 ms  veh->sf->ldc
+  E12: L=125 ms  veh->sf->omtm->gate
+Generate: 1 nodes, 1 checks, 0 rejected, 405 s
+no schedule within the budget
+         314432465 function calls (314432411 primitive calls) in 404.763 seconds
+
+   Ordered by: cumulative time
+   List reduced from 101 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  404.763  404.763 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py:101(main)
+      2/1    0.000    0.000  404.744  404.744 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py:150(guarded)
+        1    0.000    0.000  404.744  404.744 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py:394(_search)
+        1    0.000    0.000  404.743  404.743 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:400(run)
+        1    0.577    0.577  404.743  404.743 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:405(_run)
+       12  351.828   29.319  404.165   33.680 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:225(merge_dp)
+314411297   52.337    0.000   52.337    0.000 {method 'get' of 'dict' objects}
+        2    0.002    0.001    0.015    0.007 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:149(build)
+        3    0.000    0.000    0.010    0.003 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:115(propagate)
+        3    0.009    0.003    0.010    0.003 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:88(_relax)
+        1    0.000    0.000    0.009    0.009 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:328(__init__)
+        1    0.000    0.000    0.008    0.008 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py:272(__init__)
+     3041    0.001    0.000    0.001    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:69(hop)
+      775    0.001    0.000    0.001    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:84(arc)
+        1    0.000    0.000    0.001    0.001 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:187(resources)
+        1    0.001    0.001    0.001    0.001 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py:103(<listcomp>)
+        2    0.001    0.000    0.001    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py:102(<genexpr>)
+     3178    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+      544    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:80(add)
+        1    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:198(coupled)
+        1    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2_instance.py:68(build)
+       54    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:174(candidates)
+     2084    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+      405    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:61(nf)
+     2126    0.000    0.000    0.000    0.000 {method 'discard' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.next}
+      849    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:58(n)
+        1    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:352(copy)
+     1580    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+      590    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+      100    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\tsn_merge.py:194(<listcomp>)
+     2126    0.000    0.000    0.000    0.000 {method 'popleft' of 'collections.deque' objects}
+    68/15    0.000    0.000    0.000    0.000 C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_pipeline.py:290(reach)
+        1    0.000    0.000    0.000 

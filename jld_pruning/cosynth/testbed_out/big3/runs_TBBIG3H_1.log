@@ -1,0 +1,51 @@
+[CLEAN] ES1: container ros processes 0, DDS ports bound 0, zombies 1985, host run scripts/probes/tcpdump 0
+[CLEAN] ES2: container ros processes 0, DDS ports bound 0, zombies 3282, host run scripts/probes/tcpdump 0
+[CLEAN] ES3: container ros processes 0, DDS ports bound 0, zombies 2050, host run scripts/probes/tcpdump 0
+ES1 
+root@100.82.143.113 
+root@100.101.106.88 
+run TBBIG3H_1  deployment big3h  made 2026-10-26 12:09:09  started 2026-10-26 12:13:18  length 180 s
+instance: 19 tasks 13 flows 38 chains 16 JLDs; core load (WCET) {'es1:c1': 0.46, 'es2:c1': 0.65, 'es2:c2': 0.2, 'es2:c3': 0.61, 'es2:c4': 0.22, 'es2:c5': 0.2, 'es2:c6': 0.62, 'es3:c2': 0.04, 'es3:c3': 0.08, 'es3:c4': 0.29, 'es3:c5': 0.15}; max link load 0.2963
+md5: {'tb.json': '722f32641d70fa977d33697c51926c7c', 'tb.csv': 'e902fff202b2b5dc6cd49c5a332acf88', 'gcl.json': '499fa737aeb9b4076fd509a386dd40a4'}
+[PASS] one claude.exe  found 1
+--- preflight (attempt 1)
+== 1 switch gates
+   enabled 17, disabled 0, window diffs 0
+== 2 host shapers (taprio) and 3 flow rules
+   cnc: qdisc taprio, flow rules 12 (expected 12)
+   es2: qdisc taprio, flow rules 35 (expected 35)
+   rs: qdisc taprio, flow rules 34 (expected 34)
+== 4 PTP
+   cnc: RESULT: PASS (sub-microsecond)
+   es2: RESULT: PASS (sub-microsecond)
+   rs: RESULT: PASS (sub-microsecond)
+== 5 other sessions / leftovers (3 hosts; zombies '[tt_load] <defunct>' are not counted)
+   cnc: run scripts 0, live tt_load 0
+   es2: live tt_load 0
+   rs: live tt_load 0
+== 6 C-state cap (pm_latency.py alive; it holds /dev/cpu_dma_latency only for its argument's seconds - expired 2 min before run TBBIG2_15)
+   cnc: 1
+   es2: 1
+   rs: 1
+PREFLIGHT OK
+[PASS] preflight
+--- GCL re-installed (attempt 1): ports rc=0 17, window diffs 0
+--- switch class-7 gate map right before the run (probes bypassing the host shaper)
+  gate map probe skipped for BIG3 (no f_veh_sf hop to key on)
+[PASS] gate map
+--- run started 12:14:41, 180 s
+gid dump: # 17 topics, 30 publishers, discovery wait 25 s
+162 /tmp/gid_map_es2.txt
+gid map on ES1
+Traceback (most recent call last):
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\tb3.py", line 273, in <module>
+    ok = run3(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big3\tb3.py", line 223, in run3
+    ok = tb.run(tag, secs, TAG)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2\tb.py", line 453, in run
+    get(ES1, f"/home/ubuntu/{TAG}.tgz", os.path.join(rd, f"{TAG}.tgz"))
+  File "C:\Users\Kefan\OneDrive - The Pennsylvania State University\Documents\GitHub\Computing-Network-Coscheduling\jld_pruning\cosynth\testbed_out\big2\tb.py", line 55, in get
+    raise RuntimeError(f"scp {host}:{remote} failed: {r.stderr[-500:]}")
+RuntimeError: scp ubuntu@100.73.13.77:/home/ubuntu/TBBIG3H_1.tgz failed: 
